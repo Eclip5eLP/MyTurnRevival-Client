@@ -16,7 +16,7 @@ namespace Revival.Game
 {
     public static class Entry
     {
-        public const string GameCodeVersion = "p1-87";   // changes with this DLL; logged at start
+        public const string GameCodeVersion = "p1-89";   // changes with this DLL; logged at start
 
         public const string SceneBundle = "scenes.bundle";
         public const string FirstScene = "Scene_Main";
@@ -28,12 +28,20 @@ namespace Revival.Game
         public static int ShellVersion { get; private set; }
         /// <summary>The CDN's content version (null when it was not reachable): what the original updater compares the
         /// installed ResVersion with (it took the server's resVersion, which belongs to the APK clients' CDN).</summary>
-        public static string ServerContentVersion { get; private set; }
+        public static string ServerContentVersion { get; internal set; }
         /// <summary>This platform's content on the CDN (".../native/StandaloneWindows64/"): the updater's resUrl.</summary>
         public static string ContentUrl { get; private set; }
 
         public static void Start(string hotDir, string contentVersion, int shellVersion, string serverContentVersion, string contentUrl)
         {
+            // REVIVAL: the 2.1 code parses config numbers with the current culture (float.Parse("0.8") in the card texts,
+            // SkillDescExpression). The 2018 player ran with the invariant culture; Unity 6 follows the device, so on a
+            // German or French phone "0.8" read as 8 and Multi-Shot showed 10x its damage (live 2026-12-06). Invariant, as before.
+            var invariant = System.Globalization.CultureInfo.InvariantCulture;
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = invariant;
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = invariant;
+            System.Globalization.CultureInfo.CurrentCulture = invariant;
+            System.Globalization.CultureInfo.CurrentUICulture = invariant;
             HotDir = hotDir;
             ContentVersion = contentVersion;
             ShellVersion = shellVersion;
@@ -53,10 +61,12 @@ namespace Revival.Game
             return AssetBundle.LoadFromFile(File.Exists(path) ? path : Application.streamingAssetsPath + "/Assetbundles/Android/" + name);
         }
 
-        /// <summary>Files whose update needs a new start of the app: the code is loaded once (HybridCLR cannot unload it)
-        /// and the scenes bundle stays loaded for the session.</summary>
+        /// <summary>Files whose update needs a new start of the app: the code is loaded once (HybridCLR cannot unload it),
+        /// the scenes bundle stays loaded for the session, and the Lua scripts and config tables are read once at start
+        /// (REVIVAL: an update of only those used to apply at the player's next start, so an in-game update changed nothing).</summary>
         public static bool NeedsAppRestart(string updatedFile) =>
-            updatedFile == "Game.dll.bytes" || updatedFile.StartsWith("aot/") || updatedFile == SceneBundle;
+            updatedFile == "Game.dll.bytes" || updatedFile.StartsWith("aot/") || updatedFile == SceneBundle
+            || updatedFile == "assets/hotres/lua.bundle" || updatedFile == "assets/hotres/cfg.bundle";
 
         /// <summary>Start the app again (after the original updater downloaded new code): Windows starts the exe again
         /// with the same arguments, Android restarts the activity in a fresh process.</summary>
@@ -104,6 +114,7 @@ namespace Revival.Game
             SceneManager.LoadScene(Entry.FirstScene);
 
             if (float.TryParse(Arg("-autoLogin"), out var loginAfter)) StartCoroutine(AutoLogin(loginAfter));
+            StartCoroutine(WatchContent());
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-noHDR") >= 0) StartCoroutine(NoHdr());
 
             string shot = Arg("-shot");
@@ -151,6 +162,42 @@ namespace Revival.Game
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "-dumpFx") >= 0) DumpFx();
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "-quitAfterShot") >= 0)
                     Application.Quit();
+            }
+        }
+
+        /// <summary>REVIVAL: new content while the game runs. The old APK learned of it when it reconnected after a server
+        /// restart (loginWeb's resVersion -> the original updater's "Game update" dialog); the port's content version is the
+        /// CDN's, read once at start, and content can change without a server restart. Every 2 minutes this reads the CDN's
+        /// manifest.json; a newer version (that this shell can run) is offered with that same dialog once the player is in the
+        /// lobby (never in a battle or on another scene). A reconnect then also sees the new version (LoginModel takes it from
+        /// Entry.ServerContentVersion).</summary>
+        IEnumerator WatchContent()
+        {
+            if (string.IsNullOrEmpty(Entry.ContentUrl)) yield break;
+            var version = new System.Text.RegularExpressions.Regex(@"""version""\s*:\s*""([^""]+)""");
+            var minShell = new System.Text.RegularExpressions.Regex(@"""minShell""\s*:\s*(\d+)");
+            string offered = null;
+            while (true)
+            {
+                yield return new WaitForSecondsRealtime(120f);
+                using (var req = UnityEngine.Networking.UnityWebRequest.Get(Entry.ContentUrl + "manifest.json?t=" + DateTime.UtcNow.Ticks))
+                {
+                    req.timeout = 15;
+                    yield return req.SendWebRequest();
+                    if (req.result != UnityEngine.Networking.UnityWebRequest.Result.Success) continue;
+                    var v = version.Match(req.downloadHandler.text);
+                    var ms = minShell.Match(req.downloadHandler.text);
+                    if (!v.Success || (ms.Success && int.Parse(ms.Groups[1].Value) > Entry.ShellVersion)) continue;
+                    Entry.ServerContentVersion = v.Groups[1].Value;
+                }
+                string latest = Entry.ServerContentVersion;
+                if (latest == offered || PlayerPrefs.GetString("ResVersion") == latest) continue;
+                var scenes = global::Game.UI.UIMgr.GameSceneManager.Instance;
+                if (scenes == null || scenes.CurSceneType() != global::Game.UI.UIMgr.SceneType.HomeScene) continue;
+                offered = latest;
+                Debug.Log($"[Game] new content {latest} on the CDN: offering the update");
+                global::Tools.Singleton<global::Game.Model.LoginModel>.Ref().resVersion = latest;
+                new global::Game.Manager.Net.CheckDownloadMgr().Start(this);
             }
         }
 

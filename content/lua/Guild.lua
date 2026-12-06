@@ -547,6 +547,8 @@ function M:Open(tab)
 	show(UI.Path(back, 'ChangeNameObj/Sign'), false)
 	UI.OnClick(back, function() M:Close() end)
 	self.tabGroup = UI.Path(panel, 'Panel/LeftPanel/LeftTapGroup/UITabGroup')
+	-- the profile's own tabs came with the clone: hidden until the guild tabs are built (9120's answer), so they never show
+	if self.tabGroup ~= nil then for k = 0, self.tabGroup.childCount - 1 do show(self.tabGroup:GetChild(k), false) end end
 	self.right = UI.Path(panel, 'Panel/RightPanel')
 	destroyChildren(self.right)
 	self:SetTitle(T('guilds'))

@@ -11,6 +11,9 @@ New Lua applies at the next app start (the game loads its Lua before the updater
 The same changes are written into the Unity project (native/Assets/hotres/lua, native/Assets/hotres/cfg), so the next
 full content build (tools/native_build.py) contains them too.
 
+Revival scripts the port does not load (not required by content/lua/Module.lua, e.g. RankedMode.lua and StaffBadge.lua,
+which are C# there) are left out.
+
 Not for: C# changes (Game.dll), new or changed pictures/prefabs, a new Lua file in a new slot (Module.lua's list changes
 are fine: Module.lua is a content/lua script), the global 2.1 Lua. Those need tools/native_build.py.
 
@@ -59,9 +62,16 @@ def lua_changes(env) -> dict:
     for path in env.container:
         if path.endswith('.lua.bytes'):
             by_name.setdefault(path.rsplit('/', 1)[-1][:-len('.bytes')].lower(), []).append(path)
+    # a revival module in a borrowed slot (LUA_SLOTS) only matters if the port's Module.lua requires that slot (RankedMode
+    # and StaffBadge are C# in the port); scripts that replace an original one (Module.lua, NoticeUIPanel.lua) always do
+    module = norm((ROOT / 'content' / 'lua' / 'Module.lua').read_text(encoding='utf-8'))
+    required = {req.rsplit('/', 1)[-1].lower() for line in module.split(chr(10))
+                for req in re.findall(r"'([^']+)'", line.split('--', 1)[0])}
     out = {}
     for src in sorted((ROOT / 'content' / 'lua').glob('*.lua')):
         name = cdn_build.LUA_SLOTS.get(src.name, src.name)
+        if src.name in cdn_build.LUA_SLOTS and Path(name).stem.lower() not in required:
+            continue  # not loaded by the port
         targets = by_name.get(name.lower())
         if not targets:
             sys.exit(f'content/lua/{src.name}: no script {name} in the lua bundle (a new slot needs a full build)')
