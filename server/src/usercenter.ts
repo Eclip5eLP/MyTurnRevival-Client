@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.ts';
 import { log } from './log.ts';
+import { scheduleText } from './schedule.ts';
 
 type Json = Record<string, unknown>;
 
@@ -118,6 +119,8 @@ const handlers: Record<string, (req: Json, http: { ip: string }) => unknown> = {
       localIp: config.publicGameHost,
       maintainUrl: config.maintainUrl,
       maintainImgUrl: '',
+      // event / Season Pass dates for the port's config (its content is static; live.ts only re-dates the old APK's CDN)
+      schedule: scheduleText(Math.floor(Date.now() / 1000) + Number(process.env.MT_LIVE_OFFSET ?? 0)),
     };
   },
   // The login screen's Link Account button (linkwindow.ts): link a device before it has played (no guest save is made).
@@ -196,7 +199,7 @@ export function startUsercenter() {
       }
       const shown = Object.keys(body).length ? JSON.stringify(body) : `RAW(${req.headers['content-type']}): ${raw.slice(0, 300)}`;
       const shownSafe = shown.replace(/"token":"[^"]*"/, '"token":"***"');
-      log.http(`${req.method} ${url.pathname} ${shownSafe} -> ${JSON.stringify(out).replace(/"loginToken":"[^"]*"/, '"loginToken":"***"').replace(/"token":"[^"]*"/, '"token":"***"').replace(/#link=[^"]*/, '#link=***')}`);
+      log.http(`${req.method} ${url.pathname} ${shownSafe} -> ${JSON.stringify(out).replace(/"loginToken":"[^"]*"/, '"loginToken":"***"').replace(/"token":"[^"]*"/, '"token":"***"').replace(/#link=[^"]*/, '#link=***').replace(/"schedule":"[^"]*"/, '"schedule":"..."')}`);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(out));
     });
   });

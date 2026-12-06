@@ -45,6 +45,15 @@ export interface Schedule {
   latest: number;
 }
 
+/** The running / next window of every event and season as text, for loginWeb: "e:<id>:<start>:<end>" and
+ *  "s:<id>:<begin>:<end>:<year>:<month>", joined with ";". The Unity port puts these into its config tables at every login
+ *  (Revival/LiveSchedule.cs), so the rotation runs by itself: no content update, download or deploy when a window rolls over. */
+export function scheduleText(now?: number): string {
+  const s = schedule(now);
+  return [...Object.entries(s.events).map(([id, r]) => `e:${id}:${r.startDate}:${r.endDate}`),
+    ...Object.entries(s.seasons).map(([id, r]) => `s:${id}:${r.beginDate}:${r.endDate}:${r.year}:${r.month}`)].join(';');
+}
+
 export function schedule(now = Math.floor(Date.now() / 1000)): Schedule {
   const evBase: Record<string, Row> = {};
   for (const r of Object.values(baseTable('Cfg_EventConfig_Json'))) evBase[String(r.eventId)] = r;
