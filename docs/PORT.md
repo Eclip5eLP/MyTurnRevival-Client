@@ -114,6 +114,7 @@ python -I tools/native_build.py ... --platforms android                   one pl
 
 - `--server <url>` / `--cdn <url>`: the server baked into the content / the CDN baked into the apps. Without them they point
   at the local test server and dev CDN. Release builds: see [LAUNCH.md](LAUNCH.md) (`--package com.eclip5e.myturn --sign`).
+- Lua / config only: `tools/native_fast_update.py` (seconds, no Unity; LAUNCH.md "Later updates").
 - A content build takes ~6 minutes per platform, a shell build ~25 (it rebuilds the content and HybridCLR's AOT data).
   Batch changes and build once.
 - Bump `Entry.GameCodeVersion` whenever game code changes: the log shows it (`[Game] content ..., code p1-NN`), so you can
@@ -164,7 +165,8 @@ login screen, UI in Lua).
   unused original script it replaces (`cdn/build.py LUA_SLOTS`), and its `require` name in `Module.lua`.
 - The import copies them into `native/Assets/hotres/lua/` (`native_import.py` step 2a). For a quick change without a full
   import, copy the file over its slot (`hotres/lua/socket/http.lua.bytes` for `LinkAccount.lua`, `ftp` RevivalUI, `tp`
-  Guild, `Timeline` HomeHero) and content build.
+  Guild, `Timeline` HomeHero) and content build. Simplest for Lua and config: `tools/native_fast_update.py` does both
+  (the slot in the project and the live bundles) without Unity.
 - Screen hooks, name badges, extra types: [LUA_MODS.md](LUA_MODS.md).
 - A C# type Lua needs: add it to `REVIVAL` in `tools/native_tolua_settings.py` (and `CustomSettings.cs`), run
   `NativeBuild.GenLua` (or `--import`). tolua cannot export `const char` (use a string property).
