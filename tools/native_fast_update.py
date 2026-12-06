@@ -5,8 +5,8 @@ assets/hotres/cfg.bundle). This tool takes the content as last built (native/Bui
 what is live), puts every content/lua script and every config table (global 2.1 + content/cfg_patches + content/lang, the
 rules of cdn/build.py and tools/native_import.py) that differs from those bundles into them with UnityPy, and updates
 the content's version, updateFiles, snapshot.txt and both manifest.json. Everything else (Game.dll, the other bundles,
-the bundle index) stays byte for byte, so players download only the changed bundle(s) and the app does not restart.
-New Lua applies at the next app start (the game loads its Lua before the updater runs), as with a full content build.
+the bundle index) stays byte for byte, so players download only the changed bundle(s). Running games show the update dialog in the lobby within ~2 minutes;
+after the download the app restarts once (Entry.NeedsAppRestart, code p1-89+) so the new Lua/config is active at once.
 
 The same changes are written into the Unity project (native/Assets/hotres/lua, native/Assets/hotres/cfg), so the next
 full content build (tools/native_build.py) contains them too.
