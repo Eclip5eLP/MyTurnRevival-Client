@@ -145,9 +145,7 @@ export function startUsercenter() {
     req.setEncoding('utf8');
     req.on('data', (c) => {
       raw += c;
-      // devLua: whole Lua files (development only); loginWeb: its debugInfo is the client's whole updateFiles (every
-      // downloaded file with its md5, ~0.6 MB form-encoded once all content is downloaded)
-      if (raw.length > (name === 'devLua' || name === 'loginWeb' ? 4 << 20 : 64 * 1024)) req.destroy();
+      if (raw.length > 4 * 1024 * 1024) req.destroy(); // 4 MB (was 64 KB; the Unity port's client may send larger bodies)
     });
     req.on('end', async () => {
       if (name === 'devLua' && req.method === 'POST' && devLuaOn() && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '')) {

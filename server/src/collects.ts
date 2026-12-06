@@ -56,14 +56,19 @@ export function buyCollectible(p: PlayerRecord, itemId: number, consume: number,
 export function useFlashCard(p: PlayerRecord, target: number, itemid: number, itype: number): boolean {
   const role = itype === 1 ? p.roles.find((r) => r.rolecfgid === target) : undefined;
   const equip = itype === 2 ? p.equips.find((e) => e.equipId === target) : undefined;
-  if (itype === 1 ? !role : itype === 2 ? !equip : itype === 3 ? have(p, target) <= 0 : true) return false;
+  // A battle item is a bag item (e.g. 120471) whose Cfg_Item para1 is its card (109801); a frame names the card (Cfg_FlashCard
+  // cardId), the bag list shows it by the bag item id (players.ts flashCards). The target may be either: the check looked for a
+  // bag item with the card's id, so item frames always failed ("Unknown Error", live 1000017, 2026-12-06).
+  const bag = itype === 3 ? (have(p, target) > 0 ? target : p.items.find((i) => i.itemnum > 0 && num(table('Cfg_Item_Json')[i.itemid]?.para1) === target)?.itemid ?? 0) : 0;
+  const card = itype === 3 ? (bag === target ? num(table('Cfg_Item_Json')[bag]?.para1) || target : target) : target;
+  if (itype === 1 ? !role : itype === 2 ? !equip : itype === 3 ? !bag : true) return false;
   if (itemid) {
     const fc = table('Cfg_FlashCard_Json')[num(table('Cfg_Item_Json')[itemid]?.para1)];
-    if (typeOf(itemid) !== 16 || have(p, itemid) <= 0 || !fc || num(fc.cardId) !== target || num(fc.cardType) !== itype) return false;
+    if (typeOf(itemid) !== 16 || have(p, itemid) <= 0 || !fc || num(fc.cardId) !== card || num(fc.cardType) !== itype) return false;
   }
   if (role) role.flashCard = itemid;
   else if (equip) equip.flashCard = itemid;
-  else (p.flashCards ??= {})[target] = itemid;
+  else (p.flashCards ??= {})[bag] = itemid;
   return true;
 }
 

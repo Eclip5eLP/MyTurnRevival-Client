@@ -30,7 +30,7 @@ import { on, type Session } from './game.ts';
 import { log } from './log.ts';
 import { table, globalStr, globalInts } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from './players.ts';
-import { grant, type ItemGrant } from './awards.ts';
+import { grant, isReleased, type ItemGrant } from './awards.ts';
 import { PEAK, RANKED } from './arena.ts';
 import { functionSwitches } from './economy.ts';
 import { startBattle, pickNpc, registerMatchHook, registerResultHook, activeBattle, type Deck } from './battle.ts';
@@ -90,12 +90,22 @@ function kindOf(id: number): Kind {
   return 'item';
 }
 
-/** Cards that can be drafted: Cfg_Hero / Cfg_Equip / Cfg_Item (battle items, itemType 6) rows with peakRandom > 0. */
+/** The Cfg_Item card of a hero (itemType 3) or gear (itemType 5): para1 = the hero / equip id. */
+function cardItem(itemType: number, id: number): number {
+  const row = Object.values(table('Cfg_Item_Json')).find((i) => Number(i.itemType) === itemType && Number(i.para1) === id);
+  return Number(row?.itemId) || 0;
+}
+
+/** Cards that can be drafted: Cfg_Hero / Cfg_Equip / Cfg_Item (battle items, itemType 6) rows with peakRandom > 0, released
+ *  only: the unfinished heroes (Bard, Kylin, Shinobi, Onimusha), their gear and three battle items keep peakRandom but their
+ *  card items are dated 2031 (awards.ts isReleased), and the random drops leave them out already. */
 function candidates() {
   const heroes = Object.values(table('Cfg_Hero_Json')).filter((h) => Number(h.peakRandom) > 0 && Number(h.active) === 1 && Number(h.selectable) === 1)
-    .map((h) => Number(h.hero_id));
-  const equips = Object.values(table('Cfg_Equip_Json')).filter((e) => Number(e.peakRandom) > 0 && Number(e.isActive) === 1).map((e) => Number(e.id));
-  const items = Object.values(table('Cfg_Item_Json')).filter((i) => Number(i.itemType) === 6 && Number(i.peakRandom) > 0).map((i) => Number(i.itemId));
+    .map((h) => Number(h.hero_id)).filter((id) => { const it = cardItem(3, id); return !it || isReleased(it); });
+  const equips = Object.values(table('Cfg_Equip_Json')).filter((e) => Number(e.peakRandom) > 0 && Number(e.isActive) === 1).map((e) => Number(e.id))
+    .filter((id) => { const it = cardItem(5, id); return !it || isReleased(it); });
+  const items = Object.values(table('Cfg_Item_Json')).filter((i) => Number(i.itemType) === 6 && Number(i.peakRandom) > 0 && isReleased(Number(i.itemId)))
+    .map((i) => Number(i.itemId));
   return { heroes, equips, items };
 }
 
@@ -112,7 +122,7 @@ function sample<T>(list: T[], n: number, rand: () => number): T[] {
  * A pool: 12 heroes with at least two of every colour (so both sides can always field four different colours), 8 gear and
  * 4 battle items, in client order (heroes, gear, items).
  */
-function makePool(rand: () => number): number[] {
+export function makePool(rand: () => number): number[] {
   const c = candidates();
   const byColor = new Map<number, number[]>();
   for (const h of c.heroes) byColor.set(heroColor(h), [...(byColor.get(heroColor(h)) ?? []), h]);
@@ -122,11 +132,14 @@ function makePool(rand: () => number): number[] {
   return [...sample(heroes.slice(0, HEROES), HEROES, rand), ...sample(c.equips, EQUIPS, rand), ...sample(c.items, ITEMS, rand)];
 }
 
-/** Today's Pool (weekdays) or a fresh Random Pool per match: PeakController.IsRandomCardPool = the weekday (DayOfWeek, 0 =
- *  Sunday) is in duelModeDailyPlay. MT_PEAK_POOL=random|daily forces one (testing). */
+/** Today's Pool (weekdays) or a fresh Random Pool per match: PeakController.IsRandomCardPool = the weekday is in
+ *  duelModeDailyPlay ("7;1"), counted DayOfWeek + 1 (1 Sunday ... 7 Saturday): the mode's text says "Saturday and Sunday with
+ *  random cards and optional talents". Compared with getUTCDay() (0 = Sunday) the server ran the Random Pool on Mondays only and
+ *  refused weekend talent picks the client offered (live 2026-12-06, a Sunday: 11 x response1482 errcode 1).
+ *  MT_PEAK_POOL=random|daily forces one (testing). */
 export function isRandomPool(now = new Date()): boolean {
   if (process.env.MT_PEAK_POOL) return process.env.MT_PEAK_POOL === 'random';
-  return globalInts('duelModeDailyPlay').includes(now.getUTCDay());
+  return globalInts('duelModeDailyPlay').includes(now.getUTCDay() + 1);
 }
 const todayPool = () => makePool(rng(hash(`peak-${dayKey()}`)));
 

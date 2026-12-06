@@ -522,9 +522,11 @@ export class Engine {
   addState(owner: Obj, cfgId: number, stacks: number, entries: StateEntry[] = []): BState | null {
     const cfg = table('Cfg_SkillState_Json')[cfgId];
     if (!cfg || isState(owner)) return null;
-    if (isCell(owner) && !live(owner) && cfgId !== 9 && cfgId !== 4) {
-      // dead heroes only keep system states
-    }
+    // A dead hero takes no state that death clears (dead_clear: Fire, Frost, Stun, the "take damage at turn end" curses, ...).
+    // Killing skills apply their debuff after the hit to the same targets (damageCal, then addState), so it landed on the corpse
+    // after onDeadly had cleared it and came back with a revive: delayed damage hit the revived hero, Frozen / Stun stayed on
+    // (live report 2026-12-05). Heroes still in their getDeadlyHurt saves (dying) can take states as before.
+    if (isCell(owner) && !live(owner) && !this.dying.has(owner) && num(cfg.dead_clear)) return null;
     const limit = num(cfg.stack_limit);
     const existing = owner.states.find((s) => s.cfgId === cfgId);
     const installer = this.ctx.atkCell?.cellid ?? this.ctx.atkTeam.teamid;

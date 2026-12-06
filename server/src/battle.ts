@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { on, type Session } from './game.ts';
 import { log } from './log.ts';
 import { config } from './config.ts';
-import { table, globalStr } from './cfg.ts';
+import { table, globalStr, globalInts } from './cfg.ts';
 import { root, withDefaults } from './proto.ts';
 import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from './players.ts';
 import { cardTypes, Engine, BTeam, BCell, BCard, NO_WINNER, ROUND_CAP, type Ev } from './battle/engine.ts';
@@ -100,6 +100,9 @@ interface BattleRec {
   ranked?: boolean;
   /** Tutorial level (Cfg_NewerLevel id, tutorial.ts): battle type 4, levelId for the scripts, its draw counts and turn time. */
   tutorial?: number;
+  /** Skin trial setup (the same object as Battle.trial: the trial menu's changes are saved with the next action). A trial
+   *  restored after a server restart without it ignored Reset, Select Gear and Select Item. */
+  trial?: Trial;
 }
 
 // Live battles are stored here after every action and rebuilt from it at startup (restoreBattles).
@@ -139,11 +142,14 @@ function makeCell(team: BTeam, pos: number, heroId: number, lv: number, roleuid:
 /** The team's battle items as Cfg_Item ids, for BTeam.items: the client keeps them as Team.Items and the result screen
  *  (UIBattleResultInfoHeroPos.InitItem -> CommonCardSimple.Init -> InitByItemID) draws one card per item from them. */
 const teamItems = new WeakMap<BTeam, number[]>();
-/** The lineup's item slots as they are (0 = empty slot), for BTeam.items/bagItems: the 2.1 client indexes them
- *  (UIBattleResultInfoHeroPos.ShowAIStar reads Items[0]), so an empty lineup must still send its two slots. */
-const teamSlots = new WeakMap<BTeam, number[]>();
+/** The lineup's item slots as they are (0 = empty slot), for BTeam.bagItems: PvpSceneModel.InitFlashCards keeps one flash
+ *  card per entry and assumes 3 when the list is empty, which overflows CheckSameFlashCardTypeIndex's 10 slots with 4 heroes
+ *  (the port's battle setup stopped part-way), so two entries always. BTeam.items stays the real items only (teamItems). */
+const teamSlots = new WeakMap<BTeam, number[]>(); // always 2 entries
 function setItems(t: BTeam, itemIds: number[]) {
-  teamSlots.set(t, itemIds.map((id) => (id && table('Cfg_Item_Json')[id] ? id : 0)));
+  const slots = itemIds.map((id) => (id && table('Cfg_Item_Json')[id] ? id : 0));
+  while (slots.length < 2) slots.push(0); // a lineup saved without items has itemsid []
+  teamSlots.set(t, slots);
   const ids = itemIds.filter((id) => id && table('Cfg_Item_Json')[id]);
   teamItems.set(t, ids);
   t.initItems = itemSkills(ids);
@@ -273,12 +279,17 @@ function bTeam(b: Battle, t: BTeam, withInit = false, viewer?: BTeam | { watchin
   const e = b.engine;
   const m = b.meta.get(t)!;
   return {
-    mananow: t.manaNow, manamax: e.manaMax(t), teamid: t.teamid, cardnum: t.cardsLib.length, nickname: t.nickname,
+    // manamax = the base without the max-mana states: the client keeps it as Team.baseManaMax and shows baseManaMax + its own sum of
+    // LE30 (states 26 / 27, Team.UpdateManaMax). Sending the total counted every LE30 twice (live: 7/11 with a max of 9).
+    mananow: t.manaNow, manamax: t.manaBase, teamid: t.teamid, cardnum: t.cardsLib.length, nickname: t.nickname,
     states: t.states.map((s) => e.bStateMsg(s)), cells: t.cells.map((c) => bCell(e, c)), bigskills: t.bigskills.map((c) => e.bCard(c, 0)),
     nowskills: withInit ? [] : t.cardsNow.map((c) => card(c, 0)), // during the mulligan the hand is the offer (initskills)
     initskills: withInit && b.inits?.get(t) ? b.inits.get(t)!.map((c) => card(c, 4)) : [],
     initendtime: withInit && b.inits?.get(t) ? b.initDeadline ?? 0 : 0, playerLv: m.playerLv, initItems: t.initItems,
-    avatar: m.avatar, matchScore: 0, signature: '', isAI: t.isNPC, items: teamSlots.get(t) ?? [0, 0], rank: 0,
+    avatar: m.avatar, matchScore: 0, signature: '', isAI: t.isNPC,
+    // only real items: the result screen draws one card per entry, and empty ones showed as a blank column labelled
+    // "Temporary summon" on the 2.1 APK (checked on the emulator, 2026-12-06)
+    items: teamItems.get(t) ?? [], rank: 0,
     // the lineup's item slots with their flash cards (empty slot = item 0). The 2.1 client (PvpSceneModel.InitFlashCards)
     // keeps one flash card per entry and assumes 3 empty ones when the list is empty; CheckSameFlashCardTypeIndex has 10
     // slots for heroes + their gear + these, so with 4 heroes an empty list overflows it (battle setup stops part-way).
@@ -340,14 +351,22 @@ const MASK_CARD = 1000;
 const MASK_TYS = new Set([1, 3, 4, 5, 8]);
 /** ShowChooseOneEvent tells the OTHER player which card was taken; the chooser's client closed its own choice already. */
 const notMyChoice = (evs: Ev[], myTeam: string) => evs.filter((ev) => !(ev.type === 'ShowChooseOneEvent' && ev.body.teamid === myTeam && !ev.body.toChooser));
-function maskFor(evs: Ev[], myTeam: string, watcher = false): Ev[] {
+export function maskFor(evs: Ev[], myTeam: string, watcher = false): Ev[] {
   if (!watcher) evs = notMyChoice(evs, myTeam);
-  return evs.map((ev) => {
+  return evs.flatMap((ev): Ev | Ev[] => {
     const tid = ev.body.teamid;
     if (tid === undefined || tid === myTeam) return ev;
     if (ev.type === 'CardGroupEvent') {
-      const cards = (ev.body.cards as { cardid: number; ty: number }[]).map((c) => (MASK_TYS.has(c.ty) ? { ...c, cardid: MASK_CARD, states: [] } : c));
-      return { type: ev.type, body: { ...ev.body, cards } };
+      const all = ev.body.cards as { cardid: number; ty: number }[];
+      const cards = all.map((c) => (MASK_TYS.has(c.ty) ? { ...c, cardid: MASK_CARD, states: [] } : c));
+      // A card leaving the other hand is revealed first: the client's RemoveCard ignores the card it carries (PvpCardModel
+      // .RemoveCard looks the uid up and drops it), and the played-card flip shows the hand's own card object
+      // (PvpEnemyCardView.PlayFlopCardAnim -> FlipStart(this.card)), which was the face-down MASK_CARD: every card the opponent
+      // played showed as Tear of Bonds. ReplaceCard (ty 3, same uid) swaps that object for the real card in place
+      // (PvpCardModel.ReplaceCard -> PvpBaseCardView.ResetCardData; PvpEnemyCardView.DoReplaceCard only refreshes, it stays face down).
+      const removed = all.filter((c) => c.ty === 2);
+      const body = { ...ev.body, cards };
+      return removed.length ? [{ type: ev.type, body: { ...ev.body, cards: removed.map((c) => ({ ...c, ty: 3 })) } }, { type: ev.type, body }] : { type: ev.type, body };
     }
     if (ev.type === 'ReplaceCardEvent') {
       if (String((ev.body.newcard as { uid?: string }).uid ?? '').startsWith('skillex')) return ev; // EX cards are public
@@ -452,7 +471,19 @@ interface Trial {
   talents?: Record<string, number>;
   order?: string[];
   items?: number[];
+  /** The opponent's Cfg_ArenaNPC row (set by older builds; now always the second trialLineup entry). */
+  npc?: number;
 }
+
+/**
+ * Skin trials are played with training dummies (H099, the stitched plush dog): GlobalConfig trialLineup = "7001;7002", two
+ * Cfg_ArenaNPC lineups of four dummies at level 10. The first is the player's side (its slot 1 carries gear: the tried hero's
+ * slot), the second the opponent.
+ */
+const trialLineup = () => {
+  const ids = globalInts('trialLineup').filter((id) => table('Cfg_ArenaNPC_Json')[id]);
+  return { own: ids[0], foe: ids[1] ?? ids[0] };
+};
 
 /**
  * The player's record as the trial sees it: the tried hero wears the skin; a hero not owned replaces the first lineup slot at
@@ -472,6 +503,30 @@ function trialRecord(p: PlayerRecord, t: Trial): PlayerRecord {
     if (lineup.members.length) lineup.members[0] = { ...lineup.members[0], roleuid: role.roleuid, talentId: 0 };
     else lineup.members.push({ roleuid: role.roleuid, equipId: 0, talentId: 0 });
   }
+  // the allies are training dummies (the trialLineup player row): the tried hero keeps its own slot (gear, talent), the other
+  // three slots get a dummy each (own roleuid, so "Move hero" can still order them)
+  const own = table('Cfg_ArenaNPC_Json')[trialLineup().own ?? 0];
+  if (lineup && own) {
+    const at = Math.max(0, lineup.members.findIndex((m) => m.roleuid === role.roleuid));
+    const keep = lineup.members[at];
+    lineup.members = [0, 1, 2, 3].map((i) => {
+      if (i === at) return keep;
+      const hero = Number(own[`heroId${i}`]) || 0;
+      if (!hero) return null;
+      const roleuid = `trial_dummy_${i + 1}`;
+      q.roles.push({ roleuid, rolecfgid: hero, rolelv: Number(own[`heroLv${i}`]) || 1, skin: Number(own[`heroSkin${i}`]) || 0, skins: [] });
+      return { roleuid, equipId: 0, talentId: 0 };
+    }).filter((m): m is NonNullable<typeof m> => !!m);
+    // The tried hero always has gear: the trialLineup row's slot gear (equip0, 109909 at level 10) when its slot had none (a hero
+    // not owned takes slot 1, which may have no gear). With dummy allies the deck was only that hero's five cards (live report
+    // 2026-12-06: "the deck contains only five cards ... no gear or items").
+    const tried = lineup.members.find((m) => m.roleuid === role.roleuid);
+    const gear = Number(own.equip0) || 0;
+    if (tried && !tried.equipId && gear) {
+      tried.equipId = gear;
+      if (!q.equips.some((e) => e.equipId === gear)) q.equips.push({ equipId: gear, equipLv: Number(own.equipLv0) || Number(globalStr('trialEquipLv')) || 10 });
+    }
+  }
   if (lineup) {
     for (const m of lineup.members) {
       const hero = q.roles.find((r) => r.roleuid === m.roleuid)?.rolecfgid ?? 0;
@@ -483,6 +538,9 @@ function trialRecord(p: PlayerRecord, t: Trial): PlayerRecord {
     }
     if (t.order?.length) lineup.members.sort((a, b) => t.order!.indexOf(a.roleuid) - t.order!.indexOf(b.roleuid));
     if (t.items) lineup.itemsid = [...t.items];
+    // and two battle items: empty item slots get the defaults a new deck gets (ItemIdsDefaultValue)
+    const defaults = globalInts('ItemIdsDefaultValue').filter((id) => !lineup.itemsid.includes(id));
+    lineup.itemsid = [0, 1].map((i) => lineup.itemsid[i] || defaults.shift() || 0).filter(Boolean);
   }
   return q;
 }
@@ -520,6 +578,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   const specs = new Map<BTeam, TeamSpec>(teams.map((t, i) => [t, { human: structuredClone(snapshot(recs[i])),
     ...(draft?.decks.get(recs[i].userId) ? { deck: draft.decks.get(recs[i].userId) } : {}) }]));
   const level = opts.tutorial ? table('Cfg_NewerLevel_Json')[opts.tutorial] : undefined;
+  if (trial && !opts.npc) opts = { ...opts, npc: trialLineup().foe };
   if (teams.length === 1) {
     const tnpc = level ? table('Cfg_ArenaNPC_Json')[Number(level.npcId)] : opts.npc ? table('Cfg_ArenaNPC_Json')[opts.npc] : undefined; // fixed opponent
     const { team: ai, npc } = draft?.ai ? { team: npcTeam(draft.ai.npc, draft.ai.deck), npc: draft.ai.npc }
@@ -527,16 +586,18 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
     teams.push(ai);
     meta.set(ai, npcMeta(npc));
     specs.set(ai, { npc: Number(npc.id), ...(draft?.ai ? { deck: draft.ai.deck } : {}) });
-    // who goes first (the tutorial's scripted levels: the player)
-    if (!level && (process.env.MT_AI_FIRST || (!process.env.MT_HUMAN_FIRST && Math.random() < 0.5))) teams.reverse();
+    // who goes first (the tutorial's scripted levels and skin trials: the player)
+    if (!level && !trial && (process.env.MT_AI_FIRST || (!process.env.MT_HUMAN_FIRST && Math.random() < 0.5))) teams.reverse();
   } else if (Math.random() < 0.5) teams.reverse(); // who goes first
   const battleId = `b${Date.now()}_${nextBattle++}`;
   if (opts.tutorial) tutorialTeams(teams, opts.tutorial);
   const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(!!opts.ranked) });
   const drawInit = Number(globalStr('drawCardNumPerTurn')) || 5;
-  const mulligan = MULLIGAN && !opts.tutorial; // the tutorial levels deal their own opening hands (firstDraw)
+  // the tutorial levels deal their own opening hands (firstDraw); skin trials have no exchange: the opponent (training dummies)
+  // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
+  const mulligan = MULLIGAN && !opts.tutorial && !trial;
   const rec: BattleRec = { battleId, battleType, seed: engine.rngState, teams: teams.map((t) => specs.get(t)!), mulligan, drawInit,
-    actions: [], ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}) };
+    actions: [], ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}) };
   const sessions = new Map<BTeam, Session>();
   for (const s of players) {
     const t = teams.find((x) => meta.get(x)?.userId === s.userId);
@@ -640,17 +701,43 @@ function finishMulligan(b: Battle) {
   if (!b.inits) return;
   clearTimeout(b.turnTimer);
   for (const t of b.inits.keys()) if (!b.initDone!.has(t)) act(b, { op: 'finishInit', t: ti(b, t), discard: [] });
+  const offered = b.inits;
   b.initDone = undefined;
   b.inits = undefined;
   b.engine.takeEvents(); // the hands go out with StartFightEvent
   for (const t of b.engine.teams) log.game(`battle ${b.battleId}: ${t.teamid} starts with ${t.cardsNow.map((c) => `${c.skillId}/${c.uid}`).join(' ')}`);
-  startFight(b);
+  startFight(b, offered);
 }
 
-function startFight(b: Battle) {
+/** `offered`: the opening hands the mulligan offered (before the exchange), when there was one. */
+function startFight(b: Battle, offered?: Map<BTeam, BCard[]>) {
   const e = b.engine;
+  // The battle state once more (response1111 reconnect 2, no offer), as a reconnect gets it. The mulligan dialog is opened on the
+  // client's reconnect path (BattleReconnectController.DoBattleReconnect), which clears the fight and, while the exchange is open,
+  // skips InitTurnRound: PvpSceneModel.halfRoundNum stayed -1 for the whole battle and PvpCardView.CardPowerFull never lit a card
+  // (no blue / yellow card glow; a reconnect fixed it). This runs InitTurnRound.
+  // The hands in it are the OFFERED ones, as the client held them before: the mulligan swaps (RemoveCard / NewCard) still follow
+  // and play the exchange animation. The own hand as ty 0 (CardEventType 4 InitCardBegin would never glow: PvpCardView
+  // .CardPowerFull skips it); the other side's as the offer had it (ty 4, masked in PvP).
+  // Only after a mulligan: the tutorial levels (no mulligan) never take the reconnect path and keep their scripted start.
+  if (offered && b.sessions.size) {
+    const endsAt = Math.floor((Date.now() + turnSecs(e) * 1000) / 1000);
+    for (const [me, s] of b.sessions) {
+      const teams = e.teams.map((t) => {
+        const x = bTeam(b, t, false, me);
+        const hand = offered.get(t);
+        if (!hand) return x;
+        const hide = t !== me && masking(b);
+        return { ...x, nowskills: hand.map((c) => (hide ? { ...e.bCard(c, 4), cardid: MASK_CARD, states: [] } : e.bCard(c, t === me ? 0 : 4))) };
+      });
+      s.send(1111, { pid: 1111, teams, battleId: b.battleId, reconnect: 2, roundIdx: 0, teamid: e.teams[0].teamid, roundEndTime: endsAt,
+        battleType: b.battleType, levelId: b.rec.tutorial ?? 0, lookusers: [], lookusernames: [] });
+    }
+  }
   // StartFightEvent goes out per player (own view of the hands); the rest of the stream is masked in flush().
-  for (const [me, s] of b.sessions) s.send(1112, { srvevents: packEvents([{ type: 'StartFightEvent', body: { teams: e.teams.map((t) => bTeam(b, t, false, me)) } }]) });
+  for (const [me, s] of b.sessions) {
+    s.send(1112, { srvevents: packEvents([{ type: 'StartFightEvent', body: { teams: e.teams.map((t) => bTeam(b, t, false, me)) } }]) });
+  }
   e.events.unshift(...(b.startEvents ?? []));
   b.startEvents = [];
   act(b, { op: 'startFight' }); // init swaps + first turn
@@ -992,6 +1079,19 @@ export function activeBattle(userId: number): boolean {
   return !!b && !b.engine.over;
 }
 
+/** Battles in progress, one entry per battle (admin overview). players: userIds in move order, 0 = AI. */
+export function listBattles() {
+  const live = new Map<string, Battle>();
+  for (const b of battles.values()) if (!b.engine.over && !b.finished) live.set(b.battleId, b);
+  return [...live.values()].map((b) => ({
+    battleId: b.battleId, battleType: b.battleType, ranked: !!b.rec.ranked,
+    started: Number(/^b(\d+)_/.exec(b.battleId)?.[1]) || 0, // ids are b<ms>_<n>
+    round: b.engine.roundIdx,
+    players: b.engine.teams.map((t) => b.meta.get(t)?.userId ?? 0),
+    watchers: b.watchers?.size ?? 0,
+  })).sort((a, b) => a.started - b.started);
+}
+
 /** After a login with waitbattle = 1 the client waits for the battle push (1111 reconnect = 2). */
 export function resumeBattle(s: Session) {
   const b = battles.get(s.userId);
@@ -1040,14 +1140,11 @@ function sendReconnect(s: Session, b: Battle, uid: unknown = 0) {
  */
 const queue = new Map<number, { s: Session; since: number; stars: number; timer: ReturnType<typeof setTimeout> }[]>();
 
-/** Star window two waiting players must be within: standardModeInitMatchRange (5 %) of the higher star count, at least 50, widened
- *  by that range again every standardModeRangeGrowthTime (30 s) of waiting. */
-function inRange(a: { since: number; stars: number }, b: { stars: number }): boolean {
-  const range = Number(globalStr('standardModeInitMatchRange')) || 0.05;
-  const growth = (Number(globalStr('standardModeRangeGrowthTime')) || 30) * 1000;
-  const steps = 1 + Math.floor((Date.now() - a.since) / growth);
-  return Math.abs(a.stars - b.stars) <= Math.max(50, Math.max(a.stars, b.stars) * range * steps);
-}
+/** No star window: the original matched within standardModeInitMatchRange (5 % of the higher star count, widened every
+ *  standardModeRangeGrowthTime = 30 s), but with the AI taking over after 8 s and few players online two humans more than 50
+ *  stars apart could never meet (live report 2026-12-05: 331 vs 0 stars, both queued, no match). In each queue (casual / ranked
+ *  stay apart) a new player meets whoever is waiting there: any human is better than the AI. (A queue never holds two players: the
+ *  second one is matched as they join.) */
 const aiMatchMs = () => Number(process.env.MT_AI_MATCH_SECS ?? 8) * 1000;
 
 function leaveQueue(userId: number) {
@@ -1071,7 +1168,7 @@ function joinQueue(s: Session, battleType: number) {
   const opts = ranked ? { ranked } : {};
   const list = queue.get(key) ?? [];
   const stars = me ? arenaOf(me).stars : 0;
-  const other = list.find((w) => w.s.userId !== s.userId && !w.s.socket.destroyed && inRange(w, { stars }));
+  const other = list.find((w) => w.s.userId !== s.userId && !w.s.socket.destroyed);
   if (other) {
     leaveQueue(other.s.userId);
     log.game(`match: ${other.s.userId} vs ${s.userId} (type ${battleType}${ranked ? ', ranked' : ''})`);
@@ -1114,7 +1211,7 @@ export function rebuild(rec: BattleRec): Battle {
   if (rec.tutorial) tutorialTeams(teams, rec.tutorial);
   const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(!!rec.ranked) });
   const b: Battle = { battleId: rec.battleId, battleType: rec.battleType, engine, sessions: new Map(), ready: new Set(), started: false,
-    meta, rec };
+    meta, rec, ...(rec.trial ? { trial: rec.trial } : {}) };
   engine.start();
   b.startEvents = engine.takeEvents();
   if (rec.mulligan) {
@@ -1327,11 +1424,13 @@ export function registerBattle() {
       c.initItems = [equipId];
       c.equipLv = lv;
       (x.trial.equips ??= {})[c.heroId] = equipId;
+      saveRec(x.b);
       return s.send(1505, { roleuid: c.roleuid, equipId, equipLv: lv }, { uid: hdr.uid });
     }
     if (!it) return s.send(1505, { roleuid: '', equipId: 0, equipLv: 0 }, { uid: hdr.uid, errcode: 1 });
-    const items = (x.trial.items ?? (loadPlayer(s.userId)?.lineups.find((l) => l.used === 1 && l.itype === 1)?.itemsid ?? [])).filter((i) => i && i !== itemId);
+    const items = (x.trial.items ?? teamItems.get(x.team) ?? []).filter((i) => i && i !== itemId); // the trial's items (defaults included)
     x.trial.items = [itemId, ...items].slice(0, 2);
+    saveRec(x.b);
     s.send(1505, { roleuid: '', equipId: 0, equipLv: 0 }, { uid: hdr.uid });
   });
   // request1506 {roleuids}: the player's heroes in their new order.
@@ -1343,6 +1442,7 @@ export function registerBattle() {
     x.team.cells.sort((a, b) => order.indexOf(a.roleuid) - order.indexOf(b.roleuid));
     x.team.cells.forEach((c, i) => { c.pos = i + 1; });
     x.trial.order = order;
+    saveRec(x.b);
     s.send(1506, { roleuids: order }, { uid: hdr.uid });
   });
   // request1507 {rolecfgid, talentId}: try a talent on a hero of the team (owned or not: it is a trial).
@@ -1355,6 +1455,7 @@ export function registerBattle() {
     if (!ok) return s.send(1507, { rolecfgid: hero, talentId: 0 }, { uid: hdr.uid, errcode: 1 });
     c!.talent = talentId;
     (x!.trial.talents ??= {})[hero] = talentId;
+    saveRec(x!.b);
     s.send(1507, { rolecfgid: hero, talentId }, { uid: hdr.uid });
   });
 

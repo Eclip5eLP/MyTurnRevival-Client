@@ -176,6 +176,10 @@ details summary { cursor: pointer; color: var(--muted); }
       <p class="hint">Starting maintenance disconnects everyone except the allowed ids; logins are refused with the message until it ends.</p>
     </section>
     <section class="board" style="grid-column:1/-1">
+      <header><h2>Battles in progress</h2></header>
+      <div class="scroll"><table id="battles"></table></div>
+    </section>
+    <section class="board" style="grid-column:1/-1">
       <header><h2>Online now</h2></header>
       <div class="scroll"><table id="online"></table></div>
     </section>
@@ -300,6 +304,24 @@ details summary { cursor: pointer; color: var(--muted); }
     </section>
   </div>
 
+  <!-- ======================= news -->
+  <div data-view="news" hidden style="display:grid;gap:18px">
+    <section class="board">
+      <header><h2>News</h2><span id="nstate" class="pill"></span><span class="grow"></span><button class="b wood small" id="nreset">Back to notices.json</button></header>
+      <p class="hint">The notice board the game opens at login (and the news on the website). Changes are live at once: the game asks for
+        the news every time it opens the board. Shown from the start time until the end time; the list order is the board's order.</p>
+      <div class="scroll"><table id="news"></table></div>
+    </section>
+    <section class="board">
+      <header><h2 id="nformtitle">New entry</h2></header>
+      <input id="ntitle" placeholder="Title (the tab on the left of the board)" maxlength="120">
+      <textarea id="ncontent" placeholder="Text" style="min-height:160px" maxlength="6000"></textarea>
+      <div class="row"><label>From <input id="nstart" type="datetime-local"></label><label>Until <input id="nend" type="datetime-local"></label><span class="hint">empty = always / never ends</span></div>
+      <div class="row"><input id="nimg" placeholder="Picture URL (optional, https)" style="flex:1"><input id="nlink" placeholder="Link when the picture is tapped (optional)" style="flex:1"></div>
+      <div class="row"><button class="b gold" id="nsave">Add entry</button><button class="b wood" id="ncancel" hidden>Cancel editing</button></div>
+    </section>
+  </div>
+
   <!-- ======================= staff -->
   <!-- ======================= item lookup -->
   <div data-view="items" hidden>
@@ -398,7 +420,7 @@ details summary { cursor: pointer; color: var(--muted); }
 
   // ---- navigation
   const VIEWS = { overview: ['Overview', 'icon_notice'], players: ['Players', 'icon_contact'], mail: ['Mail & gifts', 'icon_mail'],
-    stats: ['Statistics', 'icon_ranking'], events: ['Event log', 'icon_rule'], comments: ['Comments', 'icon_t'], circle: ['Circle', 'icon_t'],
+    news: ['News', 'icon_notice'], stats: ['Statistics', 'icon_ranking'], events: ['Event log', 'icon_rule'], comments: ['Comments', 'icon_t'], circle: ['Circle', 'icon_t'],
     items: ['Item lookup', 'icon_rule'], staff: ['Staff', 'icon_contact'], audit: ['Audit log', 'icon_rule'] };
   const MOD_VIEWS = ['overview', 'players', 'events', 'comments', 'circle', 'items'];
   let role = 'admin';
@@ -407,7 +429,7 @@ details summary { cursor: pointer; color: var(--muted); }
     $('nav').innerHTML = views.map((v) => `<button data-v="${v}"><img src="assets/${VIEWS[v][1]}.png" alt="">${VIEWS[v][0]}</button>`).join('');
     document.querySelectorAll('[data-admin]').forEach((e) => (e.hidden = role === 'moderator'));
   }
-  const loaders = { overview: loadOverview, players: loadPlayers, events: loadEvents, comments: loadComments, circle: loadCircle, mail: loadCodes, stats: loadStats, items: loadItems, staff: loadStaff, audit: loadAudit };
+  const loaders = { overview: loadOverview, players: loadPlayers, events: loadEvents, comments: loadComments, circle: loadCircle, news: loadNews, mail: loadCodes, stats: loadStats, items: loadItems, staff: loadStaff, audit: loadAudit };
   function show(v) {
     document.querySelectorAll('[data-view]').forEach((e) => (e.hidden = e.dataset.view !== v));
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
@@ -417,14 +439,21 @@ details summary { cursor: pointer; color: var(--muted); }
   $('nav').onclick = (e) => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); };
 
   // ---- overview
+  // BattleType (client enum); 5 is Standard, ranked or casual
+  const MODES = { 1: 'Training', 2: 'PvE', 3: 'Friendly', 4: 'Tutorial', 5: 'Standard', 6: 'Arena run', 7: 'Draft', 8: 'Practice', 9: 'Trial',
+    10: 'Unlimited', 11: 'Arena', 12: 'Room: fair', 13: 'Room: unlimited', 14: 'Room: arena', 15: 'Event battle', 16: 'Arena 2', 17: 'Room: arena 2' };
+  const modeName = (b) => (b.battleType === 5 ? (b.ranked ? 'Ranked' : 'Casual') : MODES[b.battleType] ?? 'Type ' + b.battleType);
   let dlOn = true;
   const paintDl = () => { $('dlsw').setAttribute('aria-checked', String(dlOn)); $('dlstate').textContent = dlOn ? 'Downloads on' : 'Downloads off'; $('dlstate').style.color = dlOn ? 'var(--green)' : '#ff9c86'; };
   async function loadOverview() {
     const o = await api('GET', '/api/overview');
-    $('tiles').innerHTML = tile(o.online, 'online now') + tile(o.saves ?? o.accounts, 'saves') + tile(o.linked, 'linked to Penumbra') + tile(o.bans, 'active bans') + tile(o.giftCodes, 'gift codes') + tile(Math.round(o.uptime / 3600) + ' h', 'uptime');
+    $('tiles').innerHTML = tile(o.online, 'online now') + tile(o.saves ?? o.accounts, 'saves') + tile(o.linked, 'linked to Penumbra') + tile(o.bans, 'active bans') + tile(o.battles, 'active battles') + tile(Math.round(o.uptime / 3600) + ' h', 'uptime');
     $('mstate').textContent = o.maintenance.on ? 'Maintenance on' : 'Open'; $('mstate').className = 'pill ' + (o.maintenance.on ? 'bad' : 'ok');
     $('mmsg').value = o.maintenance.message; $('mwl').value = o.maintenance.whitelist.join(', ');
     if (o.downloads) { dlOn = o.downloads.on; $('dlmsg').value = o.downloads.message || ''; paintDl(); }
+    const bl = await api('GET', '/api/battles');
+    $('battles').innerHTML = table(['Started', 'Mode', 'Players', 'Round', 'Watching'], bl.map((b) => `<tr><td>${when(b.started)}</td><td>${esc(modeName(b))}</td>`
+      + `<td>${b.players.map((u, i) => (u ? `${esc(b.names[i])} (${u})` : 'AI')).join(' vs ')}</td><td>${b.round + 1}</td><td>${b.watchers || ''}</td></tr>`), 'No battles right now.');
     const on = await api('GET', '/api/online');
     $('online').innerHTML = table(['User', 'Nickname', 'Address', ''], on.map((s) => `<tr><td>${s.userId}</td><td>${esc(s.nickname)}</td><td><code>${esc(s.ip)}</code></td><td><button class="b wood small" data-kick="${s.userId}">Kick</button></td></tr>`), 'Nobody is online.');
   }
@@ -456,7 +485,7 @@ details summary { cursor: pointer; color: var(--muted); }
     $('pdtiles').innerHTML = tile(p.level, 'level') + tile(p.crystals, 'crystals') + tile(p.gold, 'gold') + tile(p.heroes, 'heroes') + tile(p.loginDays, 'login days')
       + tile(p.penumbra ?? '–', 'Penumbra id') + tile(p.ban ? (p.ban.until ? new Date(p.ban.until).toLocaleDateString() : 'permanent') : 'no', 'ban') + tile(p.createdAt ? new Date(p.createdAt).toLocaleDateString() : '–', 'created');
     $('badge').value = p.badgeSet ?? ''; $('badgenow').textContent = p.badge ?? 'none';
-    $('pditems').innerHTML = table(['Item', 'Count'], p.items.map((i) => `<tr><td>${i.itemid}</td><td>${i.itemnum}</td></tr>`), 'No items.');
+    $('pditems').innerHTML = table(['Item', 'Count'], p.items.map((i) => `<tr><td>${esc(i.name || '?')} <span class="hint">(${i.itemid})</span></td><td>${i.itemnum}</td></tr>`), 'No items.');
     $('pd').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   $('pdclose').onclick = () => { $('pd').hidden = true; current = null; document.querySelectorAll('#players tr.sel').forEach((tr) => tr.classList.remove('sel')); };
@@ -544,6 +573,47 @@ details summary { cursor: pointer; color: var(--muted); }
     $('items').innerHTML = hits.length ? table(['Id', 'Name', 'Type', '', ''], itemRows(hits, true), '') : '';
   });
   $('items').onclick = $('litems').onclick;
+
+  // ---- news (getNewNotify): the whole list is saved on every change
+  let news = [], newsEdit = -1;
+  const toLocal = (sec) => { const n = Number(sec); if (!n || n >= 4102444800) return ''; const d = new Date(n * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+  const fromLocal = (v, none) => (v ? String(Math.floor(new Date(v).getTime() / 1000)) : none);
+  const shownNow = (x) => { const t = Date.now() / 1000; return Number(x.startDate || 0) <= t && (!Number(x.endDate) || Number(x.endDate) > t); };
+  async function loadNews() {
+    const r = await api('GET', '/api/notices'); news = r.notices;
+    $('nstate').textContent = r.custom ? 'Edited here' : 'From notices.json'; $('nstate').className = 'pill' + (r.custom ? ' warn' : '');
+    $('news').innerHTML = table(['', 'Title', 'Text', 'From', 'Until', ''], news.map((x, i) => `<tr><td>${shownNow(x) ? '<span class="pill ok">shown</span>' : '<span class="pill">hidden</span>'}</td>`
+      + `<td><b>${esc(x.title)}</b></td><td class="hint" style="max-width:420px">${esc(String(x.content).slice(0, 160))}${String(x.content).length > 160 ? '…' : ''}</td>`
+      + `<td>${Number(x.startDate) ? when(Number(x.startDate) * 1000) : 'always'}</td><td>${Number(x.endDate) && Number(x.endDate) < 4102444800 ? when(Number(x.endDate) * 1000) : 'never'}</td>`
+      + `<td style="white-space:nowrap"><button class="b wood small" data-nup="${i}" ${i ? '' : 'disabled'}>↑</button> <button class="b wood small" data-ndown="${i}" ${i < news.length - 1 ? '' : 'disabled'}>↓</button> `
+      + `<button class="b wood small" data-nedit="${i}">Edit</button> <button class="b red small" data-ndel="${i}">Delete</button></td></tr>`), 'No news. The board stays empty.');
+  }
+  const saveNews = async (msg) => { await api('POST', '/api/notices', { notices: news }); toast(msg); newsForm(-1); loadNews(); };
+  function newsForm(i) {
+    newsEdit = i; const x = news[i] ?? {}; const [img, link] = String(x.image || '').split('|');
+    $('ntitle').value = x.title ?? ''; $('ncontent').value = x.content ?? ''; $('nstart').value = toLocal(x.startDate); $('nend').value = toLocal(x.endDate);
+    $('nimg').value = img || ''; $('nlink').value = link || '';
+    $('nformtitle').textContent = i < 0 ? 'New entry' : `Edit "${x.title}"`; $('nsave').textContent = i < 0 ? 'Add entry' : 'Save changes'; $('ncancel').hidden = i < 0;
+  }
+  $('nsave').onclick = async () => {
+    if (!$('ntitle').value.trim()) return toast('The title is missing');
+    const img = $('nimg').value.trim(), link = $('nlink').value.trim();
+    if (img && !/^https?:\/\//.test(img)) return toast('The picture needs a full http(s) URL');
+    const x = { ...(news[newsEdit] ?? { ty: '1' }), title: $('ntitle').value.trim(), content: $('ncontent').value, startDate: fromLocal($('nstart').value, '0'),
+      endDate: fromLocal($('nend').value, '4102444800'), image: img ? img + (link ? '|' + link : '') : '' };
+    if (newsEdit < 0) news.unshift(x); else news[newsEdit] = x;
+    await saveNews(newsEdit < 0 ? 'News added' : 'News saved');
+  };
+  $('ncancel').onclick = () => newsForm(-1);
+  $('news').onclick = async (e) => {
+    const d = e.target.dataset;
+    if (d.nedit) { newsForm(Number(d.nedit)); $('ntitle').focus(); }
+    if (d.ndel && confirm(`Delete "${news[Number(d.ndel)].title}"?`)) { news.splice(Number(d.ndel), 1); await saveNews('News deleted'); }
+    const swap = (a, b) => { [news[a], news[b]] = [news[b], news[a]]; return saveNews('Order saved'); };
+    if (d.nup) await swap(Number(d.nup), Number(d.nup) - 1);
+    if (d.ndown) await swap(Number(d.ndown), Number(d.ndown) + 1);
+  };
+  $('nreset').onclick = async () => { if (confirm('Drop the news edited here and show content/notices.json again?')) { await api('POST', '/api/notices', {}); toast('Back to notices.json'); newsForm(-1); loadNews(); } };
 
   // ---- statistics
   async function loadStats() {

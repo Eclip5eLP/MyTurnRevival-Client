@@ -29,6 +29,7 @@ import { backupNow } from './backup.ts';
 import { listComments, removeComment } from './comments.ts';
 import { listTweets, removeTweet, removeReply } from './circle.ts';
 import { socialSummary } from './social.ts';
+import { listBattles } from './battle.ts';
 import { BADGES, badgeOf, forgetBadge, setStaffBadgeLookup, type Badge } from './names.ts';
 
 const dir = path.join(config.dataDir, 'admin');
@@ -102,6 +103,27 @@ export const noticesOverride = () => st().notices;
 
 /** Whether the website offers the APK (download.ts serves it only while on). */
 export const downloadsState = () => st().downloads ?? { on: true, message: '' };
+
+/** content/notices.json (what the game shows while no admin list is set). */
+function fileNotices(): unknown[] {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(config.contentDir, 'notices.json'), 'utf8'));
+    return Array.isArray(j) ? j : [];
+  } catch {
+    return [];
+  }
+}
+const NOTICE_KEYS = { ty: 8, title: 120, content: 6000, startDate: 12, endDate: 12, image: 600 } as const;
+/** One notice as the client reads it: these keys only, strings, dates as unix seconds. */
+function cleanNotice(x: unknown) {
+  const o = (x ?? {}) as Record<string, unknown>;
+  const out: Record<string, string> = {};
+  for (const [k, max] of Object.entries(NOTICE_KEYS)) out[k] = String(o[k] ?? '').slice(0, max);
+  out.ty ||= '1';
+  for (const k of ['startDate', 'endDate'] as const) out[k] = String(Math.max(0, Math.floor(Number(out[k]) || 0)));
+  if (out.endDate === '0') out.endDate = '4102444800'; // no end
+  return out;
+}
 
 /** Gift code from the game's gift-code box (link.ts). */
 export function redeemGiftCode(code: string, userId: number): 'unknown' | 'expired' | 'used' | GiftCode {
@@ -199,7 +221,7 @@ type Who = { by: string; role: Role; id?: string } | { denied: string };
 const authCache = new Map<string, { who: Who; until: number }>();
 const MOD_MAX_BAN_HOURS = 24 * 30;
 /** Routes moderators may use; every other route needs admin. */
-const MOD_ROUTES = new Set(['GET /api/me', 'GET /api/overview', 'GET /api/online', 'GET /api/players', 'GET /api/player',
+const MOD_ROUTES = new Set(['GET /api/me', 'GET /api/overview', 'GET /api/online', 'GET /api/battles', 'GET /api/players', 'GET /api/player',
   'POST /api/ban', 'POST /api/unban', 'GET /api/bans', 'POST /api/kick', 'GET /api/events', 'GET /api/comments',
   'POST /api/comments/delete', 'GET /api/items', 'GET /api/circle', 'POST /api/circle/delete', 'POST /api/circle/reply-delete',
   'GET /api/guilds', 'POST /api/guilds/edit']);
@@ -275,8 +297,10 @@ function itemCatalog() {
 
 const routes: Record<string, (c: Ctx) => unknown> = {
   'GET /api/overview': () => ({ online: [...sessions].filter((s) => s.userId).length, ...accountStats(), maintenance: st().maintenance,
-    bans: Object.keys(st().bans).length, giftCodes: Object.keys(st().giftCodes).length, uptime: Math.round(process.uptime()),
+    bans: Object.keys(st().bans).length, battles: listBattles().length, uptime: Math.round(process.uptime()),
     downloads: downloadsState(), saves: allPlayers().length }),
+  // battles in progress with the players' nicknames (AI opponents are 0)
+  'GET /api/battles': () => listBattles().map((b) => ({ ...b, names: b.players.map((u) => (u ? loadPlayer(u)?.nickname ?? '' : 'AI')) })),
   'GET /api/online': () => [...sessions].filter((s) => s.userId).map((s) => ({ userId: s.userId, ip: s.ip, nickname: loadPlayer(s.userId)?.nickname ?? '' })),
   'GET /api/players': ({ q }) => {
     const term = (q.get('q') ?? '').trim().toLowerCase();
@@ -286,7 +310,10 @@ const routes: Record<string, (c: Ctx) => unknown> = {
   },
   'GET /api/player': ({ q }) => {
     const p = loadPlayer(n(q.get('id')));
-    return p ? { ...playerSummary(p), items: p.items ?? [], roles: (p.roles ?? []).map((r) => ({ id: r.rolecfgid, lv: r.rolelv })), social: socialSummary(p.userId) } : { error: 'not found' };
+    // with the hero: "Alvis (Squire)" for the hero card "Squire", "Soul Prism · Alvis (Squire)" (prisms and skins share names)
+    const label = (name: string, hero: string) => (!hero || name.includes(hero) ? name : hero.includes(name) ? hero : `${name} · ${hero}`);
+    const names = new Map(itemCatalog().map((i) => [Number(i.id), label(String(i.name), String(i.hero ?? ''))]));
+    return p ? { ...playerSummary(p), items: (p.items ?? []).map((i) => ({ ...i, name: names.get(i.itemid) ?? '' })), roles: (p.roles ?? []).map((r) => ({ id: r.rolecfgid, lv: r.rolelv })), social: socialSummary(p.userId) } : { error: 'not found' };
   },
   'POST /api/mail': ({ by, body }) => {
     const title = String(body.title ?? '').slice(0, 80);
@@ -412,8 +439,11 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     audit(by, 'giftcode-delete', { code: body.code });
     return { ok: true };
   },
+  // News (the in-game notice board and the website, usercenter getNewNotify): the admin list replaces content/notices.json
+  // while set; reset = back to the file. All values are strings (the client's own format, content/README.md).
+  'GET /api/notices': () => ({ custom: !!st().notices, notices: noticesOverride() ?? fileNotices() }),
   'POST /api/notices': ({ by, body }) => {
-    st().notices = Array.isArray(body.notices) ? body.notices.slice(0, 20) : undefined;
+    st().notices = Array.isArray(body.notices) ? body.notices.slice(0, 20).map(cleanNotice) : undefined;
     save();
     audit(by, 'notices', { count: st().notices?.length ?? 0 });
     return { ok: true };

@@ -18,7 +18,7 @@ import { registerMail } from './mail.ts';
 import { registerComments } from './comments.ts';
 import { registerCollects } from './collects.ts';
 import { registerSocial } from './social.ts';
-import { registerCircle } from './circle.ts';
+import { registerCircle, settleSwapsAtLogin } from './circle.ts';
 import { registerFriendBattle } from './friendbattle.ts';
 import { registerSignIn, activitiesMsg, repairSignInBoxes } from './signin.ts';
 import { checkSession, revokeReplaced, wasReplaced } from './accounts.ts';
@@ -97,6 +97,7 @@ on(1002, (s, req, hdr) => {
   refundPassChoiceBoxes(p); // one-time repair: choice boxes the Season Pass gave instead of the picked hero
   repairDustClaims(p); // one-time repair: pass levels that gave Madust instead of the picked hero's copies
   repairSignInBoxes(p); // one-time repair: sign-in days that gave the unopenable Star Pick box
+  settleSwapsAtLogin(p); // card trades: pay finished offers, refund expired ones (circle.ts)
   savePlayer(p);
   s.send(
     1002,

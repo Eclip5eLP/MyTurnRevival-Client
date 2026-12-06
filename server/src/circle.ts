@@ -8,7 +8,9 @@
 //   1940 {swapOutItemId, swapInItemId} offer N copies of my card for N of another card of the same rarity
 //        (N = Cfg_GlobalConfig friendCardChangeNum by rarity: 6 bronze / 3 silver / 1 gold). The offered copies are held.
 //   1941 accept an offer (the accepter pays N of the wanted card at once and gets the offered ones)
-//   1942 collect: completed offers pay the publisher, offers older than friendCardChangeTimeLimit hours are refunded
+//   1942 collect: completed offers pay the publisher, offers older than friendCardChangeTimeLimit hours are refunded. The 2.1
+//        client never sends it (UICircleLayer.CheckUncollectedCard has no caller), so the server settles by itself and pushes
+//        response1942 (settleSwaps: on accept, when the Circle opens, silently at login)
 //   1943 {tweetId} withdraw my offer (refund)      1944 push: CoolDown counters (Player.cools at login)
 //   1950 {status 1 post / 2 cancel, batteType, content} friendly-match challenge post (QeiCuo); 1951 accept one (starts the
 //        friendly-match flow of friendbattle.ts); 1955 delete my waiting challenge
@@ -27,7 +29,7 @@ import { careerEvent } from './career.ts';
 import { pstatsOf } from './pstats.ts';
 import { taskProgress } from './tasks.ts';
 import { event } from './admin.ts';
-import { battleEndHooks, FRIENDLY_TYPES, type BattleEndInfo } from './battle.ts';
+import { battleEndHooks, FRIENDLY_TYPES, activeBattle, type BattleEndInfo } from './battle.ts';
 import { followingOf, fansOf } from './social.ts';
 import { matchFromDuel } from './friendbattle.ts';
 import { jsonStore, nowSec, cleanText, tooSoon } from './social_store.ts';
@@ -409,12 +411,55 @@ function refundOffer(tw: TweetRec) {
   return msgs;
 }
 
+/** Pays the publisher for completed offers and refunds expired ones (what 1942 "collect" did). Returns the response1942 body;
+ *  saves the player and the Circle. Live report 2026-12-05: the 2.1 client never sends 1942, so posters were never paid. */
+function settleSwaps(p: PlayerRecord) {
+  const ids: string[] = [];
+  const items: Record<string, unknown>[] = [];
+  const refunds: Record<string, unknown>[] = [];
+  for (const tw of db().tweets.filter((t) => t.type === SWAP && t.uid === p.userId && !t.removed)) {
+    const sw = tw.swap!;
+    if (sw.status === 1) {
+      items.push(...grant(p, [{ itemId: sw.inItem, num: inNumOf(sw) }]));
+      sw.status = 2;
+      db().swapCount[p.userId] = (db().swapCount[p.userId] ?? 0) + 1;
+      ids.push(tw.id);
+    } else if (sw.status === 0 && !sw.expired && tw.t + SWAP_HOURS() * 3600 < nowSec()) {
+      refunds.push(...grant(p, [{ itemId: sw.outItem, num: sw.num }]));
+      sw.status = 2;
+      sw.expired = true;
+      ids.push(tw.id);
+    }
+  }
+  if (ids.length) {
+    savePlayer(p);
+    save();
+    event('trade-settled', p.userId, { tweetIds: ids });
+  }
+  return { items, tweetId: ids.join(';'), cardSwapCount: db().swapCount[p.userId] ?? 0, notChangedItems: refunds };
+}
+/** Settles an online player's trades and pushes the result (award popups) unless they are in a battle: then it waits for the
+ *  Circle or the next login. */
+function settleAndPush(uid: number) {
+  const s = sessionOf(uid);
+  if (!s || activeBattle(uid)) return;
+  const p = loadPlayer(uid);
+  if (!p) return;
+  const body = settleSwaps(p);
+  if (body.tweetId) s.send(1942, body);
+}
+/** Login: settled into the save before the Player message is built (bag and Player.swaps already show the result). */
+export function settleSwapsAtLogin(p: PlayerRecord) {
+  settleSwaps(p);
+}
+
 // ------------------------------------------------------------------------------------------------ handlers
 export function registerCircle() {
   battleEndHooks.push(onBattleEnd);
 
   on(1933, (s, req, hdr) => {
     const r = req as { page?: number; cricleType?: number };
+    if (!n(r.page)) settleAndPush(s.userId); // the Circle opens: finished or expired offers of mine (what 1942 was for)
     const page = Math.max(0, n(r.page));
     const circle = n(r.cricleType);
     if (circle === OFFICIAL) {
@@ -594,31 +639,13 @@ export function registerCircle() {
     // the publisher collects with 1942 (sent when the Circle opens); an open Circle also sees the finished trade now
     sessionOf(tw.uid)?.send(1935, { cricleType: MINE, tweet: tweetAny(tw) });
     for (const x of sessions) if (x.userId && x.userId !== tw.uid) x.send(1936, { cricleType: WORLD, tweetId: tw.id });
+    settleAndPush(tw.uid); // the publisher is paid now (the client never collects by itself)
   });
 
   on(1942, (s, _req, hdr) => {
     const p = loadPlayer(s.userId);
     if (!p) return s.send(1942, {}, { uid: hdr.uid, errcode: 1 });
-    const ids: string[] = [];
-    const items: Record<string, unknown>[] = [];
-    const refunds: Record<string, unknown>[] = [];
-    for (const tw of db().tweets.filter((t) => t.type === SWAP && t.uid === s.userId && !t.removed)) {
-      const sw = tw.swap!;
-      if (sw.status === 1) {
-        items.push(...grant(p, [{ itemId: sw.inItem, num: inNumOf(sw) }]));
-        sw.status = 2;
-        db().swapCount[s.userId] = (db().swapCount[s.userId] ?? 0) + 1;
-        ids.push(tw.id);
-      } else if (sw.status === 0 && !sw.expired && tw.t + SWAP_HOURS() * 3600 < nowSec()) {
-        refunds.push(...grant(p, [{ itemId: sw.outItem, num: sw.num }]));
-        sw.status = 2;
-        sw.expired = true;
-        ids.push(tw.id);
-      }
-    }
-    savePlayer(p);
-    save();
-    s.send(1942, { items, tweetId: ids.join(';'), cardSwapCount: db().swapCount[s.userId] ?? 0, notChangedItems: refunds }, { uid: hdr.uid });
+    s.send(1942, settleSwaps(p), { uid: hdr.uid });
   });
 
   on(1943, (s, req, hdr) => {
@@ -627,9 +654,14 @@ export function registerCircle() {
     if (!tw || tw.type !== SWAP || tw.uid !== s.userId || tw.swap!.status !== 0) return s.send(1943, { tweetId: id, items: [] }, { uid: hdr.uid, errcode: 1 });
     const items = refundOffer(tw);
     tw.removed = true;
+    // A cancelled offer gives back today's slot for its rarity (1 per day each): without this, cancelling and posting again failed
+    // with errcode 2 until midnight (live report 2026-12-06).
+    const d = today(s.userId);
+    const rarity = tw.swap!.rarity;
+    if (new Date(tw.t * 1000).toISOString().slice(0, 10) === d.day && (d.offers[rarity] ?? 0) > 0) d.offers[rarity]--;
     save();
     s.send(1943, { tweetId: id, items }, { uid: hdr.uid });
-    s.send(1944, { swapCool: coolsMsg(s.userId)[0] });
+    for (const c of coolsMsg(s.userId)) s.send(1944, { swapCool: c });
   });
 
   // ---------------------------------------------------------------- Circle challenges (friendly-match posts)

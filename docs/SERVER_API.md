@@ -308,14 +308,14 @@ Battles: matchmaking, battle start/reconnect, server-authoritative turn loop ove
 - Request: itype (1 BeginMatch, 2 CancelMatch; default 1), battleType (default 5).
 - Reply 1443 {itype, matchTime 0, battleType, haveBattle false}.
 - Errcode 1: itype 1, battleType 7 and Ranked not unlocked (arena stars < rankModeUnlock). Dead in practice: battle type 7 (and 6) have match hooks (peak.ts) that are checked first.
-- Does: if a match hook exists for the battleType, leaves the normal queue (itype 1) and hands over to the hook (peak.ts answers). Otherwise itype 1 joins the queue, else leaves it. Queue: if the player already has a battle, nothing. battleType 5 with PlayerRecord.rankedMode uses the separate ranked queue (key -5) and the battle is marked ranked. A waiting player of the same queue within the star window (max(50, max(stars) * standardModeInitMatchRange(0.05) * (1 + waited/standardModeRangeGrowthTime(30 s)))) is matched (battle starts 1 s later); otherwise an AI battle starts after MT_AI_MATCH_SECS (default 8 s).
+- Does: if a match hook exists for the battleType, leaves the normal queue (itype 1) and hands over to the hook (peak.ts answers). Otherwise itype 1 joins the queue, else leaves it. Queue: if the player already has a battle, nothing. battleType 5 with PlayerRecord.rankedMode uses the separate ranked queue (key -5) and the battle is marked ranked. Any waiting player of the same queue is matched, whatever their stars (casual and ranked never mix; battle starts 1 s later); otherwise an AI battle starts after MT_AI_MATCH_SECS (default 8 s).
 - Pushes: battle start 1111 (see push list) when matched.
 
 #### 1501 start level (skin trial)
 - Request: ty (only 9 Trial accepted), cfgid (hero id), skinId (0 = hero's own skin).
 - Reply 1501 {}.
 - Errcode 1: ty != 9, unknown hero, unknown skin, or already in a battle.
-- Does: leaves queue; starts battle type 9 vs AI with a copy of the player where the hero wears the skin (unowned hero replaces lineup slot 1 at level 1). No rewards; reported as battleType 8 in 1444.
+- Does: leaves queue; starts battle type 9 vs AI with a copy of the player where the hero wears the skin (unowned hero replaces lineup slot 1 at level 1). The tried hero always has gear (its own, else the trialLineup gear 109909 at trialEquipLv) and empty item slots get Cfg_GlobalConfig ItemIdsDefaultValue, so the deck has 8 cards. No opening-hand exchange (the training dummies have no cards). No rewards; reported as battleType 8 in 1444.
 
 #### 1130 spectate / leave spectate
 - Request: lookuserid (player to watch), ty (1 join, 2 leave), name (used only if the requester has no record). requserid not read (server uses session user).
@@ -495,7 +495,7 @@ Draft mode: run purchase (Peak, type 6), matching for types 6 and 7, pick phase,
 - Request: carId (hero), telentId (sic, talent id; 0 = none). userId not read.
 - Reply 1482 {userId, carId, telentId}.
 - Errcode 1 (telentId = current): not in a draft, not a Random Pool day, hero not drafted by me, or talent of another hero.
-- Notes: only Random Pool drafts use talents (Today's Pool fights without). Locked talents are allowed.
+- Notes: only Random Pool drafts use talents (Today's Pool fights without). Random Pool days: Cfg_GlobalConfig duelModeDailyPlay "7;1" in the client's DayOfWeek+1 counting = Saturday and Sunday (UTC). Locked talents are allowed.
 
 ### peak_state.ts
 Per-player Peak/Draft run state and Protocol.NewPeak builder. No handlers or sends. NewPeak fields: nextRefreshTime, freeCount (1/0), currMultiple, currState (0 free available, 1 must buy, 2 run in progress, 3 run over / collect), battleResult (1 win / 2 loss per match), lastWinRoles/Equips/Items, activeRewardCount 0, accWins, ranking (mode 6), monthTotalWins, turnState 0. Free entry refreshes daily at duelModeFreeTicketRefreshTime (UTC hour).
@@ -1012,7 +1012,7 @@ Profile and cosmetic settings (signature, avatar, favorite card, profile likes, 
 
 #### 1612 Put a flash card on a card
 - Request: `target` (hero id / gear id / battle item id), `itemid` (flash card item, itemType 16; 0 = base frame), `itype` (1 hero, 2 gear, 3 battle item).
-- Reply 1612 `{target, itemid, itype}`. errcode 1: target not owned, flash card not owned, or `Cfg_FlashCard` cardId/cardType does not match.
+- Reply 1612 `{target, itemid, itype}`. errcode 1: target not owned, flash card not owned, or `Cfg_FlashCard` cardId/cardType does not match. For itype 3 the target may be the bag item (120471) or its card (Cfg_Item para1, 109801, what Cfg_FlashCard names); the frame is stored under the bag item (`PlayerRecord.flashCards`).
 
 ---
 

@@ -5,6 +5,7 @@
 //   plays the battle. --runs N plays N Draft matches in a row. --uc-port / --game-port: other server ports (default 10819/10820).
 //   --ranked 0|1: before a Standard (5) match, pick casual or Ranked Standard (revival message 9103); prints the Standard rank
 //   before and after. --ws <url>: connect through the WebSocket listener. --surrender: give up 3 s into the battle (to check results quickly).
+//   --accept-trade <tweetId>: accept that Circle card trade (1941) instead of playing, print the result and quit.
 import net from 'node:net';
 import { EventEmitter } from 'node:events';
 import { root, Lv1Msg, msgType } from '../src/proto.ts';
@@ -22,6 +23,7 @@ const idle = process.argv.includes('--idle');
 const rankedArg = arg('ranked', '');
 const fast = process.argv.includes('--fast'); // no human-like delays (use with a server started with MT_FAST=1)
 const wait = (ms: number) => (fast ? 150 : ms);
+const acceptTrade = arg('accept-trade', '');
 const ucPort = Number(arg('uc-port', '10819'));
 const gamePort = Number(arg('game-port', '10820'));
 let runsLeft = Number(arg('runs', '1'));
@@ -111,7 +113,13 @@ sock.on('close', () => {
 });
 
 function onMsg(cmd: number, body: Record<string, any>) {
-  if (cmd === 1002) {
+  if (cmd === 1002 && acceptTrade) {
+    say(`logged in as ${body.pyr?.actinfo?.nickname}; accepting trade ${acceptTrade}`);
+    send(1941, { tweetId: acceptTrade });
+  } else if (cmd === 1941) {
+    say(`1941: ${JSON.stringify(body)}`);
+    setTimeout(() => process.exit(0), 500);
+  } else if (cmd === 1002) {
     say(`logged in as ${body.pyr?.actinfo?.nickname}; queueing for battleType ${battleType}`);
     if (battleType === 6) return draftEntry(body.pyr?.newPeak ?? {});
     if (rankedArg !== '') return send(9103, { set: 1, ranked: Number(rankedArg) });
@@ -135,8 +143,14 @@ function onMsg(cmd: number, body: Record<string, any>) {
     }
     for (const t of body.teams ?? []) {
       const ids = (t.cells ?? []).sort((a: any, b: any) => a.pos - b.pos).map((c: any) => c.cellid);
-      if (t.teamid === me) myCells = ids;
-      else {
+      if (t.teamid === me) {
+        myCells = ids;
+        // the hand as the battle state has it (the state after the mulligan, a reconnect), as the client takes it
+        if ((t.nowskills ?? []).length) {
+          hand.clear();
+          for (const c of t.nowskills) hand.set(c.uid, { cardid: c.cardid, cellid: c.cellid ?? '' });
+        }
+      } else {
         enemyCells = ids;
         const cards = [...(t.nowskills ?? []), ...(t.initskills ?? [])];
         oppSeen += cards.length;
