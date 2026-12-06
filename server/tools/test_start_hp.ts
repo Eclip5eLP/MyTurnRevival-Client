@@ -37,5 +37,20 @@ const lib2 = (e.takeEvents() as { type: string; body: Record<string, any> }[]).f
 const uids2 = new Set((lib2?.body.cards ?? []).map((c: { uid: string }) => c.uid));
 checks.push([`after the mulligan: library event ${uids2.size} cards for ${a.cardsLib.length}, none of the hand`,
   uids2.size === a.cardsLib.length && a.cardsNow.every((c) => !uids2.has(c.uid))]);
+// Max HP lowered at start (Thunder Fist 110019, talent 110019001 "All In": Max HP -30) lowers current HP: 106/76 (live 2026-12-06)
+{
+  const tf = team('C', [110019, 110002, 110003, 110004], [110019001]);
+  const e2 = new Engine('starthp2', [tf, team('D', [110006, 110002, 110004, 110011])], { seed: 2 });
+  e2.start();
+  const c = tf.cells[0];
+  checks.push([`Thunder Fist with "All In" starts at ${c.hpNow}/${e2.hpMax(c)} (base ${c.hpBase})`, e2.hpMax(c) === c.hpBase - 30 && c.hpNow === e2.hpMax(c)]);
+  // mid-battle: a Max HP -20 state on a full hero takes current HP down and tells the client
+  e2.takeEvents();
+  const d = tf.cells[1];
+  const before = d.hpNow;
+  const st = e2.addState(d, Number(Object.entries(table('Cfg_SkillState_Json')).find(([, r]) => !Number(r.dur_effect) && !r.trigger && !Number(r.dead_clear) && Number(r.stack_effet) !== 3)?.[0]), 1, [{ key: 'LE4', value: -20, perStack: false }]);
+  const ev = (e2.takeEvents() as { type: string; body: Record<string, any> }[]).find((x) => x.type === 'AttributeEvent');
+  checks.push([`Max HP -20 mid-battle: ${before} -> ${d.hpNow}/${e2.hpMax(d)}, event ${ev ? ev.type : 'none'}`, !!st && d.hpNow === e2.hpMax(d) && d.hpNow === before - 20 && !!ev]);
+}
 for (const [what, ok] of checks) console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`);
 process.exit(checks.every(([, ok]) => ok) ? 0 : 1);

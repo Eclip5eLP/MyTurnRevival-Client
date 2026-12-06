@@ -322,7 +322,27 @@ export class Engine {
     if (isCard(o)) return o.uid;
     return o.uid;
   }
+  /** Current HP never above Max HP: a lowered Max HP (Thunder Fist's talent "All In", Max HP -30, a Max HP buff running out)
+   *  takes current HP down with it. The hero showed 106/76 (live report 2026-12-06). During start() no event: the team data
+   *  sent with the battle carries the value. */
+  private starting = false;
+  clampHp(o: Obj) {
+    const cells = isCell(o) ? [o] : isTeam(o) ? o.cells : [];
+    for (const c of cells) {
+      if (c.hpNow <= 0) continue;
+      const max = this.hpMax(c);
+      if (c.hpNow <= max) continue;
+      const d = max - c.hpNow;
+      c.hpNow = max;
+      if (!this.starting) this.emitAttr(1, c, max, d, { skeffcfgid: 0 });
+    }
+  }
   emitState(ty: 1 | 2 | 3, s: BState) {
+    this.emitStateEvent(ty, s);
+    // every add / stack change / removal of a Max HP modifier comes through here, after the owner's list is final
+    if (s.seq.some((e) => e.key === 'LE3' || e.key === 'LE4')) this.clampHp(s.owner);
+  }
+  private emitStateEvent(ty: 1 | 2 | 3, s: BState) {
     const c = this.ctx;
     this.emit('StateEvent', {
       ty,
@@ -652,14 +672,16 @@ export class Engine {
     for (const key of ['LE9', 'LE35']) f *= Math.max(0, 1 + this.stateSum(atk, `${key}_${n}`) + (card ? this.stateSum(card, `${key}_${n}`) : 0));
     return f;
   }
-  /** (Rows that apply Deathmatch to their Shield themselves are left alone: see selfScaledShieldRows.) */
-  shieldGiven(target: BCell, value: number): number {
-    const atk = this.ctx.atkCell;
+  /** Rows that apply Deathmatch to their Shield themselves (see selfScaledShieldRows) get only the receiver's part
+   *  (receiverOnly): the shield items (Shield Device 109944, ...) halved nothing for a Cursed hero, 20 instead of 10 (live
+   *  report 2026-12-06), because their rows were left alone entirely. */
+  shieldGiven(target: BCell, value: number, receiverOnly = false): number {
+    const atk = receiverOnly ? null : this.ctx.atkCell;
     const card = this.ctx.nowSkill && atk && this.ctx.nowSkill.ownerCell === atk ? this.ctx.nowSkill : null;
     const stages = card ? [0, ...cardTypes(card.cfg).filter((t) => t > 0)] : [0];
     let m = 1;
     for (const n of stages) {
-      for (const key of ['LE31', 'LE35']) m *= Math.max(0, 1 + (atk ? this.stateSum(atk, `${key}_${n}`) : 0) + (card ? this.stateSum(card, `${key}_${n}`) : 0));
+      if (!receiverOnly) for (const key of ['LE31', 'LE35']) m *= Math.max(0, 1 + (atk ? this.stateSum(atk, `${key}_${n}`) : 0) + (card ? this.stateSum(card, `${key}_${n}`) : 0));
       m *= Math.max(0, 1 + this.stateSum(target, `LE32_${n}`));
     }
     const v = Math.round(value * m * 1e6) / 1e6; // over the cap the script passes delta / addSum: undo the float error first
@@ -908,8 +930,11 @@ export class Engine {
     // (109913 +30) did not: 136/166 (live report 2026-12-02). Heroes a mode starts damaged keep their HP. No event: the team data
     // sent with the battle carries the new value.
     const full = new Set(this.teams.flatMap((t) => t.cells).filter((c) => c.hpNow >= this.hpMax(c)));
+    this.starting = true;
     for (const t of this.teams) this.runEffect(1029, { atkTeam: t, atkCell: null });
     for (const c of full) if (c.hpNow > 0 && this.hpMax(c) > c.hpNow) c.hpNow = this.hpMax(c);
+    for (const t of this.teams) this.clampHp(t); // and lowered Max HP lowers it (Thunder Fist's "All In" -30)
+    this.starting = false;
     for (const t of this.teams) {
       t.manaNow = this.manaMax(t);
       this.withCtx({ atkTeam: t, atkCell: null }, () => this.fire('createCardsLib', [t]));
@@ -1471,8 +1496,9 @@ export class Engine {
         const [o, id, n] = args;
         if (!o || isSym(o) || isState(o)) return undefined;
         const entries = entriesFrom(args, 3);
-        if (isCell(o) && !selfScaledShieldRows().has(E.ctx.effRow)) {
-          for (const e of entries) if (e.key === 'LE18' && e.value > 0) e.value = E.shieldGiven(o, e.value);
+        if (isCell(o)) {
+          const self = selfScaledShieldRows().has(E.ctx.effRow); // Deathmatch already applied by the row: receiver (Curse) only
+          for (const e of entries) if (e.key === 'LE18' && e.value > 0) e.value = E.shieldGiven(o, e.value, self);
         }
         return E.addState(o as Obj, num(id), Math.max(1, num(n) || 1), entries);
       },

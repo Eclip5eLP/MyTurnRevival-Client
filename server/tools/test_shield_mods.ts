@@ -48,6 +48,13 @@ eq('Crusader Emblem: Healing Spell', play(HEAL, 0, { crest: true }).heal, 38);
 eq('Crusader Emblem: damage skill', play(BOLT, 2, { crest: true }).dmg, Math.ceil(play(BOLT, 2, {}).dmg * 1.5));
 eq('Rune Pupil: Shield Block (skill card +50%)', play(SHIELD, 1, { pupil: true }).shield, 38);
 eq('Curse on the receiver: Shield Block', play(SHIELD, 1, { curse: true }).shield, 12);
+// Shield item 109944 (20 to every ally; its row applies Deathmatch itself): the receiver's Curse still halves it (20 instead
+// of 10 on a Cursed hero, live 2026-12-06)
+const ITEM = 109944;
+eq('Shield item, no modifiers', play(ITEM, 1, {}).shield, 20);
+eq('Shield item, Curse on the receiver', play(ITEM, 1, { curse: true }).shield, 10);
+eq('Shield item, Deathmatch 1 (applied by the row)', play(ITEM, 1, { deathmatch: 1 }).shield, 10);
+eq('Shield item, Deathmatch 1 + Curse', play(ITEM, 1, { deathmatch: 1, curse: true }).shield, 5);
 // Over the cap the script installs delta / addSum; with the modifiers applied on install that fills exactly to the cap.
 const capped = play(SHIELD, 1, { pupil: true, preShield: 96 });
 eq(`Shield cap with Rune Pupil (96 + 37.5 over a cap of ${capped.cap})`, capped.total, capped.cap);
