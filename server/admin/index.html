@@ -169,6 +169,15 @@ details summary { cursor: pointer; color: var(--muted); }
         (including links people saved). Players who have the game keep playing.</p>
     </section>
     <section class="board" data-admin>
+      <header><h2>Require the new app</h2></header>
+      <div class="switch"><button id="ausw" role="switch" aria-checked="false" aria-label="Require the new app"></button><span class="state" id="austate"></span></div>
+      <textarea id="aumsg" placeholder="Text of the update dialog (empty = the standard text)"></textarea>
+      <div class="row"><button class="b gold" id="ausave">Save</button></div>
+      <p class="hint">On: the old app (Unity 2018 APK) shows the game's own "update required" dialog at login instead of playing;
+        Confirm opens the website's download page. The new app (Android and Windows) is never affected. Players on the old app who are
+        already in the game see it at their next login.</p>
+    </section>
+    <section class="board" data-admin>
       <header><h2>Maintenance</h2><span id="mstate" class="pill"></span></header>
       <textarea id="mmsg" placeholder="Message shown to players"></textarea>
       <label style="display:grid;gap:4px">Allowed during maintenance (user ids, comma separated)<input id="mwl"></label>
@@ -451,6 +460,7 @@ details summary { cursor: pointer; color: var(--muted); }
     $('mstate').textContent = o.maintenance.on ? 'Maintenance on' : 'Open'; $('mstate').className = 'pill ' + (o.maintenance.on ? 'bad' : 'ok');
     $('mmsg').value = o.maintenance.message; $('mwl').value = o.maintenance.whitelist.join(', ');
     if (o.downloads) { dlOn = o.downloads.on; $('dlmsg').value = o.downloads.message || ''; paintDl(); }
+    if (o.appUpdate) { auOn = o.appUpdate.on; $('aumsg').value = o.appUpdate.message || ''; paintAu(); }
     const bl = await api('GET', '/api/battles');
     $('battles').innerHTML = table(['Started', 'Mode', 'Players', 'Round', 'Watching'], bl.map((b) => `<tr><td>${when(b.started)}</td><td>${esc(modeName(b))}</td>`
       + `<td>${b.players.map((u, i) => (u ? `${esc(b.names[i])} (${u})` : 'AI')).join(' vs ')}</td><td>${b.round + 1}</td><td>${b.watchers || ''}</td></tr>`), 'No battles right now.');
@@ -458,6 +468,13 @@ details summary { cursor: pointer; color: var(--muted); }
     $('online').innerHTML = table(['User', 'Nickname', 'Address', ''], on.map((s) => `<tr><td>${s.userId}</td><td>${esc(s.nickname)}</td><td><code>${esc(s.ip)}</code></td><td><button class="b wood small" data-kick="${s.userId}">Kick</button></td></tr>`), 'Nobody is online.');
   }
   $('dlsw').onclick = () => { dlOn = !dlOn; paintDl(); };
+  let auOn = false;
+  const paintAu = () => { $('ausw').setAttribute('aria-checked', String(auOn)); $('austate').textContent = auOn ? 'Old app must update' : 'Old app allowed'; $('austate').style.color = auOn ? 'var(--gold)' : 'var(--muted)'; };
+  $('ausw').onclick = () => { auOn = !auOn; paintAu(); };
+  $('ausave').onclick = async () => {
+    if (auOn && !confirm('Players on the old app will be asked to install the new one and cannot play until they do. Save?')) return;
+    const r = await api('POST', '/api/app-update', { on: auOn, message: $('aumsg').value }); auOn = r.on; paintAu(); toast(r.on ? 'The old app must update now' : 'The old app may play again');
+  };
   $('dlsave').onclick = async () => { const r = await api('POST', '/api/downloads', { on: dlOn, message: $('dlmsg').value }); dlOn = r.on; paintDl(); toast(r.on ? 'Downloads are on' : 'Downloads are off'); };
   $('online').onclick = async (e) => { const id = e.target.dataset.kick; if (id) { await api('POST', '/api/kick', { userId: Number(id) }); toast('Kicked ' + id); loadOverview(); } };
   const setM = async (on) => { await api('POST', '/api/maintenance', { on, message: $('mmsg').value, whitelist: $('mwl').value.split(',').map((x) => Number(x.trim())).filter(Boolean) }); toast(on ? 'Maintenance started' : 'Maintenance ended'); loadOverview(); };

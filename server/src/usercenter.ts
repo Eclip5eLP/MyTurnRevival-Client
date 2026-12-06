@@ -5,7 +5,7 @@ import { devLua, devLuaOn } from './devlua.ts';
 import { accountApi } from './account.ts';
 
 const WEB_API = new Set(['webConfig', 'globalStats', 'account', 'linkCode', 'linkConfirm', 'linkResolve', 'downloadState']);
-import { noticesOverride, banOf, blockedByMaintenance, maintenance, handleAdmin } from './admin.ts';
+import { noticesOverride, banOf, blockedByMaintenance, maintenance, handleAdmin, oldAppMustUpdate } from './admin.ts';
 import { handleDownload } from './download.ts';
 import { payWithCrystals } from './pay.ts';
 import { deviceAccount, newSession } from './accounts.ts';
@@ -97,6 +97,9 @@ const handlers: Record<string, (req: Json, http: { ip: string }) => unknown> = {
         : maintenance().message || 'The server is under maintenance. Please try again later.';
       return { code: 20, desct: ban ? 'Account suspended' : 'Maintenance', descc: text, maintainUrl: config.maintainUrl, maintainImgUrl: '' };
     }
+    // the old APK while "Require the new app" is on (admin.ts): the client's forced-update dialog, Confirm opens the download page
+    const update = oldAppMustUpdate(String(req.resVersion ?? ''));
+    if (update) return { code: 30, desct: 'Update required', descc: update, maintainUrl: `${config.appUrl.replace(/\/?$/, '/')}download.html`, maintainImgUrl: '' };
     return {
       code: config.serverStatus,
       desct: '',

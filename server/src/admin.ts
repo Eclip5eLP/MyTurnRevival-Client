@@ -48,6 +48,7 @@ interface AdminState {
   giftCodes: Record<string, GiftCode>;
   notices?: unknown[]; // overrides content/notices.json when set
   downloads?: { on: boolean; message: string }; // APK downloads (download.ts); missing = on
+  appUpdate?: { on: boolean; message: string }; // old APK must update to the Unity port (usercenter loginWeb); missing = off
 }
 
 let state: AdminState | null = null;
@@ -123,6 +124,16 @@ function cleanNotice(x: unknown) {
   for (const k of ['startDate', 'endDate'] as const) out[k] = String(Math.max(0, Math.floor(Number(out[k]) || 0)));
   if (out.endDate === '0') out.endDate = '4102444800'; // no end
   return out;
+}
+
+/** "Require the new app": while on, the old Unity 2018 APK gets the game's own forced-update dialog at login (loginWeb code
+ *  30: descc is the text, Confirm opens maintainUrl) instead of playing. It is told apart by the content version it reports
+ *  (resVersion = our APK CDN's 3.0.x); the port reports its own (3.1.0-...), or nothing before its first download. */
+export const appUpdateState = () => st().appUpdate ?? { on: false, message: '' };
+export const APP_UPDATE_TEXT = 'A new version of My Turn is out! Tap Confirm to open the download page, then install the new app over this one: your account and progress stay.';
+export function oldAppMustUpdate(resVersion: string): string | null {
+  const u = appUpdateState();
+  return u.on && /^3\.0\./.test(resVersion.trim()) ? u.message || APP_UPDATE_TEXT : null;
 }
 
 /** Gift code from the game's gift-code box (link.ts). */
@@ -298,7 +309,7 @@ function itemCatalog() {
 const routes: Record<string, (c: Ctx) => unknown> = {
   'GET /api/overview': () => ({ online: [...sessions].filter((s) => s.userId).length, ...accountStats(), maintenance: st().maintenance,
     bans: Object.keys(st().bans).length, battles: listBattles().length, uptime: Math.round(process.uptime()),
-    downloads: downloadsState(), saves: allPlayers().length }),
+    downloads: downloadsState(), appUpdate: appUpdateState(), saves: allPlayers().length }),
   // battles in progress with the players' nicknames (AI opponents are 0)
   'GET /api/battles': () => listBattles().map((b) => ({ ...b, names: b.players.map((u) => (u ? loadPlayer(u)?.nickname ?? '' : 'AI')) })),
   'GET /api/online': () => [...sessions].filter((s) => s.userId).map((s) => ({ userId: s.userId, ip: s.ip, nickname: loadPlayer(s.userId)?.nickname ?? '' })),
@@ -361,6 +372,12 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     save();
     audit(by, 'downloads', st().downloads!);
     return st().downloads;
+  },
+  'POST /api/app-update': ({ by, body }) => {
+    st().appUpdate = { on: !!body.on, message: String(body.message ?? '').slice(0, 300) };
+    save();
+    audit(by, 'app-update', st().appUpdate!);
+    return st().appUpdate;
   },
   'POST /api/unban': ({ by, body }) => {
     delete st().bans[String(n(body.userId))];
