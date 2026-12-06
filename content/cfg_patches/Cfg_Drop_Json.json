@@ -1,5 +1,5 @@
 {
- "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0).",
+ "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts.",
  "122004": {
   "id": 122004,
   "dropId": 122,
@@ -337,5 +337,105 @@
   "id": 126044,
   "dropId": 126,
   "itemId": 126136
+ },
+ "9910001": {
+  "id": 9910001,
+  "dropId": 9910,
+  "itemId": 120201,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910002": {
+  "id": 9910002,
+  "dropId": 9910,
+  "itemId": 120202,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910003": {
+  "id": 9910003,
+  "dropId": 9910,
+  "itemId": 120203,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910004": {
+  "id": 9910004,
+  "dropId": 9910,
+  "itemId": 120204,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910005": {
+  "id": 9910005,
+  "dropId": 9910,
+  "itemId": 120208,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910006": {
+  "id": 9910006,
+  "dropId": 9910,
+  "itemId": 120210,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910007": {
+  "id": 9910007,
+  "dropId": 9910,
+  "itemId": 120211,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910008": {
+  "id": 9910008,
+  "dropId": 9910,
+  "itemId": 120212,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910009": {
+  "id": 9910009,
+  "dropId": 9910,
+  "itemId": 120218,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "9910010": {
+  "id": 9910010,
+  "dropId": 9910,
+  "itemId": 120236,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
  }
 }

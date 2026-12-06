@@ -96,6 +96,9 @@ interface BattleRec {
   mulligan: boolean;
   drawInit: number;
   actions: Act[];
+  /** Hero levels give HP / Attack (since 2026-12-07). Unset = an older battle: rebuilt (restart, replay) with the level 1 stats it was
+   *  played with. */
+  lvStats?: true;
   /** Ranked Standard (rankedmode.ts): the result moves the Standard rank. Unset = casual. */
   ranked?: boolean;
   /** Tutorial level (Cfg_NewerLevel id, tutorial.ts): battle type 4, levelId for the scripts, its draw counts and turn time. */
@@ -131,9 +134,11 @@ const battles = new Map<number, Battle>(); // by userId
 let nextBattle = 1;
 
 // ------------------------------------------------------------------------------------------------ teams
+/** True while rebuild() sets up a battle from before hero levels gave stats (BattleRec.lvStats). */
+let oldStats = false;
 function makeCell(team: BTeam, pos: number, heroId: number, lv: number, roleuid: string, skin: number, equipId: number): BCell {
   const h = table('Cfg_Hero_Json')[heroId] ?? {};
-  const row = table('Cfg_HeroLvUp_Json')[heroId * 100 + lv] ?? table('Cfg_HeroLvUp_Json')[heroId * 100 + 1] ?? {};
+  const row = table('Cfg_HeroLvUp_Json')[heroId * 100 + (oldStats ? 1 : lv)] ?? table('Cfg_HeroLvUp_Json')[heroId * 100 + 1] ?? {};
   const hp = Number(row.hpMax) || 100;
   return new BCell(team, `${team.teamid}_${pos}`, pos, heroId, lv, hp, hp, Number(row.attack) || 10, Number(h.init_anger) || 0,
     Number(h.max_anger) || 100, skin || heroId * 10, roleuid, equipId ? [equipId] : [], 0);
@@ -597,7 +602,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
   const mulligan = MULLIGAN && !opts.tutorial && !trial;
   const rec: BattleRec = { battleId, battleType, seed: engine.rngState, teams: teams.map((t) => specs.get(t)!), mulligan, drawInit,
-    actions: [], ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}) };
+    actions: [], lvStats: true, ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}) };
   const sessions = new Map<BTeam, Session>();
   for (const s of players) {
     const t = teams.find((x) => meta.get(x)?.userId === s.userId);
@@ -1195,7 +1200,10 @@ function joinQueue(s: Session, battleType: number) {
 /** A battle as it was set up, from its record (started, opening hands dealt; no actions applied yet). */
 export function rebuild(rec: BattleRec): Battle {
   const meta = new Map<BTeam, TeamMeta>();
-  const teams = rec.teams.map((spec) => {
+  oldStats = !rec.lvStats;
+  let teams: BTeam[];
+  try {
+  teams = rec.teams.map((spec) => {
     if ('human' in spec) {
       const p = spec.human as PlayerRecord;
       const t = playerTeam(p, spec.deck);
@@ -1209,6 +1217,9 @@ export function rebuild(rec: BattleRec): Battle {
     return t;
   });
   if (rec.tutorial) tutorialTeams(teams, rec.tutorial);
+  } finally {
+    oldStats = false;
+  }
   const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial) });
   const b: Battle = { battleId: rec.battleId, battleType: rec.battleType, engine, sessions: new Map(), ready: new Set(), started: false,
     meta, rec, ...(rec.trial ? { trial: rec.trial } : {}) };
