@@ -1218,14 +1218,22 @@ end
 
 -- ----------------------------------------------------------------------------------------------------------- board
 -- the guild board is the Circle's Guild tab (real Circle posts: likes, comments, replays); from here: open the Circle there
+-- The guild view goes on first (9139), then the Circle opens once, already on the guild board: opening it on World and then
+-- again on Guild made it jump. Closing that Circle brings the guild screen back on the tab it was opened from.
 function M:OpenBoard()
+	local lob = UI.Find(LOBBY_NAMES)
+	if lob == nil or lob.transform:Find(CIRCLE_BTN) == nil then return end
+	self.boardOpening = true
+	self:EnterGuildView()
+end
+function M:OpenCircle(guildOn)
 	local lob = UI.Find(LOBBY_NAMES)
 	local b = lob and lob.transform:Find(CIRCLE_BTN)
 	if b == nil then return end
+	self.boardReturn = self.tab or 'overview'
 	self:Close()
-	self.pendingGuildView = true
-	local bt = b:GetComponent(typeof(UnityEngine.UI.Button))
-	if bt ~= nil then bt.onClick:Invoke() end
+	self.reopening = { guild = guildOn }
+	b:GetComponent(typeof(UnityEngine.UI.Button)).onClick:Invoke()
 end
 
 -- -------------------------------------------------------------------------------------------- the Circle's Guild tab
@@ -1252,6 +1260,12 @@ function M:PatchCircle()
 	local layer = UI.Find(CIRCLE_NAMES)
 	if layer == nil then
 		if self.circleGuild and self.reopening == nil then self.circleGuild = false; UI.Send(9139, 'Protocol.request9139', { on = 0 }) end
+		-- the Circle opened from the guild screen was closed: back to the guild screen
+		if self.circleTab ~= nil and self.reopening == nil and self.boardReturn ~= nil then
+			local tab = self.boardReturn
+			self.boardReturn = nil
+			self:Open(tab)
+		end
 		self.circleTab = nil
 		return
 	end
@@ -1292,7 +1306,6 @@ function M:PatchCircle()
 		self.circleGuild = r ~= nil and r.guild or false
 		self.activeTitle = nil
 		if r ~= nil and r.tab ~= nil and r.tab ~= 'WorldChannel' and self.circleOrig[r.tab] ~= nil then self.circleOrig[r.tab]:Invoke() end
-		if self.pendingGuildView then self.pendingGuildView = false; self:EnterGuildView() end
 	end
 	-- while the guild view is on: the highlight and the title colours on the Guild entry, not World
 	if self.circleGuild then
@@ -1326,9 +1339,10 @@ function M.OnGuildView(retCode, tb)
 	if retCode ~= 0 or tb == nil then return end
 	if (tb.on or 0) == 1 and M.enteringGuild then
 		M.enteringGuild = false
-		M:ReopenCircle(true, nil)
+		if M.boardOpening then M.boardOpening = false; M:OpenCircle(true) else M:ReopenCircle(true, nil) end
 	elseif (tb.on or 0) == 0 and M.enteringGuild then
 		M.enteringGuild = false
+		M.boardOpening = false
 		UI.Toast(T('joinFirst'))
 	elseif (tb.on or 0) == 0 and M.pendingCircleTab ~= nil then
 		local name = M.pendingCircleTab
