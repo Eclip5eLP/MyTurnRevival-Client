@@ -337,6 +337,13 @@ function taskSet(p: PlayerRecord, g: Guild, period: 'day' | 'week', t = nowSec()
     s = { key, guild: g.id, list: rollTasks(g.id, period, key).map((id) => ({ id, step: 0, claimed: false })) };
     pgx.tasks[period] = s;
   }
+  // "log in" (conType 103): every caller is a player who is in the game, so being here is the login. It only counted at the
+  // TCP login before, so a guild joined later that day, or a day that rolled over while online, left it at 0/1 (live report
+  // 2026-12-06).
+  for (const x of s.list) {
+    const d = taskDef(x.id);
+    if (d?.conType === 103 && !x.claimed) x.step = d.target;
+  }
   return s;
 }
 /** tasks.ts progress hook: every running guild task of this condition type. */

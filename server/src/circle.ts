@@ -20,6 +20,7 @@
 // Official tab: one OfficeTweet per Cfg_OfficialCircle group (publisherId = 100000000 + row id; text, speaker and the official
 // comments come from the config). Stored in <dataDir>/social/circle.json. Moderators remove posts/comments (admin.ts).
 import { on, sessions, sessionOf } from './game.ts';
+import { log } from './log.ts';
 import { root } from './proto.ts';
 import { table, globalStr, globalInts } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
@@ -454,8 +455,32 @@ export function settleSwapsAtLogin(p: PlayerRecord) {
 }
 
 // ------------------------------------------------------------------------------------------------ handlers
+/** Today's offer counts from the posts themselves: an offer posted today counts unless it was cancelled (removed with
+ *  status 2; expiry only comes after friendCardChangeTimeLimit hours, so a same-day removal is a cancel or a moderator).
+ *  Cancels before the 1943 fix (2026-12-06) never gave the day's slot back, so those players got errcode 2 until midnight. */
+export function recountTodayOffers(): number {
+  const day = new Date().toISOString().slice(0, 10);
+  let fixed = 0;
+  for (const [uid, d] of Object.entries(db().daily)) {
+    if (d.day !== day) continue;
+    const counts: Record<string, number> = {};
+    for (const tw of db().tweets) {
+      if (tw.type !== SWAP || String(tw.uid) !== uid || new Date(tw.t * 1000).toISOString().slice(0, 10) !== day) continue;
+      if (tw.removed && tw.swap!.status === 2) continue;
+      counts[tw.swap!.rarity] = (counts[tw.swap!.rarity] ?? 0) + 1;
+    }
+    for (const r of Object.keys(d.offers)) {
+      if ((d.offers[r] ?? 0) > (counts[r] ?? 0)) { d.offers[r] = counts[r] ?? 0; fixed++; }
+    }
+  }
+  if (fixed) save();
+  return fixed;
+}
+
 export function registerCircle() {
   battleEndHooks.push(onBattleEnd);
+  const fixed = recountTodayOffers();
+  if (fixed) log.info(`circle: ${fixed} daily trade-offer count(s) given back (offers cancelled before the 1943 fix)`);
 
   on(1933, (s, req, hdr) => {
     const r = req as { page?: number; cricleType?: number };

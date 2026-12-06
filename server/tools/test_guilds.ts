@@ -88,6 +88,14 @@ const week = () => g.chests.week.at(-1)!;
 assert.equal(week().cheese, got);
 assert.equal(g.chests.month.at(-1)!.cheese, got, 'both chests fill');
 
+// "log in" guild task for someone who joined after logging in (live report 2026-12-06: stuck at 0/1)
+const late = player();
+assert.equal(G.joinGuild(late, g.id).err, '', 'a late member joins');
+taskProgress(late, 999, 1); // any progress event: builds the day's task set
+G.pg(late).tasks!.day!.list[0] = { id: 7, step: 0, claimed: false }; // make sure the set has the login task
+const lateClaim = G.claimTask(late, 7);
+assert.equal(lateClaim.err, '', 'the login task is done for a member who is in the game');
+
 // chest target grows with the guild (min 10 members), fills, claim rules
 assert.equal(week().target, 60 * 10);
 G.addCheese(g, lead.userId, 2000);
