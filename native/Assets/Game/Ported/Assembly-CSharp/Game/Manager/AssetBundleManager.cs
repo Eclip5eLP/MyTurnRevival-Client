@@ -813,6 +813,12 @@ namespace Game.Manager
 			return assetName != null && _revivalAssetIndex.TryGetValue(assetName, out string b) ? b : null;
 		}
 
+		// REVIVAL: is this asset in the content? (The voice fallback, LanguageMgr.GetLanguageVoice.) Without an index: yes.
+		public static bool RevivalInContent(string assetPath)
+		{
+			return RevivalBundleOf(assetPath.ToLowerInvariant()) != null || _revivalAssetIndex.Count == 0;
+		}
+
 		// REVIVAL: when neither the loaded bundles nor the full index know an asset, the game guesses a bundle named after
 		// the file. If that bundle is not one of the content's bundles either, the guess can only fail (three errors per
 		// try, every time the asset is asked for): seen with the Circle's Official posts 69-73, which name pictures

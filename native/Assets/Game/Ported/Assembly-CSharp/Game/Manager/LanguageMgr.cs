@@ -1,5 +1,5 @@
 // Ported from the 2.1 arm64 IL2CPP code (Game.Manager.LanguageMgr incl. .cctor and the GetLanguage/GetVocalLanguage
-// closures). All ported.
+// closures). All ported. REVIVAL: English voices next to Japanese (docs/PORT.md "Voice languages").
 using System;
 using System.Collections.Generic;
 using Game.Config;
@@ -79,6 +79,7 @@ namespace Game.Manager
 			ParseSupportVLang();
 			SetDefaultLanguage();
 			_mSystemLanguage = GetLanguage();
+			_mSystemVocalLanguage = GetVocalLanguage();   // REVIVAL: read by GetLanguage(key); the original only sets it on a change
 			LoadLanguageCfg();
 		}
 
@@ -86,6 +87,29 @@ namespace Game.Manager
 		{
 			_languageReader = Singleton<CfgMgr>.Ref().GetFile("Cfg_Language_Json.json") as Cfg_Language_JsonReader;
 			_languageVoiceReader = Singleton<CfgMgr>.Ref().GetFile("Cfg_LanguageVoice_Json.json") as Cfg_LanguageVoice_JsonReader;
+			LoadVoiceSubtitles();
+		}
+
+		// REVIVAL: the English recordings say other words than our translation of the Japanese lines. Their own subtitles
+		// (content/lang/vlang_en.json) are Cfg_Language rows "<key>_vlang_en": key -> text, only for lines with a recording.
+		private const string VoiceSubtitleSuffix = "_vlang_en";
+
+		private Dictionary<string, string> _englishVoiceSubtitles;
+
+		private void LoadVoiceSubtitles()
+		{
+			_englishVoiceSubtitles = new Dictionary<string, string>();
+			if (_languageReader == null)
+			{
+				return;
+			}
+			foreach (KeyValuePair<string, Cfg_Language_JsonData> item in _languageReader.DataInFile)
+			{
+				if (item.Key.EndsWith(VoiceSubtitleSuffix, StringComparison.Ordinal))
+				{
+					_englishVoiceSubtitles[item.Key.Substring(0, item.Key.Length - VoiceSubtitleSuffix.Length)] = item.Value.en;
+				}
+			}
 		}
 
 		private string GetSupportLangStr()
@@ -95,7 +119,8 @@ namespace Game.Manager
 
 		private string GetSupportVLangStr()
 		{
-			return LoadConfigMgr.GetGlobalConfig("supportVLang").value;
+			// REVIVAL: the port's own list (content/cfg_patches); 2.1's supportVLang only has Japanese.
+			return (LoadConfigMgr.GetGlobalConfig("supportVLangPort") ?? LoadConfigMgr.GetGlobalConfig("supportVLang")).value;
 		}
 
 		// Format: "<name>,<short>|<name>,<short>|..."
@@ -200,14 +225,9 @@ namespace Game.Manager
 			SystemLanguage systemLanguage = Application.systemLanguage;
 			string languageShort = GetLanguageShort(systemLanguage);
 			_mDefaultLanguage = (SupportLangShot.Contains(languageShort) ? systemLanguage : GetLanguageByShort(SupportLangShot[0]));
-			if (SupportVLangShot.Contains(languageShort))
-			{
-				SetDefaultVocalLanguage(systemLanguage);
-			}
-			else
-			{
-				SetDefaultVocalLanguage(GetLanguageByShort(SupportVLangShot[0]));
-			}
+			// REVIVAL: the voices start in the first language offered (Japanese: complete, and what everyone had). The
+			// original starts in the device's language if offered, which would switch every English device to English.
+			SetDefaultVocalLanguage(GetLanguageByShort(SupportVLangShot[0]));
 		}
 
 		public void SetLanguage(string lang)
@@ -333,6 +353,11 @@ namespace Game.Manager
 				else if (SystemLanguage.English.Equals(_mSystemLanguage))
 				{
 					result = value.en;
+					// REVIVAL: English game + English voices: what the recording says
+					if (_mSystemVocalLanguage == SystemLanguage.English && _englishVoiceSubtitles.TryGetValue(key, out string subtitle))
+					{
+						result = subtitle;
+					}
 				}
 				else if (SystemLanguage.Japanese.Equals(_mSystemLanguage))
 				{
@@ -360,7 +385,15 @@ namespace Game.Manager
 				result = value.voice_path;
 				if (result != null && result.Contains("{0}"))
 				{
-					result = result.Replace("{0}", languageAudioShort);
+					// REVIVAL: English has recordings for only part of the lines; the others play in the first language
+					// (Japanese). The original has every line in every language it offers.
+					string path = result.Replace("{0}", languageAudioShort);
+					string first = GetLanguageAudioShort(GetLanguageByShort(SupportVLangShot[0]));
+					if (languageAudioShort != first && !AssetBundleManager.RevivalInContent(path))
+					{
+						path = result.Replace("{0}", first);
+					}
+					result = path;
 				}
 			}
 			return result;

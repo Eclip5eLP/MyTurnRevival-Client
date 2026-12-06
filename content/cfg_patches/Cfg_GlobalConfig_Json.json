@@ -1,5 +1,5 @@
 {
- "_comment": "distillerMagicDustDiscount: price percent for Madust (itemType 20) in the Card Shop while Glowspar is active (UIShopCardItem.GetItemPrice: ceil(value * price / 100)). The shipped 100 had turned the advertised 20% discount off; the revival restores it (server/src/shop.ts charges the same). pvpRoundTimeLimit: turn length 45 -> 60 s (user decision 2026-12-02; the server's TurnEvent.roundtime / 1117 endtime and the client read the same value).",
+ "_comment": "distillerMagicDustDiscount: price percent for Madust (itemType 20) in the Card Shop while Glowspar is active (UIShopCardItem.GetItemPrice: ceil(value * price / 100)). The shipped 100 had turned the advertised 20% discount off; the revival restores it (server/src/shop.ts charges the same). pvpRoundTimeLimit: turn length 45 -> 60 s (user decision 2026-12-02; the server's TurnEvent.roundtime / 1117 endtime and the client read the same value). supportVLangPort: the voice languages the Unity port offers (first = default), instead of supportVLang: the old APK and port code before p1-91 know neither the English clips nor the Japanese fallback and must not offer English.",
  "distillerMagicDustDiscount": {
   "id": "distillerMagicDustDiscount",
   "value": "80"
@@ -7,5 +7,9 @@
  "pvpRoundTimeLimit": {
   "id": "pvpRoundTimeLimit",
   "value": "60"
+ },
+ "supportVLangPort": {
+  "id": "supportVLangPort",
+  "value": "日本語,ja|English,en"
  }
 }

@@ -178,6 +178,23 @@ login screen, UI in Lua).
 - Splash logos: `native/Assets/Shell/Splash/splash_1.png`, `splash_2.png`. Both are shell assets: new app.
 - Fonts: the game fonts get zero-width glyphs for the name-badge characters (`tools/native_fonts.py`, import step 6d).
 
+### Voice languages
+Settings offers Japanese (default, complete) and English: the recordings of the 2019 English version (0.7.0), 340 lines of 45
+heroes. Which lines: [VOICE_EN.md](VOICE_EN.md).
+
+- **Offered languages**: `supportVLangPort` in `content/cfg_patches/Cfg_GlobalConfig_Json.json` (`name,short|name,short`, first =
+  default and fallback). Not 2.1's `supportVLang`: the old APK and port code before p1-91 read that one and would offer
+  English without the clips or the fallback (e.g. after a fast update from this repository).
+- **Clips**: `tools/native_voice_en.py` (import step 6e) copies them from `../MyTurnRevival/extracted/350015/vocal/vocal_en` into
+  `native/Assets/hotres/vocal/vocal_en` under their 2.1 names (`content/native/voice_en.json`), one bundle each, like `vocal_ja`.
+  They are `.wav` files, so they need no `AssetNames.json` entry.
+- **Fallback**: `LanguageMgr.GetLanguageVoice` plays the Japanese clip when the content has no English one
+  (`AssetBundleManager.RevivalInContent`, i.e. `assetmap.tsv`).
+- **Subtitles**: voice subtitles are ordinary `Cfg_Language` texts (same key as the voice id). The recordings say other words than
+  our translation of the Japanese lines, so `content/lang/vlang_en.json` has the official 0.7 wording; `cdn/build.py` adds it as
+  rows `<key>_vlang_en`, and `LanguageMgr.GetLanguage` uses it while game and voices are both English. Edit the texts there
+  (a fast update ships them); `--data` regenerates the file from the 0.7 tables.
+
 ### Login, accounts, linking
 - Device key = `uuid || phoneUuid` (`SystemInfo.deviceUniqueIdentifier`, a hash of Android's ANDROID_ID, which depends on
   the signing key: the port must be signed with the live APK's key to keep accounts).

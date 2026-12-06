@@ -45,7 +45,9 @@ namespace Game.Config
 		{
 			Game.Manager.LanguageMgr languageMgr = Tools.Singleton<Game.Manager.LanguageMgr>.Ref();
 			string languageShort = languageMgr.GetLanguageShort(Tools.Singleton<Game.Manager.LanguageMgr>.Ref().GetVocalLanguage());
-			return Game.Manager.LanguageMgr.Language(hero_cv.Replace("{0}", languageShort));
+			string cv = Game.Manager.LanguageMgr.Language(hero_cv.Replace("{0}", languageShort));
+			// REVIVAL: 2.1 only names the Japanese cast; with English voices they still speak every line without a recording.
+			return string.IsNullOrEmpty(cv) ? Game.Manager.LanguageMgr.Language(hero_cv.Replace("{0}", languageMgr.SupportVLangShot[0])) : cv;
 		}
 
 		// Ported (2.1 arm64): fills SkillIdToUnlockLv from skills/skillUnlockLv. In the original only the Lua wrap calls it.
