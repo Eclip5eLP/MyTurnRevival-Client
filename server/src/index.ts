@@ -70,13 +70,18 @@ on(1002, (s, req, hdr) => {
     return;
   }
   // One live connection per account: an older one (other device, half-dead socket) is closed so two sessions never write
-  // the same player file.
+  // the same player file. It gets push 1006 first (LoginController.OnRsp1006: "Your account has been logged in from another
+  // device!", OK -> login screen; IsAccountError also stops the heartbeat, which is what reconnects). Closing it alone made
+  // the client reconnect through loginWeb with a fresh token and replace the other device in turn: both kept playing
+  // (live report 2026-12-06, PC + phone on one account).
   for (const other of sessions) {
     if (other !== s && other.userId === userId) {
       log.game(`#${other.id} replaced by #${s.id}`);
       if (other.token && other.token !== token) revokeReplaced(other.token);
       other.userId = 0;
-      other.socket.destroy();
+      if (other.token !== token) other.send(1006, { pid: 1006 }); // the same device reconnecting gets no dialog
+      const sock = other.socket;
+      setTimeout(() => sock.destroy(), 1000); // after the push has gone out (WebSocket relay)
     }
   }
   const ban = banOf(userId);
