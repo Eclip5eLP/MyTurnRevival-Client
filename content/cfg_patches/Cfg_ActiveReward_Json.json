@@ -1,5 +1,5 @@
 {
- "_comment": "Season Pass level 20 (Cfg_ActiveReward activeLv 21; the pass shows activeLv - 1): the free reward is 100 Crystals (was 50); the Limited reward is Glowspar Extraction: award 9900001 = 1 Glowspar Extraction (item 129901, the Glowspar crystal box as icon) + 50 Crystals; server/src/awards.ts turns the item into economy.glowspar.days.",
+ "_comment": "Season Pass level 20 (Cfg_ActiveReward activeLv 21; the pass shows activeLv - 1): the free reward is 100 Crystals (was 50); the Limited reward is Glowspar Extraction: award 9900001 = 1 Glowspar Extraction (item 129901, the Glowspar crystal box as icon) + 50 Crystals; server/src/awards.ts turns the item into economy.glowspar.days. Season 21 level 40 (212041): the original row gives the Whitemage skin Lunareclipse Queen (award 20115 = item 125112) but kept the Cosmic Key placeholder icon and text (the season never ran before the shutdown); the patch shows the skin like seasons 10-20.",
  "101021": {
   "id": 101021,
   "activeLv": 21,
@@ -307,6 +307,19 @@
   "awardIcon": "Assets/HotRes/UI/UI_Lobby/UI_Lobby_Activity/UI_Lobby_Activity_DistillerDiamondBlue.png",
   "awardDesc_language": "awardDesc_glowspar",
   "commonAward": 9900001,
+  "selectAward": 0,
+  "choiceAward1": 0,
+  "choiceAward2": 0,
+  "choiceAward3": 0
+ },
+ "212041": {
+  "id": 212041,
+  "activeLv": 41,
+  "season": 21,
+  "awardType": 2,
+  "awardIcon": "Assets/HotRes/SglPic/SglPic_CharL/SglPic_CharL_Multiple_H030_S2_X0.png|1",
+  "awardDesc_language": "itemDesc_H030_S2_X0",
+  "commonAward": 20115,
   "selectAward": 0,
   "choiceAward1": 0,
   "choiceAward2": 0,

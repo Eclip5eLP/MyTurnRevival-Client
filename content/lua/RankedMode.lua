@@ -261,6 +261,14 @@ function M:BattleScreen()
 		if not ok or data == nil then data = string.char(8, 100) end -- field 1 (ty), varint 100
 		Tools.Singleton_Game_Manager_PBNetMgr.Ref():LuaSendMessage(1605, data, nil, false)
 		log('battle screen up')
+		-- revival: card tiles in battle (the skin trial's Select Gear / Select Item lists) add a red dot (UxShareManager
+		-- "RedPointUI" = UI_Lobby_Base_RedPoint_Prefab). With the CN 2.1 UI bundles that prefab is only in ui_lobby.bundle, which
+		-- is not loaded in battle, so the client asked for a per-prefab bundle that does not exist and the list broke
+		-- (NullReferenceException in RedPointController.CreateRedPoint). Loading the prefab once registers it.
+		local okR, red = pcall(function()
+			return Game.Manager.AssetBundleManager.Instance:LuaLoadPrefabNotPool('Assets/HotRes/UI/UI_Lobby/UI_Lobby_Basic/UI_Lobby_Base_RedPoint_Prefab.prefab')
+		end)
+		if okR and red ~= nil then UnityEngine.Object.Destroy(red) else log('red dot preload failed: ' .. tostring(red)) end
 	end
 	self.battleUp = up
 	-- A hero info popup (BattleRoleInfoTips) opened before the starting-hand dialog stays drawn above it, and its tap-to-close
