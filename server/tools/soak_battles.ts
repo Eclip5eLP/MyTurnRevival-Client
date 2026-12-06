@@ -39,7 +39,7 @@ const note = (kind: string, what: string) => { (problems[kind] ??= []).length < 
 let stalls = 0, done = 0, actions = 0;
 for (let b = 0; b < N; b++) {
   const A = team('A'), B = team('B');
-  const e = new Engine(`soak${b}`, [A, B], { seed: 1000 + b });
+  const e = new Engine(`soak${b}`, [A, B], { seed: 1000 + b, aiEase: 0 }); // the AI as live (battle.ts aiOpts)
   const lineup = (t: BTeam) => `${t.cells.map((c) => c.heroId).join('/')} gear ${t.cells.map((c) => c.initItems[0] ?? 0).join('/')} items ${t.initItems}`;
   const where = () => `battle ${b} (A ${lineup(A)} vs B ${lineup(B)}) round ${e.roundIdx}`;
   const handBefore = new Map<BTeam, [number, number]>();

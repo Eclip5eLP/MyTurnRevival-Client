@@ -1,10 +1,10 @@
-// AI ease per mode: the 2.1 attack-skill weights drop to 0 when the opposing team's average HP is below 50%. Standard keeps that;
-// Ranked (aiEase 0.5) only eases below 25%.
+// AI ease: the 2.1 weights of most attacking cards drop to 0 once the opposing team's average HP is below 25-75%, so the AI never
+// finished anyone. Off (aiEase 0) in every battle but the tutorial: no card may lose its weight however low the enemy is.
 import { table, globalStr } from '../src/cfg.ts';
 import { Engine, BTeam, BCell, BCard } from '../src/battle/engine.ts';
 
 const lv = (h: number) => table('Cfg_HeroLvUp_Json')[h * 100 + 1] ?? {};
-function setup(aiEase?: number, hpRate = 0.4) {
+function setup(aiEase?: number, hpRate = 0.4, cardId = 101550) {
   const mk = (id: string, hs: number[]) => {
     const t = new BTeam(id, true, id);
     t.manaBase = Number(globalStr('initMana')) || 3;
@@ -15,15 +15,18 @@ function setup(aiEase?: number, hpRate = 0.4) {
   const e = new Engine('ease', [A, B], { seed: 1, ...(aiEase !== undefined ? { aiEase } : {}) });
   e.start();
   for (const c of B.cells) c.hpNow = Math.floor(e.hpMax(c) * hpRate);
-  const card = new BCard('silver', 101550, A, A.cells[0]); // Silver Holy Bullet: "skill card, attack, difficulty lowered" (< 50%)
+  const card = new BCard('silver', cardId, A, A.cells[0]); // Silver Holy Bullet: "skill card, attack, difficulty lowered" (< 50%)
   A.cardsNow = [card, ...Array.from({ length: 6 }, (_, i) => new BCard(`pad${i}`, 101530, A, A.cells[0]))]; // above aiCardNumLeft
   return Number(e.evalFor(String(card.cfg.AIWeight ?? ''), card)) || 0;
 }
 const checks: [string, boolean][] = [];
-const std40 = setup(undefined, 0.4), rk40 = setup(0.5, 0.4), rk20 = setup(0.5, 0.2), std60 = setup(undefined, 0.6);
-checks.push([`Standard, enemy at 40%: weight ${std40} (eases off, want 0)`, std40 === 0]);
-checks.push([`Ranked, enemy at 40%: weight ${rk40} (keeps attacking, want > 0)`, rk40 > 0]);
-checks.push([`Ranked, enemy at 20%: weight ${rk20} (eases off below 25%, want 0)`, rk20 === 0]);
-checks.push([`Standard, enemy at 60%: weight ${std60} (attacks, want > 0)`, std60 > 0]);
+const std40 = setup(undefined, 0.4), off40 = setup(0, 0.4), off5 = setup(0, 0.05);
+checks.push([`as shipped (tutorial), enemy at 40%: weight ${std40} (eases off, want 0)`, std40 === 0]);
+checks.push([`ease off, enemy at 40%: weight ${off40} (want > 0)`, off40 > 0]);
+checks.push([`ease off, enemy at 5%: weight ${off5} (want > 0)`, off5 > 0]);
+// every card whose script has the rule: with the ease off, its weight against an almost dead team is what it is against a healthy one
+const eased = Object.entries(table('Cfg_SkillDefine_Json')).filter(([, r]) => /totalHpRate\s*</.test(String(r.AIWeight))).map(([k]) => Number(k));
+const lost = eased.filter((id) => setup(0, 1, id) > 0 && setup(0, 0.05, id) <= 0);
+checks.push([`${eased.length} cards with the rule, ${lost.length} still lose their weight on a weak enemy${lost.length ? ': ' + lost.slice(0, 8) : ''}`, eased.length > 300 && lost.length === 0]);
 for (const [x, ok] of checks) console.log(ok ? 'ok  ' : 'FAIL', x);
 process.exit(checks.every((c) => c[1]) ? 0 : 1);

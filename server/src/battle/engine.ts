@@ -524,7 +524,7 @@ export class Engine {
   evalFor(src: string, card: BCard): Value {
     // The 2.1 AI eases off against a weakened opponent ("难度降低", difficulty lowered; not in the 2020 build): a card's weight
     // drops to 0 once the opposing team's average HP is below a threshold (attack cards 25%, skill cards / EX 50%, a few 35% /
-    // 75%, battle items 75%). opts.aiEase scales every threshold (1 = as shipped; Ranked uses 0.5: 12 / 25 / 37%).
+    // 75%, battle items 75%). opts.aiEase scales every threshold (1 = as shipped; 0 = never eases off: every battle but the tutorial, battle.ts).
     const ease = this.opts.aiEase;
     if (ease !== undefined && ease !== 1) src = src.replace(/totalHpRate(\s*)<(\s*)(\d+)/g, (_m, a, b, v) => `totalHpRate${a}<${b}${Math.floor(Number(v) * ease)}`);
     const scope = new Scope(this.builtins);

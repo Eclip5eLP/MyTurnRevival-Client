@@ -591,7 +591,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   } else if (Math.random() < 0.5) teams.reverse(); // who goes first
   const battleId = `b${Date.now()}_${nextBattle++}`;
   if (opts.tutorial) tutorialTeams(teams, opts.tutorial);
-  const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(!!opts.ranked) });
+  const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(opts.tutorial) });
   const drawInit = Number(globalStr('drawCardNumPerTurn')) || 5;
   // the tutorial levels deal their own opening hands (firstDraw); skin trials have no exchange: the opponent (training dummies)
   // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
@@ -1067,9 +1067,9 @@ const tutorialOpts = (level: number | undefined, _teams: BTeam[]) => (level ? { 
 /** Battle model the scripts read (getBattleAttr(btlModel)): skin trials are "Trial" (1018004: full mana and energy at the start;
  *  1010007: once 3+ heroes have fallen everyone is revived and fully healed), everything else "Normal". */
 const modeOpts = (battleType: number) => ({ btlModel: battleType === TRIAL ? 'Trial' : 'Normal' });
-/** AI strength per mode: Ranked halves the 2.1 AI's "ease off below N% enemy HP" thresholds (engine evalFor); everything else
- *  plays as shipped. */
-const aiOpts = (ranked: boolean) => (ranked ? { aiEase: Number(process.env.MT_RANKED_AI_EASE ?? 0.5) } : {});
+/** AI strength: the 2.1 AI's "ease off below N% enemy HP" (engine evalFor) is off: it made the AI stop playing cards when the
+ *  player got low and never finish anyone (players' complaint 2026-12-07; Ranked already had it halved). The tutorial keeps it. */
+const aiOpts = (tutorial: number | undefined) => (tutorial ? {} : { aiEase: 0 });
 /** Leave any Standard/Ranked queue (a mode with its own queue calls this when the player joins it). */
 export const leaveBattleQueue = (userId: number) => leaveQueue(userId);
 
@@ -1209,7 +1209,7 @@ export function rebuild(rec: BattleRec): Battle {
     return t;
   });
   if (rec.tutorial) tutorialTeams(teams, rec.tutorial);
-  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(!!rec.ranked) });
+  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial) });
   const b: Battle = { battleId: rec.battleId, battleType: rec.battleType, engine, sessions: new Map(), ready: new Set(), started: false,
     meta, rec, ...(rec.trial ? { trial: rec.trial } : {}) };
   engine.start();
