@@ -316,7 +316,14 @@ namespace Game.Model
 			{
 				CardModel.BaseCard baseCard = Singleton<CardModel>.Ref().GetBaseCard(param);
 				int rare = (baseCard != null) ? baseCard.rare : 0;
-				return rare < minActivatingRarity;
+				if (rare < minActivatingRarity)
+				{
+					return true;
+				}
+				// 0xf72fd8: a hero at or above newShowHeroMinRare falls through to the skin check, so only a hero the player
+				// does not have yet (card in the bag or hero in the collection) gets the full-art "new hero" splash. The port
+				// had returned here, which showed the splash on every hero pull.
+				return Singleton<ItemModel>.Ref().Contains(itemID, true);
 			}
 			return false;
 		}

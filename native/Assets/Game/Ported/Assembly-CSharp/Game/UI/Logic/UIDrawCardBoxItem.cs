@@ -183,7 +183,10 @@ namespace Game.UI.Logic
 						progress = x;
 					}, 1f, 1f).OnComplete(delegate
 					{
-						SetCardNumActive(!_isNew);
+						// 2.1 showed the "converted" panel for every card that is not new, but only gear fills it in: a hero
+						// copy (kept as level-up material, nothing is converted) showed the prefab's placeholder "convert 1000".
+						// Revival: the panel is for gear only.
+						SetCardNumActive(!_isNew && awardDetail.ItemType == ItemType.Equip);
 						if (!_isNew && AwardDetail != null && awardDetail.ItemType == ItemType.Equip && AwardDetail.CardDetail != null)
 						{
 							int index = Mathf.Max(0, GetCardRarity(AwardDetail.CardDetail.id) - 1);
