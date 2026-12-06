@@ -294,6 +294,8 @@ namespace Game.Model
 			// own CDN (the shell's, per platform), whose version the shell read at start (null when unreachable: no update).
 			resUrl = Revival.Game.Entry.ContentUrl ?? resUrl;
 			resVersion = Revival.Game.Entry.ServerContentVersion ?? string.Empty;
+			// REVIVAL: the current event / season dates (the rotation needs no content update)
+			Revival.Game.LiveSchedule.Apply(json.AsObjectGet("schedule") != null ? json.AsObjectGetString("schedule") : null);
 			if (json.AsObjectGet("payNotifyUrl") != null)
 			{
 				payNotifyUrl = json.AsObjectGetString("payNotifyUrl");
