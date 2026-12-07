@@ -90,3 +90,13 @@ Kept as shipped (players know them), except the obvious misspellings, to be conf
 | 瑟拉 | Sera | |
 | 钻石 (old mails) | Diamonds | the pre-2.0 currency |
 | Event / pool names | as on the English art | content/image_translations.json; e.g. Dance of Wind and Blade, Silver Bullet's Lament, Cosmic Renewal |
+
+## Audit of 2026-12-07 (English as the source for other languages)
+All English was read against the Chinese; about 310 texts fixed. Settled: on cards "this hero" = the hero playing the card, "you" = the
+player; "to random enemies" (never "at random"); Delayed damage / Delayed Energy; Burn damage (火焰伤害); Knight(s) of Dawn (拂晓骑士);
+Goddess of Radiance (光辉女神); Chaos Demon God (混沌魔神); magic seal (刻印); black magic (黑魔法); Hopeland (赫普兰德); Wright (莱特); Wan (宛儿);
+the Barbarous Ridge, the Kylin Valley, Winterveil Fort; password match; card trade; "Miss X" for 姐姐. Musashi, Catarina (the "Boss" of the pirates)
+are women. Where the revival changed the meaning, translate the English, not the Chinese: UI_BattleType_Info3/4, UI_Lobby_General_Shop_Prefab_12,
+UI_MainProfile_Tips09, UI_Shop_UIActivityMagicLimbec_*, UI_MagicDistiller_06, skillDesc_H017SP2C3, skillDesc_H027SPEX. UI_GameRule_Detail* and webViewUrl
+are not texts. ui_lobby_teamlineup_8 is glued to a colour name: keep its leading space.
+Fallbacks for new languages (user): text and images -> English, voices -> Japanese, else none.
