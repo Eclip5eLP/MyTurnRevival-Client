@@ -309,10 +309,10 @@ export const GUILD_TASKS: GuildTaskDef[] = [
   // weekly
   { id: 101, period: 'week', conType: 13, target: 15, para: 1, mods: MODES, cheese: 120 }, // win 15 battles
   { id: 102, period: 'week', conType: 13, target: 25, para: 0, mods: MODES, cheese: 100 }, // play 25 battles
-  { id: 103, period: 'week', conType: 7, target: 20000, mods: MODES, cheese: 100 }, // deal 20,000 damage
+  { id: 103, period: 'week', conType: 7, target: 2000, mods: MODES, cheese: 100 }, // deal 2,000 damage
   { id: 104, period: 'week', conType: 1, target: 50, mods: MODES, cheese: 100 }, // defeat 50 heroes
   { id: 105, period: 'week', conType: 12, target: 10, cheese: 80 }, // summon 10 times
-  { id: 106, period: 'week', conType: 9, target: 8000, mods: MODES, cheese: 100 }, // heal 8,000
+  { id: 106, period: 'week', conType: 9, target: 2000, mods: MODES, cheese: 100 }, // heal 2,000
 ];
 const TASKS_PER_PERIOD = 3;
 const taskDef = (id: number) => GUILD_TASKS.find((x) => x.id === id);
@@ -366,7 +366,7 @@ function tasksMsg(p: PlayerRecord, g: Guild, t = nowSec()) {
   for (const period of ['day', 'week'] as const) {
     for (const x of taskSet(p, g, period, t).list) {
       const d = taskDef(x.id)!;
-      out.push({ id: x.id, period: period === 'day' ? 1 : 2, kind: d.conType, target: d.target, step: x.step, cheese: d.cheese, claimed: x.claimed ? 1 : 0, para: d.para ?? 0 });
+      out.push({ id: x.id, period: period === 'day' ? 1 : 2, kind: d.conType, target: d.target, step: Math.min(x.step, d.target), cheese: d.cheese, claimed: x.claimed ? 1 : 0, para: d.para ?? 0 });
     }
   }
   return out;
