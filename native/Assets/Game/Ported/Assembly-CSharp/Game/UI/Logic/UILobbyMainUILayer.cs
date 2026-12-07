@@ -168,6 +168,7 @@ namespace Game.UI.Logic
 			Revival.Game.RankedMode.Changed -= OnRankedModeChanged;
 			Revival.Game.RankedMode.Changed += OnRankedModeChanged;
 			Revival.Game.RankedMode.Query();
+			Revival.Game.BossMode.Query();
 		}
 
 		// REVIVAL: the Standard lobby's mode title says Ranked or Standard (the server's state, or the card just picked)

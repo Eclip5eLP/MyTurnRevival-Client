@@ -290,7 +290,7 @@ namespace Game.Controller
 				return 1f;
 			}
 			Team team = System.Array.Find(model.teamList, t => t != null && t.TeamId == role.TeamId);
-			return (team != null && team.Roles.Length == 1) ? 1.7f : 1f;
+			return (team != null && team.Roles.Length == 1) ? 1.5f : 1f;
 		}
 
 		public bool LoadRole(Role role, bool isEnemy)

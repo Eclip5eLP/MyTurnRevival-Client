@@ -216,6 +216,10 @@ namespace Game.Model
 					_activityLobbyIcons.Add(cfg.addIcon);
 				}
 			}
+			if (Revival.Game.BossMode.Active)   // REVIVAL: last, the others' places are indexes into _activityList
+			{
+				_activityLobbyIcons.Add(Revival.Game.BossMode.BannerKey);
+			}
 		}
 
 		private static int Sort(ActivityItem a, ActivityItem b)

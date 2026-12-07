@@ -260,6 +260,8 @@ namespace Game.UI.Logic
 		// root scrolls. Card art: Ranked takes the trophy picture the Draft card had, Draft gets the (unused) hall picture.
 		private const string RankedCardName = "RevivalRankedCard";
 
+		private const string BossCardName = "RevivalBossCard";
+
 		private const string RankedPic = "Assets/HotRes/UI/UI_Lobby/UI_Lobby_Main/UI_Lobby_Main_ModeSelectImg2.png";
 
 		private const string DraftPic = "Assets/HotRes/UI/UI_Lobby/UI_Lobby_Main/UI_Lobby_Main_ModeSelectImg3.png";
@@ -286,6 +288,21 @@ namespace Game.UI.Logic
 			SetCardPic(pvp, "unLockObj/Pic", DraftPic);
 			SetCardText(normal, "Text", Revival.Game.RankedTexts.Standard);
 			SetCardText(normal, "Tips", Revival.Game.RankedTexts.StandardTips);
+			Transform boss = grid.Find(BossCardName);
+			if (boss != null && boss.gameObject.activeSelf)
+			{
+				SetCardText(boss, "Text", Revival.Game.BossMode.CardTitle);
+				SetCardText(boss, "Tips", Revival.Game.BossMode.CardTips);
+				RectTransform pic = boss.Find("Pic") as RectTransform;
+				if (pic != null)
+				{
+					if (pic.GetComponent<Mask>() == null)
+					{
+						pic.gameObject.AddComponent<Mask>();   // the picture's rounded corners
+					}
+					Revival.Game.BossMode.Picture(pic, pic.rect.width, pic.rect.height, 1.15f, 0.5f);
+				}
+			}
 		}
 
 		private Transform BuildRankedCard(Transform grid, Transform normal)
@@ -322,6 +339,19 @@ namespace Game.UI.Logic
 				{
 					info.gameObject.SetActive(false);
 				}
+			}
+			// boss battles (Revival.Game.BossMode): a card after Draft, which opens the boss window
+			GameObject bossCard = Instantiate(go, grid, false);
+			bossCard.name = BossCardName;
+			bossCard.transform.SetSiblingIndex(grid.Find("BtnPvp").GetSiblingIndex() + 1);
+			bossCard.SetActive(Revival.Game.BossMode.Active);
+			Button bossButton = bossCard.GetComponent<Button>();
+			bossButton.onClick = new Button.ButtonClickedEvent();
+			bossButton.onClick.AddListener(Revival.Game.BossMode.Open);
+			Transform bossInfo = bossCard.transform.Find("BtnInfo");
+			if (bossInfo != null)
+			{
+				bossInfo.gameObject.SetActive(false);   // the window explains it
 			}
 			// one row in sibling order, vertically centred like the grid's own layout
 			RectTransform grt = grid as RectTransform;

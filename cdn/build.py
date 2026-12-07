@@ -169,6 +169,7 @@ LUA_SLOTS = {
     'LinkAccount.lua': 'http.lua',  # socket/http.lua, require 'Socket/http' (LuaSocket's HTTP client; nothing requires it)
     'Guild.lua': 'tp.lua',  # socket/tp.lua, require 'Socket/tp' (LuaSocket's protocol helper; only ftp/smtp, both replaced, require it)
     'StaffBadge.lua': 'smtp.lua',  # socket/smtp.lua, require 'Socket/smtp' (LuaSocket's mail sender; nothing requires it)
+    'Boss.lua': 'headers.lua',  # socket/headers.lua, require 'Socket/headers' (only http / smtp, both replaced, require it)
     'RankedMode.lua': 'mbox.lua',  # socket/mbox.lua, require 'Socket/mbox' (LuaSocket's mailbox helper; nothing requires it)
 }
 

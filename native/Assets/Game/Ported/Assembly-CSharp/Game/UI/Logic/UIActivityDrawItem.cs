@@ -12,14 +12,29 @@ namespace Game.UI.Logic
 
 		private int _index;
 
+		private bool _isBoss;   // REVIVAL
+
 		private string _orderIconPath;
 
 		public void OnInitUI(string iconPath, int index)
 		{
-			if (!string.Equals(_orderIconPath, iconPath))
+			// REVIVAL: the weekly boss's banner is put together here; its entry is no picture path
+			_isBoss = iconPath == Revival.Game.BossMode.BannerKey;
+			string order = _isBoss ? Revival.Game.BossMode.Look : iconPath;
+			if (!string.Equals(_orderIconPath, order))
 			{
-				LoadSprite(ImgBg, iconPath);
-				_orderIconPath = iconPath;
+				ImgBg.color = Color.white;
+				Revival.Game.BossMode.Clear(ImgBg.transform);
+				if (_isBoss)
+				{
+					Text any = ImgBg.canvas.rootCanvas.GetComponentInChildren<Text>(true);
+					Revival.Game.BossMode.Banner(ImgBg, any != null ? any.font : null);
+				}
+				else
+				{
+					LoadSprite(ImgBg, iconPath);
+				}
+				_orderIconPath = order;
 			}
 			_index = index;
 		}
@@ -36,6 +51,11 @@ namespace Game.UI.Logic
 
 		public void OnDrawItemClicked()
 		{
+			if (_isBoss)
+			{
+				Revival.Game.BossMode.Open();
+				return;
+			}
 			Singleton<ActiveTaskController>.Ref().ShowActiveLayer(_index);
 		}
 	}

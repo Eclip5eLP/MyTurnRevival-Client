@@ -18,6 +18,7 @@ local Module =
 	'Utility/Timeline', -- revival: Home character (content/lua/HomeHero.lua, stored in the unused timeline.lua slot)
 	'Socket/http', -- revival: Link Account window (content/lua/LinkAccount.lua, in the unused socket/http.lua slot)
 	'Socket/tp', -- revival: Guilds (content/lua/Guild.lua, in the unused socket/tp.lua slot)
+	'Socket/headers', -- revival: boss battles (content/lua/Boss.lua, in the unused socket/headers.lua slot)
 	-- (Ranked mode and the staff badges are C# in the port: native/Assets/Game/Revival/RankedMode.cs, NameBadges.cs)
 }
 
