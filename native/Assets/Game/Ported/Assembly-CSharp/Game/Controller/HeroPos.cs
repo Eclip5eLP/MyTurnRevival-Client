@@ -281,6 +281,18 @@ namespace Game.Controller
 			Actor.SetAction(GameActor.ActorAction.Idle);
 		}
 
+		// REVIVAL: the boss of a boss battle (an event battle against a single hero) is drawn larger
+		private float BossSize(Role role)
+		{
+			PvpSceneModel model = Singleton<PvpSceneModel>.Ref();
+			if (!IsEnemy || model.battleType != BattleType.Activity_Battle || model.teamList == null)
+			{
+				return 1f;
+			}
+			Team team = System.Array.Find(model.teamList, t => t != null && t.TeamId == role.TeamId);
+			return (team != null && team.Roles.Length == 1) ? 1.7f : 1f;
+		}
+
 		public bool LoadRole(Role role, bool isEnemy)
 		{
 			if (role == null)
@@ -314,7 +326,8 @@ namespace Game.Controller
 			Actor.transform.localPosition = Vector3.zero;
 			Actor.transform.localRotation = Quaternion.identity;
 			Vector3 one = Vector3.one;
-			Actor.transform.localScale = new Vector3(IsEnemy ? (-1f) : one.x, one.y, one.z);
+			one *= BossSize(role);   // REVIVAL: boss battles
+			Actor.transform.localScale = new Vector3(IsEnemy ? (-one.x) : one.x, one.y, one.z);
 			MarkPointTarget = Actor.transform;
 			HeadBip = Actor.HeadBipObj.transform;
 			MiddleBip = Actor.MiddleBipObj.transform;
