@@ -363,6 +363,8 @@ namespace Game.Model
 			{
 				return null;
 			}
+			// REVIVAL: heroes, gear, then the Soul Prisms of owned heroes: the order of the original lists, also for the rows added to them
+			selectAwards = selectAwards.OrderBy(x => x.needOwnItem >= 1 ? 2 : Cfg_Item_JsonReader.GetConfig(x.itemId)?.GetItemType() == ItemType.Equip ? 1 : 0).ToList();
 			int.TryParse(LoadConfigMgr.GetGlobalConfig("dustNumOfGoldCard").value, out result);
 			RepeatedField<ItemRecord> repeatedField = new RepeatedField<ItemRecord>();
 			for (int i = 0; i < selectAwards.Count; i++)
