@@ -40,6 +40,12 @@ namespace Game.UI.Logic
 
 		private string _curPlayAudio = "";
 
+		// REVIVAL: a played card gives time back, so the same turn's timer starts again and again: one "hurry up" line per turn, and the
+		// bar does not jump to full and back.
+		private string _turnTeam;
+
+		private bool _turnVoice;
+
 		private int _curPlayAudioID1;
 
 		private int _curPlayAudioID2;
@@ -114,7 +120,10 @@ namespace Game.UI.Logic
 			string teamID = param[0] as string;
 			int roundTime = (int)param[1];
 			_isTurnMe = PlayerModel.IsMyTeam(teamID);
-			TimerStart(_isTurnMe, roundTime);
+			bool again = teamID == _turnTeam;
+			_turnTeam = teamID;
+			_turnVoice = again && _turnVoice;
+			TimerStart(_isTurnMe, roundTime, again);
 		}
 
 		private void OnRoundTimerStop(params object[] param)
@@ -126,9 +135,12 @@ namespace Game.UI.Logic
 			PlayEnd();
 		}
 
-		private void TimerStart(bool turnMe, int roundTime)
+		private void TimerStart(bool turnMe, int roundTime, bool again = false)
 		{
-			StopAllTimerProcress();
+			if (!again)
+			{
+				StopAllTimerProcress();
+			}
 			PlayEnd();
 			if (_timerCoroutine != null)
 			{
@@ -141,7 +153,11 @@ namespace Game.UI.Logic
 				_isStop = false;
 				_timerCoroutine = StartCoroutine(WaitForBegin(roundTime, delegate
 				{
-					PlayVoice(turnMe);
+					if (!_turnVoice)
+					{
+						_turnVoice = true;
+						PlayVoice(turnMe);
+					}
 					PlayTimerAnim();
 				}));
 			}

@@ -12,6 +12,7 @@ import { root, withDefaults } from './proto.ts';
 import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from './players.ts';
 import { cardTypes, Engine, BTeam, BCell, BCard, NO_WINNER, ROUND_CAP, type Ev } from './battle/engine.ts';
 import { applyAct, type Act } from './battle/replay.ts';
+import { extendTurn, AWAY_SECS } from './battle/turnclock.ts';
 import { matchCrystals, ITEM_CRYSTAL } from './economy.ts';
 import { battleCheese, currentSeason } from './active.ts';
 import { pstatsOf, RECENT_MAX, FRIEND_TYPES, PWD_TYPES } from './pstats.ts';
@@ -40,6 +41,10 @@ interface Battle {
   /** Turn whose clock (response1117) was sent, and when that turn ends (ms). */
   clockFor?: string;
   turnEndsAt?: number;
+  turnBegan?: number;
+  /** Cards played in this turn, and the players whose last turn ran out without one (battle/turnclock.ts). */
+  turnCards?: number;
+  away?: Set<BTeam>;
   meta: Map<BTeam, TeamMeta>;
   /** Human players' connections (AI teams have none). Re-bound on reconnect. */
   sessions: Map<BTeam, Session>;
@@ -799,7 +804,9 @@ function afterAction(b: Battle) {
   // set, SuperSkillTap.OnClickSuperSkill silently ignores every EX tap (the "EX only works once" bug).
   if (b.clockFor !== `${e.roundIdx}:${t.teamid}`) {
     b.clockFor = `${e.roundIdx}:${t.teamid}`;
-    b.turnEndsAt = Date.now() + turnSecs(e) * 1000;
+    b.turnBegan = Date.now();
+    b.turnEndsAt = b.turnBegan + (!e.opts.roundTime && b.away?.has(t) ? Math.min(AWAY_SECS, turnSecs(e)) : turnSecs(e)) * 1000;
+    b.turnCards = 0;
     b.skipChat?.clear();
     for (const s of b.sessions.values()) sendClock(s, b);
   }
@@ -811,20 +818,39 @@ function afterAction(b: Battle) {
   // Human turn: end it automatically when the round time (TurnEvent.roundtime, + first-round extra) runs out.
   if (b.timerFor !== `${e.roundIdx}:${t.teamid}`) {
     b.timerFor = `${e.roundIdx}:${t.teamid}`;
-    clearTimeout(b.turnTimer);
-    const secs = turnSecs(e) + 3;
-    b.turnTimer = setTimeout(() => {
-      if (e.over || e.turnTeam !== t) return;
-      log.game(`battle ${b.battleId}: turn timeout for ${t.teamid}`);
-      act(b, { op: 'endTurn', t: ti(b, t) });
-      flush(b);
-      afterAction(b);
-    }, secs * 1000);
+    armTurnTimer(b, t);
   }
+}
+
+function armTurnTimer(b: Battle, t: BTeam) {
+  const e = b.engine;
+  clearTimeout(b.turnTimer);
+  b.turnTimer = setTimeout(() => {
+    if (e.over || e.turnTeam !== t) return;
+    log.game(`battle ${b.battleId}: turn timeout for ${t.teamid} (${b.turnCards ?? 0} cards)`);
+    if (!b.turnCards) (b.away ??= new Set()).add(t);
+    act(b, { op: 'endTurn', t: ti(b, t) });
+    flush(b);
+    afterAction(b);
+  }, Math.max(0, (b.turnEndsAt ?? Date.now() + turnSecs(e) * 1000) - Date.now()) + 3000);
+}
+
+/** A human played a card: some time back (battle/turnclock.ts), for both players' clocks. */
+function cardPlayed(b: Battle, t: BTeam) {
+  const e = b.engine;
+  if (e.turnTeam === t) b.turnCards = (b.turnCards ?? 0) + 1; // (a card can end the turn)
+  const wasAway = b.away?.delete(t) ?? false;
+  if (e.over || e.turnTeam !== t || e.opts.roundTime || !b.turnEndsAt || b.timerFor !== `${e.roundIdx}:${t.teamid}`) return;
+  const end = extendTurn(Date.now(), b.turnBegan ?? Date.now(), b.turnEndsAt, turnSecs(e), wasAway);
+  if (end === b.turnEndsAt) return;
+  b.turnEndsAt = end;
+  armTurnTimer(b, t);
+  for (const s of b.sessions.values()) sendClock(s, b);
 }
 
 /** Turn length: TurnEvent.roundtime (pvpRoundTimeLimit), plus roundOneExtraTime in the first round. */
 function turnSecs(e: Engine): number {
+  if (process.env.MT_TURN_SECS) return Number(process.env.MT_TURN_SECS); // local testing only
   if (e.opts.roundTime) return e.opts.roundTime;
   return (Number(globalStr('pvpRoundTimeLimit')) || 45) + (e.roundIdx === 0 ? Number(globalStr('roundOneExtraTime')) || 0 : 0);
 }
@@ -1517,6 +1543,7 @@ export function registerBattle() {
     const me = b && teamOfUser(b, s.userId);
     if (!b || !me) return s.send(1112, { srvevents: [] }, { uid: hdr.uid });
     const e = b.engine;
+    let played = false;
     for (const ev of unpackEvents((req as { clntevents?: unknown }).clntevents)) {
       log.game(`#${s.id} battle ${b.battleId} <- ${ev.type} ${JSON.stringify(ev.body)}`);
       // Before the first turn only the exchange is answered: a card played or a turn ended here would run in the engine (teams[0]
@@ -1527,6 +1554,7 @@ export function registerBattle() {
         // The client (FightController.OnMsgErrEvent) unlocks card play only for ErrEvent ty 6: any other code leaves the hand
         // locked for the rest of the turn. Every rejection here is "can't play this card now", so it is always sent as 6
         // (ui_fight_errorcode_6, reworded in content/cfg_patches); the engine's reason goes to the log.
+        if (!err) played = true;
         if (err) {
           log.game(`battle ${b.battleId}: ${me.teamid} card ${String(ev.body.cardid)} rejected (${err})`);
           e.emit('ErrEvent', { ty: 6 });
@@ -1554,6 +1582,7 @@ export function registerBattle() {
     const packed = flush(b, s) ?? [];
     s.send(1112, { srvevents: packed }, { uid: hdr.uid });
     afterAction(b);
+    if (played) cardPlayed(b, me);
   });
 
   // request1111: the client asks for the battle state (after a reconnect / login with a battle in progress).
