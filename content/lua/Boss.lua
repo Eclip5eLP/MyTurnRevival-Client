@@ -1,6 +1,6 @@
 -- revival: boss battles (server/src/bossmode.ts): the boss window (this week's boss, the ranking, Fight) and the score after a fight.
 -- Opened by C# (Revival.Game.BossMode: the lobby banner and the mode panel's card) with Boss.OpenWindow. Built with RevivalUI and the
--- Guild module's parts (avatars, buttons, the dialog frame).
+-- Guild module's parts (avatars, buttons, the dialog frame). The score is the damage dealt.
 Boss = Boss or {}
 local M = Boss
 local UI = RevivalUI

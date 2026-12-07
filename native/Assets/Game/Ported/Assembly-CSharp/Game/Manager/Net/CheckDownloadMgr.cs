@@ -1,7 +1,7 @@
 // Ported from the 2.1 arm64 build (Game.Manager.Net.CheckDownloadMgr incl. <Execute>d__7, <DownloadOneFileOc>d__14, <>c,
 // <>c__DisplayClass10_0). All methods ported.
 // The original in-app updater, running as in 2.1 against the native CDN (Revival.Game.Entry.ContentUrl, set as
-// LoginModel.resUrl / resVersion). REVIVAL: CheckResVersionError (APK content versions, see there); CheckObb (no OBB:
+// LoginModel.resUrl / resVersion). REVIVAL: Execute (checks that overlap, see _check); CheckResVersionError (APK content versions, see there); CheckObb (no OBB:
 // the app ships its snapshot in StreamingAssets instead).
 using System;
 using System.Collections;
@@ -26,6 +26,12 @@ namespace Game.Manager.Net
 		private int _timeOut = 10;
 
 		private static string[] resFileData;
+
+		// REVIVAL: the number of the newest check; an older one that is still running gives up. A check can start while another
+		// runs (GameRunner.WatchContent and the reconnect of an app that comes back from the background). Both downloaded into
+		// updateFiles.tmp, so one could read the list the other had just emptied: "0KB" to update, which then counted as
+		// installed. The list is now kept in memory and written at once.
+		private static int _check;
 
 		public bool Start(MonoBehaviour obj)
 		{
@@ -59,6 +65,7 @@ namespace Game.Manager.Net
 
 		private IEnumerator Execute()
 		{
+			int check = ++_check;
 			string text = DownloadMgr.UrlPathCombine(AssetBundleModel.PlatformPath, DownloadModel.VersionFileName);
 			Debug.LogFormat("DownloadResVersion:{0}", text);
 			using (UnityWebRequest webRequest = UnityWebRequest.Get(text))
@@ -72,21 +79,17 @@ namespace Game.Manager.Net
 				webRequest.timeout = _timeOut;
 				Singleton<LoginController>.Ref().LoginStep(LoginModel.LoginStep.HotUpdate);
 				LoginController.LoginLog(602);
-				DownloadHandlerFile downloadHandlerFile = new DownloadHandlerFile(localResVersionPath);
-				// PORT?: the binary checks the new DownloadHandlerFile for null and leaves the using block if it is.
-				if (downloadHandlerFile == null)
+				yield return webRequest.SendWebRequest();
+				if (check != _check)
 				{
+					Debug.Log("DownloadResVersion: a newer check runs");
 					yield break;
 				}
-				webRequest.downloadHandler = downloadHandlerFile;
-				yield return webRequest.SendWebRequest();
 				// Unity 6: isNetworkError / isHttpError -> result.
-				if (webRequest.result == UnityWebRequest.Result.ConnectionError || webRequest.result == UnityWebRequest.Result.ProtocolError)
+				if (webRequest.result == UnityWebRequest.Result.ConnectionError || webRequest.result == UnityWebRequest.Result.ProtocolError
+					|| webRequest.result == UnityWebRequest.Result.DataProcessingError)
 				{
 					string text2 = string.Format(LanguageMgr.LanguageUI("system_6"), webRequest.error, webRequest.responseCode);
-					webRequest.Dispose();
-					webRequest.downloadHandler.Dispose();
-					FileTools.RemoveFile(localResVersionPath);
 					Debug.LogWarning(text2);
 					ShowError(text2);
 					StopCoroutine();
@@ -98,6 +101,7 @@ namespace Game.Manager.Net
 				// leaves the using block. Placed around the success branch (the only part without a yield).
 				try
 				{
+					File.WriteAllBytes(localResVersionPath, webRequest.downloadHandler.data);
 					Debug.Log("File successfully downloaded and saved to " + localResVersionPath);
 					LoginController.LoginLog(604);
 					ProcressUpdateFile();
@@ -270,6 +274,7 @@ namespace Game.Manager.Net
 			Singleton<DownloadModel>.Ref().UpgradeResFinish = true;
 			UITools.ShowConfirmBlock(string.Format(LanguageMgr.LanguageUI("system_7"), downloadSize), delegate
 			{
+				_check++;   // REVIVAL: a check still running must not change the list that is about to be downloaded
 				Singleton<DownloadModel>.Ref().UpgradeResFinish = false;
 				LayerManager.CloseLayer();
 				Singleton<PvpSceneController>.Ref().ExitFight();
