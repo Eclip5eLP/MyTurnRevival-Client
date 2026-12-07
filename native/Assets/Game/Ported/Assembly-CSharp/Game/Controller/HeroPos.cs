@@ -290,7 +290,18 @@ namespace Game.Controller
 				return 1f;
 			}
 			Team team = System.Array.Find(model.teamList, t => t != null && t.TeamId == role.TeamId);
-			return (team != null && team.Roles.Length == 1) ? 1.5f : 1f;
+			if (team == null || team.Roles.Length != 1)
+			{
+				return 1f;
+			}
+			switch (role.Cfg.hero_id)   // the tall ones: their heads stay on the screen
+			{
+			case 110038: return 1.22f;   // Warlord
+			case 110033: return 1.28f;   // Iron Lion
+			case 110041: return 1.42f;   // Soul Reaper
+			case 110048: return 1.22f;   // Fallen Wings
+			default: return 1.5f;
+			}
 		}
 
 		public bool LoadRole(Role role, bool isEnemy)
