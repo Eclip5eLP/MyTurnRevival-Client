@@ -580,7 +580,7 @@ export interface DraftDecks {
  *  `opts.prep` adjusts a player's record for this battle only (friendly matches: chosen deck, fair levels);
  *  `opts.draft` gives drafted decks (Draft mode, peak.ts). */
 export function startBattle(players: Session[], battleType: number, trial?: Trial,
-  opts: { prep?: (p: PlayerRecord) => PlayerRecord; draft?: DraftDecks; ranked?: boolean; tutorial?: number; npc?: number } = {}) {
+  opts: { prep?: (p: PlayerRecord) => PlayerRecord; draft?: DraftDecks; ranked?: boolean; tutorial?: number; npc?: number; inScene?: boolean } = {}) {
   const draft = opts.draft;
   const recs = players.map((s) => loadPlayer(s.userId)).filter((p): p is PlayerRecord => !!p)
     .map((p) => (trial ? trialRecord(p, trial) : p)).map((p) => (opts.prep ? opts.prep(p) : p));
@@ -603,6 +603,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   } else if (Math.random() < 0.5) teams.reverse(); // who goes first
   const battleId = `b${Date.now()}_${nextBattle++}`;
   if (opts.tutorial) tutorialTeams(teams, opts.tutorial);
+  if (trial) trialTeams(teams, trial);
   const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(opts.tutorial) });
   const drawInit = Number(globalStr('drawCardNumPerTurn')) || 5;
   // the tutorial levels deal their own opening hands (firstDraw); skin trials have no exchange: the opponent (training dummies)
@@ -628,6 +629,17 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   }
   saveRec(b);
   log.game(`battle ${battleId} type ${battleType}${opts.ranked ? ' ranked' : ''}: ${teams.map((t) => `${t.teamid}(${t.cells.map((c) => c.heroId).join('/')})`).join(' vs ')}`);
+  if (opts.inScene) {
+    // The client is on the battle board already (a trial's reset): it ignores a new battle there (PvpSceneController.StartBattle does
+    // nothing in the battle scene), so it kept the old board while the server played the new battle (live report 2026-12-07: "Reset,
+    // select item, and select gear do not work"). Start at once and send the started battle as a reconnect, which rebuilds the board.
+    b.started = true;
+    act(b, { op: 'startFight' });
+    engine.takeEvents();
+    b.startEvents = [];
+    for (const s of players) sendReconnect(s, b);
+    return;
+  }
   for (const s of players) {
     const viewer = teams.find((x) => meta.get(x)?.userId === s.userId);
     s.send(1111, {
@@ -1077,6 +1089,11 @@ function tutorialTeams(teams: BTeam[], level: number) {
   if (!row) return;
   for (const t of teams) t.firstDraw = Number(t.isNPC ? row.aiHandNumInit : row.playerHandNumInit) || undefined;
 }
+/** A trial with gear or items picked from its menu opens with the whole deck (8 cards) in hand: the picked card is there at once. */
+function trialTeams(teams: BTeam[], trial: Trial) {
+  if (!trial.items && !Object.keys(trial.equips ?? {}).length) return;
+  for (const t of teams) if (!t.isNPC) t.firstDraw = 8;
+}
 /** Tutorial engine options: levelId and its turn time. (No level is protected any more: every tutorial level can be lost;
  *  the engine's `protect` option stays for possible later use.) */
 const tutorialOpts = (level: number | undefined, _teams: BTeam[]) => (level ? { levelId: level, isGuide: true,
@@ -1229,6 +1246,7 @@ export function rebuild(rec: BattleRec): Battle {
     return t;
   });
   if (rec.tutorial) tutorialTeams(teams, rec.tutorial);
+  if (rec.trial) trialTeams(teams, rec.trial);
   } finally {
     oldStats = false;
   }
@@ -1419,21 +1437,22 @@ export function registerBattle() {
     s.send(1140, tv, { uid: hdr.uid });
   });
 
-  // Trial sandbox menu (UIBattleTrialModeView, in every type 9 battle). The changes apply to the running battle's heroes where
-  // that is a plain field (gear, talent, order) and are kept in b.trial, so "Reset" (1504, no response) restarts the trial with
-  // all of them (gear and talent effects that battle-start scripts install only take full effect after a reset).
+  // Trial sandbox menu (UIBattleTrialModeView, in every type 9 battle). The changes are kept in b.trial. A new order applies to the
+  // running battle; gear, items and talents are set up by the battle-start scripts, so picking one restarts the trial with it, as
+  // "Reset" (1504, no response) does.
   const trialOf = (s: Session) => {
     const b = battles.get(s.userId);
     if (!b || b.battleType !== TRIAL || !b.trial || b.engine.over) return null;
     const team = b.engine.teams.find((t) => b.meta.get(t)?.userId === s.userId);
     return team ? { b, team, trial: b.trial } : null;
   };
-  on(1504, (s) => {
+  const resetTrial = (s: Session) => {
     const x = trialOf(s);
     if (!x) return;
     abandonBattle(s.userId);
-    startBattle([s], TRIAL, x.trial);
-  });
+    startBattle([s], TRIAL, x.trial, { inScene: true });
+  };
+  on(1504, (s) => resetTrial(s));
   // request1505 {itemId}: gear (Cfg_Item type 5 / an equip id) for the tried hero, or a battle item for the team.
   on(1505, (s, req, hdr) => {
     const x = trialOf(s);
@@ -1444,17 +1463,15 @@ export function registerBattle() {
     if (equipId) {
       const c = x.team.cells.find((y) => y.heroId === x.trial.cfgid) ?? x.team.cells[0];
       const lv = Number(globalStr('trialEquipLv')) || 10;
-      c.initItems = [equipId];
-      c.equipLv = lv;
       (x.trial.equips ??= {})[c.heroId] = equipId;
-      saveRec(x.b);
-      return s.send(1505, { roleuid: c.roleuid, equipId, equipLv: lv }, { uid: hdr.uid });
+      s.send(1505, { roleuid: c.roleuid, equipId, equipLv: lv }, { uid: hdr.uid });
+      return resetTrial(s);
     }
     if (!it) return s.send(1505, { roleuid: '', equipId: 0, equipLv: 0 }, { uid: hdr.uid, errcode: 1 });
     const items = (x.trial.items ?? teamItems.get(x.team) ?? []).filter((i) => i && i !== itemId); // the trial's items (defaults included)
     x.trial.items = [itemId, ...items].slice(0, 2);
-    saveRec(x.b);
     s.send(1505, { roleuid: '', equipId: 0, equipLv: 0 }, { uid: hdr.uid });
+    resetTrial(s);
   });
   // request1506 {roleuids}: the player's heroes in their new order.
   on(1506, (s, req, hdr) => {
@@ -1476,10 +1493,9 @@ export function registerBattle() {
     const c = x?.team.cells.find((y) => y.heroId === hero);
     const ok = !!x && !!c && (!talentId || Number(table('Cfg_HeroTalent_Json')[talentId]?.heroId) === hero);
     if (!ok) return s.send(1507, { rolecfgid: hero, talentId: 0 }, { uid: hdr.uid, errcode: 1 });
-    c!.talent = talentId;
     (x!.trial.talents ??= {})[hero] = talentId;
-    saveRec(x!.b);
     s.send(1507, { rolecfgid: hero, talentId }, { uid: hdr.uid });
+    resetTrial(s);
   });
 
   // request1605 {ty: Constant.EnumGameModelType}: the client's screen state; SCENE_LOADED values start a waiting battle.

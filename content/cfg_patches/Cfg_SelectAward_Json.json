@@ -1,0 +1,111 @@
+{
+ "_comment": "Chosen Summon: Gold (selectId 104): the original list ended in September 2021; the later released gold cards, and the Soul Prism of each hero for players who own it.",
+ "104048": {
+  "id": 104048,
+  "selectId": 104,
+  "itemId": 120245,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104049": {
+  "id": 104049,
+  "selectId": 104,
+  "itemId": 120246,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104050": {
+  "id": 104050,
+  "selectId": 104,
+  "itemId": 120247,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104051": {
+  "id": 104051,
+  "selectId": 104,
+  "itemId": 120248,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104052": {
+  "id": 104052,
+  "selectId": 104,
+  "itemId": 120249,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104053": {
+  "id": 104053,
+  "selectId": 104,
+  "itemId": 120438,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104054": {
+  "id": 104054,
+  "selectId": 104,
+  "itemId": 120468,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104055": {
+  "id": 104055,
+  "selectId": 104,
+  "itemId": 127245,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120245
+ },
+ "104056": {
+  "id": 104056,
+  "selectId": 104,
+  "itemId": 127246,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120246
+ },
+ "104057": {
+  "id": 104057,
+  "selectId": 104,
+  "itemId": 127247,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120247
+ },
+ "104058": {
+  "id": 104058,
+  "selectId": 104,
+  "itemId": 127248,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120248
+ },
+ "104059": {
+  "id": 104059,
+  "selectId": 104,
+  "itemId": 127249,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120249
+ }
+}
