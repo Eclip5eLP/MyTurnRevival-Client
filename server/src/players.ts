@@ -180,6 +180,22 @@ const file = (id: number) => path.join(dir, `${id}.json`);
 
 /** The stored player, or null if there is none. A file that exists but does not parse falls back to the previous save
  *  (<id>.json.bak); if that fails too it throws, so a damaged save is never replaced by a fresh account. */
+// Every loadPlayer is a copy of its own, so saving one that was loaded before another copy was saved undoes what that one changed (the
+// guild "post" task was lost that way). Such saves are logged with where they came from; the save itself goes on.
+const saves = new Map<number, number>(); // userId -> saves so far
+const loadedAt = new WeakMap<object, number>(); // record -> the save count it was read or last saved at
+const loaded = (p: PlayerRecord) => { loadedAt.set(p, saves.get(p.userId) ?? 0); return p; };
+function checkStale(p: PlayerRecord) {
+  const now = saves.get(p.userId) ?? 0;
+  const at = loadedAt.get(p);
+  if (at !== undefined && at < now) {
+    const from = (new Error().stack ?? '').split(/\n/).slice(3, 7).map((l) => l.trim().replace(/^at /, '').replace(/\(?file:.*\/src\//, '(')).join(' < ');
+    log.warn(`user ${p.userId}: an older copy of the save was written over a newer one: ${from}`);
+  }
+  saves.set(p.userId, now + 1);
+  loadedAt.set(p, now + 1);
+}
+
 export function loadPlayer(userId: number): PlayerRecord | null {
   if (!Number.isInteger(userId) || userId <= 0) return null;
   const f = file(userId);
@@ -190,7 +206,7 @@ export function loadPlayer(userId: number): PlayerRecord | null {
     return null; // no save yet
   }
   try {
-    return JSON.parse(text);
+    return loaded(JSON.parse(text));
   } catch {
     try {
       return JSON.parse(fs.readFileSync(`${f}.bak`, 'utf8'));
@@ -216,6 +232,7 @@ export function allPlayers(): PlayerRecord[] {
 export const saveHooks: ((p: PlayerRecord) => void)[] = [];
 
 export function savePlayer(p: PlayerRecord) {
+  checkStale(p);
   const f = file(p.userId);
   const tmp = `${f}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(p, null, 2));
