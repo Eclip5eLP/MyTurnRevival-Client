@@ -371,7 +371,10 @@ export function maskFor(evs: Ev[], myTeam: string, watcher = false): Ev[] {
       // (PvpCardModel.ReplaceCard -> PvpBaseCardView.ResetCardData; PvpEnemyCardView.DoReplaceCard only refreshes, it stays face down).
       const removed = all.filter((c) => c.ty === 2);
       const body = { ...ev.body, cards };
-      return removed.length ? [{ type: ev.type, body: { ...ev.body, cards: removed.map((c) => ({ ...c, ty: 3 })) } }, { type: ev.type, body }] : { type: ev.type, body };
+      // One event per card: the client goes on after a ReplaceCard only when it was the last card of its event (PvpNCardController
+      // .GetCardDataFromCache), so two or more in one event hang its card queue for good (frozen battle after the opponent swapped
+      // 2+ starting cards, or discarded a hand: Thunder Fist's EX).
+      return [...removed.map((c) => ({ type: ev.type, body: { ...ev.body, cards: [{ ...c, ty: 3 }] } })), { type: ev.type, body }];
     }
     if (ev.type === 'ReplaceCardEvent') {
       if (String((ev.body.newcard as { uid?: string }).uid ?? '').startsWith('skillex')) return ev; // EX cards are public
@@ -878,8 +881,13 @@ function finish(b: Battle) {
       savePlayer(p);
     }
   }
+  // Every player, not only those with a session: after a server restart a player who had not come back before the battle ended
+  // kept it as their running battle and no match ever formed for them (joinQueue skips players in a battle).
+  for (const t of e.teams) {
+    const uid = b.meta.get(t)?.userId;
+    if (uid && battles.get(uid) === b) battles.delete(uid);
+  }
   for (const [t, s] of b.sessions) {
-    battles.delete(b.meta.get(t)!.userId);
     const sender = resultSenders.get(b.battleType);
     if (sender) {
       const won = e.over === t;

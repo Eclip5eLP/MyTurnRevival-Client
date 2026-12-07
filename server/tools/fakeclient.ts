@@ -24,6 +24,9 @@ const rankedArg = arg('ranked', '');
 const fast = process.argv.includes('--fast'); // no human-like delays (use with a server started with MT_FAST=1)
 const wait = (ms: number) => (fast ? 150 : ms);
 const acceptTrade = arg('accept-trade', '');
+// --mulligan <seconds>: answer the starting-hand exchange after that long, swapping the first 2 cards (else it times out)
+const mulliganSecs = Number(arg('mulligan', '0'));
+let mulliganSent = false;
 const ucPort = Number(arg('uc-port', '10819'));
 const gamePort = Number(arg('game-port', '10820'));
 let runsLeft = Number(arg('runs', '1'));
@@ -146,6 +149,11 @@ function onMsg(cmd: number, body: Record<string, any>) {
       if (t.teamid === me) {
         myCells = ids;
         // the hand as the battle state has it (the state after the mulligan, a reconnect), as the client takes it
+        const init = (t.initskills ?? []).map((c: any) => c.uid);
+        if (init.length && mulliganSecs && !mulliganSent) {
+          mulliganSent = true;
+          setTimeout(() => send(1112, { clntevents: [anyOf('DiscardEvent', { cardids: init.slice(0, 2) })], userId }), mulliganSecs * 1000);
+        }
         if ((t.nowskills ?? []).length) {
           hand.clear();
           for (const c of t.nowskills) hand.set(c.uid, { cardid: c.cardid, cellid: c.cellid ?? '' });
@@ -204,6 +212,13 @@ function onMsg(cmd: number, body: Record<string, any>) {
 
 async function playTurn() {
   playing = true;
+  // --ex <pos>: use that hero's EX skill first (needs full energy, e.g. a server with MT_START_ANGER=100)
+  if (arg('ex', '')) {
+    const p = arg('ex', '');
+    say(`EX of hero ${p}`);
+    send(1112, { clntevents: [anyOf('UseCardEvent', { cardid: `skillex${me}x${p}`, atkteamid: me, defteamid: '', atkcellid: `${me}_${p}`, defcellid: '' })], userId });
+    await new Promise((r) => setTimeout(r, wait(8000)));
+  }
   if (!idle) {
     for (const [uid, c] of [...hand]) {
       const cfg = table('Cfg_SkillDefine_Json')[c.cardid] ?? {};
