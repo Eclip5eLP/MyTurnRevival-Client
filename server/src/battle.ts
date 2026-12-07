@@ -684,6 +684,9 @@ function sceneLoaded(b: Battle, userId: number) {
 const MULLIGAN = !process.env.MT_NO_MULLIGAN;
 const MULLIGAN_SECS = 30; // from the reconnect-1111: dialog fly-in + choosing
 const MULLIGAN_SLACK = 15;
+/** response1111.pid (which 2.1 ignores) for a state before the first turn: the port keeps the hand locked until the TurnEvent
+ * (BattleReconnectController.BeforeFirstTurn). Else the player going first could play at once, before the swap was shown. */
+const BEFORE_FIRST_TURN = 1;
 
 /** Scenes loaded: offer the mulligan (if any), else start the fight. */
 function begin(b: Battle) {
@@ -754,7 +757,7 @@ function startFight(b: Battle, offered?: Map<BTeam, BCard[]>) {
         const hide = t !== me && masking(b);
         return { ...x, nowskills: hand.map((c) => (hide ? { ...e.bCard(c, 4), cardid: MASK_CARD, states: [] } : e.bCard(c, t === me ? 0 : 4))) };
       });
-      s.send(1111, { pid: 1111, teams, battleId: b.battleId, reconnect: 2, roundIdx: 0, teamid: e.teams[0].teamid, roundEndTime: endsAt,
+      s.send(1111, { pid: BEFORE_FIRST_TURN, teams, battleId: b.battleId, reconnect: 2, roundIdx: 0, teamid: e.teams[0].teamid, roundEndTime: endsAt,
         battleType: b.battleType, levelId: b.rec.tutorial ?? 0, lookusers: [], lookusernames: [] });
     }
   }
@@ -1145,7 +1148,7 @@ function sendReconnect(s: Session, b: Battle, uid: unknown = 0) {
   if (b.started && b.inits) {
     const offer = !b.initDone?.has(me);
     s.send(1111, {
-      pid: 1111, teams: e.teams.map((x) => bTeam(b, x, offer, me)), battleId: b.battleId, reconnect: 2, roundIdx: 0,
+      pid: BEFORE_FIRST_TURN, teams: e.teams.map((x) => bTeam(b, x, offer, me)), battleId: b.battleId, reconnect: 2, roundIdx: 0,
       teamid: e.teams[0].teamid, roundEndTime: b.initDeadline ?? 0, battleType: b.battleType, levelId: b.rec.tutorial ?? 0,
       lookusers: [], lookusernames: [],
     }, { uid: uid as number });
@@ -1516,6 +1519,9 @@ export function registerBattle() {
     const e = b.engine;
     for (const ev of unpackEvents((req as { clntevents?: unknown }).clntevents)) {
       log.game(`#${s.id} battle ${b.battleId} <- ${ev.type} ${JSON.stringify(ev.body)}`);
+      // Before the first turn only the exchange is answered: a card played or a turn ended here would run in the engine (teams[0]
+      // counts as on turn) and replace the mulligan's timer.
+      if ((!b.started || b.inits) && ev.type !== 'DiscardEvent') return s.send(1112, { srvevents: [] }, { uid: hdr.uid });
       if (ev.type === 'UseCardEvent') {
         const err = act(b, { op: 'useCard', t: ti(b, me), uid: String(ev.body.cardid), target: String(ev.body.defcellid ?? '') });
         // The client (FightController.OnMsgErrEvent) unlocks card play only for ErrEvent ty 6: any other code leaves the hand

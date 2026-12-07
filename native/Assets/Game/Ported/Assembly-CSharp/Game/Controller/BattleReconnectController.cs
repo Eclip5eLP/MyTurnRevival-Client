@@ -25,7 +25,13 @@ namespace Game.Controller
 
 		public const string BattleNotExistEvent = "BattleReconnectController.BattleNotExistEvent";
 
+		// REVIVAL: response1111.pid when the first turn has not started (the starting hands are still being exchanged or swapped): its
+		// TurnEvent follows. Without it the player going first could play cards at once, before the swap and the "your turn".
+		public const int BeforeFirstTurn = 1;
+
 		private PvpSceneModel _pvpSceneModel;
+
+		private bool _beforeFirstTurn;
 
 		public BattleReconnectController()
 		{
@@ -40,6 +46,7 @@ namespace Game.Controller
 		public void DoBattleReconnect(response1111 response)
 		{
 			ClearFight();
+			_beforeFirstTurn = response.Pid == BeforeFirstTurn;
 			Singleton<PvpSceneModel>.Ref().Init(response);
 			if (!Singleton<PvpInitCardController>.Ref().CheckInitSelectCard())
 			{
@@ -69,6 +76,11 @@ namespace Game.Controller
 				return;
 			}
 			InitCard(TeamType.My);
+			if (_beforeFirstTurn)
+			{
+				UITools.DispatchMessage("RoleEvent.OnReConnectInitTurn", true);
+				return;
+			}
 			UITools.DispatchMessage("RoleEvent.OnReConnectInitTurn");
 			Singleton<PvpNCardController>.Ref().DoEnableSkillAction();
 		}
@@ -92,8 +104,8 @@ namespace Game.Controller
 			bool flag = PlayerModel.IsMyTeam(response.Teamid);
 			Singleton<PvpSceneModel>.Ref().RoundNum = response.RoundIdx;
 			Singleton<PvpSceneModel>.Ref().halfRoundNum = response.RoundIdx * 2 + ((!flag) ? 1 : 0);
-			Singleton<PvpSceneModel>.Ref().SetTurnMe(flag);
-			if (flag)
+			Singleton<PvpSceneModel>.Ref().SetTurnMe(flag && !_beforeFirstTurn);
+			if (flag && !_beforeFirstTurn)
 			{
 				Singleton<PvpCardController>.Ref().UnLockTouchDrag();
 				Singleton<PvpCardController>.Ref().UnLockTouchCard();

@@ -810,7 +810,19 @@ namespace Game.UI.Logic
 		private void OnReConnectInitTurn(params object[] param)
 		{
 			LayerManager.CloseLayerByName(new Intent(LayerType.AlertDialogLayer));
-			OnRspTurn();
+			if (param != null && param.Length != 0)   // REVIVAL: BattleReconnectController.BeforeFirstTurn, the TurnEvent does the rest
+			{
+				IsUIInControl = false;
+				btnTurn.interactable = false;
+				mCardController.LockTouchDrag();
+				mCardController.HideCardPower();
+				Refresh();
+				RefreshRoleBar();
+			}
+			else
+			{
+				OnRspTurn();
+			}
 			DoFxCountDownEffect(false);
 			HideSkipHeroChat();
 		}
