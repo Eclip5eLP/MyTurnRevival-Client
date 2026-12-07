@@ -309,10 +309,10 @@ export const GUILD_TASKS: GuildTaskDef[] = [
   // weekly
   { id: 101, period: 'week', conType: 13, target: 15, para: 1, mods: MODES, cheese: 120 }, // win 15 battles
   { id: 102, period: 'week', conType: 13, target: 25, para: 0, mods: MODES, cheese: 100 }, // play 25 battles
-  { id: 103, period: 'week', conType: 7, target: 2000, mods: MODES, cheese: 100 }, // deal 2,000 damage
+  { id: 103, period: 'week', conType: 7, target: 5000, mods: MODES, cheese: 100 }, // deal 5,000 damage
   { id: 104, period: 'week', conType: 1, target: 50, mods: MODES, cheese: 100 }, // defeat 50 heroes
   { id: 105, period: 'week', conType: 12, target: 10, cheese: 80 }, // summon 10 times
-  { id: 106, period: 'week', conType: 9, target: 2000, mods: MODES, cheese: 100 }, // heal 2,000
+  { id: 106, period: 'week', conType: 9, target: 5000, mods: MODES, cheese: 100 }, // heal 5,000
 ];
 const TASKS_PER_PERIOD = 3;
 const taskDef = (id: number) => GUILD_TASKS.find((x) => x.id === id);
