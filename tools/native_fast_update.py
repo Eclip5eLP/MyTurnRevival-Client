@@ -1,4 +1,4 @@
-"""Ship Lua and config changes to the Unity port without Unity (seconds instead of a ~20 minute content build).
+"""Ship Lua, config and C# changes to the Unity port without Unity (seconds instead of a ~20 minute content build).
 
 The port's Lua scripts and config tables are plain TextAssets in two asset bundles (assets/hotres/lua.bundle and
 assets/hotres/cfg.bundle). This tool takes the content as last built (native/Build/cdn/native/<Platform>/, which must be
@@ -14,7 +14,12 @@ full content build (tools/native_build.py) contains them too.
 Revival scripts the port does not load (not required by content/lua/Module.lua, e.g. RankedMode.lua and StaffBadge.lua,
 which are C# there) are left out.
 
-Not for: C# changes (Game.dll), new or changed pictures/prefabs, a new Lua file in a new slot (Module.lua's list changes
+With --code it also compiles Game.dll: Unity's own C# compiler with the exact inputs of the last Unity content build of that
+platform (native/Library/Bee/artifacts/<...>e00d0P.dag/Game.rsp) and the .cs files as they are now, ~7 s per platform. The result is
+what Unity makes but for build ids and paths. Entry.GameCodeVersion must have been raised (else it refuses). New assembly
+references, defines or package updates need a Unity build first (they change the .rsp).
+
+Not for: new or changed pictures/prefabs, a new Lua file in a new slot (Module.lua's list changes
 are fine: Module.lua is a content/lua script), the global 2.1 Lua. Those need tools/native_build.py.
 
   python -I tools/native_fast_update.py --version 3.1.0-p1.90              patch both platforms, list what changed
@@ -25,6 +30,7 @@ Upload settings (environment): MT_DEPLOY_SSH (user@host), MT_DEPLOY_KEY (ssh key
 on the server, optional), MT_NATIVE_DIR (the website's native/ folder on the server), MT_NATIVE_URL (its public URL).
 """
 import argparse
+import json
 import difflib
 import hashlib
 import os
@@ -136,7 +142,47 @@ def set_line(lines: list, name: str, data: bytes):
     sys.exit(f'updateFiles has no line for {name}')
 
 
-def update_platform(folder: str, version: str, dry: bool) -> list:
+def code_version(dll: bytes) -> str:
+    """The p<major>-<n> literal (Entry.GameCodeVersion) in a Game.dll: user strings are UTF-16."""
+    found = {m.group().decode('utf-16-le') for m in re.finditer(rb'p' + bytes([0]) + rb'(?:[0-9]' + bytes([92]) + rb'x00)+-' + bytes([92]) + rb'x00(?:[0-9]' + bytes([92]) + rb'x00)+', dll)}
+    return max(found, key=lambda s: [int(x) for x in s[1:].split('-')], default='')
+
+
+def compile_code(folder: str) -> bytes:
+    """Game.dll of a platform, compiled as its last Unity content build did, from the .cs files as they are now."""
+    native = ROOT / 'native'
+    define = {'Android': '-define:UNITY_ANDROID', 'StandaloneWindows64': '-define:UNITY_STANDALONE_WIN'}[folder]
+    rsps = [p for p in native.glob('Library/Bee/artifacts/*e00d0P.dag/Game.rsp') if define in p.read_text(encoding='utf-8').splitlines()]
+    if len(rsps) != 1:
+        sys.exit(f'{folder}: {len(rsps)} compile recipes in native/Library/Bee (run a Unity content build once)')
+    lines = rsps[0].read_text(encoding='utf-8').splitlines()
+    out = ROOT / 'work' / 'fast_code' / folder
+    out.mkdir(parents=True, exist_ok=True)
+    keep = [l for l in lines if not (l.startswith('-out:') or l.startswith('-refout:') or (l.startswith('"') and l.endswith('.cs"')))]
+    was = [l.strip('"') for l in lines if l.startswith('"') and l.endswith('.cs"')]
+    roots = {x.split('/')[0] + '/' + x.split('/')[1] for x in was}
+    if roots != {'Assets/Game'}:
+        sys.exit(f'{folder}: unexpected source folders {sorted(roots)}')
+    sub = [d.parent for d in (native / 'Assets' / 'Game').rglob('*.asmdef') if d.parent != native / 'Assets' / 'Game']
+    now = [f.relative_to(native).as_posix() for f in sorted((native / 'Assets' / 'Game').rglob('*.cs')) if not any(s in f.parents for s in sub)]
+    for what, fs in (('new', set(now) - set(was)), ('gone', set(was) - set(now))):
+        if fs:
+            print(f'  {folder}: {len(fs)} {what} source file(s): {", ".join(sorted(fs)[:5])}')
+    rsp = out / 'Game.rsp'
+    rsp.write_text('\n'.join([f'-out:"{(out / "Game.dll").as_posix()}"', *keep, *(f'"{f}"' for f in now)]) + '\n', encoding='utf-8')
+    version = (native / 'ProjectSettings' / 'ProjectVersion.txt').read_text(encoding='utf-8').split('m_EditorVersion: ')[1].split()[0]
+    data = next((d / version / 'Editor' / 'Data' for d in (Path('E:/Programs/Unity/Editors'), Path('C:/Program Files/Unity/Hub/Editor')) if (d / version).is_dir()), None)
+    if data is None:
+        sys.exit(f'Unity {version} not found')
+    dotnet = next(data.glob('*/**/dotnet.exe'))
+    res = subprocess.run([str(dotnet), 'exec', str(data / 'DotNetSdkRoslyn' / 'csc.dll'), '-nostdlib', '-noconfig', f'@{rsp.as_posix()}'], cwd=native, text=True,
+                         encoding='utf-8', stdout=subprocess.PIPE, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    if res.returncode:
+        sys.exit('\n'.join(l for l in res.stdout.splitlines() if 'error' in l) or res.stdout[-2000:])
+    return (out / 'Game.dll').read_bytes()
+
+
+def update_platform(folder: str, version: str, dry: bool, dll=None) -> list:
     root = CDN / folder
     ab = root / 'Assetbundles' / 'Android'
     changed = []
@@ -148,11 +194,16 @@ def update_platform(folder: str, version: str, dry: bool) -> list:
             plan[bundle] = (env, ch)
             for p in ch:
                 print(f'  {folder}: {bundle} <- {p}')
-    if not plan:
+    if dll is not None:
+        old, new = code_version((ab / 'Game.dll.bytes').read_bytes()), code_version(dll)
+        print(f'  {folder}: Game.dll {old} -> {new} ({len(dll)} B)')
+        if old == new:
+            sys.exit(f'Entry.GameCodeVersion is still {new}: raise it, so the log tells the two apart')
+    if not plan and dll is None:
         print(f'  {folder}: nothing changed')
         return []
     if dry:
-        return list(plan)
+        return list(plan) + (['Game.dll.bytes'] if dll is not None else [])
     uf = (ab / 'updateFiles').read_text(encoding='utf-8').split('\n')
     snap = (root / 'snapshot.txt').read_text(encoding='utf-8').split('\n')
     for bundle, (env, ch) in plan.items():
@@ -164,6 +215,12 @@ def update_platform(folder: str, version: str, dry: bool) -> list:
         changed.append(f'Assetbundles/Android/{bundle}')
         for path, text in ch.items():  # the Unity project gets the same text (next full build)
             hot_file(path).write_text(text, encoding='utf-8', newline='\n')
+    if dll is not None:
+        (ab / 'Game.dll.bytes').write_bytes(dll)
+        set_line(uf, 'Game.dll.bytes', dll)
+        if any(l.startswith('Game.dll.bytes|') for l in snap):
+            set_line(snap, 'Game.dll.bytes', dll)
+        changed.append('Assetbundles/Android/Game.dll.bytes')
     man = re.sub(r'"version": "[^"]*"', f'"version": "{version}"', (root / 'manifest.json').read_text(encoding='utf-8'))
     (root / 'manifest.json').write_text(man, encoding='utf-8', newline='\n')
     (ab / 'manifest.json').write_text(man, encoding='utf-8', newline='\n')
@@ -217,14 +274,16 @@ def main():
     ap.add_argument('--platforms', default='android,win64')
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--upload', action='store_true')
+    ap.add_argument('--code', action='store_true', help='also compile and ship Game.dll (C# changes)')
     ap.add_argument('--cdn', help='content folder to patch (default native/Build/cdn/native; for tests)')
     a = ap.parse_args()
     if a.cdn:
         global CDN
         CDN = Path(a.cdn).resolve()
-    for p in a.platforms.split(','):
-        folder = PLATFORMS[p.strip()]
-        changed = update_platform(folder, a.version, a.dry_run)
+    folders = [PLATFORMS[p.strip()] for p in a.platforms.split(',')]
+    dlls = {f: compile_code(f) for f in folders} if a.code else {}   # all first: a compile error leaves everything untouched
+    for folder in folders:
+        changed = update_platform(folder, a.version, a.dry_run, dlls.get(folder))
         if changed and not a.dry_run and a.upload:
             upload(folder, changed)
             check(folder, changed)

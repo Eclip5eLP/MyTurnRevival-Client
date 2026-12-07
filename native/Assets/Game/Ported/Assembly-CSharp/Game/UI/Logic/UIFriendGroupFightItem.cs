@@ -483,7 +483,14 @@ namespace Game.UI.Logic
 			MomentModel.FightingADuelModel fight = fightingADuelModel;
 			if (fight != null)
 			{
-				PlayerNameFactory.OnCreatePlayerName(ref _playerNameBase, PlayerNameRoot, fight.NickName, fight.PublisherId, 18, "#421B0A");
+				// REVIVAL: into the battle panel's own spot. 2.1 uses PlayerNameRoot, the post's header, whose label the base class already
+				// owns: one label with two owners went back to the pool twice and was then handed to two posts, one of which lost
+				// its name (every few openings of the Circle; in 2.1's Unity pooled labels died with the screen). It also left the
+				// panel without its left name.
+				if (FightPlayerNameRoot != null)
+				{
+					PlayerNameFactory.OnCreatePlayerName(ref _playerNameBase, FightPlayerNameRoot, fight.NickName, fight.PublisherId, 18, "#421B0A");
+				}
 				PlayerNameFactory.OnCreatePlayerName(ref _otherPlayerNameBase, FightOhterPlayerNameRoot, fight.ReviewerNickName, fight.ReviewerId, 18, "#421B0A");
 			}
 		}

@@ -63,6 +63,11 @@ namespace Game.Manager
 			{
 				return;
 			}
+			// REVIVAL: already in the pool (two owners released it): a second entry would hand one object to two users
+			if (mRecycleList.Contains(obj))
+			{
+				return;
+			}
 			obj.OnRecycle();
 			obj.gameObject.SetActive(false);
 			if (AssetBundleManager.Instance != null)
