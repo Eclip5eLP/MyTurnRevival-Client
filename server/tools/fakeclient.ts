@@ -5,7 +5,9 @@
 //   plays the battle. --runs N plays N Draft matches in a row. --uc-port / --game-port: other server ports (default 10819/10820).
 //   --ranked 0|1: before a Standard (5) match, pick casual or Ranked Standard (revival message 9103); prints the Standard rank
 //   before and after. --ws <url>: connect through the WebSocket listener. --surrender: give up 3 s into the battle (to check results quickly).
+//   --only <cardid,...>: play only these cards. --choose <n>: which option of a "choose a card" it takes (0 = first).
 //   --accept-trade <tweetId>: accept that Circle card trade (1941) instead of playing, print the result and quit.
+import fs from 'node:fs';
 import net from 'node:net';
 import { EventEmitter } from 'node:events';
 import { root, Lv1Msg, msgType } from '../src/proto.ts';
@@ -115,6 +117,21 @@ sock.on('close', () => {
   process.exit(0);
 });
 
+// --script <file>: continue a battle the server restored (a record of data/battles with its last actions cut off): the cut actions
+// (JSON list) are sent as this player, --gap ms apart. Reproduces a reported battle against a real client.
+const script = arg('script', '') ? JSON.parse(fs.readFileSync(arg('script', ''), 'utf8')) as { op: string; uid?: string; target?: string; uids?: string[] }[] : null;
+async function runScript() {
+  await new Promise((r) => setTimeout(r, Number(arg('start', '15000'))));
+  for (const x of script!) {
+    say(`script ${JSON.stringify(x)}`);
+    const ev = x.op === 'useCard' ? anyOf('UseCardEvent', { cardid: x.uid, atkteamid: String(userId), defteamid: '', atkcellid: '', defcellid: x.target ?? '' })
+      : x.op === 'choose' ? anyOf('ChooseCardEvent', { cardids: x.uids }) : anyOf('EndRoundEvent', { teamid: String(userId) });
+    send(1112, { clntevents: [ev], userId });
+    await new Promise((r) => setTimeout(r, Number(arg('gap', '2000'))));
+  }
+  say('script done');
+}
+
 function onMsg(cmd: number, body: Record<string, any>) {
   if (cmd === 1002 && acceptTrade) {
     say(`logged in as ${body.pyr?.actinfo?.nickname}; accepting trade ${acceptTrade}`);
@@ -122,6 +139,8 @@ function onMsg(cmd: number, body: Record<string, any>) {
   } else if (cmd === 1941) {
     say(`1941: ${JSON.stringify(body)}`);
     setTimeout(() => process.exit(0), 500);
+  } else if (cmd === 1002 && script) {
+    runScript();
   } else if (cmd === 1002) {
     say(`logged in as ${body.pyr?.actinfo?.nickname}; queueing for battleType ${battleType}`);
     if (battleType === 6) return draftEntry(body.pyr?.newPeak ?? {});
@@ -190,12 +209,16 @@ function onMsg(cmd: number, body: Record<string, any>) {
           if (c.cardid !== 1000) oppLeaked.push(c.cardid);
         }
         if (oppSeen && oppSeen % 10 === 0) say(`opponent hand cards seen ${oppSeen}, leaked ${oppLeaked.length}${oppLeaked.length ? ` (${oppLeaked.slice(0, 5)})` : ''}`);
+      } else if (type === 'ShowChooseCardEvent' && ev.teamid === me && !script) {
+        const pick = (ev.cards ?? [])[Number(arg('choose', '0'))] ?? ev.cards?.[0];
+        say(`choose ${pick?.cardid}`);
+        setTimeout(() => send(1112, { clntevents: [anyOf('ChooseCardEvent', { cardids: [pick.uid] })], userId }), wait(2500));
       } else if (type === 'ResumeMPEvent' && ev.teamid === me) mana = ev.mp ?? 0;
       else if (type === 'TurnEvent') {
         if (ev.teamid === me) {
           mana = ev.mp ?? 0;
           say(`my turn: mana ${mana}, hand ${hand.size}`);
-          if (!playing) setTimeout(playTurn, wait(4000));
+          if (!playing && !script) setTimeout(playTurn, wait(4000));
         }
       }
     }
@@ -224,6 +247,7 @@ async function playTurn() {
       const cfg = table('Cfg_SkillDefine_Json')[c.cardid] ?? {};
       const cost = Number(cfg.mp) || 0;
       if (cost > mana) continue;
+      if (arg('only', '') && !arg('only', '').split(',').includes(String(c.cardid))) continue;
       // Target by Cfg_SkillDefine.skillTarget (client CardType): 1 enemy, 2/5 ally, 6 any; others need none.
       const st = Number(cfg.skillTarget);
       const def = st === 1 ? enemyCells[0] : st === 2 || st === 5 || st === 6 ? myCells[0] : '';
@@ -231,7 +255,7 @@ async function playTurn() {
       send(1112, { clntevents: [anyOf('UseCardEvent', { cardid: uid, atkteamid: me, defteamid: '', atkcellid: c.cellid, defcellid: def ?? '' })], userId });
       hand.delete(uid);
       mana -= cost;
-      await new Promise((r) => setTimeout(r, wait(2500)));
+      await new Promise((r) => setTimeout(r, wait(arg('only', '') ? 6000 : 2500)));
     }
   }
   say('end turn');

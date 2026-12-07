@@ -77,7 +77,7 @@ checks.push([`posting again after a cancel works (errcode ${again?.hdr?.errcode 
 c.sent.length = 0;
 setItem(C, GOLD_A, 1);
 call(c, 1940, { swapOutItemId: GOLD_A, swapInItemId: GOLD_B });
-checks.push([`a second open offer is still refused`, c.sent.find((x) => x.cmd === 1940)?.hdr?.errcode === 2]);
+checks.push([`a second open offer is still refused`, c.sent.find((x) => x.cmd === 1940)?.hdr?.errcode === 160498]);
 
 for (const [x, ok] of checks) console.log(ok ? 'ok  ' : 'FAIL', x);
 fs.rmSync(tmp, { recursive: true, force: true });

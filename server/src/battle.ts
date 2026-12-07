@@ -355,12 +355,16 @@ const untilClientIdle = (b: Battle, extra: number) => process.env.MT_FAST ? 50 :
 const MASK_CARD = 1000;
 const MASK_TYS = new Set([1, 3, 4, 5, 8]);
 /** ShowChooseOneEvent tells the OTHER player which card was taken; the chooser's client closed its own choice already. */
-const notMyChoice = (evs: Ev[], myTeam: string) => evs.filter((ev) => !(ev.type === 'ShowChooseOneEvent' && ev.body.teamid === myTeam && !ev.body.toChooser));
+/** The other player's copy of a "Choose: A or B" (kind 2): the pick is played, not taken into the hand (engine.ts selectCard). */
+const choiceFor = (ev: Ev, myTeam: string): Ev => (ev.type === 'ShowChooseCardEvent' && ev.body.teamid !== myTeam && ev.body.kind === 2
+  ? { type: ev.type, body: { ...ev.body, ty: 2 } } : ev);
+const notMyChoice = (evs: Ev[], myTeam: string) => evs.map((ev) => choiceFor(ev, myTeam)).filter((ev) => !(ev.type === 'ShowChooseOneEvent' && ev.body.teamid === myTeam && !ev.body.toChooser));
 export function maskFor(evs: Ev[], myTeam: string, watcher = false): Ev[] {
   if (!watcher) evs = notMyChoice(evs, myTeam);
   return evs.flatMap((ev): Ev | Ev[] => {
     const tid = ev.body.teamid;
     if (tid === undefined || tid === myTeam) return ev;
+    if (ev.type === 'ShowChooseCardEvent') return choiceFor(ev, myTeam);
     if (ev.type === 'CardGroupEvent') {
       const all = ev.body.cards as { cardid: number; ty: number }[];
       const cards = all.map((c) => (MASK_TYS.has(c.ty) ? { ...c, cardid: MASK_CARD, states: [] } : c));

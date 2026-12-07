@@ -355,11 +355,16 @@ const openOffers = (uid: number) => db().tweets.filter((t) => t.type === SWAP &&
   && t.t + SWAP_HOURS() * 3600 >= nowSec());
 
 /** Player.cools / response1944: Card_Swap_Limit = my open offer (limit 1), per-rarity offers today (cfg limits). */
+const acceptLimit = () => n(globalStr('friendCardChangeReceiveLimit')) || 2;
+const acceptCool = (uid: number) => ({ hour: 0, what: 'Card_Accept_Limit', count: today(uid).accepts >= acceptLimit() ? 1 : 0, nextTime: nextMidnight() });
+/** Cfg_Language text of the error dialog (content/cfg_patches): today's trades are used up. */
+const ERR_TRADE_LIMIT = 160498;
 export function coolsMsg(uid: number) {
   const d = today(uid);
   return [
     { hour: 0, what: 'Card_Swap_Limit', count: openOffers(uid).length, nextTime: nextMidnight() },
     ...SWAP_KEYS.map((what, i) => ({ hour: 0, what, count: d.offers[i + 1] ?? 0, nextTime: nextMidnight() })),
+    acceptCool(uid), // the port's own: no more trades to accept today (2.1 knows one limit for offering and accepting)
   ];
 }
 /** Player.swaps: my offers (status 0 open, 1 done but not collected, 2 collected) for the trade panel. */
@@ -624,7 +629,7 @@ export function registerCircle() {
     const inNum = swapNum(rarityOf(inn));
     const d = today(s.userId);
     const limit = n(globalStr(SWAP_KEYS[rarity - 1])) || 1;
-    if (openOffers(s.userId).length >= (n(globalStr('friendCardChangeSendLimit')) || 1) || (d.offers[rarity] ?? 0) >= limit) return fail(2);
+    if (openOffers(s.userId).length >= (n(globalStr('friendCardChangeSendLimit')) || 1) || (d.offers[rarity] ?? 0) >= limit) return fail(ERR_TRADE_LIMIT);
     if (have(p, out) < num) return fail(3);
     const left = addItem(p, out, -num);
     savePlayer(p);
@@ -646,7 +651,7 @@ export function registerCircle() {
     if (!p || !tw || tw.type !== SWAP || !visible(tw) || tw.uid === s.userId) return fail();
     const sw = tw.swap!;
     const d = today(s.userId);
-    if (d.accepts >= (n(globalStr('friendCardChangeReceiveLimit')) || 2)) return fail(2);
+    if (d.accepts >= acceptLimit()) return fail(ERR_TRADE_LIMIT);
     if (have(p, sw.inItem) < inNumOf(sw)) return fail(3);
     // the client only enables "Trade" when the offered card is already in the accepter's bag (UIFriendGroupCardExchangeItem
     // .UIUpdateOnce: ItemModel.GetItem(publisherItem) != null): only cards the player has unlocked can be received
@@ -664,6 +669,7 @@ export function registerCircle() {
     save();
     event('trade', s.userId, { tweetId: tw.id, from: tw.uid, gave: sw.inItem, got: sw.outItem, num: sw.num, inNum: inNumOf(sw) });
     s.send(1941, { items1: [bagMsg(sw.inItem, inNumOf(sw), left), ...got], items2: got, cardSwapCount: db().swapCount[s.userId], tweetId: tw.id }, { uid: hdr.uid });
+    s.send(1944, { swapCool: acceptCool(s.userId) });
     // the publisher collects with 1942 (sent when the Circle opens); an open Circle also sees the finished trade now
     sessionOf(tw.uid)?.send(1935, { cricleType: MINE, tweet: tweetAny(tw) });
     for (const x of sessions) if (x.userId && x.userId !== tw.uid) x.send(1936, { cricleType: WORLD, tweetId: tw.id });

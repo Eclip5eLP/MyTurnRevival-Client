@@ -161,6 +161,33 @@ function selfScaledShieldRows(): Set<number> {
   return selfScaled;
 }
 
+/**
+ * The client plays what happens outside a card (a Choose pick, turn-start effects) per show package, and loses track when another
+ * package starts inside it (FightModel.BeginDamage / EndDamage share one IsSingleDamagePerform flag): the outer one is never
+ * finished and every later event waits for it, i.e. the battle freezes (live report 2026-12-07: Healing Spray's damage set off a gear). So
+ * inside such a package no other is announced; its events simply belong to the outer one.
+ */
+export function flatPackages(evs: Ev[]): Ev[] {
+  const cards = new Set<unknown>(); // cards being played (SkillStart..SkillEnd): packages of these may nest
+  const inner = new Set<unknown>();
+  let single: unknown = null;
+  return evs.filter((ev) => {
+    if (ev.type === 'SkillStartFragment') cards.add(ev.body.skuid);
+    else if (ev.type === 'SkillEndFragment') cards.delete(ev.body.skuid);
+    else if (ev.type === 'ShowPkgStartFragment') {
+      if (single !== null) {
+        inner.add(ev.body.uid);
+        return false;
+      }
+      if (!cards.has(ev.body.skillid)) single = ev.body.uid;
+    } else if (ev.type === 'ShowPkgEndFragment') {
+      if (inner.delete(ev.body.uid)) return false;
+      if (ev.body.uid === single) single = null;
+    }
+    return true;
+  });
+}
+
 export class Engine {
   teams: BTeam[];
   roundIdx = 0;
@@ -209,7 +236,7 @@ export class Engine {
     this.events.push({ type, body });
   }
   takeEvents(): Ev[] {
-    const e = this.events;
+    const e = flatPackages(this.events);
     this.events = [];
     return e;
   }
@@ -947,7 +974,7 @@ export class Engine {
   /** A pending "choose a card" (selectCard) for a human team. */
   pendingChoice: { team: BTeam; num: number; ctx: Ctx; after: number; show?: Record<string, unknown> } | null = null;
 
-  requestChoice(ty: number, n: number) {
+  requestChoice(ty: number, n: number, kind = 1) {
     const t = this.ctx.atkTeam;
     const after = num(this.ctx.nowSkill?.cfg.afterChooseEffect);
     const offer = t.selectLib1.filter((c) => table('Cfg_SkillDefine_Json')[c.skillId]);
@@ -958,7 +985,7 @@ export class Engine {
       this.choose(t, []); // AI: random pick
       return;
     }
-    const show = { teamid: t.teamid, ty, num: pending.num, cards: offer.map((c) => this.bCard(c, 0)) };
+    const show = { teamid: t.teamid, ty, kind, num: pending.num, cards: offer.map((c) => this.bCard(c, 0)) };
     this.pendingChoice = { ...pending, show }; // `show`: sent again to the chooser after a reconnect (battle.ts sendReconnect)
     this.emit('ShowChooseCardEvent', show);
   }
@@ -1537,9 +1564,10 @@ export class Engine {
       },
       // selectCard(n, kind): offer the team's selectLib1; n picks go to selectLib2 and the skill's afterChooseEffect runs. Every
       // script calls (1,1) "look at 3, take 1" or (1,2) "Choose: A or B" -- all pick ONE (the arguments were read the other way
-      // round, so Choose cards did both and Cosmic Summon gave 6 cards). The dialog keeps ty 1, the type the client is known to
-      // show; what kind 2 changes in the client is not confirmed.
-      selectCard: ([n]) => E.requestChoice(1, Math.max(1, num(n) || 1)),
+      // round, so Choose cards did both and Cosmic Summon gave 6 cards). The chooser's dialog has ty 1 for both (with 2 the client asks
+      // for the picked card's target, and these cards have none); kind 2 tells the OTHER client that the pick is played at once
+      // (battle.ts choiceFor): with ty 1 it put the pick into the opponent's hand, as a card that is never played.
+      selectCard: ([n, kind]) => E.requestChoice(1, Math.max(1, num(n) || 1), num(kind)),
       showCardsInLib: ([ty, t, cards]) => {
         if (isTeam(t)) E.emit('ShowCardInLibEvent', { ty: num(ty), teamid: t.teamid, cards: seq(cards).filter(isCard).map((c) => E.bCard(c, 8)) });
       },
