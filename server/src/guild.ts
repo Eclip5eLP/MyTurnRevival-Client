@@ -403,7 +403,7 @@ function rankRow(p: PlayerRecord) {
 /** a Cfg_Language key: the client words it (Guild.lua) */
 const rankName = (p: PlayerRecord) => String(rankRow(p)?.rankName_language ?? '');
 /** Sprite paths of a player's portrait and frame (Base.avatar = "<portrait item>_<frame item>"; Cfg_Item.icon, "path|index"). */
-function avatarIcons(p: PlayerRecord | null) {
+export function avatarIcons(p: PlayerRecord | null) {
   const [portrait, frame] = String(p?.avatar ?? '').split('_').map(Number);
   const icon = (id: number) => String(table('Cfg_Item_Json')[id]?.avatarIcon || table('Cfg_Item_Json')[id]?.icon || '');
   return { avatarIcon: icon(portrait), frameIcon: icon(frame) };

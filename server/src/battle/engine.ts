@@ -52,6 +52,8 @@ export class BCell {
   usedItems: number[] = [];
   lastDamage = 0;
   hurt = 0;
+  /** All damage taken except from its own cards (boss battles' score). */
+  taken = 0;
   /** Battle statistics for the result screen (BattleShowLog dam/heal/obs). */
   stats = { dam: 0, heal: 0, obs: 0 };
   /** Level of the hero's gear (Cfg_EquipLvUp id = equipId * 100 + level). */
@@ -215,7 +217,9 @@ export class Engine {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
-  constructor(public battleId: string, teams: BTeam[], public opts: { levelId?: number; btlModel?: string; isGuide?: boolean; seed?: number; roundTime?: number; protect?: string; aiEase?: number } = {}) {
+  constructor(public battleId: string, teams: BTeam[], public opts: { levelId?: number; btlModel?: string; isGuide?: boolean; seed?: number; roundTime?: number; protect?: string; aiEase?: number;
+    /** Boss battle (boss.ts): the boss's team, the player's turns, states it can't get, its growing Attack. */
+    boss?: { team: string; turns: number; immune: number[]; rageTurn: number; rageStep: number } } = {}) {
     this.rngState = opts.seed ?? Math.floor(Math.random() * 0x7fffffff);
     this.teams = teams;
     this.turnTeam = teams[0];
@@ -577,6 +581,7 @@ export class Engine {
     // after onDeadly had cleared it and came back with a revive: delayed damage hit the revived hero, Frozen / Stun stayed on
     // (live report 2026-12-05). Heroes still in their getDeadlyHurt saves (dying) can take states as before.
     if (isCell(owner) && !live(owner) && !this.dying.has(owner) && num(cfg.dead_clear)) return null;
+    if (this.opts.boss?.immune.includes(cfgId) && isCell(owner) && owner.team.teamid === this.opts.boss.team) return null;
     const limit = num(cfg.stack_limit);
     const existing = owner.states.find((s) => s.cfgId === cfgId);
     const installer = this.ctx.atkCell?.cellid ?? this.ctx.atkTeam.teamid;
@@ -804,6 +809,7 @@ export class Engine {
     const before = target.hpNow;
     target.hpNow = Math.max(this.floorHp(target), target.hpNow - dmg);
     target.hurt += dmg;
+    if (card?.ownerCell !== target) target.taken += dmg;
     this.emitAttr(1, target, target.hpNow, -dmg);
     this.hitEnergy(target, dealt);
     // "When damaged" / "when dealing damage" (getDamage / dealDamage) are about active hits: every such state's text says being
@@ -1077,8 +1083,26 @@ export class Engine {
     this.withCtx({ atkTeam: t, atkCell: null, nowSkill: null }, () => this.fire('sequenceLast', [t]));
   }
 
+  /** Boss battle: the cards of the boss's turn, dealt to its hand (its energy decides whether its EX is among them). */
+  bossCards: BCard[] = [];
+  bossHand(t: BTeam, skills: number[]) {
+    const cell = t.cells[0];
+    this.bossCards = skills.map((id) => t.bigskills.find((c) => c.skillId === id) ?? this.createCard(cell, id));
+    this.setHand(t, []); // what is left of its last turn
+    this.setHand(t, this.bossCards.filter((c) => !t.bigskills.includes(c)));
+  }
+
   startTurn(t: BTeam) {
     this.turnTeam = t;
+    const boss = this.opts.boss;
+    if (boss && t.teamid === boss.team) {
+      const rage = Math.max(0, this.roundIdx + 2 - boss.rageTurn) * boss.rageStep;
+      for (const c of t.cells) {
+        const base = (c.temps.get('bossAtk') as number) ?? c.atkBase;
+        c.temps.set('bossAtk', base);
+        c.atkBase = Math.round(base * (1 + rage));
+      }
+    }
     t.usedCards.push([]);
     this.withCtx({ atkTeam: t, atkCell: null, nowSkill: null }, () => {
       this.emit('NormalStartFragment', {});
@@ -1113,6 +1137,10 @@ export class Engine {
     });
     this.emit('EndRoundEvent', { teamid: t.teamid });
     if (this.over) return;
+    if (this.opts.boss && t.teamid !== this.opts.boss.team && this.roundIdx + 1 >= this.opts.boss.turns) {
+      this.over = t; // the boss's fight is over: its score counts
+      return;
+    }
     const next = this.other(t);
     if (next === this.teams[0]) this.roundIdx++;
     if (this.roundIdx >= ROUND_CAP) {
@@ -1204,6 +1232,13 @@ export class Engine {
   }
 
   // ---------------------------------------------------------------------------------------------- AI
+  /** Where the boss aims a card: as the card's AI script has it (respects Taunt). */
+  bossTarget(card: BCard): BCell | null {
+    let v = this.evalFor(String(card.cfg.AITarget ?? ''), card);
+    if (!isCell(v) && !(Array.isArray(v) && isCell(v[0])) && num(card.cfg.skillTarget) === 1) v = this.evalFor('result=head(taunt(shuffle(liveDefCells())));', card);
+    return isCell(v) ? v : Array.isArray(v) && isCell(v[0]) ? v[0] : null;
+  }
+
   /** One AI decision: the playable card with the highest AIWeight (>0) and its AITarget, or null = end turn. */
   aiPick(t: BTeam): { card: BCard; target: BCell | null } | null {
     let best: { card: BCard; target: BCell | null; w: number } | null = null;

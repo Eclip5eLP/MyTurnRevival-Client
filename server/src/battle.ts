@@ -12,6 +12,7 @@ import { root, withDefaults } from './proto.ts';
 import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from './players.ts';
 import { cardTypes, Engine, BTeam, BCell, BCard, NO_WINNER, ROUND_CAP, type Ev } from './battle/engine.ts';
 import { applyAct, type Act } from './battle/replay.ts';
+import { bossOpts, bossPlan, bossScore, bossTeams, BOSSES } from './boss.ts';
 import { extendTurn, AWAY_SECS } from './battle/turnclock.ts';
 import { matchCrystals, ITEM_CRYSTAL } from './economy.ts';
 import { battleCheese, currentSeason } from './active.ts';
@@ -111,6 +112,8 @@ interface BattleRec {
   /** Skin trial setup (the same object as Battle.trial: the trial menu's changes are saved with the next action). A trial
    *  restored after a server restart without it ignored Reset, Select Gear and Select Item. */
   trial?: Trial;
+  /** Boss battle (boss.ts): which boss. */
+  boss?: string;
 }
 
 // Live battles are stored here after every action and rebuilt from it at startup (restoreBattles).
@@ -585,7 +588,7 @@ export interface DraftDecks {
  *  `opts.prep` adjusts a player's record for this battle only (friendly matches: chosen deck, fair levels);
  *  `opts.draft` gives drafted decks (Draft mode, peak.ts). */
 export function startBattle(players: Session[], battleType: number, trial?: Trial,
-  opts: { prep?: (p: PlayerRecord) => PlayerRecord; draft?: DraftDecks; ranked?: boolean; tutorial?: number; npc?: number; inScene?: boolean } = {}) {
+  opts: { prep?: (p: PlayerRecord) => PlayerRecord; draft?: DraftDecks; ranked?: boolean; tutorial?: number; npc?: number; inScene?: boolean; boss?: string } = {}) {
   const draft = opts.draft;
   const recs = players.map((s) => loadPlayer(s.userId)).filter((p): p is PlayerRecord => !!p)
     .map((p) => (trial ? trialRecord(p, trial) : p)).map((p) => (opts.prep ? opts.prep(p) : p));
@@ -595,6 +598,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   const specs = new Map<BTeam, TeamSpec>(teams.map((t, i) => [t, { human: structuredClone(snapshot(recs[i])),
     ...(draft?.decks.get(recs[i].userId) ? { deck: draft.decks.get(recs[i].userId) } : {}) }]));
   const level = opts.tutorial ? table('Cfg_NewerLevel_Json')[opts.tutorial] : undefined;
+  if (opts.boss) opts = { ...opts, npc: BOSSES[opts.boss].npc };
   if (trial && !opts.npc) opts = { ...opts, npc: trialLineup().foe };
   if (teams.length === 1) {
     const tnpc = level ? table('Cfg_ArenaNPC_Json')[Number(level.npcId)] : opts.npc ? table('Cfg_ArenaNPC_Json')[opts.npc] : undefined; // fixed opponent
@@ -604,18 +608,19 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
     meta.set(ai, npcMeta(npc));
     specs.set(ai, { npc: Number(npc.id), ...(draft?.ai ? { deck: draft.ai.deck } : {}) });
     // who goes first (the tutorial's scripted levels and skin trials: the player)
-    if (!level && !trial && (process.env.MT_AI_FIRST || (!process.env.MT_HUMAN_FIRST && Math.random() < 0.5))) teams.reverse();
+    if (!level && !trial && !opts.boss && (process.env.MT_AI_FIRST || (!process.env.MT_HUMAN_FIRST && Math.random() < 0.5))) teams.reverse();
   } else if (Math.random() < 0.5) teams.reverse(); // who goes first
   const battleId = `b${Date.now()}_${nextBattle++}`;
   if (opts.tutorial) tutorialTeams(teams, opts.tutorial);
   if (trial) trialTeams(teams, trial);
-  const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(opts.tutorial) });
+  if (opts.boss) bossTeams(teams, opts.boss);
+  const engine = new Engine(battleId, teams, { ...tutorialOpts(opts.tutorial, teams), ...modeOpts(battleType), ...aiOpts(opts.tutorial), ...(opts.boss ? bossOpts(teams) : {}) });
   const drawInit = Number(globalStr('drawCardNumPerTurn')) || 5;
   // the tutorial levels deal their own opening hands (firstDraw); skin trials have no exchange: the opponent (training dummies)
   // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
   const mulligan = MULLIGAN && !opts.tutorial && !trial;
   const rec: BattleRec = { battleId, battleType, seed: engine.rngState, teams: teams.map((t) => specs.get(t)!), mulligan, drawInit,
-    actions: [], lvStats: true, ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}) };
+    actions: [], lvStats: true, ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}), ...(opts.boss ? { boss: opts.boss } : {}) };
   const sessions = new Map<BTeam, Session>();
   for (const s of players) {
     const t = teams.find((x) => meta.get(x)?.userId === s.userId);
@@ -877,6 +882,7 @@ function aiStep(b: Battle, n: number) {
   const e = b.engine;
   const t = e.turnTeam;
   if (e.over || !isAuto(t)) return;
+  if (b.rec.boss && t.isNPC) return bossStep(b, n);
   if (e.pendingChoice?.team === t) {
     act(b, { op: 'choose', t: ti(b, t), uids: [] });
     flush(b);
@@ -894,6 +900,26 @@ function aiStep(b: Battle, n: number) {
   afterAction(b);
 }
 
+/** The boss's turn (boss.ts): its planned cards one after the other, then the turn ends. */
+export function bossStep(b: Battle, n: number) {
+  const e = b.engine;
+  const t = e.turnTeam;
+  if (n === 0) act(b, { op: 'bossHand', t: ti(b, t), skills: bossPlan(e, t, b.rec.boss!) });
+  const card = e.bossCards[n];
+  if (card) {
+    const target = e.bossTarget(card);
+    const err = act(b, { op: 'useCard', t: ti(b, t), uid: card.uid, target: target?.cellid ?? '' });
+    if (err) log.warn(`battle ${b.battleId}: boss card ${card.skillId} rejected (${err})`);
+    flush(b);
+    if (e.over) return finish(b);
+    b.aiTimer = setTimeout(() => bossStep(b, n + 1), aiWait(b, AI_STEP_MAX));
+    return;
+  }
+  act(b, { op: 'endTurn', t: ti(b, t) });
+  flush(b);
+  afterAction(b);
+}
+
 function finish(b: Battle) {
   const e = b.engine;
   if (b.finished) return;
@@ -901,6 +927,10 @@ function finish(b: Battle) {
   clearTimeout(b.aiTimer);
   clearTimeout(b.turnTimer);
   log.game(`battle ${b.battleId} over: ${e.over === NO_WINNER ? `round cap (${ROUND_CAP}), nobody wins` : `${e.over!.teamid} wins`}`);
+  if (b.rec.boss) {
+    log.game(`battle ${b.battleId}: boss ${b.rec.boss}, ${b.meta.get(humans(b)[0])?.userId} dealt ${bossScore(e)} damage in ${e.roundIdx + 1} turn(s)`);
+    if (e.over === humans(b)[0]) b.surrendered = true; // nobody falls on the board: leave it at once (resultFor's endType)
+  }
   saveRec(b);
   keepForTv(b);
   const info: BattleEndInfo = { battleId: b.battleId, battleType: b.battleType, winnerId: b.meta.get(e.over!)?.userId ?? 0,
@@ -1210,7 +1240,7 @@ const queue = new Map<number, { s: Session; since: number; stars: number; timer:
  *  second one is matched as they join.) */
 const aiMatchMs = () => Number(process.env.MT_AI_MATCH_SECS ?? 8) * 1000;
 
-function leaveQueue(userId: number) {
+export function leaveQueue(userId: number) {
   for (const [type, list] of queue) {
     const i = list.findIndex((w) => w.s.userId === userId);
     if (i >= 0) {
@@ -1276,10 +1306,11 @@ export function rebuild(rec: BattleRec): Battle {
   });
   if (rec.tutorial) tutorialTeams(teams, rec.tutorial);
   if (rec.trial) trialTeams(teams, rec.trial);
+  if (rec.boss) bossTeams(teams, rec.boss);
   } finally {
     oldStats = false;
   }
-  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial) });
+  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial), ...(rec.boss ? bossOpts(teams) : {}) });
   const b: Battle = { battleId: rec.battleId, battleType: rec.battleType, engine, sessions: new Map(), ready: new Set(), started: false,
     meta, rec, ...(rec.trial ? { trial: rec.trial } : {}) };
   engine.start();
@@ -1394,6 +1425,10 @@ export function registerBattle() {
     if (hook) {
       if (itype === 1) leaveQueue(s.userId);
       return hook(s, itype, hdr);
+    }
+    if (process.env.MT_BOSS_TEST && itype === 1) { // local testing only: every match is the boss
+      s.send(1443, { itype, matchTime: 0, battleType, haveBattle: false }, { uid: hdr.uid });
+      return void setTimeout(() => startBattle([s], ACTIVITY_BATTLE, undefined, { boss: process.env.MT_BOSS_TEST }), 1500);
     }
     const p = loadPlayer(s.userId);
     if (itype === 1 && battleType === RANKED && p && !rankedUnlocked(p)) return s.send(1443, { itype, matchTime: 0, battleType, haveBattle: false }, { uid: hdr.uid, errcode: 1 });
