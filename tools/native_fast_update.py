@@ -257,11 +257,15 @@ def upload(folder: str, changed: list):
 def check(folder: str, changed: list):
     url = os.environ.get('MT_NATIVE_URL', 'https://myturn.eclip5e.com/native/').rstrip('/') + f'/{folder}/'
     nocache = f'?t={os.getpid()}'
-    uf = urllib.request.urlopen(url + 'Assetbundles/Android/updateFiles' + nocache, timeout=30).read().decode('utf-8')
+
+    def get(path):   # Cloudflare answers Python's default User-Agent with 403
+        return urllib.request.urlopen(urllib.request.Request(url + path, headers={'User-Agent': 'curl/8'}), timeout=120)
+
+    uf = get('Assetbundles/Android/updateFiles' + nocache).read().decode('utf-8')
     want = {l.split('|')[0]: l.split('|')[1] for l in uf.split('\n')[1:] if '|' in l}
     for f in changed:
         name = f[len('Assetbundles/Android/'):]
-        got = md5(urllib.request.urlopen(url + f, timeout=120).read())
+        got = md5(get(f).read())
         print(f'  {folder}: {name} {"ok" if got == want.get(name) else "MISMATCH"}')
         if got != want.get(name):
             sys.exit(1)
