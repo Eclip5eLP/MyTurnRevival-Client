@@ -37,13 +37,14 @@ import { jsonStore, nowSec, cleanText, tooSoon } from './social_store.ts';
 import { shownName } from './names.ts';
 
 /** "Share to guild" (Guild.lua): a battle post on the guild board, from a finished battle id or a fight already shared.
- * '' = posted; 'no_battle'; 'already_shared' (this player already put that battle on this guild's board). */
-export function shareBattleToGuild(uid: number, gid: number, battleId: string, fight?: FightRec, text = ''): string {
+ * '' = posted; 'no_battle'; 'already_shared' (this player already put that battle on this guild's board). The caller saves p. */
+export function shareBattleToGuild(p: PlayerRecord, gid: number, battleId: string, fight?: FightRec, text = ''): string {
+  const uid = p.userId;
   const f = fight ? structuredClone(fight) : battleFight(battleId, uid);
   if (!f || !gid) return 'no_battle';
   if (db().tweets.some((t) => !t.removed && t.guild === gid && t.uid === uid && t.fight?.tvid === f.tvid)) return 'already_shared';
   const tw = newTweet(uid, BATTLE, text, { fight: f, guild: gid });
-  for (const h of guildPostHooks) h(uid);
+  for (const h of guildPostHooks) h(p);
   save();
   announce(tw);
   return '';
@@ -207,8 +208,9 @@ let guildIdOf: (uid: number) => number = () => 0;
 export function setCircleGuildLookup(f: (uid: number) => number) { guildIdOf = f; }
 export function setGuildView(uid: number, on: boolean) { if (on) guildView.set(uid, true); else guildView.delete(uid); }
 const inGuildView = (uid: number) => guildView.get(uid) === true && guildIdOf(uid) > 0;
-/** Guild board posts made by a player (guild task "post on the guild board"). */
-export const guildPostHooks: ((uid: number) => void)[] = [];
+/** Guild board posts made by a player (guild task "post on the guild board"). They get the caller's record, which the caller saves: one
+ *  that loaded and saved its own copy was overwritten by the caller's older one (live report 2026-12-07). */
+export const guildPostHooks: ((p: PlayerRecord) => void)[] = [];
 
 export function feed(uid: number, circle: number): TweetRec[] {
   expire();
@@ -506,10 +508,11 @@ export function registerCircle() {
     if (rd) {
       redirects.delete(s.userId);
       if (type === BATTLE && rd.until >= Date.now()) { // to the guild board (no Circle post, no daily post count)
-        const err = shareBattleToGuild(s.userId, rd.gid, String(r.battleId ?? ''), undefined, text);
+        const err = shareBattleToGuild(p, rd.gid, String(r.battleId ?? ''), undefined, text);
         // no 1931 reply on failure: an errcode makes the game show "Error code N" (2.1 has no error code texts); Guild.lua's toast
         // says why and the share window stays open to close
         if (err) { s.send(9137, { err }); return; }
+        savePlayer(p);
         return s.send(1931, {}, { uid: hdr.uid });
       }
     }
@@ -522,7 +525,7 @@ export function registerCircle() {
     today(s.userId).posts++;
     const gid = inGuildView(s.userId) ? guildIdOf(s.userId) : 0;
     const tw = newTweet(s.userId, type, text, { ...(fight ? { fight } : {}), ...(gid ? { guild: gid } : {}) });
-    if (gid) for (const h of guildPostHooks) h(s.userId);
+    if (gid) for (const h of guildPostHooks) h(p);
     countPost(p);
     if (type === BATTLE) taskProgress(p, 25, 1); // share N battle replays
     savePlayer(p);

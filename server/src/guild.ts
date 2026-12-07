@@ -40,7 +40,7 @@ import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
 import { grant, resolveAward, isReleased, type ItemGrant } from './awards.ts';
 import { economy, ITEM_CRYSTAL } from './economy.ts';
-import { rankOf, STANDARD, PEAK } from './arena.ts';
+import { rankOf, STANDARD, RANKED, PEAK } from './arena.ts';
 import { battleEndHooks } from './battle.ts';
 import { progressHooks, taskMatches, type TaskEvent } from './tasks.ts';
 import { event } from './admin.ts';
@@ -294,23 +294,25 @@ export function claimChest(p: PlayerRecord, typeNum: number, period: string, t =
 export const GUILD_POST = 901;
 /** Guild task kinds: Cfg_Task-like condition rows (conType / conPara3 / mods as tasks.ts reads them). */
 export interface GuildTaskDef { id: number; period: 'day' | 'week'; conType: number; target: number; para?: number; mods?: string; cheese: number }
+/** Battles that count: Standard and Ranked (5), Draft (6, and 7 = the Draft card, which is what players use). */
+const MODES = '5;6;7';
 export const GUILD_TASKS: GuildTaskDef[] = [
   // daily
-  { id: 1, period: 'day', conType: 13, target: 3, para: 0, mods: '5;6', cheese: 20 }, // play 3 battles
-  { id: 2, period: 'day', conType: 13, target: 2, para: 1, mods: '5;6', cheese: 30 }, // win 2 battles
-  { id: 3, period: 'day', conType: 7, target: 2000, mods: '5;6', cheese: 20 }, // deal 2,000 damage
-  { id: 4, period: 'day', conType: 9, target: 800, mods: '5;6', cheese: 20 }, // heal 800
-  { id: 5, period: 'day', conType: 1, target: 6, mods: '5;6', cheese: 20 }, // defeat 6 heroes
-  { id: 6, period: 'day', conType: 8, target: 600, mods: '5;6', cheese: 20 }, // shield 600
+  { id: 1, period: 'day', conType: 13, target: 3, para: 0, mods: MODES, cheese: 20 }, // play 3 battles
+  { id: 2, period: 'day', conType: 13, target: 2, para: 1, mods: MODES, cheese: 30 }, // win 2 battles
+  { id: 3, period: 'day', conType: 7, target: 2000, mods: MODES, cheese: 20 }, // deal 2,000 damage
+  { id: 4, period: 'day', conType: 9, target: 800, mods: MODES, cheese: 20 }, // heal 800
+  { id: 5, period: 'day', conType: 1, target: 6, mods: MODES, cheese: 20 }, // defeat 6 heroes
+  { id: 6, period: 'day', conType: 8, target: 600, mods: MODES, cheese: 20 }, // shield 600
   { id: 7, period: 'day', conType: 103, target: 1, cheese: 10 }, // log in
   { id: 8, period: 'day', conType: GUILD_POST, target: 1, cheese: 10 }, // post on the guild board
   // weekly
-  { id: 101, period: 'week', conType: 13, target: 15, para: 1, mods: '5;6', cheese: 120 }, // win 15 battles
-  { id: 102, period: 'week', conType: 13, target: 25, para: 0, mods: '5;6', cheese: 100 }, // play 25 battles
-  { id: 103, period: 'week', conType: 7, target: 20000, mods: '5;6', cheese: 100 }, // deal 20,000 damage
-  { id: 104, period: 'week', conType: 1, target: 50, mods: '5;6', cheese: 100 }, // defeat 50 heroes
+  { id: 101, period: 'week', conType: 13, target: 15, para: 1, mods: MODES, cheese: 120 }, // win 15 battles
+  { id: 102, period: 'week', conType: 13, target: 25, para: 0, mods: MODES, cheese: 100 }, // play 25 battles
+  { id: 103, period: 'week', conType: 7, target: 20000, mods: MODES, cheese: 100 }, // deal 20,000 damage
+  { id: 104, period: 'week', conType: 1, target: 50, mods: MODES, cheese: 100 }, // defeat 50 heroes
   { id: 105, period: 'week', conType: 12, target: 10, cheese: 80 }, // summon 10 times
-  { id: 106, period: 'week', conType: 9, target: 8000, mods: '5;6', cheese: 100 }, // heal 8,000
+  { id: 106, period: 'week', conType: 9, target: 8000, mods: MODES, cheese: 100 }, // heal 8,000
 ];
 const TASKS_PER_PERIOD = 3;
 const taskDef = (id: number) => GUILD_TASKS.find((x) => x.id === id);
@@ -610,7 +612,7 @@ export function shareToGuild(p: PlayerRecord, kind: number): { err: string } {
   if (!g) return { err: 'no_guild' };
   if (kind === 2) { redirectBattleShare(p.userId, g.id); return { err: '' }; }
   if (kind === 3) { redirectBattleShare(p.userId, 0); return { err: '' }; } // the share window closed
-  return { err: shareBattleToGuild(p.userId, g.id, lastBattle.get(p.userId) ?? '') };
+  return { err: shareBattleToGuild(p, g.id, lastBattle.get(p.userId) ?? '') };
 }
 
 // ------------------------------------------------------------------------------------------------------------ ranking
@@ -637,7 +639,7 @@ function rankingMsg(p: PlayerRecord, scope: number, by: number) {
 }
 /** A finished Standard / Ranked / Draft battle: the winner's guild counts the win. */
 export function noteWin(winnerId: number, battleType: number, t = nowSec()) {
-  if (battleType !== STANDARD && battleType !== PEAK) return;
+  if (battleType !== STANDARD && battleType !== RANKED && battleType !== PEAK) return; // 7 = the Draft card
   const p = loadPlayer(winnerId);
   const g = p && guildOf(p);
   if (!g) return;
@@ -657,7 +659,7 @@ export function registerGuilds() {
   });
   profileHooks.push((viewer, owner) => profileGuildPush(viewer, owner));
   setCircleGuildLookup((uid) => { const p = loadPlayer(uid); return p ? guildOf(p)?.id ?? 0 : 0; });
-  guildPostHooks.push((uid) => { const p = loadPlayer(uid); if (p) { guildTaskProgress(p, GUILD_POST, 1, {}); savePlayer(p); } });
+  guildPostHooks.push((p) => guildTaskProgress(p, GUILD_POST, 1, {})); // whoever posts saves p
 
   const withPlayer = (id: number, f: (p: PlayerRecord, req: Record<string, unknown>) => Record<string, unknown>, save = true) =>
     on(id, (s, req, hdr) => {

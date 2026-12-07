@@ -161,8 +161,8 @@ savePlayer(a); // the Circle looks guild membership up from disk
 const C = await import('../src/circle.ts');
 assert.equal(G.shareToGuild(a, 1).err, 'no_battle', 'no finished battle to share yet');
 const fight = { pub: { uid: a.userId, lineup: [], items: [] }, winner: a.userId, tvid: 'tv1', status: 0, battleType: 5 };
-assert.equal(C.shareBattleToGuild(a.userId, g.id, '', fight as never), '', 'a replay shared to the guild');
-assert.equal(C.shareBattleToGuild(a.userId, g.id, '', fight as never), 'already_shared', 'the same battle only once per guild board');
+assert.equal(C.shareBattleToGuild(a, g.id, '', fight as never), '', 'a replay shared to the guild');
+assert.equal(C.shareBattleToGuild(a, g.id, '', fight as never), 'already_shared', 'the same battle only once per guild board');
 C.setGuildView(a.userId, true);
 assert.ok(C.feed(a.userId, C.WORLD).some((t) => t.guild === g.id), 'in the guild view: the guild post');
 C.setGuildView(a.userId, false);
@@ -172,6 +172,16 @@ savePlayer(outsider);
 C.setGuildView(outsider.userId, true);
 assert.ok(!C.feed(outsider.userId, C.WORLD).some((t) => t.guild), 'no guild, no guild view');
 assert.equal(G.GUILD_TASKS.some((x) => x.conType === G.GUILD_POST), true);
+// the post task counts on the poster's own record (a hook that saved a copy of its own was overwritten); Draft (battle type 7) counts
+G.registerGuilds();
+{
+  const ga = (a as any).guild;
+  ga.tasks = { day: { key: G.dayKey(), guild: g.id, list: [{ id: 8, step: 0, claimed: false }, { id: 2, step: 0, claimed: false }] }, week: { key: G.weekKey(), guild: g.id, list: [] } };
+  assert.equal(C.shareBattleToGuild(a, g.id, '', { ...fight, tvid: 'tv2' } as never), '');
+  assert.equal(ga.tasks.day.list[0].step, 1, 'a guild board post counts');
+  for (const battleType of [4, 5, 7]) G.guildTaskProgress(a, 13, 1, { battleType, won: battleType !== 5 });
+  assert.equal(ga.tasks.day.list[1].step, 1, 'a Draft win counts, a tutorial win or a lost battle does not');
+}
 
 // the last one out disbands
 const solo = player();
