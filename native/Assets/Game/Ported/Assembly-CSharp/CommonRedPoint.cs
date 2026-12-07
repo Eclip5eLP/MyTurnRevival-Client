@@ -89,6 +89,14 @@ public class CommonRedPoint : RecycleAsset
 		SetCommonRedPointData();
 	}
 
+	/// <summary>REVIVAL: gives its node free at once. OnDestroy runs at the end of the frame, and would then unhook the dot of the screen that
+	/// replaced this one.</summary>
+	public void Release()
+	{
+		Singleton<RedPointManager>.Ref().CancelRedPointNodeCallBack(_redPointNodeName);
+		_redPointNodeName = null;
+	}
+
 	public void OnDestroy()
 	{
 		Singleton<RedPointManager>.Ref().CancelRedPointNodeCallBack(_redPointNodeName);

@@ -58,6 +58,23 @@ namespace Game.Manager
 			return language != SystemLanguage.Chinese && language != SystemLanguage.ChineseSimplified && language != SystemLanguage.ChineseTraditional && language != SystemLanguage.Japanese;
 		}
 
+		/// <summary>REVIVAL: a leaderboard's date box. The server sends "2026-11/" and "-All time" (split at '-'), written for the English
+		/// text "{1}{0}".</summary>
+		public static string MonthLabel(string year, string month)
+		{
+			LanguageMgr mgr = Singleton<LanguageMgr>.Ref();
+			if (mgr.GetLanguage() == SystemLanguage.English)
+			{
+				return string.Format(LanguageUI("UI_Lobby_PVPNew_14"), year, month);
+			}
+			if (string.IsNullOrEmpty(year))
+			{
+				return Language("team_total");
+			}
+			month = month.TrimEnd('/');
+			return WordsHaveSpaces() ? month + "/" + year : year + "/" + month;
+		}
+
 		public static List<SystemLanguage> SupportLanguages = new List<SystemLanguage>
 		{
 			SystemLanguage.English,

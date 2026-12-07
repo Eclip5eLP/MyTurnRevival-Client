@@ -161,7 +161,7 @@ local TEXTS = {
 		members = 'Mitglieder', lv = 'Lv', anyone = 'Alle können beitreten', byApp = 'Mit Bewerbung', minLevel = 'Mindestlevel',
 		name = 'Name (3-16 Zeichen)', desc = 'Beschreibung (bis 120)', icon = 'Wappen', joining = 'Beitritt', cancel = 'Abbrechen',
 		none = 'Noch keine Gilden. Gründe die erste!', noResult = 'Keine Gilde gefunden.',
-		overview = 'Übersicht', tasks = 'Aufgaben', memberTab = 'Mitglieder', board = 'Gildenwand', ranking = 'Bestenliste', requests = 'Anfragen',
+		overview = 'Übersicht', tasks = 'Aufgaben', memberTab = 'Mitglieder', board = 'Pinnwand', ranking = 'Ranking', requests = 'Anfragen',
 		settings = 'Optionen', leave = 'Verlassen', leader = 'Leitung', officer = 'Offizier', member = 'Mitglied',
 		weekly = 'Wochentruhe', monthly = 'Monatstruhe', resetsWeek = 'Reset: Montag 00:00 UTC', resetsMonth = 'Reset: am 1. des Monats',
 		cheese = 'Punkte', claim = 'Abholen', claimed = 'Abgeholt', left = 'übrig', yourWeek = 'Deine Punkte diese Woche',

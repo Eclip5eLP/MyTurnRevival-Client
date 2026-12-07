@@ -40,6 +40,11 @@ public class LanguageImageTools : MonoBehaviour
 		sb.Append(dir).Append(name).Append("_").Append(Singleton<LanguageMgr>.Ref().GetLanguageSuffix())
 			.Append(ext);
 		Sprite sprite = UITools.LoadObject<Sprite>(sb.ToString());
+		if (sprite == null)
+		{
+			// REVIVAL: languages without their own picture use the English one (2.1 left the Chinese one)
+			sprite = UITools.LoadObject<Sprite>(dir + name + "_en" + ext);
+		}
 		if (sprite != null)
 		{
 			_imgUI.sprite = sprite;

@@ -164,7 +164,7 @@ namespace Game.UI.Logic
 				if (months[i].Contains("-"))
 				{
 					string[] array = months[i].Split('-');
-					_formatMonths.Add(string.Format(LanguageMgr.LanguageUI("UI_Lobby_PVPNew_14"), array[0], array[1]));
+					_formatMonths.Add(LanguageMgr.MonthLabel(array[0], array[1]));
 					// As in the original: compares the month string with the _months list itself.
 					if (months[i].Equals(_months))
 					{

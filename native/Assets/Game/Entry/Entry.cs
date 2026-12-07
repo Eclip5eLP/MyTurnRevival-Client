@@ -51,6 +51,7 @@ namespace Revival.Game
             var go = new GameObject("RevivalEntry");
             UnityEngine.Object.DontDestroyOnLoad(go);
             go.AddComponent<GameRunner>();
+            go.AddComponent<TextFit>();        // letters the fonts lack; words wider than their box
             go.AddComponent<ScreenAspect>();   // desktop: keep 16:9 across resizes and fullscreen
         }
 

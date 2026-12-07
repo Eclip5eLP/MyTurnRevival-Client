@@ -40,6 +40,11 @@ public class LanguageSkinnedMeshRendererlTools : MonoBehaviour
 			.Append(Singleton<LanguageMgr>.Ref().GetLanguageSuffix())
 			.Append(ext);
 		Material material = UITools.LoadObject<Material>(stringBuilder.ToString());
+		if (material == null)
+		{
+			// REVIVAL: languages without their own picture use the English one (2.1 left the Chinese one)
+			material = UITools.LoadObject<Material>(dir + name + "_en" + ext);
+		}
 		if (material != null)
 		{
 			_skinnedMeshRenderer.material = material;
