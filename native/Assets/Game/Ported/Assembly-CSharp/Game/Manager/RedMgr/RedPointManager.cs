@@ -171,7 +171,9 @@ namespace Game.Manager.RedMgr
 			return null;
 		}
 
-		public void CancelRedPointNodeCallBack(string strNode)
+		// REVIVAL: every dot of a node listens and removes only itself. The original keeps one listener per node, and any dot's OnDestroy
+		// removes it: after a language switch the lobby's new dots were never told their state and all showed.
+		public void CancelRedPointNodeCallBack(string strNode, OnPointNumChange callBack)
 		{
 			if (string.IsNullOrEmpty(strNode))
 			{
@@ -183,7 +185,7 @@ namespace Game.Manager.RedMgr
 				RedPointNode node = GetLeafRedPointNode(array);
 				if (node != null && node.numChangeFunc != null)
 				{
-					node.numChangeFunc = null;
+					node.numChangeFunc -= callBack;
 				}
 			}
 		}
@@ -194,9 +196,10 @@ namespace Game.Manager.RedMgr
 			if (array != null)
 			{
 				RedPointNode node = GetLeafRedPointNode(array);
-				if (node != null && node.numChangeFunc == null)
+				if (node != null)
 				{
-					node.numChangeFunc = callBack;
+					node.numChangeFunc -= callBack;
+					node.numChangeFunc += callBack;
 				}
 			}
 		}

@@ -60,7 +60,7 @@ local TEXTS = {
 		chooseWarn = 'Der andere Spielstand wird entfernt und kann nicht mehr gespielt werden.',
 		linkedSave = 'Verknüpfter Spielstand', deviceSave = 'Spielstand dieses Handys', keep = 'Diesen behalten', wins = 'Siege',
 		already = 'Dieser Spielstand ist schon mit einem anderen Penumbra-Account verknüpft.', failed = 'Etwas ist schiefgelaufen. Versuch es noch einmal.',
-		loginButton = 'Account verknüpfen',
+		loginButton = 'Verknüpfen',
 		loginInfo = 'Melde dich vor dem Spielen mit deinem Penumbra-Account an. Hat er schon einen Spielstand, spielst du ihn weiter; wenn nicht, ist dein neuer Spielstand von Anfang an verknüpft. Die Website öffnet sich: Melde dich an, dieses Fenster aktualisiert sich von selbst.',
 		signIn = 'Anmelden', waiting = 'Warte auf die Anmeldung auf der Website …',
 		loginLinked = 'Mit %s verknüpft. Schließe dieses Fenster und tippe auf den Bildschirm: Dein neuer Spielstand ist von Anfang an verknüpft.',

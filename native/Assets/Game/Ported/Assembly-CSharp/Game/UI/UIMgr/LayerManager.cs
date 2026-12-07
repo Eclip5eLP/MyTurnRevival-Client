@@ -127,11 +127,6 @@ namespace Game.UI.UIMgr
 				BaseLayer exiting = GetSingleUI(list[num].LayerType).GetComponent<BaseLayer>();
 				exiting.OnExit();
 				Revival.Game.LuaHooks.Layer("Exit", exiting);   // REVIVAL: Lua mod hook
-				// REVIVAL: after a language switch every button of the lobby had a red dot
-				foreach (CommonRedPoint dot in exiting.GetComponentsInChildren<CommonRedPoint>(true))
-				{
-					dot.Release();
-				}
 				DestroySingleUI(list[num].LayerType);
 			}
 			List<List<Intent>> list2 = new List<List<Intent>>();
