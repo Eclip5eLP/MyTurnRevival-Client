@@ -59,14 +59,14 @@ plain static files.
 
 ## Later updates
 
-- **Lua and config only** (content/lua, content/cfg_patches, content/lang): no Unity. From the content as last built and
+- **Lua, config and C#** (content/lua, content/cfg_patches, content/lang; C# with `--code` after raising `Entry.GameCodeVersion`): no Unity. From the content as last built and
   uploaded (`native/Build/cdn/native/`, i.e. what is live):
   `python -I tools/native_fast_update.py --version 3.1.0-<n> --upload` (MT_DEPLOY_SSH / MT_DEPLOY_KEY / MT_DEPLOY_SUDO for
   the server, see the tool's header; without `--upload` it only patches, `--dry-run` only lists). It puts the changed
   scripts and tables into lua.bundle / cfg.bundle with UnityPy (seconds), updates versions and file lists, uploads
   bundles -> lists -> manifests and checks the public files. Players download only those bundles (a few hundred KB); the
   app restarts once after the download (code p1-89+) so the new Lua/config is active at once. It also writes the changes into `native/Assets/hotres` so the next
-  full build has them. Not for C#, pictures/prefabs or new Lua slots.
+  full build has them. Not for pictures/prefabs or new Lua slots.
 - Content (game code, assets; also when Lua/config changes come with them): `python -I tools/native_build.py --version 3.1.0-<n> --server https://myturn.eclip5e.com`
   (always with `--server`: without it the content points at the local test server), then upload as in 3. Running games
   see the update dialog in the lobby within ~2 minutes (or at the next start); code, Lua and config changes restart the

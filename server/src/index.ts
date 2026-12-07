@@ -36,7 +36,7 @@ import { registerProfile } from './profile.ts';
 import { registerComeback } from './comeback.ts';
 import { registerEvents } from './events.ts';
 import { savePlayer } from './players.ts';
-import { functionSwitches } from './economy.ts';
+import { pushSwitches } from './switches.ts';
 import { cleanName } from './names.ts';
 import { repairDustClaims } from './active.ts';
 
@@ -123,7 +123,7 @@ on(1002, (s, req, hdr) => {
   );
   savePlayer(p); // building the Player message can create data (welcome mail, season rollover, task rolls)
   // Function switches (PlayerModel.GetFunctionState: task panel, sign-in, redeem codes, modes): a push, the client never asks.
-  s.send(1616, { unlocks: functionSwitches(p) });
+  pushSwitches(p, s, true);
   s.send(2506, activitiesMsg(p)); // lobby activity banner (sign-in, Glowspar); the client only asks when the dialog opens
   savePlayer(p); // activitiesMsg can grant Glowspar days
   if (activeBattle(userId)) resumeBattle(s);
