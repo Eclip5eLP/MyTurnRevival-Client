@@ -188,6 +188,9 @@ export function flatPackages(evs: Ev[]): Ev[] {
   });
 }
 
+/** Entangle: "stacks up to 3" (skillState_desc_7). */
+const STACKED_TURNS_MAX = 3;
+
 export class Engine {
   teams: BTeam[];
   roundIdx = 0;
@@ -592,6 +595,13 @@ export class Engine {
       existing.nowDuration = Math.max(existing.nowDuration, num(cfg.duration));
       const shield = entries.find((e) => e.key === 'LE18');
       if (shield) (this.ctx.atkCell?.stats ?? this.ctx.atkTeam.itemStats).obs += Math.max(0, shield.value);
+      this.emitState(3, existing);
+      return existing;
+    }
+    // stack_effet 1 (Entangle 7, the only one): its stacks are the turns left. The scripts read nowDuration as the stacks and stop
+    // at 3, the client shows it as the number. (It used to stay at 1 turn however often it was applied.)
+    if (existing && num(cfg.stack_effet) === 1) {
+      existing.nowDuration = Math.min(STACKED_TURNS_MAX, existing.nowDuration + stacks * num(cfg.duration));
       this.emitState(3, existing);
       return existing;
     }
