@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07).",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -94,35 +94,35 @@
  "drawShop_upCard_EP1E": {
   "id": "drawShop_upCard_EP1E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1E_UpCard.png"
  },
  "drawShop_upCard_EP2E": {
   "id": "drawShop_upCard_EP2E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2E_UpCard.png"
  },
  "drawShop_upCard_EP3E": {
   "id": "drawShop_upCard_EP3E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3E_UpCard.png"
  },
  "drawShop_upCard_EP4E": {
   "id": "drawShop_upCard_EP4E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4E_UpCard.png"
  },
  "drawShop_upCard_EP5E": {
   "id": "drawShop_upCard_EP5E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5E_UpCard.png"
  },
@@ -151,140 +151,140 @@
  "Event_3_AddIcon": {
   "id": "Event_3_AddIcon",
   "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0003.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0003_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0003.png",
   "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0003.png",
   "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0003_ja.png"
  },
  "drawShop_upCard_EP6_1E": {
   "id": "drawShop_upCard_EP6_1E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1E_UpCard.png"
  },
  "drawShop_upCard_EP6_2E": {
   "id": "drawShop_upCard_EP6_2E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2E_UpCard.png"
  },
  "drawShop_upCard_EP6_3E": {
   "id": "drawShop_upCard_EP6_3E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3E_UpCard.png"
  },
  "drawShop_upCard_EP6_4E": {
   "id": "drawShop_upCard_EP6_4E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4E_UpCard.png"
  },
  "drawShop_upCard_EP6_5E": {
   "id": "drawShop_upCard_EP6_5E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5E_UpCard.png"
  },
  "drawShop_upCard_EP6_6E": {
   "id": "drawShop_upCard_EP6_6E",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6E_UpCard.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6E_UpCard_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6E_UpCard.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6E_UpCard.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6E_UpCard.png"
  },
  "drawShop_reTips": {
   "id": "drawShop_reTips",
   "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip.png",
   "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip.png",
   "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip_ja.png"
  },
  "UI_OfficialCircle_image1": {
   "id": "UI_OfficialCircle_image1",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image1.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image1_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image1.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image1.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image1.png"
  },
  "UI_OfficialCircle_image2": {
   "id": "UI_OfficialCircle_image2",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image2.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image2_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image2.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image2.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image2.png"
  },
  "UI_OfficialCircle_image3": {
   "id": "UI_OfficialCircle_image3",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image3.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image3_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image3.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image3.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image3.png"
  },
  "UI_OfficialCircle_image5": {
   "id": "UI_OfficialCircle_image5",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image5.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image5_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image5.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image5.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image5.png"
  },
  "UI_OfficialCircle_image6": {
   "id": "UI_OfficialCircle_image6",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image6.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image6_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image6.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image6.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image6.png"
  },
  "UI_OfficialCircle_image7": {
   "id": "UI_OfficialCircle_image7",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image7.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image7_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image7.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image7.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image7.png"
  },
  "UI_OfficialCircle_image13": {
   "id": "UI_OfficialCircle_image13",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image13.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image13_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image13.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image13.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image13.png"
  },
  "UI_OfficialCircle_image14": {
   "id": "UI_OfficialCircle_image14",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image14.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image14_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image14.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image14.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image14.png"
  },
  "UI_OfficialCircle_image16": {
   "id": "UI_OfficialCircle_image16",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image16.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image16_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image16.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image16.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image16.png"
  },
  "UI_OfficialCircle_image24": {
   "id": "UI_OfficialCircle_image24",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image24.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image24_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image24.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image24.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image24.png"
  },
  "UI_OfficialCircle_image38": {
   "id": "UI_OfficialCircle_image38",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image38.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image38_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image38.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image38.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image38.png"
  },
  "UI_OfficialCircle_image54": {
   "id": "UI_OfficialCircle_image54",
   "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image54.png",
-  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image54_zht.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image54.png",
   "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image54.png",
   "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image54.png"
  },
@@ -679,5 +679,796 @@
   "zht": "<size=25>【神語銘刻】限時召喚</size>\n※除了可獲得【萬象召喚】中的卡牌外，在持續期間內，黃金卡牌「符文之語」、「刺骨寒冰之爪」以及白銀卡牌「海盜女王」、「縱火狂燧石」的召喚概率將得到<color=#BB3D1E>大幅提升！</color>\n【召喚說明】\n※ 每 10 次召喚<color=#BB3D1E>必定</color>獲得一次白銀英雄\n※ 每 50 次召喚<color=#BB3D1E>必定</color>獲得一次黃金英雄\n※ 在【限時召喚】中，其召喚次數保底會一直繼承，與其他召\n喚的次數保底相互獨立計算，互不影響\n※ 當召喚獲取到黃金英雄時，有 50% 的概率獲取本期 UP 黃金\n英雄，若當次召喚獲取的黃金英雄並非本期 UP \n英雄時，下次召喚獲取的黃金英雄必定為本期 UP 英雄。\n\n※ 在該召喚中，不同稀有度卡牌召喚概率如下（含保底）：\n ·黃金英雄：2.50%\n ·黃金裝備：2.50%\n ·白銀英雄：14.00%\n ·白銀裝備：14.00%\n ·青銅英雄：17.87%\n ·青銅裝備：49.13%\n※ 若召喚得到已擁有英雄卡牌時，會轉化為該英雄的魂光棱鏡\n※ 若召喚得到已擁有裝備時，會轉化為<color=#BB3D1E>綺夢之羽</color>\n數量隨裝備稀有度不同而不同：\n ·黃金：1000 綺夢之羽\n ·白銀：100 綺夢之羽\n ·青銅：25 綺夢之羽\n※ 具體而言，各卡牌概率如下（含保底）：\n ·符文之語(黃金)：1.67%<color=#BB3D1E>(概率UP)</color>\n ·刺骨寒冰之爪(黃金)：1.25%<color=#BB3D1E>(概率UP)</color>\n ·海盜女王(白銀)：7.00%<color=#BB3D1E>(概率UP)</color>\n ·縱火狂燧石(白銀)：7.00%<color=#BB3D1E>(概率UP)</color>\n ·奔雷之拳(黃金)：0.08%\n ·發明家(黃金)：0.08%\n ·劍舞者(黃金)：0.08%\n ·靈魂收割者(黃金)：0.08%\n ·黎明之劍(黃金)：0.08%\n ·幻術師(黃金)：0.08%\n ·聖槍修女(黃金)：0.08%\n ·猩紅魔女(黃金)：0.08%\n ·復仇之刃(黃金)：0.08%\n ·墮落之翼(黃金)：0.08%\n ·奧術之源(黃金)：0.08%\n ·鮮血魔女聖杯(黃金)：0.08%\n ·無盡力量頭盔(黃金)：0.08%\n ·混沌魔神之牙(黃金)：0.08%\n ·黎明先鋒聖劍(黃金)：0.08%\n ·魔法符文之瞳(黃金)：0.08%\n ·神秘怪盜提箱(黃金)：0.08%\n ·大法師留聲機(黃金)：0.08%\n ·扭曲命運骰子(黃金)：0.08%\n ·黑暗詛咒之盾(黃金)：0.08%\n ·釀酒師蒸餾器(黃金)：0.08%\n ·魔術使萬華鏡(黃金)：0.08%\n ·驅魔人的聖油(黃金)：0.08%\n ·滿盈之月精華(黃金)：0.08%\n ·猩紅末日魔劍(黃金)：0.08%\n ·水銀反曲長刀(黃金)：0.08%\n ·喚星師(白銀)：0.78%\n ·園林看守(白銀)：0.78%\n ·武士(白銀)：0.78%\n ·奇妙廚師(白銀)：0.78%\n ·奴隸鬥士(白銀)：0.78%\n ·風暴使者(白銀)：0.78%\n ·瞭望手(白銀)：0.78%\n ·大偵探(白銀)：0.78%\n ·大主教(白銀)：0.78%\n ·不屈者腰帶(白銀)：0.78%\n ·超音速引擎(白銀)：0.78%\n ·黑曜石鎧甲(白銀)：0.78%\n ·收藏家寶藏(白銀)：0.78%\n ·巨龍放血者(白銀)：0.78%\n ·能量電容器(白銀)：0.78%\n ·水精靈雙刃(白銀)：0.78%\n ·樹精靈之種(白銀)：0.78%\n ·巡林者護腿(白銀)：0.78%\n ·侍從(青銅)：1.79%\n ·牧師(青銅)：1.79%\n ·弩手(青銅)：1.79%\n ·學徒(青銅)：1.79%\n ·狂戰士(青銅)：1.79%\n ·德魯伊(青銅)：1.79%\n ·工匠之錘(青銅)：1.79%\n ·荒漠薩滿(青銅)：1.79%\n ·破魔機甲(青銅)：1.79%\n ·拋錨手(青銅)：1.79%\n ·殉難披肩(青銅)：4.91%\n ·荊棘頭冠(青銅)：4.91%\n ·渡鴉雕像(青銅)：4.91%\n ·復仇指虎(青銅)：4.91%\n ·巫毒人偶(青銅)：4.91%\n ·巨蛇鱗片(青銅)：4.91%\n ·恐怖圖騰(青銅)：4.91%\n ·失語絲巾(青銅)：4.91%\n ·工匠黏土(青銅)：4.91%\n ·掌櫃算珠(青銅)：4.91%\n",
   "en": "<size=25>[RUNE WISPER]Time-limited Summon</size>\n※Apart from getting cards from [Cosmic Summon], the summon chance of Golden Cards 「Rune Wisper」「Chilling Claw」and Silver Cards 「Pirate Queen」「Arsonist Flint」have also been <color=#BB3D1E>greatly boosted! </color>[Summon Description]\n※ Every 10x Summon<color=#BB3D1E> guarantees </color>Silver Hero once\n※ Every 50x Summon<color=#BB3D1E> guarantees </color>Gold Hero once\n※ When you have obtained Gold Heroes from the summon, there is a 50% chance to get the seasonal UP Gold Hero. If the gold hero you have obtained from a summon is not the seasonal UP Hero, the next summon is guaranteed to yield the seasonal UP Hero. \n※ Please find the chance to obtain the cards of different rarity below in this summons (Guarantee included):\n ·Gold Heroes: 2.50%\n ·Gold Gear: 2.50%\n ·Silver Heroes: 14.00%\n ·Silver Gear: 14.00%\n ·Bronze Gear: 67.00%\n※ If you summon a hero card you already owned, it will be transformed into the soul light prism of the hero\n※ If you summon an equip card you already owned, it will be transformed into <color=#BB3D1E>Fantasy Plumes</color>. The amount varies based on the quality of the equip card you summoned: \n ·Gold: 1000 Fantasy Plumes\n ·Silver: 100 Fantasy Plumes\n ·Bronze: 25 Fantasy Plumes\n※ All Cards Drop Details：\n ·Rune Wisper(Gold)：1.67%<color=#BB3D1E>(Rate UP)</color>\n ·Chilling Claw(Gold)：1.25%<color=#BB3D1E>(Rate UP)</color>\n ·Pirate Queen(Silver)：7.00%<color=#BB3D1E>(Rate UP)</color>\n ·Arsonist Flint(Silver)：7.00%<color=#BB3D1E>(Rate UP)</color>\n ·Thunder Fist(Gold)：0.08%\n ·Inventor(Gold)：0.08%\n ·Sword Dancer(Gold)：0.08%\n ·Soul Reaper(Gold)：0.08%\n ·Dawnsaber(Gold)：0.08%\n ·Illusionist(Gold)：0.08%\n ·Gunner(Gold)：0.08%\n ·Blood Witch(Gold)：0.08%\n ·Revenger(Gold)：0.08%\n ·Fallen Wings(Gold)：0.08%\n ·Arcane Source(Gold)：0.08%\n ·Witch Grail(Gold)：0.08%\n ·Infinite Helmet(Gold)：0.08%\n ·Demon Tooth(Gold)：0.08%\n ·Dawn Excalibur(Gold)：0.08%\n ·Rune Pupil(Gold)：0.08%\n ·Thief Suitcase(Gold)：0.08%\n ·AutoGramophone(Gold)：0.08%\n ·Twisted Dice(Gold)：0.08%\n ·Curse Shield(Gold)：0.08%\n ·Wine Distiller(Gold)：0.08%\n ·Kaleidoscope(Gold)：0.08%\n ·Exorcist's Oil(Gold)：0.08%\n ·Lunar Essence(Gold)：0.08%\n ·Scarlet Sword(Gold)：0.08%\n ·Mercury Scimitar(Gold)：0.08%\n ·Astral Evoker(Silver)：0.78%\n ·Forestwarden(Silver)：0.78%\n ·Samurai(Silver)：0.78%\n ·Chef(Silver)：0.78%\n ·Gladiator(Silver)：0.78%\n ·Stormbringer(Silver)：0.78%\n ·Navigator(Silver)：0.78%\n ·Detective(Silver)：0.78%\n ·Archbishop(Silver)：0.78%\n ·Indomit Belt(Silver)：0.78%\n ·Sonic Engine(Silver)：0.78%\n ·Obsidian Armor(Silver)：0.78%\n ·Master Legacy(Silver)：0.78%\n ·Dragon Cleaver(Silver)：0.78%\n ·Storm Capacitor(Silver)：0.78%\n ·Undine Blade(Silver)：0.78%\n ·Dryad Seed(Silver)：0.78%\n ·Ranger Legging(Silver)：0.78%\n ·Martyr Shawl(Copper)：6.70%\n ·Thorn Crown(Copper)：6.70%\n ·Raven Statue(Copper)：6.70%\n ·Venge Knuckles(Copper)：6.70%\n ·Voodoo Doll(Copper)：6.70%\n ·Python Scale(Copper)：6.70%\n ·Horror Totem(Copper)：6.70%\n ·Muting Scarf(Copper)：6.70%\n ·Merry's Clay(Copper)：6.70%\n ·Trick Abacus(Copper)：6.70%\n",
   "ja": ""
+ },
+ "activeSeason_bgImg_9": {
+  "id": "activeSeason_bgImg_9",
+  "zh": "Assets/HotRes/SglPic/SglPic_BattlePass/SglPic_BattlePass_S10_Ad.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_BattlePass/SglPic_BattlePass_S10_Ad.png",
+  "en": "Assets/HotRes/SglPic/SglPic_BattlePass/SglPic_BattlePass_S10_Ad_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_BattlePass/SglPic_BattlePass_S10_Ad_ja.png"
+ },
+ "Event_CardPool_AddIcon_1": {
+  "id": "Event_CardPool_AddIcon_1",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000001.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000001.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000001_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000001.png"
+ },
+ "Event_CardPool_AddIcon_2": {
+  "id": "Event_CardPool_AddIcon_2",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000002.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000002.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000002_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000002.png"
+ },
+ "Event_CardPool_AddIcon_3": {
+  "id": "Event_CardPool_AddIcon_3",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000003.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000003.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000003_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000003.png"
+ },
+ "Event_CardPool_AddIcon_4": {
+  "id": "Event_CardPool_AddIcon_4",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000004.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000004.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000004_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000004.png"
+ },
+ "Event_CardPool_AddIcon_5": {
+  "id": "Event_CardPool_AddIcon_5",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000005.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000005.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000005_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000005.png"
+ },
+ "Event_CardPool_AddIcon_6": {
+  "id": "Event_CardPool_AddIcon_6",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000006.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000006.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000006_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000006.png"
+ },
+ "Event_CardPool_AddIcon_7": {
+  "id": "Event_CardPool_AddIcon_7",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000007.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000007.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000007_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000007.png"
+ },
+ "Event_CardPool_AddIcon_8": {
+  "id": "Event_CardPool_AddIcon_8",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000008.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000008.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000008_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000008.png"
+ },
+ "Event_CardPool_AddIcon_9": {
+  "id": "Event_CardPool_AddIcon_9",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000009.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000009.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000009_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000009.png"
+ },
+ "Event_CardPool_AddIcon_10": {
+  "id": "Event_CardPool_AddIcon_10",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000010.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000010.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000010_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000010.png"
+ },
+ "Event_CardPool_AddIcon_11": {
+  "id": "Event_CardPool_AddIcon_11",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000011.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000011.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000011_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000011.png"
+ },
+ "Event_CardPool_AddIcon_12": {
+  "id": "Event_CardPool_AddIcon_12",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000012.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000012.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000012_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000012.png"
+ },
+ "Event_CardPool_AddIcon_13": {
+  "id": "Event_CardPool_AddIcon_13",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000013.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000013.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000013_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000013.png"
+ },
+ "Event_CardPool_AddIcon_14": {
+  "id": "Event_CardPool_AddIcon_14",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000014.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000014.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000014_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000014.png"
+ },
+ "Event_CardPool_AddIcon_15": {
+  "id": "Event_CardPool_AddIcon_15",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000015.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000015.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000015_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000015.png"
+ },
+ "Event_CardPool_AddIcon_16": {
+  "id": "Event_CardPool_AddIcon_16",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000016.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000016.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000016_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000016.png"
+ },
+ "Event_CardPool_AddIcon_17": {
+  "id": "Event_CardPool_AddIcon_17",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000017.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000017.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000017_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD10000017.png"
+ },
+ "Event_CardPool_Title_1": {
+  "id": "Event_CardPool_Title_1",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000001.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000001.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000001_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000001.png"
+ },
+ "Event_CardPool_Title_2": {
+  "id": "Event_CardPool_Title_2",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000002.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000002.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000002_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000002.png"
+ },
+ "Event_CardPool_Title_3": {
+  "id": "Event_CardPool_Title_3",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000003.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000003.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000003_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000003.png"
+ },
+ "Event_CardPool_Title_4": {
+  "id": "Event_CardPool_Title_4",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000004.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000004.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000004_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000004.png"
+ },
+ "Event_CardPool_Title_5": {
+  "id": "Event_CardPool_Title_5",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000005.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000005.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000005_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000005.png"
+ },
+ "Event_CardPool_Title_6": {
+  "id": "Event_CardPool_Title_6",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000006.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000006.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000006_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000006.png"
+ },
+ "Event_CardPool_Title_7": {
+  "id": "Event_CardPool_Title_7",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000007.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000007.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000007_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000007.png"
+ },
+ "Event_CardPool_Title_8": {
+  "id": "Event_CardPool_Title_8",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000008.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000008.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000008_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000008.png"
+ },
+ "Event_CardPool_Title_9": {
+  "id": "Event_CardPool_Title_9",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000009.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000009.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000009_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000009.png"
+ },
+ "Event_CardPool_Title_10": {
+  "id": "Event_CardPool_Title_10",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000010.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000010.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000010_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000010.png"
+ },
+ "Event_CardPool_Title_11": {
+  "id": "Event_CardPool_Title_11",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000011.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000011.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000011_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000011.png"
+ },
+ "Event_CardPool_Title_12": {
+  "id": "Event_CardPool_Title_12",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000012.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000012.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000012_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000012.png"
+ },
+ "Event_CardPool_Title_13": {
+  "id": "Event_CardPool_Title_13",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000013.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000013.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000013_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000013.png"
+ },
+ "Event_CardPool_Title_14": {
+  "id": "Event_CardPool_Title_14",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000014.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000014.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000014_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000014.png"
+ },
+ "Event_CardPool_Title_15": {
+  "id": "Event_CardPool_Title_15",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000015.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000015.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000015_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000015.png"
+ },
+ "Event_CardPool_Title_16": {
+  "id": "Event_CardPool_Title_16",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000016.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000016.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000016_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000016.png"
+ },
+ "Event_CardPool_Title_17": {
+  "id": "Event_CardPool_Title_17",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000017.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000017.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000017_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title10000017.png"
+ },
+ "Event_1_AddIcon": {
+  "id": "Event_1_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0001.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0001.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0001_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0001_ja.png"
+ },
+ "Event_2_AddIcon": {
+  "id": "Event_2_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0002.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0002.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0002_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0002_ja.png"
+ },
+ "Event_4_AddIcon": {
+  "id": "Event_4_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0004.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0004.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0004_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0004_ja.png"
+ },
+ "Event_5_AddIcon": {
+  "id": "Event_5_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0005.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0005.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0005_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0005_ja.png"
+ },
+ "Event_6_AddIcon": {
+  "id": "Event_6_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0006.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0006.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0006_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0005_ja.png"
+ },
+ "Event_7_AddIcon": {
+  "id": "Event_7_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0007.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0007.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0007_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0007_ja.png"
+ },
+ "Event_8_AddIcon": {
+  "id": "Event_8_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0008.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0008.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0008_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0007_ja.png"
+ },
+ "Event_9_AddIcon": {
+  "id": "Event_9_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0009.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0009.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0009_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0009_ja.png"
+ },
+ "Event_10_AddIcon": {
+  "id": "Event_10_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0010.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0010.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0010_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0010_ja.png"
+ },
+ "Event_11_AddIcon": {
+  "id": "Event_11_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0011.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0011.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0011_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0011_ja.png"
+ },
+ "Event_12_AddIcon": {
+  "id": "Event_12_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0012.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0012.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0012_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0012_ja.png"
+ },
+ "Event_13_AddIcon": {
+  "id": "Event_13_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0013.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0013.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0013_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0013_ja.png"
+ },
+ "Event_14_AddIcon": {
+  "id": "Event_14_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0014.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0014.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0014_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0014_ja.png"
+ },
+ "Event_15_AddIcon": {
+  "id": "Event_15_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0015.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0015.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0015_en.png",
+  "ja": ""
+ },
+ "Event_16_AddIcon": {
+  "id": "Event_16_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0016.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0016.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0016_en.png",
+  "ja": ""
+ },
+ "Event_17_AddIcon": {
+  "id": "Event_17_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0017.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0017.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0017_en.png",
+  "ja": ""
+ },
+ "Event_18_AddIcon": {
+  "id": "Event_18_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0018.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0018.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0018_en.png",
+  "ja": ""
+ },
+ "Event_19_AddIcon": {
+  "id": "Event_19_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0019.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0019.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0019_en.png",
+  "ja": ""
+ },
+ "Event_1_Title": {
+  "id": "Event_1_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0001.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0001.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0001_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0001_ja.png"
+ },
+ "Event_3_Title": {
+  "id": "Event_3_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0003.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0003.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0003_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0003_ja.png"
+ },
+ "Event_4_Title": {
+  "id": "Event_4_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0004.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0004.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0004_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0004_ja.png"
+ },
+ "Event_5_Title": {
+  "id": "Event_5_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_6_Title": {
+  "id": "Event_6_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0006.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0006.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0006_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_7_Title": {
+  "id": "Event_7_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0007.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0007.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0007_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_8_Title": {
+  "id": "Event_8_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0008.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0008.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0008_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_9_Title": {
+  "id": "Event_9_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0009.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0009.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0009_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_10_Title": {
+  "id": "Event_10_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0010.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0010.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0010_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_11_Title": {
+  "id": "Event_11_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0011.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0011.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0011_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_12_Title": {
+  "id": "Event_12_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0012.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0012.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0012_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_13_Title": {
+  "id": "Event_13_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0013.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0013.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0013_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_14_Title": {
+  "id": "Event_14_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0014.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0014.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0014_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0005_ja.png"
+ },
+ "Event_15_Title": {
+  "id": "Event_15_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0015.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0015.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0015_en.png",
+  "ja": ""
+ },
+ "Event_16_Title": {
+  "id": "Event_16_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0016.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0016.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0016_en.png",
+  "ja": ""
+ },
+ "Event_17_Title": {
+  "id": "Event_17_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0017.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0017.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0017_en.png",
+  "ja": ""
+ },
+ "Event_18_Title": {
+  "id": "Event_18_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0018.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0018.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0018_en.png",
+  "ja": ""
+ },
+ "Event_19_Title": {
+  "id": "Event_19_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0019.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0019.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0019_en.png",
+  "ja": ""
+ },
+ "drawShop_Title_01": {
+  "id": "drawShop_Title_01",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_01_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_01_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_01_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_01_Title_ja.png"
+ },
+ "drawShop_Title_02": {
+  "id": "drawShop_Title_02",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_02_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_02_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_02_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_02_Title_ja.png"
+ },
+ "drawShop_Title_03": {
+  "id": "drawShop_Title_03",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_03_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_03_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_03_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_03_Title_ja.png"
+ },
+ "drawShop_Title_EP1": {
+  "id": "drawShop_Title_EP1",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP1_Title_ja.png"
+ },
+ "drawShop_Title_EP2": {
+  "id": "drawShop_Title_EP2",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP2_Title_ja.png"
+ },
+ "drawShop_Title_EP3": {
+  "id": "drawShop_Title_EP3",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP3_Title_ja.png"
+ },
+ "drawShop_Title_EP4": {
+  "id": "drawShop_Title_EP4",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP4_Title_ja.png"
+ },
+ "drawShop_Title_EP5": {
+  "id": "drawShop_Title_EP5",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP5_Title_ja.png"
+ },
+ "drawShop_Title_EP6": {
+  "id": "drawShop_Title_EP6",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_1_Title_ja.png"
+ },
+ "drawShop_Title_EP7": {
+  "id": "drawShop_Title_EP7",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_2_Title_ja.png"
+ },
+ "drawShop_Title_EP8": {
+  "id": "drawShop_Title_EP8",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_3_Title_ja.png"
+ },
+ "drawShop_Title_EP9": {
+  "id": "drawShop_Title_EP9",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_4_Title_ja.png"
+ },
+ "drawShop_Title_EP10": {
+  "id": "drawShop_Title_EP10",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_5_Title_ja.png"
+ },
+ "drawShop_Title_EP11": {
+  "id": "drawShop_Title_EP11",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_6_Title_ja.png"
+ },
+ "drawShop_Title_EP12": {
+  "id": "drawShop_Title_EP12",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_7_Title.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_7_Title.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_7_Title_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_EP6_7_Title_ja.png"
+ },
+ "drawShop_Tips_01": {
+  "id": "drawShop_Tips_01",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_01.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_01.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_01_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_01_ja.png"
+ },
+ "drawShop_Tips_02": {
+  "id": "drawShop_Tips_02",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_02.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_02.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_02_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_02_ja.png"
+ },
+ "drawShop_upTips": {
+  "id": "drawShop_upTips",
+  "zh": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_UP_Tip.png",
+  "en": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_DrawCard/SglPic_DrawCard_Tip_ja.png"
+ },
+ "UI_OfficialCircle_image12": {
+  "id": "UI_OfficialCircle_image12",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image12.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image12.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image12_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image12.png"
+ },
+ "UI_OfficialCircle_image15": {
+  "id": "UI_OfficialCircle_image15",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image15.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image15.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image15_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image15.png"
+ },
+ "UI_OfficialCircle_image17": {
+  "id": "UI_OfficialCircle_image17",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image17.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image17.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image17_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image17.png"
+ },
+ "UI_OfficialCircle_image18": {
+  "id": "UI_OfficialCircle_image18",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image18.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image18.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image18_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image18.png"
+ },
+ "UI_OfficialCircle_image25": {
+  "id": "UI_OfficialCircle_image25",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image25.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image25.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image25_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image25.png"
+ },
+ "UI_OfficialCircle_image26": {
+  "id": "UI_OfficialCircle_image26",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image26.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image26.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image26_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image26.png"
+ },
+ "UI_OfficialCircle_image27": {
+  "id": "UI_OfficialCircle_image27",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image27.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image27.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image27_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image27.png"
+ },
+ "UI_OfficialCircle_image40": {
+  "id": "UI_OfficialCircle_image40",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image40.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image40.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image40_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image40.png"
+ },
+ "UI_OfficialCircle_image41": {
+  "id": "UI_OfficialCircle_image41",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image41.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image41.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image41_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image41.png"
+ },
+ "UI_OfficialCircle_image42": {
+  "id": "UI_OfficialCircle_image42",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image42.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image42.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image42_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image42.png"
+ },
+ "UI_OfficialCircle_image43": {
+  "id": "UI_OfficialCircle_image43",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image43.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image43.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image43_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image43.png"
+ },
+ "UI_OfficialCircle_image44": {
+  "id": "UI_OfficialCircle_image44",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image44.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image44.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image44_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image44.png"
+ },
+ "UI_OfficialCircle_image45": {
+  "id": "UI_OfficialCircle_image45",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image45.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image45.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image45_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image45.png"
+ },
+ "UI_OfficialCircle_image46": {
+  "id": "UI_OfficialCircle_image46",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image46.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image46.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image46_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image46.png"
+ },
+ "UI_OfficialCircle_image47": {
+  "id": "UI_OfficialCircle_image47",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image47.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image47.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image47_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image47.png"
+ },
+ "UI_OfficialCircle_image48": {
+  "id": "UI_OfficialCircle_image48",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image48.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image48.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image48_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image48.png"
+ },
+ "UI_OfficialCircle_image55": {
+  "id": "UI_OfficialCircle_image55",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image55.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image55.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image55_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image55.png"
+ },
+ "UI_OfficialCircle_image56": {
+  "id": "UI_OfficialCircle_image56",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image56.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image56.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image56_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image56.png"
+ },
+ "UI_OfficialCircle_image57": {
+  "id": "UI_OfficialCircle_image57",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image57.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image57.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image57_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image57.png"
+ },
+ "UI_OfficialCircle_image64": {
+  "id": "UI_OfficialCircle_image64",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image64.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image64.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image64.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image64.png"
+ },
+ "UI_OfficialCircle_image65": {
+  "id": "UI_OfficialCircle_image65",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image65.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image65.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image65.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image65.png"
+ },
+ "UI_OfficialCircle_image66": {
+  "id": "UI_OfficialCircle_image66",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image66.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image66.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image66.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image66.png"
+ },
+ "UI_OfficialCircle_image67": {
+  "id": "UI_OfficialCircle_image67",
+  "zh": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image67.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image67.png",
+  "en": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image67.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_OfficialCircle/SglPic_OfficialCircle_Image67.png"
+ },
+ "Event_8_UnfinishedTask": {
+  "id": "Event_8_UnfinishedTask",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_OptionState_UnfinishedTask_0007.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_OptionState_UnfinishedTask_0007.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_OptionState_UnfinishedTask_0007.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_OptionState_UnfinishedTask_0007.png"
  }
 }

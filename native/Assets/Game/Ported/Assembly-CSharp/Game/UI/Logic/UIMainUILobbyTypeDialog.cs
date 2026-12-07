@@ -91,7 +91,9 @@ namespace Game.UI.Logic
 
 		private void SetRankIconBg()
 		{
-			RankIcon.sprite = RankIcons[PeakController.IsRandomCardPool() ? 1 : 0];
+			// REVIVAL: 2.1 shows the trophy picture from Monday to Friday and the hall picture on weekends. The trophy is the Ranked card's
+			// now (PatchRankedCard), so the Draft card keeps the hall picture all week (it turned into the trophy every Monday).
+			RankIcon.sprite = RankIcons[1];
 		}
 
 		private void SetRankFreeTimes()
