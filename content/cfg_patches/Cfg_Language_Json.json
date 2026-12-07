@@ -316,6 +316,20 @@
   "en": "This card can't be used right now",
   "ja": "今はこのカードを使えません"
  },
+ "UI_Event_Name1_Daily": {
+  "id": "UI_Event_Name1_Daily",
+  "zh": "每日签到",
+  "zht": "每日簽到",
+  "en": "Daily Check-in",
+  "ja": "デイリーチェックイン"
+ },
+ "UI_Sign_Tips06_Daily": {
+  "id": "UI_Sign_Tips06_Daily",
+  "zh": "每天签到领取奖励，第7天后重新开始",
+  "zht": "每天簽到領取獎勵，第7天後重新開始",
+  "en": "Check in every day. After day 7 the rewards start over",
+  "ja": "毎日チェックイン。7日目の後は最初に戻ります"
+ },
  "UI_OfficialCircle_Revival1": {
   "id": "UI_OfficialCircle_Revival1",
   "zh": "Leah the Tavernkeep",

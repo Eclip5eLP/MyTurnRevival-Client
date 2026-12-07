@@ -1,5 +1,5 @@
 // M4 daily sign-in (Cfg_SignInReward; Base.signData at login, request2505 to claim; behind signInAwardSwitch).
-//   Section 1 is the first week (7 days), section 2 then repeats. One claim per calendar day (UTC); the next claim is the next
+//   Sections 1 and 2 are the first two weeks (7 days each, once); section 3 "Daily Check-in" (content/cfg_patches) then repeats. One claim per calendar day (UTC); the next claim is the next
 //   day of the section, without needing consecutive days. SignStats = {signId (today's / next row), isSign (claimed today), section}.
 import { on } from './game.ts';
 import { battleEndHooks } from './battle.ts';
@@ -13,6 +13,8 @@ import { log } from './log.ts';
 
 const n = (v: unknown) => Number(v) || 0;
 const today = () => new Date().toISOString().slice(0, 10);
+
+const LAST_SECTION = 3;
 
 interface SignState {
   section: number;
@@ -36,7 +38,7 @@ function current(p: PlayerRecord) {
   let section = st.section;
   let day = signed ? st.day : st.day + 1;
   if (!signed && day > rows(section).length) {
-    section = 2; // after the first week (and after every week of section 2) the repeating section 2 starts over
+    section = Math.min(section + 1, LAST_SECTION); // the next week; the last one starts over
     day = 1;
   }
   return { row: rows(section)[day - 1], section, day, signed };

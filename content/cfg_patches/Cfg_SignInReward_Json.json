@@ -1,0 +1,52 @@
+{
+ "_comment": "Rows 15-21 = section 3 \"Daily Check-in\": a copy of week 2 that repeats (server/src/signin.ts), day 1 gives 20 Crystals (award 7) instead of the gear.",
+ "15": {
+  "id": 15,
+  "signInDays": 1,
+  "award": 7,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "16": {
+  "id": 16,
+  "signInDays": 2,
+  "award": 52,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "17": {
+  "id": 17,
+  "signInDays": 3,
+  "award": 53,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "18": {
+  "id": 18,
+  "signInDays": 4,
+  "award": 54,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "19": {
+  "id": 19,
+  "signInDays": 5,
+  "award": 55,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "20": {
+  "id": 20,
+  "signInDays": 6,
+  "award": 56,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ },
+ "21": {
+  "id": 21,
+  "signInDays": 7,
+  "award": 57,
+  "section": 3,
+  "title_language": "Event_15_Title"
+ }
+}

@@ -71,6 +71,7 @@ namespace Game.UI.Logic
 		private void OnRefreshUI()
 		{
 			SetTitleBg();
+			SetHint();
 			SetSevenDayData();
 			SetEnableBtn();
 		}
@@ -91,6 +92,23 @@ namespace Game.UI.Logic
 			}
 		}
 
+		// Revival: the repeating Daily Check-in (section 3) has its own hint line; the title picture is week 2's.
+		private void SetHint()
+		{
+			if (_activityItem.signStats == null || (int)_activityItem.signStats.section < 3)
+			{
+				return;
+			}
+			foreach (LanguageTextTools tip in GetComponentsInChildren<LanguageTextTools>(true))
+			{
+				if (tip.key == "UI_Sign_Tips06")
+				{
+					tip.key = "UI_Sign_Tips06_Daily";
+					tip.GetComponent<Text>().text = LanguageMgr.LanguageUI(tip.key);
+				}
+			}
+		}
+
 		private void SetSevenDayData()
 		{
 			_signstats = _activityItem.signStats;
@@ -98,7 +116,7 @@ namespace Game.UI.Logic
 			{
 				return;
 			}
-			int num = (_signstats.section == SignSection.FristSection) ? 0 : 7;
+			int num = 7 * (Mathf.Max(1, (int)_signstats.section) - 1);   // Revival: 2.1 knew two weeks, the third is the Daily Check-in
 			for (int i = 0; i < 7; i++)
 			{
 				ActiveTaskModel.SignStats signStats = new ActiveTaskModel.SignStats();

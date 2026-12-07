@@ -407,7 +407,7 @@ function refundOffer(tw: TweetRec) {
   s.status = 2;
   s.expired = true;
   if (!p) return [];
-  const msgs = grant(p, [{ itemId: s.outItem, num: s.num }]);
+  const msgs = grant(p, [{ itemId: s.outItem, num: s.num }], 0, true);
   savePlayer(p);
   return msgs;
 }
@@ -421,12 +421,12 @@ function settleSwaps(p: PlayerRecord) {
   for (const tw of db().tweets.filter((t) => t.type === SWAP && t.uid === p.userId && !t.removed)) {
     const sw = tw.swap!;
     if (sw.status === 1) {
-      items.push(...grant(p, [{ itemId: sw.inItem, num: inNumOf(sw) }]));
+      items.push(...grant(p, [{ itemId: sw.inItem, num: inNumOf(sw) }], 0, true));
       sw.status = 2;
       db().swapCount[p.userId] = (db().swapCount[p.userId] ?? 0) + 1;
       ids.push(tw.id);
     } else if (sw.status === 0 && !sw.expired && tw.t + SWAP_HOURS() * 3600 < nowSec()) {
-      refunds.push(...grant(p, [{ itemId: sw.outItem, num: sw.num }]));
+      refunds.push(...grant(p, [{ itemId: sw.outItem, num: sw.num }], 0, true));
       sw.status = 2;
       sw.expired = true;
       ids.push(tw.id);
@@ -649,7 +649,7 @@ export function registerCircle() {
     // .UIUpdateOnce: ItemModel.GetItem(publisherItem) != null): only cards the player has unlocked can be received
     if (!p.items.some((i) => i.itemid === sw.outItem)) return fail(4);
     const left = addItem(p, sw.inItem, -inNumOf(sw));
-    const got = grant(p, [{ itemId: sw.outItem, num: sw.num }]);
+    const got = grant(p, [{ itemId: sw.outItem, num: sw.num }], 0, true);
     taskProgress(p, 16, 1); // trade cards in the Circle N times: the accepter ...
     const poster = loadPlayer(tw.uid); // ... and the player whose offer it was
     if (poster) { taskProgress(poster, 16, 1); savePlayer(poster); }

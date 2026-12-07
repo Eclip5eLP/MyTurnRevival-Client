@@ -14,7 +14,8 @@ import { registerRanking } from './ranking.ts';
 import { registerShop, refundChoiceBoxes, refundPassChoiceBoxes } from './shop.ts';
 import { registerActive } from './active.ts';
 import { registerTasks, taskProgress } from './tasks.ts';
-import { registerMail } from './mail.ts';
+import { registerMail, sendMail } from './mail.ts';
+import { convertSpareGear } from './awards.ts';
 import { registerComments } from './comments.ts';
 import { registerCollects } from './collects.ts';
 import { registerSocial } from './social.ts';
@@ -102,6 +103,9 @@ on(1002, (s, req, hdr) => {
   refundPassChoiceBoxes(p); // one-time repair: choice boxes the Season Pass gave instead of the picked hero
   repairDustClaims(p); // one-time repair: pass levels that gave Madust instead of the picked hero's copies
   repairSignInBoxes(p); // one-time repair: sign-in days that gave the unopenable Star Pick box
+  const plumes = convertSpareGear(p); // one-time: spare gear copies from before duplicates were converted
+  if (plumes) sendMail(p, 'Duplicate gear', 'Gear you already own now turns into Fantasy Plumes. Here are the Plumes for the spare copies you had collected.',
+    [{ itemId: 120607, num: plumes }]);
   settleSwapsAtLogin(p); // card trades: pay finished offers, refund expired ones (circle.ts)
   savePlayer(p);
   s.send(

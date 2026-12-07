@@ -475,6 +475,8 @@ namespace Game.Model
 			ActivityItem activityItem = CreateActivityItem(activityId);
 			if (activityItem != null)
 			{
+				// Revival: the repeating third week (section 3, Cfg_SignInReward 15-21) is the "Daily Check-in"
+				activityItem.name = (signStats != null && signStats.Section >= 3) ? LanguageMgr.LanguageUI("UI_Event_Name1_Daily") : activityItem.eventCfg.name;
 				ActiveTaskModel.SignStats signStats2 = new ActiveTaskModel.SignStats();
 				signStats2.section = (SignSection)signStats.Section;
 				signStats2.signId = (signStats != null) ? signStats.SignId : 1;
