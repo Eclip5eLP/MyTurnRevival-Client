@@ -128,8 +128,8 @@ const DEFAULTS: GuildCfg = {
   createCost: 100,
   minMembers: 10,
   inactiveLeaderDays: 0, // off; 14 to turn the hand-over on
-  week: { perMember: 60, rewards: [{ itemId: 120600, num: 3000 }, { itemId: 120601, num: 30 }, { itemId: 120637, num: 5 }], cosmeticChance: 0.1 },
-  month: { perMember: 240, rewards: [{ itemId: 120600, num: 10000 }, { itemId: 120601, num: 100 }, { itemId: 120637, num: 10 }, { itemId: 120608, num: 2 }], cosmeticChance: 0.75 },
+  week: { perMember: 60, rewards: [{ itemId: 120600, num: 1500 }, { itemId: 120601, num: 30 }, { itemId: 120637, num: 5 }, { itemId: 120608, num: 1 }], cosmeticChance: 0.1 },
+  month: { perMember: 240, rewards: [{ itemId: 120600, num: 4500 }, { itemId: 120601, num: 80 }, { itemId: 120637, num: 10 }, { itemId: 120608, num: 5 }], cosmeticChance: 0.75 },
 };
 export function guildCfg(): GuildCfg {
   const g = (economy() as { guilds?: Partial<GuildCfg> }).guilds ?? {};
