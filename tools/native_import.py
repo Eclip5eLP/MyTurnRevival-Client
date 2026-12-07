@@ -665,6 +665,16 @@ def _import():
             f.write_text(new, encoding='utf-8', newline='\n')
     print(f'event arguments: {n_args} types pointed at their assembly in {n_files} prefabs/scenes')
 
+    # 6d2. InputField's End Edit event: newer UGUI reads the old key (m_OnEndEdit) as On Submit (Enter / the phone keyboard's
+    #      Done only), so on PC leaving the field did nothing and the Circle's reply button stayed grey. Its new key.
+    n_fields = 0
+    for f in [*hot.rglob('*.prefab'), *ripped.rglob('*.prefab'), *ripped.rglob('*.unity')]:
+        data = f.read_bytes()
+        if b'm_OnEndEdit:' in data:
+            n_fields += data.count(b'm_OnEndEdit:')
+            f.write_bytes(data.replace(b'm_OnEndEdit:', b'm_OnDidEndEdit:'))
+    print(f'input fields: End Edit of {n_fields} moved to its new key')
+
     # 6d. fonts: empty zero-width glyphs for the name-badge mark and keys (tools/native_fonts.py; Revival.Game.NameBadges),
     #     so marked names print as plain names instead of the OS fallback font's dashed boxes
     sys.path.insert(0, str(ROOT / 'tools'))

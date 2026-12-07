@@ -45,6 +45,18 @@ namespace Game.UI.Logic
 		{
 			base.OnEnter(intent);
 			InitUI();
+			// REVIVAL: 2.1 only looks at the text when editing ends (a phone keyboard closing). On PC the field keeps the focus while
+			// typing, so the grey button gave no hint that the text was fine: look at every change too.
+			if (ContentInputField != null)
+			{
+				ContentInputField.onValueChanged.RemoveListener(OnContentChanged);
+				ContentInputField.onValueChanged.AddListener(OnContentChanged);
+			}
+		}
+
+		private void OnContentChanged(string text)
+		{
+			OnInputFieldEndEdit();
 		}
 
 		public void OnInputFieldEndEdit()
