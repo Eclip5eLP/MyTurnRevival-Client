@@ -100,3 +100,5 @@ are women. Where the revival changed the meaning, translate the English, not the
 UI_MainProfile_Tips09, UI_Shop_UIActivityMagicLimbec_*, UI_MagicDistiller_06, skillDesc_H017SP2C3, skillDesc_H027SPEX. UI_GameRule_Detail* and webViewUrl
 are not texts. ui_lobby_teamlineup_8 is glued to a colour name: keep its leading space.
 Fallbacks for new languages (user): text and images -> English, voices -> Japanese, else none.
+Names chosen by the user (2026-12-07, work/names): 31 renames applied, kept as they were: Asn Dagger, Anger Spirit, Quick Shot, Sister's Mercy, Volcanic Hammer,
+Cosmic Summon (card), Quartermaster, Leah the Tavernkeep. Own choices: Auto Gramophone, Enhance Armor, Love and Healing. Other languages use the original meaning.
