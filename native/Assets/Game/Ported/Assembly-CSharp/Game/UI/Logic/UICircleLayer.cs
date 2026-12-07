@@ -110,7 +110,9 @@ namespace Game.UI.Logic
 
 		private static int GetTotalExchangeCount()
 		{
-			return Singleton<MomentModel>.Ref().CardExchangeModel.GetCardExchangeLeftCount();
+			// REVIVAL: also used up when no rarity has an offer left today (2.1 only looks at the open offer)
+			MomentModel.CardExchangeData trades = Singleton<MomentModel>.Ref().CardExchangeModel;
+			return (trades.NoOffersLeft(1) && trades.NoOffersLeft(2) && trades.NoOffersLeft(3)) ? 0 : trades.GetCardExchangeLeftCount();
 		}
 
 		private void SetExchangeState(int count)

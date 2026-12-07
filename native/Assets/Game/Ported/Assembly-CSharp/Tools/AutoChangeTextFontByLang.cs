@@ -52,7 +52,11 @@ namespace Tools
 					}
 					font = LoadFont(_fontJa, "UI_Common_Font_Bold_SC_JA");
 				}
-				text.font = font;
+				// REVIVAL: the Japanese fonts are in no build; the normal one has kana and kanji too.
+				if (font != null)
+				{
+					text.font = font;
+				}
 			}
 		}
 

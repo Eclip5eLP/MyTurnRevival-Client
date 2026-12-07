@@ -1133,6 +1133,14 @@ namespace Game.Model
 				return Math.Max(cardExchangeLimitCount - cardExchangeCount, 0);
 			}
 
+			/// <summary>REVIVAL: whether today's trade offers of this rarity are used up (the server's count, until its NextTime).</summary>
+			public bool NoOffersLeft(int rarity)
+			{
+				string key = rarity == 1 ? "friendCopperCardExchangeCount" : rarity == 2 ? "friendSilverCardExchangeCount" : "friendGoldCardExchangeCount";
+				PlayerModel.CoolDown cool = Singleton<PlayerModel>.Ref().GetCoolDownByKey(key);
+				return cool != null && cool.nextTime > Singleton<TimeTools>.Ref().GetServerTime() && GetCardExchangeLeftCount(rarity) < 1;
+			}
+
 			public static int GetCardExchangeLimitCount()
 			{
 				return 1;

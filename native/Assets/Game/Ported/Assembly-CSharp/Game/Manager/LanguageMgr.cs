@@ -38,8 +38,25 @@ namespace Game.Manager
 			{ SystemLanguage.Thai, "th" },
 			{ SystemLanguage.Indonesian, "idn" },
 			{ SystemLanguage.German, "de" },
+			{ SystemLanguage.French, "fr" },
+			{ SystemLanguage.Spanish, "es" },
+			{ SystemLanguage.Russian, "ru" },
+			{ SystemLanguage.Portuguese, "pt" },
+			{ SystemLanguage.Italian, "it" },
+			{ SystemLanguage.Vietnamese, "vi" },
 			{ SystemLanguage.Japanese, "ja" }
 		};
+
+		// REVIVAL: Cfg_Language columns of the languages 2.1 did not have (content/lang/<column>.json). Which languages the player can
+		// choose is Cfg_GlobalConfig supportLang, as in 2.1.
+		public static readonly string[] MoreColumns = { "de", "fr", "es", "ru", "pt", "it", "idn", "vi" };
+
+		/// <summary>REVIVAL: whether the text language separates words with spaces (2.1 asked "is it English").</summary>
+		public static bool WordsHaveSpaces()
+		{
+			SystemLanguage language = Singleton<LanguageMgr>.Ref().GetLanguage();
+			return language != SystemLanguage.Chinese && language != SystemLanguage.ChineseSimplified && language != SystemLanguage.ChineseTraditional && language != SystemLanguage.Japanese;
+		}
 
 		public static List<SystemLanguage> SupportLanguages = new List<SystemLanguage>
 		{
@@ -114,7 +131,8 @@ namespace Game.Manager
 
 		private string GetSupportLangStr()
 		{
-			return LoadConfigMgr.GetGlobalConfig("supportLang").value;
+			// REVIVAL: the port's own list (content/cfg_patches), so that code without the new languages never offers them.
+			return (LoadConfigMgr.GetGlobalConfig("supportLangPort") ?? LoadConfigMgr.GetGlobalConfig("supportLang")).value;
 		}
 
 		private string GetSupportVLangStr()
@@ -359,13 +377,24 @@ namespace Game.Manager
 						result = subtitle;
 					}
 				}
-				else if (SystemLanguage.Japanese.Equals(_mSystemLanguage))
+				else if (SystemLanguage.Chinese.Equals(_mSystemLanguage) || SystemLanguage.ChineseSimplified.Equals(_mSystemLanguage))
 				{
-					result = value.ja;
+					result = value.zh;
 				}
 				else
 				{
-					result = value.zh;
+					// REVIVAL: Japanese and the languages 2.1 did not have: English where there is no text, and always for pictures
+					// (rows that hold an asset path).
+					result = value.en;
+					if (string.IsNullOrEmpty(result) || !result.StartsWith("Assets/", StringComparison.Ordinal))
+					{
+						int column = Array.IndexOf(MoreColumns, GetLanguageShort(_mSystemLanguage));
+						string text = SystemLanguage.Japanese.Equals(_mSystemLanguage) ? value.ja : (column >= 0 && value.more != null ? value.more[column] : null);
+						if (!string.IsNullOrEmpty(text))
+						{
+							result = text;
+						}
+					}
 				}
 			}
 			return result;

@@ -330,6 +330,22 @@
   "en": "Check in every day. After day 7 the rewards start over",
   "ja": "毎日チェックイン。7日目の後は最初に戻ります"
  },
+ "RevivalLang": {
+  "id": "RevivalLang",
+  "zh": "zh",
+  "zht": "zht",
+  "en": "en",
+  "ja": "ja",
+  "de": "de"
+ },
+ "160498": {
+  "id": "160498",
+  "zh": "你今天的卡牌交换次数已用完。",
+  "zht": "你今天的卡牌交換次數已用完。",
+  "en": "You've used up your card trades for today.",
+  "ja": "本日のカード交換回数の上限に達しました。",
+  "de": "Du hast heute keine Kartentausche mehr übrig."
+ },
  "UI_OfficialCircle_Revival1": {
   "id": "UI_OfficialCircle_Revival1",
   "zh": "Leah the Tavernkeep",

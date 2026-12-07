@@ -431,6 +431,13 @@ namespace Game.UI.Logic
 				FriendController friendController = Singleton<FriendController>.Ref();
 				int outCardId = FindItemIdByCardId(_displayMyCard.GetID());
 				int inCardId = FindItemIdByCardId(_displayTargetCard.GetID());
+				// REVIVAL: 2.1 let the server refuse it (an error dialog); one offer per rarity and day
+				int rarity = Singleton<CardModel>.Ref().GetCardRarity(outCardId);
+				if (rarity >= 1 && rarity <= 3 && Singleton<MomentModel>.Ref().CardExchangeModel.NoOffersLeft(rarity))
+				{
+					ToastManage.MakeUIText(LanguageMgr.LanguageUI("UI_Lobby_FriendGroup_CardExchange_Prefab_" + (14 - rarity)));
+					return;
+				}
 				friendController.OnReq1940(outCardId, inCardId);
 			}
 			else

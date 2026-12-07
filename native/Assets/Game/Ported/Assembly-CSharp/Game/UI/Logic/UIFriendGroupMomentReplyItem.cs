@@ -131,9 +131,8 @@ namespace Game.UI.Logic
 			{
 				RectTransform component = _playerNameBase.PlayName.transform.GetComponent<RectTransform>();
 				int num = Utility.CalculatePlaces(LanguageMgr.Language("UI_Lobby_FriendGroup_Moments_Prefab_54"));
-				SystemLanguage language = Singleton<LanguageMgr>.Ref().GetLanguage();
 				int fontSize = ContentTxt.fontSize;
-				float num2 = (float)num * 0.5f * (float)fontSize + (float)((language == SystemLanguage.English) ? (-fontSize) : fontSize) * 0.5f;
+				float num2 = (float)num * 0.5f * (float)fontSize + (float)(LanguageMgr.WordsHaveSpaces() ? (-fontSize) : fontSize) * 0.5f;
 				Vector2 sizeDelta = component.sizeDelta;
 				Vector3 localPosition = PlayerNameRoot.transform.localPosition;
 				PlayerAtNameRoot.localPosition = new Vector3(num2 + sizeDelta.x, localPosition.y, 0f);

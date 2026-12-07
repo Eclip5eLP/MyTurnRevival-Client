@@ -14,7 +14,7 @@ namespace Tools
 		private void Awake()
 		{
 			text = GetComponent<Text>();
-			if (Singleton<LanguageMgr>.Ref().GetLanguage() != SystemLanguage.English)
+			if (!LanguageMgr.WordsHaveSpaces())
 			{
 				text = GetComponent<Text>();
 				text.RegisterDirtyVerticesCallback(OnTextChange);
@@ -45,7 +45,7 @@ namespace Tools
 			{
 				return string.Empty;
 			}
-			if (Singleton<LanguageMgr>.Ref().GetLanguage() == SystemLanguage.English)
+			if (LanguageMgr.WordsHaveSpaces())
 			{
 				return src;
 			}

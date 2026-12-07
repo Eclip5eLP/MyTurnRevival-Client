@@ -84,7 +84,7 @@ def cfg_sources(version: str):
     patches.setdefault('Cfg_GlobalConfig_Json', {})['version'] = {'id': 'version', 'value': version}
     # content/lang/<column>.json: {key: text} translations (tools/lang_export.py / lang_check.py), applied after the patches
     lang = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted((CONTENT / 'lang').glob('*.json'))
-            if p.stem in ('en', 'zh', 'zht', 'ja')}
+            if p.stem in ('en', 'zh', 'zht', 'ja', 'de', 'fr', 'es', 'ru', 'pt', 'it', 'idn', 'vi')}
     # content/lang/vlang_en.json: subtitles of the English voice recordings, as rows of their own "<key>_vlang_en" (the Unity
     # port's LanguageMgr shows them while the voices are English; the old APK never asks for them)
     vlang = CONTENT / 'lang' / 'vlang_en.json'

@@ -77,6 +77,7 @@ namespace Game.UI.Logic
 		{
 			UITools.ReceiveMessage("FriendController.AddMomentReplyEvent", OnAddMomentReplyEvent);
 			UITools.ReceiveMessage("FriendController.RemoveMomentReplyEvent", OnRemoveMomentReplyEvent);
+			UITools.ReceiveMessage("FriendController.CardExchangeCountChangedEvent", OnTradesLeftChanged);
 			base.Awake();
 		}
 
@@ -84,6 +85,7 @@ namespace Game.UI.Logic
 		{
 			UITools.RemoveMessage("FriendController.AddMomentReplyEvent", OnAddMomentReplyEvent);
 			UITools.RemoveMessage("FriendController.RemoveMomentReplyEvent", OnRemoveMomentReplyEvent);
+			UITools.RemoveMessage("FriendController.CardExchangeCountChangedEvent", OnTradesLeftChanged);
 			base.OnDestroy();
 			if (_leftCard != null)
 			{
@@ -108,6 +110,22 @@ namespace Game.UI.Logic
 				bool hasMoreComments = TryGetNextCommentIndex(out startIndex, out endIndex);
 				RefreshCommentList(Moment.Replys, hasMoreComments, startIndex, endIndex, Moment.TweetId, Moment.PublisherId, Moment.Type);
 				ForceRebuildLayoutImmediate();
+			}
+		}
+
+		// REVIVAL: the server tells when today's trades are used up (Card_Accept_Limit, in effect until NextTime).
+		private static bool NoTradesLeftToday()
+		{
+			PlayerModel.CoolDown cool = Singleton<PlayerModel>.Ref().GetCoolDownByKey("Card_Accept_Limit");
+			return cool != null && cool.count > 0 && cool.nextTime > Singleton<TimeTools>.Ref().GetServerTime();
+		}
+
+		private void OnTradesLeftChanged(params object[] param)
+		{
+			if (Moment != null)
+			{
+				_exchangeState = ExchangeState.Available;
+				UIUpdateOnce();
 			}
 		}
 
@@ -142,7 +160,7 @@ namespace Game.UI.Logic
 			{
 				return;
 			}
-			if (Singleton<MomentModel>.Ref().CardExchangeModel.GetCardExchangeLeftCount() < 1)
+			if (NoTradesLeftToday() || Singleton<MomentModel>.Ref().CardExchangeModel.GetCardExchangeLeftCount() < 1)
 			{
 				_exchangeState = ExchangeState.Limit;
 			}

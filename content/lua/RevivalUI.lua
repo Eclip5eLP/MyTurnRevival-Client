@@ -102,7 +102,8 @@ function M.Text(key)
 end
 
 function M.Lang()
-	return PROBE[M.Text(PROBE_KEY) or ''] or 'en'
+	-- Cfg_Language row RevivalLang (content/cfg_patches): the column's own name, whatever languages there are
+	return M.Text('RevivalLang') or PROBE[M.Text(PROBE_KEY) or ''] or 'en'
 end
 
 -- a text from a { en = {...}, zh = {...}, ... } table in the client language, English as the fallback
