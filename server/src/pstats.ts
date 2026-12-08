@@ -16,7 +16,9 @@ import type { PlayerRecord } from './players.ts';
 export const RECENT_MAX = 20;
 
 export interface RecentBattle { battleType: number; isWin: boolean; damage: number; shield: number; heal: number }
-export interface LogLineup { userId: number; nickName: string; roleIds: number[]; equipIds: number[]; itemIds: number[]; avatar: string; skins: number[] }
+export interface LogLineup { userId: number; nickName: string; roleIds: number[]; equipIds: number[]; itemIds: number[]; avatar: string; skins: number[];
+  /** Since 2026-12-08; older entries get it from the replay (battle.ts tvTalents). */
+  heroTalents?: { heroId: number; talentId: number }[] }
 export interface LogEntry { ty: number; tvid: string; time: number; winnerId: number; lineups: LogLineup[] }
 
 export interface PStats {

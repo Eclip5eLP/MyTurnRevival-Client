@@ -8,9 +8,19 @@ import { cardsMsg, cardsOf, profileCardsMsg } from './cards.ts';
 import { achievementMsg } from './career.ts';
 import { follows, profileSocial, recordVisit } from './social.ts';
 import { shownName } from './names.ts';
-import { pstatsOf } from './pstats.ts';
+import { pstatsOf, type LogEntry } from './pstats.ts';
+import { tvTalents } from './battle.ts';
 import { circleStatsOf } from './circle.ts';
 import { commentStatsOf } from './comments.ts';
+
+/** Battle log entries from before 2026-12-08 have no talents: from the replay, once (kept on the entry). */
+function withTalents(r: LogEntry): LogEntry {
+  if (r.lineups.some((l) => !l.heroTalents)) {
+    const found = tvTalents(r.tvid);
+    for (const l of r.lineups) l.heroTalents ??= found.get(l.userId) ?? [];
+  }
+  return r;
+}
 
 const PEAK = 6; // BattleType.Peak
 
@@ -201,7 +211,7 @@ function careerData(p: PlayerRecord) {
         favouriteCardId: favouriteCardOf(p),
         ...profileSocial(s.userId, p.userId), // vistors, fans, friendState, attention, respect
         careerData: careerData(p),
-        records: [...pstatsOf(p).log].reverse().map((r) => ({ ...r, lineups: r.lineups.map((l) => ({ ...l,
+        records: [...pstatsOf(p).log].reverse().map(withTalents).map((r) => ({ ...r, lineups: r.lineups.map((l) => ({ ...l,
           nickName: /^npcName_/.test(l.nickName) ? String(table('Cfg_Language_Json')[l.nickName]?.en ?? l.nickName) : l.nickName })) })), // Battle log: newest first; tvid = battle id (replay while data/battles/tv keeps it)
         likes: (p as { likes?: number }).likes ?? 0,
         isLike: (p as { likedBy?: Record<string, string> }).likedBy?.[s.userId] === new Date().toISOString().slice(0, 10),

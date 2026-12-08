@@ -1021,7 +1021,8 @@ function recordProfileBattle(b: Battle, t: BTeam, p: PlayerRecord) {
     // an AI team's nickname is a language key (npcName_308): the log shows it as written, so store the English name
     const name = m?.userId ? x.nickname : String(table('Cfg_Language_Json')[x.nickname]?.en ?? x.nickname);
     return { userId: m?.userId || Number(x.teamid) || 0, nickName: name, roleIds: x.cells.map((c) => c.heroId),
-      equipIds: x.cells.map((c) => c.initItems[0] ?? 0), itemIds: [...(teamItems.get(x) ?? [])], avatar: m?.avatar ?? '', skins: x.cells.map((c) => c.skin) };
+      equipIds: x.cells.map((c) => c.initItems[0] ?? 0), itemIds: [...(teamItems.get(x) ?? [])], avatar: m?.avatar ?? '', skins: x.cells.map((c) => c.skin),
+      heroTalents: talentsMsg(x) };
   };
   st.log = [...st.log, { ty: type, tvid: b.battleId, time: Math.floor(Date.now() / 1000), winnerId: b.meta.get(e.over as BTeam)?.userId || Number((e.over as BTeam)?.teamid) || 0,
     lineups: [lineup(t), lineup(foe)] }].slice(-RECENT_MAX);
@@ -1335,6 +1336,23 @@ function keepForTv(b: Battle) {
   } catch (err) {
     log.warn(`battle ${b.battleId}: not kept for TV (${err})`);
   }
+}
+
+/** BattleRecordLineup.heroTalents: the battle log's lineup window shows a hero without an entry with the default talent icon. */
+const talentsMsg = (t: BTeam) => t.cells.filter((c) => c.talent).map((c) => ({ heroId: c.heroId, talentId: c.talent }));
+
+/** The talents of a kept battle's teams, for battle log entries stored without them. */
+export function tvTalents(battleId: string): Map<number, ReturnType<typeof talentsMsg>> {
+  const out = new Map<number, ReturnType<typeof talentsMsg>>();
+  try {
+    const file = path.join(tvDir, `${path.basename(battleId)}.json`);
+    if (!fs.existsSync(file)) return out;
+    const rec = JSON.parse(fs.readFileSync(file, 'utf-8')) as BattleRec;
+    for (const t of rec.teams) if ('human' in t) out.set(t.human.userId, talentsMsg(playerTeam(t.human as PlayerRecord, t.deck)));
+  } catch (err) {
+    log.warn(`battle ${battleId}: no talents for the log (${err})`);
+  }
+  return out;
 }
 
 /** Battle TV: replay a finished battle's record into its opening response1111 and the whole (unmasked) event stream. */
