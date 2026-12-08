@@ -17,6 +17,14 @@ export interface StateEntry {
 }
 /** Cfg_KeyWord 150007 Frost: cards with it deal Frost damage (doubled once by the Frost state's LE113). */
 const KEYWORD_FROST = 150007;
+const STATE_CHARGE = 56;
+const STATE_CHARGE_OFF = 225;
+/** States put on an enemy whose trigger scripts are written from the installer's side: 5 forced Taunt (1078 looks for the Warlord's
+ *  talent among liveAtkCells, where 1079, for an own Taunt, uses liveDefCells), 104152 / 104153 Death's Triumph (passes the Curse of
+ *  Decay on among liveDefCells, the bearer included). Run from the bearer's side, the curse jumped to the Soul Reaper's own team. */
+const INSTALLER_SIDE = new Set([5, 104152, 104153]);
+/** The Attack card of Frostmage's talent 1 (110016001): double damage to every target under Frost, not once per Frost. */
+const FROST_ATTACK = 101611;
 
 export class BState {
   readonly kind = 4;
@@ -632,6 +640,9 @@ export class Engine {
     const shield = entries.find((e) => e.key === 'LE18');
     if (shield) (this.ctx.atkCell?.stats ?? this.ctx.atkTeam.itemStats).obs += Math.max(0, shield.value);
     st.temps.set('trigLeft', num(cfg.trig_times));
+    // Thunder Fist's talent "Attack cards ... are no longer affected by Charge" (state 225): its scripts switch Charge off after the
+    // hero's own cards only, so Charge from an ally or an item still counted for the next attack.
+    if (cfgId === STATE_CHARGE && isCell(owner) && owner.states.some((x) => x.cfgId === STATE_CHARGE_OFF)) st.disable = 1;
     owner.states = [...owner.states, st].sort((a, b) => num(a.cfg.priority) - num(b.cfg.priority));
     // dur_effect registers the state's lasting modifiers (lastingEffect(...)) when it is installed.
     if (num(cfg.dur_effect)) this.runEffect(num(cfg.dur_effect), { nowState: st, atkTeam: this.teamOf(owner), atkCell: isCell(owner) ? owner : this.ctx.atkCell });
@@ -677,7 +688,7 @@ export class Engine {
       if (!match) continue;
       const eff = num(st.cfg.trig_effect);
       if (!eff) continue;
-      const team = this.teamOf(st);
+      const team = INSTALLER_SIDE.has(st.cfgId) ? this.other(this.teamOf(st)) : this.teamOf(st);
       this.emit('TriggerStartFragment', { trigger });
       this.runEffect(eff, { nowState: st, atkTeam: team, atkCell: isCell(owner) ? owner : this.ctx.atkCell });
       this.emit('TriggerEndFragment', { trigger });
@@ -779,11 +790,16 @@ export class Engine {
     // without it, so the ice stayed after Frost ended (live: ice on a hero with only Frostbite left).
     // Only the card's own hit: a Frost counter (1061007) doubles for Frost by itself and runs while the card is still the
     // current skill, which made it x4.
-    const frost = card && v > 0 && seq(card.cfg.keyWords).map(num).includes(KEYWORD_FROST)
-      ? target.states.filter((st) => !st.disable && !st.spent.has('LE113') && st.seq.some((e) => e.key === 'LE113' && e.value > 0)) : [];
+    // Frostmage's talent Attack card has only the keyword too (no doubling in its script), but its text is "double damage to
+    // enemies under Frost": it always doubles and leaves the once-per-Frost doubling alone (live report 2026-12-08: normal damage
+    // after a second Frost card had used it up).
+    const always = card?.skillId === FROST_ATTACK;
+    // Only direct hits ('F'): Frostfire Shot's talent (100331) triggers the target's Burn after its hit, which is Burn damage.
+    const frost = card && v > 0 && atkFlags.includes('F') && seq(card.cfg.keyWords).map(num).includes(KEYWORD_FROST)
+      ? target.states.filter((st) => !st.disable && (always || !st.spent.has('LE113')) && st.seq.some((e) => e.key === 'LE113' && e.value > 0)) : [];
     if (frost.length) {
       v *= 2;
-      for (const st of frost) st.spent.add('LE113');
+      if (!always) for (const st of frost) st.spent.add('LE113');
     }
     this.midDamage = v;
     // Block ("blocks the next initiative damage", script 1031 on the "immune" trigger) only stops direct hits: the scripts tag
@@ -1572,7 +1588,10 @@ export class Engine {
           const self = selfScaledShieldRows().has(E.ctx.effRow); // Deathmatch already applied by the row: receiver (Curse) only
           for (const e of entries) if (e.key === 'LE18' && e.value > 0) e.value = E.shieldGiven(o, e.value, self);
         }
-        return E.addState(o as Obj, num(id), Math.max(1, num(n) || 1), entries);
+        // 0 stacks add nothing (Charge at its limit; "used 0 times", state 44, after a card got its uses back), negative ones take
+        // stacks away (908, Navigator's talent "-2 Attack when attacked"). Both used to count as +1.
+        if (n === 0) return (o as BCell).states.find((s) => s.cfgId === num(id));
+        return E.addState(o as Obj, num(id), num(n) || 1, entries);
       },
       lastingEffect: ([s, key, v]) => {
         if (!isState(s)) return;

@@ -41,5 +41,27 @@ for (let i = 0; i < 3; i++) {
 const left = b.cardsNow.map((c) => c.skillId);
 console.log(`after 3 Frosts: Frostbite ${stacks()}, foe hand ${left.join(',')}`);
 ok = ok && !left.includes(100110) && left.includes(100120) && stacks() === 0;
+// 3. Frostmage's talent 1 (110016001): its Attack card doubles on every target under Frost, however often Frost was used.
+{
+  const t1 = new BTeam('C', false, 'C'), t2 = new BTeam('D', true, 'D');
+  const icey = mk(t1, 1, 110016), dummy = mk(t2, 1, 110001, 1000);
+  icey.talent = 110016001;
+  t1.cells.push(icey);
+  t2.cells.push(dummy);
+  const g = new Engine('fr2', [t1, t2], { seed: 1 });
+  g.start();
+  const play = (id: number) => {
+    const before = dummy.hpNow;
+    const card = new BCard('c' + Math.random(), id, t1, icey);
+    g.withCtx({ atkTeam: t1, atkCell: icey, nowSkill: card, skillTarget: dummy, nowState: null, effRow: 0 }, () => g.runEffect(Number(table('Cfg_SkillDefine_Json')[id].inst_effect), {}, { target: dummy }));
+    return before - dummy.hpNow;
+  };
+  const kit = String(table('Cfg_HeroTalent_Json')[110016001].skill).includes('101611');
+  const hits = [play(101611), play(101640), play(101611), play(101611), play(101640), play(101640), play(101611)];
+  dummy.states = dummy.states.filter((s) => Number(s.cfg.state_id) !== 11);
+  const after = play(101611), [n, bolt] = hits;
+  console.log(`talent: attack ${n}, bolt ${bolt}, then attack ${hits[2]}, attack ${hits[3]}, bolt ${hits[4]}, bolt ${hits[5]}, attack ${hits[6]}; Frost gone: ${after}`);
+  ok = ok && kit && hits.join() === [n, bolt, 2 * n, 2 * n, 2 * bolt, bolt, 2 * n].join() && after === n;
+}
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);
