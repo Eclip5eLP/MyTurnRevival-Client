@@ -453,6 +453,8 @@ namespace Game.UI.Logic
 			if (TxtTalentProgress != null)
 			{
 				int id = _baseCard.id;
+				// REVIVAL: one line. The box is barely wide enough, and at PC resolutions the font's rounding made it wrap ("0/" + "3").
+				TxtTalentProgress.horizontalOverflow = HorizontalWrapMode.Overflow;
 				TxtTalentProgress.text = string.Format("{0}/{1}", Singleton<TalentModel>.Ref().GetHeroLearnedTalentNum(id), TalentModel.GetHeroMaxTalentNum(id));
 			}
 		}

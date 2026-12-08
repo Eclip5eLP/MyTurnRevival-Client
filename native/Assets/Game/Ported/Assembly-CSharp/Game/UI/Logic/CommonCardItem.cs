@@ -1083,6 +1083,8 @@ namespace Game.UI.Logic
 			{
 				if (TxtTalentProgress != null)
 				{
+					// REVIVAL: one line (see UIHeroDetailInfoView)
+					TxtTalentProgress.horizontalOverflow = HorizontalWrapMode.Overflow;
 					TxtTalentProgress.text = string.Format("{0}/{1}", Singleton<TalentModel>.Ref().GetHeroLearnedTalentNum(_baseCard.id), TalentModel.GetHeroMaxTalentNum(_baseCard.id));
 				}
 				SetTalentIcon(talentID);
