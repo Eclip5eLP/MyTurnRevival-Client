@@ -349,9 +349,11 @@ namespace Game.UI.Logic
 			bossButton.onClick = new Button.ButtonClickedEvent();
 			bossButton.onClick.AddListener(Revival.Game.BossMode.Open);
 			Transform bossInfo = bossCard.transform.Find("BtnInfo");
-			if (bossInfo != null)
+			Button bossInfoButton = (bossInfo != null) ? bossInfo.GetComponent<Button>() : null;
+			if (bossInfoButton != null)
 			{
-				bossInfo.gameObject.SetActive(false);   // the window explains it
+				bossInfoButton.onClick = new Button.ButtonClickedEvent();
+				bossInfoButton.onClick.AddListener(Revival.Game.BossMode.ShowInfo);
 			}
 			// one row in sibling order, vertically centred like the grid's own layout
 			RectTransform grt = grid as RectTransform;

@@ -110,12 +110,12 @@ namespace Game.UI.Logic
 			for (int i = 0; i < lineup.Count; i++)
 			{
 				Protocol.ShowLineupMember member = lineup[i];
-				UIFriendGroupFightItem.CreateCardItem(member.Rolecfgid, member.TalentId, Heros[i]);
+				UIFriendGroupFightItem.CreateCardItem(member.Rolecfgid, member.TalentId, Heros[i], null, member.Skin);
 			}
 			for (int j = 0; j < otherLineup.Count; j++)
 			{
 				Protocol.ShowLineupMember member2 = otherLineup[j];
-				UIFriendGroupFightItem.CreateCardItem(member2.Rolecfgid, member2.TalentId, FriendLineUpHeros[j]);
+				UIFriendGroupFightItem.CreateCardItem(member2.Rolecfgid, member2.TalentId, FriendLineUpHeros[j], null, member2.Skin);
 			}
 			SetFightResult(leftWin);
 			CreatePlayerName(name, playerId, otherName, otherPlayerId, 18, "#421B0A");

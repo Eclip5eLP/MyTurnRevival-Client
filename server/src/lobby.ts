@@ -9,15 +9,19 @@ import { achievementMsg } from './career.ts';
 import { follows, profileSocial, recordVisit } from './social.ts';
 import { shownName } from './names.ts';
 import { pstatsOf, type LogEntry } from './pstats.ts';
-import { tvTalents } from './battle.ts';
+import { tvLooks } from './battle.ts';
 import { circleStatsOf } from './circle.ts';
 import { commentStatsOf } from './comments.ts';
 
-/** Battle log entries from before 2026-12-08 have no talents: from the replay, once (kept on the entry). */
+/** Battle log entries from before 2026-12-08 have no talents and card frames: from the replay, once (kept on the entry). */
 function withTalents(r: LogEntry): LogEntry {
   if (r.lineups.some((l) => !l.heroTalents)) {
-    const found = tvTalents(r.tvid);
-    for (const l of r.lineups) l.heroTalents ??= found.get(l.userId) ?? [];
+    const found = tvLooks(r.tvid);
+    for (const l of r.lineups) {
+      if (l.heroTalents) continue;
+      l.heroTalents = found.get(l.userId)?.talents ?? [];
+      l.skins = [...l.skins.slice(0, l.roleIds.length), ...(found.get(l.userId)?.frames ?? [])];
+    }
   }
   return r;
 }

@@ -365,6 +365,11 @@ namespace Game.Model
 
 			public RepeatedField<int> ReviewerLineupItem;
 
+			// REVIVAL: card frames of the heroes, then of the items (Revival/BattleLog.cs); null = none known
+			public int[] PublisherFrames;
+
+			public int[] ReviewerFrames;
+
 			public BattleType BattleType;
 
 			public DuelStatus Status;
@@ -420,11 +425,13 @@ namespace Game.Model
 					NickName = publisher.NickName;
 					Format(ref PublisherLineup, publisher);
 					PublisherLineupItem = publisher.ItemIds;
+					PublisherFrames = Revival.Game.BattleLog.Frames(publisher);
 					ReviewerId = reviewer.UserId;
 					ReviewerAvatar = reviewer.Avatar;
 					ReviewerNickName = reviewer.NickName;
 					Format(ref ReviewerLineup, reviewer);
 					ReviewerLineupItem = reviewer.ItemIds;
+					ReviewerFrames = Revival.Game.BattleLog.Frames(reviewer);
 				}
 			}
 
@@ -1397,6 +1404,7 @@ namespace Game.Model
 					talentId = ((heroTalent != null) ? heroTalent.TalentId : 0);
 				}
 				lineupM.TalentId = talentId;
+				lineupM.Skin = Revival.Game.BattleLog.Skin(recordLineup, i);   // REVIVAL
 				lineupM.EquipId = ((i < recordLineup.EquipIds.Count) ? recordLineup.EquipIds[i] : 0);
 				lineupMembers.Add(lineupM);
 			}
@@ -1418,6 +1426,7 @@ namespace Game.Model
 				ShowLineupMember showLineupMember = new ShowLineupMember();
 				showLineupMember.Rolecfgid = role.Id;
 				showLineupMember.TalentId = role.TalentID;
+				showLineupMember.Skin = role.SkinID;   // REVIVAL
 				CardModel.EquipCard equipCard = role.HaveEquip();
 				showLineupMember.EquipId = ((equipCard != null) ? equipCard.id : 0);
 				lineupMembers.Add(showLineupMember);

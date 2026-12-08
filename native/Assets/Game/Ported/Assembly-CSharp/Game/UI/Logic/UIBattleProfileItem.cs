@@ -224,11 +224,11 @@ namespace Game.UI.Logic
 			}
 			if (mine != null)
 			{
-				CreateLineup(mine.RoleIds, LeftLineupTrans);
+				CreateLineup(mine, LeftLineupTrans);
 			}
 			if (opponent != null)
 			{
-				CreateLineup(opponent.RoleIds, RightLineupTrans);
+				CreateLineup(opponent, RightLineupTrans);
 			}
 			return opponent;
 		}
@@ -252,16 +252,18 @@ namespace Game.UI.Logic
 			return TimeTools.ConvertToDateTime((int)serverTime).Subtract(recordTime).Days > FightRecordValidDays;
 		}
 
-		private static void CreateLineup(RepeatedField<int> roleIds, Transform parent)
+		private static void CreateLineup(BattleRecordLineup lineup, Transform parent)
 		{
-			if (roleIds == null)
+			if (lineup.RoleIds == null)
 			{
 				return;
 			}
-			foreach (int roleId in roleIds)
+			// REVIVAL: the skins and frames of the battle, not the viewer's (Revival/BattleLog.cs)
+			int[] frames = Revival.Game.BattleLog.Frames(lineup);
+			for (int i = 0; i < lineup.RoleIds.Count; i++)
 			{
 				CommonCardSimple commonCardSimple = UxShareManager.CreateShareUI<CommonCardSimple>("CommonCardSimple", parent);
-				commonCardSimple.Init(roleId, -1, -1, -1, -1);
+				commonCardSimple.Init(lineup.RoleIds[i], -1, Revival.Game.BattleLog.Skin(lineup, i), Revival.Game.BattleLog.Frame(frames, i), -1);
 				commonCardSimple.HideRarity(true);
 				commonCardSimple.SetTalentActive(false);
 			}

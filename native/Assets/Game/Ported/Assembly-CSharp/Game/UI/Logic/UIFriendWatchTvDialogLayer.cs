@@ -237,10 +237,13 @@ namespace Game.UI.Logic
 			RepeatedField<int> repeatedField2 = flag ? fightingADuel.ReviewerLineupItem : fightingADuel.PublisherLineupItem;
 			RepeatedField<ShowLineupMember> repeatedField3 = flag ? fightingADuel.PublisherLineup : fightingADuel.ReviewerLineup;
 			RepeatedField<int> repeatedField4 = flag ? fightingADuel.PublisherLineupItem : fightingADuel.ReviewerLineupItem;
+			// REVIVAL: the skins and frames of the battle, not the viewer's (Revival/BattleLog.cs)
+			int[] framesA = flag ? fightingADuel.ReviewerFrames : fightingADuel.PublisherFrames;
+			int[] framesB = flag ? fightingADuel.PublisherFrames : fightingADuel.ReviewerFrames;
 			for (int i = 0; i < repeatedField.Count; i++)
 			{
 				ShowLineupMember showLineupMember = repeatedField[i];
-				CreateCardItem(showLineupMember.Rolecfgid, showLineupMember.TalentId, TeamAHeros[i]);
+				CreateCardItem(showLineupMember.Rolecfgid, showLineupMember.TalentId, TeamAHeros[i], showLineupMember.Skin, Revival.Game.BattleLog.Frame(framesA, i));
 				CommonCardSimple commonCard = CreateCardItem(showLineupMember.EquipId, 0, TeamAEquip[i]);
 				// PORT?: the original fetches the hero's BaseCard here but passes a constant 0 as colorTy (the BaseCard
 				// result is not used).
@@ -249,23 +252,23 @@ namespace Game.UI.Logic
 			}
 			for (int j = 0; j < repeatedField2.Count; j++)
 			{
-				CreateCardItem(repeatedField2[j], 0, TeamAItems[j]);
+				CreateCardItem(repeatedField2[j], 0, TeamAItems[j], 0, Revival.Game.BattleLog.Frame(framesA, repeatedField.Count + j));
 			}
 			for (int k = 0; k < repeatedField3.Count; k++)
 			{
 				ShowLineupMember showLineupMember2 = repeatedField3[k];
-				CreateCardItem(showLineupMember2.Rolecfgid, showLineupMember2.TalentId, TeamBHeros[k]);
+				CreateCardItem(showLineupMember2.Rolecfgid, showLineupMember2.TalentId, TeamBHeros[k], showLineupMember2.Skin, Revival.Game.BattleLog.Frame(framesB, k));
 				CommonCardSimple commonCard2 = CreateCardItem(showLineupMember2.EquipId, 0, TeamBEquip[k]);
 				Singleton<CardModel>.Ref().GetBaseCard(showLineupMember2.Rolecfgid);
 				SetEquipCardColor(commonCard2, 0);
 			}
 			for (int l = 0; l < repeatedField4.Count; l++)
 			{
-				CreateCardItem(repeatedField4[l], 0, TeamBItems[l]);
+				CreateCardItem(repeatedField4[l], 0, TeamBItems[l], 0, Revival.Game.BattleLog.Frame(framesB, repeatedField3.Count + l));
 			}
 		}
 
-		private CommonCardSimple CreateCardItem(int id, int talentID, Transform parent)
+		private CommonCardSimple CreateCardItem(int id, int talentID, Transform parent, int skin = 0, int frame = 0)
 		{
 			if (id < 1)
 			{
@@ -274,7 +277,7 @@ namespace Game.UI.Logic
 			CommonCardSimple commonCardSimple = UxShareManager.CreateShareUI<CommonCardSimple>("CommonCardSimple", parent);
 			if (commonCardSimple != null)
 			{
-				commonCardSimple.Init(id, -1, -1, -1, talentID);
+				commonCardSimple.Init(id, -1, Revival.Game.BattleLog.SkinOr(skin, id), frame, talentID);
 				commonCardSimple.HideRarity(true);
 			}
 			Transform transform = commonCardSimple.transform;

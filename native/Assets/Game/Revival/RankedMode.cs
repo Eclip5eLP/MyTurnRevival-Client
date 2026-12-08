@@ -247,6 +247,12 @@ namespace Revival.Game
             head = m.Success && m.Groups[2].Success ? m.Groups[2].Value : "28";
         }
 
+        public static string Sized(string s)
+        {
+            Sizes(out string outer, out string head);
+            return Sized(s, outer, head);
+        }
+
         static string Sized(string s, string outer, string head) =>
             s.Replace("<size=21>", "<size=" + outer + ">").Replace("<size=28>", "<size=" + head + ">");
     }
