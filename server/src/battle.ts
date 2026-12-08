@@ -12,7 +12,7 @@ import { root, withDefaults } from './proto.ts';
 import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from './players.ts';
 import { cardTypes, Engine, BTeam, BCell, BCard, NO_WINNER, ROUND_CAP, type Ev } from './battle/engine.ts';
 import { applyAct, type Act } from './battle/replay.ts';
-import { bossOpts, bossPlan, bossScore, bossTeams, BOSSES } from './boss.ts';
+import { bossOpts, bossPlan, bossScore, bossTeams, BOSSES, BOSS_IMMUNE } from './boss.ts';
 import { extendTurn, AWAY_SECS } from './battle/turnclock.ts';
 import { matchCrystals, ITEM_CRYSTAL } from './economy.ts';
 import { battleCheese, currentSeason } from './active.ts';
@@ -114,6 +114,8 @@ interface BattleRec {
   trial?: Trial;
   /** Boss battle (boss.ts): which boss. */
   boss?: string;
+  /** The states that boss was immune to; unset = a fight from before 2026-12-08 (Stun and Frost). */
+  bossImmune?: number[];
 }
 
 // Live battles are stored here after every action and rebuilt from it at startup (restoreBattles).
@@ -620,7 +622,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
   const mulligan = MULLIGAN && !opts.tutorial && !trial;
   const rec: BattleRec = { battleId, battleType, seed: engine.rngState, teams: teams.map((t) => specs.get(t)!), mulligan, drawInit,
-    actions: [], lvStats: true, ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}), ...(opts.boss ? { boss: opts.boss } : {}) };
+    actions: [], lvStats: true, ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}), ...(opts.boss ? { boss: opts.boss, bossImmune: BOSS_IMMUNE } : {}) };
   const sessions = new Map<BTeam, Session>();
   for (const s of players) {
     const t = teams.find((x) => meta.get(x)?.userId === s.userId);
@@ -909,10 +911,10 @@ export function bossStep(b: Battle, n: number) {
   if (card) {
     const target = e.bossTarget(card);
     const err = act(b, { op: 'useCard', t: ti(b, t), uid: card.uid, target: target?.cellid ?? '' });
-    if (err) log.warn(`battle ${b.battleId}: boss card ${card.skillId} rejected (${err})`);
+    if (err && err !== 8) log.warn(`battle ${b.battleId}: boss card ${card.skillId} rejected (${err})`); // 8: Frost locks its Attack cards
     flush(b);
     if (e.over) return finish(b);
-    b.aiTimer = setTimeout(() => bossStep(b, n + 1), aiWait(b, AI_STEP_MAX));
+    b.aiTimer = setTimeout(() => bossStep(b, n + 1), err ? 0 : aiWait(b, AI_STEP_MAX));
     return;
   }
   act(b, { op: 'endTurn', t: ti(b, t) });
@@ -1312,7 +1314,7 @@ export function rebuild(rec: BattleRec): Battle {
   } finally {
     oldStats = false;
   }
-  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial), ...(rec.boss ? bossOpts(teams) : {}) });
+  const engine = new Engine(rec.battleId, teams, { seed: rec.seed, ...tutorialOpts(rec.tutorial, teams), ...modeOpts(rec.battleType), ...aiOpts(rec.tutorial), ...(rec.boss ? bossOpts(teams, rec.bossImmune ?? [3, 11]) : {}) });
   const b: Battle = { battleId: rec.battleId, battleType: rec.battleType, engine, sessions: new Map(), ready: new Set(), started: false,
     meta, rec, ...(rec.trial ? { trial: rec.trial } : {}) };
   engine.start();

@@ -131,6 +131,7 @@ export function registerSignIn() {
       return s.send(2506, activitiesMsg(p));
     }
     if (!p || n(r.activityId) !== 1) return s.send(2507, { activityId: n(r.activityId), taskId: n(r.taskId) }, { uid: hdr.uid, errcode: 1 });
+    if (current(p).signed) return s.send(2506, activitiesMsg(p)); // a second tap on a slow connection: no error
     const awards = claim(p, 0, n(r.selectId));
     s.send(2505, { signData: signDataMsg(p), awards: awards ?? [], magicItemId: 0, showAwards: [] }, { errcode: awards ? 0 : 1 });
     s.send(2506, activitiesMsg(p));

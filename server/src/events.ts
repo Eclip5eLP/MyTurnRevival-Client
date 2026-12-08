@@ -81,7 +81,8 @@ export function claimEventTask(p: PlayerRecord, eventId: number, taskId: number,
   const cfg = table('Cfg_Task_Json')[taskId];
   if (!ev || !cfg || !taskIds(ev).includes(taskId)) return null;
   const st = stateOf(p, ev);
-  if ((st.tasks[taskId]?.state ?? 0) === 1 || finishNum(st, taskId) < n(cfg.conPara1)) return null;
+  if ((st.tasks[taskId]?.state ?? 0) === 1) return []; // claimed: a second tap on a slow connection (see claimGlowspar)
+  if (finishNum(st, taskId) < n(cfg.conPara1)) return null;
   const items = resolveAward(n(cfg.awardID));
   const opt = pick ? selectOption(n(cfg.awardID), pick) : null;
   if (opt) items.push(opt);

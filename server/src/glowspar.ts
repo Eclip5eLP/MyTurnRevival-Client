@@ -56,10 +56,12 @@ export function magicLimbecMsg(p: PlayerRecord) {
   };
 }
 
-/** The daily claim; null when not active or already claimed today. */
+/** The daily claim; null when not active, [] when already claimed today: a second tap before the answer arrives (the client does not
+ *  block the button; slow connections) sends it twice, and an error answer showed "Unknown error" over the reward. */
 export function claimGlowspar(p: PlayerRecord) {
   const st = stateOf(p);
-  if (!glowsparActive(p) || st.lastClaim === today()) return null;
+  if (!glowsparActive(p)) return null;
+  if (st.lastClaim === today()) return [];
   st.lastClaim = today();
   return grant(p, resolveAward(7));
 }

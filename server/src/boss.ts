@@ -21,8 +21,9 @@ export const BOSS_TURNS = Number(process.env.MT_BOSS_TURNS) || 10; // (env: loca
 /** From this turn on its Attack grows by RAGE_STEP of the base every turn. */
 export const RAGE_TURN = 6;
 export const RAGE_STEP = 0.25;
-/** Stun, Frost: one hero could otherwise keep the boss from ever moving. */
-export const BOSS_IMMUNE = [3, 11];
+/** Stun: one hero could otherwise keep the boss from ever moving. Frost (11) was in here until 2026-12-08 (user: it made Frost teams
+ *  unplayable; may come back if it is too strong). */
+export const BOSS_IMMUNE = [3];
 
 const rage = (turn: number) => turn >= RAGE_TURN;
 /** The Skill card the player played last (Dark Moon copies it), 0 when there is none he could play. */
@@ -106,9 +107,9 @@ export function bossTeams(teams: BTeam[], id: string) {
   }
   if (!BOSSES[id]) throw new Error(`unknown boss ${id}`);
 }
-export const bossOpts = (teams: BTeam[]) => {
+export const bossOpts = (teams: BTeam[], immune = BOSS_IMMUNE) => {
   const boss = teams.find((t) => t.isNPC)!;
-  return { protect: boss.teamid, boss: { team: boss.teamid, turns: BOSS_TURNS, immune: BOSS_IMMUNE, rageTurn: RAGE_TURN, rageStep: RAGE_STEP } };
+  return { protect: boss.teamid, boss: { team: boss.teamid, turns: BOSS_TURNS, immune, rageTurn: RAGE_TURN, rageStep: RAGE_STEP } };
 };
 
 /** The cards of the boss's turn that just began. */

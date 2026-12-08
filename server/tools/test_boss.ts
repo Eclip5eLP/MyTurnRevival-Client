@@ -1,5 +1,6 @@
 // Boss battle (src/boss.ts): AI-played decks against the boss, straight through the engine: it can't die, the fight ends after 10
-// player turns or a wipe, the score adds up, Stun / Frost don't stick, and a battle replays identically.   npx tsx tools/test_boss.ts [boss] [runs]
+// player turns or a wipe, the score adds up, Stun doesn't stick (Frost does), and a battle replays identically.   [FROST=1] npx tsx tools/test_boss.ts [boss] [runs]
+// FROST=1: the boss is frozen on every turn (the most a Frost team could do).
 import { table } from '../src/cfg.ts';
 import { Engine, BTeam, BCell } from '../src/battle/engine.ts';
 import { applyAct, digest, type Act } from '../src/battle/replay.ts';
@@ -49,14 +50,15 @@ for (let k = 0; k < runs; k++) {
       for (const c of [...e.bossCards]) if (!e.over) { const r = act({ op: 'useCard', t: 1, uid: c.uid, target: e.bossTarget(c)?.cellid ?? '' }); if (r) refused[r] = (refused[r] ?? 0) + 1; }
       lost.push(h0 - hp());
     } else {
-      if (k === 0) { e.addState(boss, 3, 1); e.addState(boss, 11, 1); }
-      if (boss.states.some((s) => s.cfgId === 3 || s.cfgId === 11)) fail('the boss is stunned / frozen');
+      if (k === 0) e.addState(boss, 3, 1);
+      if (boss.states.some((s) => s.cfgId === 3)) fail('the boss is stunned');
       for (let n = 0; n < 25 && !e.over; n++) {
         if (e.pendingChoice?.team === t) { act({ op: 'choose', t: 0, uids: [] }); continue; }
         const p = e.aiPick(t);
         if (!p || act({ op: 'useCard', t: 0, uid: p.card.uid, target: p.target?.cellid ?? '' })) break;
       }
     }
+    if (process.env.FROST && !e.over && !t.isNPC) { e.addState(boss, 11, 1); if (!boss.states.some((s) => s.cfgId === 11)) fail('Frost does not stick'); }
     if (!e.over) act({ op: 'endTurn', t: e.teams.indexOf(t) });
     if (boss.hpNow <= 0) fail(`run ${k}: the boss died`);
   }
@@ -64,7 +66,7 @@ for (let k = 0; k < runs; k++) {
   const wiped = e.over === e.teams[1];
   if (!wiped && e.roundIdx + 1 !== BOSS_TURNS) fail(`run ${k}: ended in turn ${e.roundIdx + 1}`);
   res.push({ score: bossScore(e), turns: e.roundIdx + 1, wiped, npc, lost });
-  if (k < 10) {
+  if (k < 10 && !process.env.FROST) {
     const r = setup(npc, 1000 + k);
     for (const a of acts) { r.rngState = a.rng!; applyAct(r, {}, a); r.takeEvents(); }
     if (digest(r) !== digest(e) || bossScore(r) !== bossScore(e)) fail(`run ${k}: the replay differs`);
