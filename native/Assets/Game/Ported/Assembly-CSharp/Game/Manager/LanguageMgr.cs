@@ -62,16 +62,14 @@ namespace Game.Manager
 		/// text "{1}{0}".</summary>
 		public static string MonthLabel(string year, string month)
 		{
+			// REVIVAL 2026-12-09: English no longer goes through UI_Lobby_PVPNew_14: once that text became "{1}/{0}" the entries
+			// showed "12//2026" and "All time/". "-All time" (empty year) shows its own text in English.
 			LanguageMgr mgr = Singleton<LanguageMgr>.Ref();
-			if (mgr.GetLanguage() == SystemLanguage.English)
-			{
-				return string.Format(LanguageUI("UI_Lobby_PVPNew_14"), year, month);
-			}
+			month = month.TrimEnd('/');
 			if (string.IsNullOrEmpty(year))
 			{
-				return Language("team_total");
+				return mgr.GetLanguage() == SystemLanguage.English ? month : Language("team_total");
 			}
-			month = month.TrimEnd('/');
 			return WordsHaveSpaces() ? month + "/" + year : year + "/" + month;
 		}
 

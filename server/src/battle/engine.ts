@@ -970,8 +970,7 @@ export class Engine {
         if (got.length) {
           this.setHand(t, [...t.cardsNow, ...got.splice(0)]);
         }
-        this.fire('createCardsLib', [t]); // library resets when empty
-        this.emitLib(t);
+        this.refillLib(t);
         if (!t.cardsLib.length) break;
       }
       got.push(t.cardsLib.shift()!);
@@ -979,6 +978,15 @@ export class Engine {
     this.emitLib(t);
     if (got.length) this.setHand(t, [...t.cardsNow, ...got]);
     this.fire('afterDrawing', [t]);
+  }
+
+  /** An empty library resets (as for a draw). Also the script builtin refillCardsLib: two cards that take from the library
+   *  themselves (Craftsmanship 2115001, Tactical Research 2073001/2073101) did nothing on an empty one (player report 2026-12-09);
+   *  their patched scripts call it first (content/cfg_patches/Cfg_SkillEffect_Json.json). */
+  refillLib(t: BTeam) {
+    if (t.cardsLib.length) return;
+    this.fire('createCardsLib', [t]);
+    this.emitLib(t);
   }
 
   // ---------------------------------------------------------------------------------------------- flow
@@ -1184,6 +1192,15 @@ export class Engine {
     return 0;
   }
 
+  /**
+   * A stunned hero's (LE24) hand cards other than plain Attacks are locked, Gear included: the client's own rule
+   * (PvpCardControlLayer.CheckCanDrag). Asked before a card is played (AI and players), not in useCard, so that replays of
+   * battles from before 2026-12-08, where the AI equipped Gear while stunned, still run as they were played.
+   */
+  stunLocked(card: BCard): boolean {
+    return !!card.ownerCell && num(card.cfg.skill_type) !== SKILLTYPE_ATTACK && this.stateSum(card.ownerCell, 'LE24') > 0;
+  }
+
   /** Validate and play a card. Returns a rejection reason (logged; the client always gets ErrEvent ty 6, see battle.ts) or 0. */
   useCard(t: BTeam, cardUid: string, targetCellId: string): number {
     if (this.over) return 1;
@@ -1263,7 +1280,7 @@ export class Engine {
       if (card.ownerCell && !live(card.ownerCell)) continue;
       const isEx = t.bigskills.includes(card);
       if (!isEx && this.cardMp(card) > t.manaNow) continue;
-      if (this.canUse(card, isEx)) continue;
+      if (this.canUse(card, isEx) || (!isEx && this.stunLocked(card))) continue;
       const w = num(this.evalFor(String(card.cfg.AIWeight ?? ''), card) ?? 0);
       if (w <= 0) continue;
       if (!best || w > best.w) {
@@ -1614,6 +1631,7 @@ export class Engine {
       cardFilterNot: ([l, a, op, v]) => filter(l, a, op, v, true),
       cardSort: ([l, a, d]) => sortBy(l, a, d),
       drawCard: ([t, n]) => (isTeam(t) ? E.draw(t, num(n)) : undefined),
+      refillCardsLib: ([t]) => (isTeam(t) ? E.refillLib(t) : undefined),
       replaceCard: ([t, oldC, newC]) => {
         if (!isTeam(t) || !isCard(oldC) || !isCard(newC) || oldC === newC) return;
         const i = t.cardsNow.indexOf(oldC);

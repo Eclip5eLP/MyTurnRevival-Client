@@ -24,7 +24,7 @@
 //   1452 {itemId} collect the finished run's reward -> response1452 {newPeak, awards}
 //   1453 {} today's pool for the lobby's card pool dialog -> {cards, cardLv, refreshTime, heroTalents}
 // PeakStage.left is always the receiving player (UIPeakStage1View.RefreshCardStatusWhenTeamFull counts left as "mine").
-// Pool: 12 heroes (3 rows), 8 gear (2 rows), 4 items (1 row) (PeakModel.GetPeakCard); each side drafts 4 heroes of different
+// Pool: 12 heroes (3 rows), 9 gear (3 x 3), 5 items (1 row of 5) (PeakModel.GetPeakCard); each side drafts 4 heroes of different
 // colours (UIPeakStage1View.RefreshHeroCardsWithSameType), 4 gear and 2 items, picking alternately (20 picks).
 import { on, type Session } from './game.ts';
 import { log } from './log.ts';
@@ -43,8 +43,8 @@ const ITEM_PLUME = 120607; // Fantasy Plume
 const ITEM_OBSIDIAN_FRAME = 120638; // Random Obsidian Card Frame
 
 const HEROES = 12;
-const EQUIPS = 8;
-const ITEMS = 4;
+const EQUIPS = 9; // 9 gear and 5 items, as in the original (user 2026-12-09; was 8 and 4)
+const ITEMS = 5;
 const NEED = { hero: 4, equip: 4, item: 2 } as const;
 type Kind = keyof typeof NEED;
 
@@ -119,8 +119,8 @@ function sample<T>(list: T[], n: number, rand: () => number): T[] {
 }
 
 /**
- * A pool: 12 heroes with at least two of every colour (so both sides can always field four different colours), 8 gear and
- * 4 battle items, in client order (heroes, gear, items).
+ * A pool: 12 heroes with at least two of every colour (so both sides can always field four different colours), 9 gear and
+ * 5 battle items, in client order (heroes, gear, items).
  */
 export function makePool(rand: () => number): number[] {
   const c = candidates();

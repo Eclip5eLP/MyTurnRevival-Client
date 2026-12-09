@@ -15,7 +15,7 @@ import { registerShop, refundChoiceBoxes, refundPassChoiceBoxes } from './shop.t
 import { registerActive } from './active.ts';
 import { registerTasks, taskProgress } from './tasks.ts';
 import { registerMail, sendMail } from './mail.ts';
-import { convertSpareGear } from './awards.ts';
+import { convertSpareGear, attachBagSkins } from './awards.ts';
 import { registerComments } from './comments.ts';
 import { registerCollects } from './collects.ts';
 import { registerSocial } from './social.ts';
@@ -107,6 +107,7 @@ on(1002, (s, req, hdr) => {
   const plumes = convertSpareGear(p); // one-time: spare gear copies from before duplicates were converted
   if (plumes) sendMail(p, 'Duplicate gear', 'Gear you already own now turns into Fantasy Plumes. Here are the Plumes for the spare copies you had collected.',
     [{ itemId: 120607, num: plumes }]);
+  attachBagSkins(p); // skins given before their hero (awards.ts)
   settleSwapsAtLogin(p); // card trades: pay finished offers, refund expired ones (circle.ts)
   savePlayer(p);
   s.send(

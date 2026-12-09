@@ -159,6 +159,26 @@ export function convertSpareGear(p: PlayerRecord): number {
   return plumes;
 }
 
+/** Skins in the bag whose hero the player owns become the hero's skins. A skin given before its hero (Season Pass skin with the
+ *  hero still missing: grant keeps it as a bag item only) was never added when the hero came later, so it couldn't be equipped
+ *  (player report 2026-12-09, Lunar Eclipse Queen). Called when a hero is granted and at every login. Returns how many it added. */
+export function attachBagSkins(p: PlayerRecord): number {
+  let added = 0;
+  for (const i of p.items) {
+    if (i.itemnum <= 0) continue;
+    const it = table('Cfg_Item_Json')[i.itemid];
+    if (n(it?.itemType) !== 8) continue;
+    const skin = n(it!.para1);
+    const role = p.roles.find((r) => r.rolecfgid === n(table('Cfg_HeroSkin_Json')[skin]?.heroId));
+    if (role && skin && !role.skins.includes(skin)) {
+      role.skins.push(skin);
+      added++;
+    }
+  }
+  if (added) log.info(`user ${p.userId}: ${added} skin(s) from the bag added to their heroes`);
+  return added;
+}
+
 /** keepGear: gear copies stay copies (card trades: swapped or refunded cards must not turn into Plumes). */
 export function grant(p: PlayerRecord, items: ItemGrant[], depth = 0, keepGear = false): Record<string, unknown>[] {
   const msgs: Record<string, unknown>[] = [];
@@ -173,6 +193,7 @@ export function grant(p: PlayerRecord, items: ItemGrant[], depth = 0, keepGear =
     if (type === 3 && para && !p.roles.some((r) => r.rolecfgid === para) && table('Cfg_Hero_Json')[para]) {
       const hero = table('Cfg_Hero_Json')[para];
       p.roles.push({ roleuid: `${p.userId}_${para}`, rolecfgid: para, rolelv: n(hero.initLevel) || 1, skin: para * 10, skins: [para * 10] });
+      attachBagSkins(p);
     }
     if (type === 5 && para && !p.equips.some((e) => e.equipId === para) && table('Cfg_Equip_Json')[para]) {
       p.equips.push({ equipId: para, equipLv: n(table('Cfg_Equip_Json')[para].initLevel) || 1 });

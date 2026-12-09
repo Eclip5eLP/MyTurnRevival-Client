@@ -223,6 +223,16 @@ export function draw(p: PlayerRecord, shopId: number, type: number) {
   // only finishes when every entry was opened, but has one orb per pull, so a ten-pull with the gift as an 11th award could never
   // be finished (stuck on the last orb).
   const gift = grant(p, resolveAward(n(type === 2 ? pool.drawsGiftAward : pool.singDrawGiftAward)));
+  // The closing popup (UILobbyDrawCardsLayer.OnDrawCardCompleted -> ResourceAnimController) shows the gift's originAward as "+N":
+  // it said +1000 after every ten-summon though duplicate gear had brought more Plumes (player report 2026-12-09). It now shows
+  // the summon's whole Plume gain; realAward (the new total) was already right.
+  const giftItem = (gift[0] as { originAward?: { bagitem?: { itemid: number; itemnum: number } } } | undefined)?.originAward?.bagitem;
+  if (giftItem) {
+    for (const a of awards) {
+      const to = (a.award as { convertMsg?: { toOriginAward?: { bagitem?: { itemid: number; itemnum: number } } } }).convertMsg?.toOriginAward?.bagitem;
+      if (to?.itemid === giftItem.itemid) giftItem.itemnum += to.itemnum;
+    }
+  }
   return { err: 0, shopData: { shopId, buyCount: done + count, endTime: activePools(p).find((x) => n(x.row.id) === shopId)?.endTime ?? 0 },
     awards, cost: costs, gift };
 }

@@ -15,6 +15,6 @@ for (let k = 0; k < 2000; k++) {
   for (const c of p) { seen.add(c); if (unreleased.has(c)) bad++; }
 }
 console.log(`Kylin 110051 unreleased: ${unreleased.has(110051)}; pool sizes ${[...sizes]}; ${seen.size} different cards seen, ${bad} unreleased picks`);
-const ok = bad === 0 && unreleased.has(110051) && sizes.size === 1 && sizes.has(24);
+const ok = bad === 0 && unreleased.has(110051) && sizes.size === 1 && sizes.has(26);
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);

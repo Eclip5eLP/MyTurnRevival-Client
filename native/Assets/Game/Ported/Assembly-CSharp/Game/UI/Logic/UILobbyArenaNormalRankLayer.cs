@@ -68,8 +68,12 @@ namespace Game.UI.Logic
 			SetToggle();
 		}
 
+		/// <summary>REVIVAL: the month last asked for, so the picker keeps showing it after the answer rebuilds the list.</summary>
+		private string _askedMonth = "";
+
 		private void ReqRank(string month = "")
 		{
+			_askedMonth = month ?? "";
 			EnumRankType rankType = Singleton<RankController>.Ref().GetRankType(_curLobbyType);
 			Singleton<RankController>.Ref().OnReq3000(rankType, 0, month);
 		}
@@ -145,6 +149,10 @@ namespace Game.UI.Logic
 			DropdownDate.ClearOptions();
 			DropdownDate.AddOptions(FormatMonth(months));
 			Revival.Game.DropdownFit.Apply(DropdownDate);   // REVIVAL: the list showed no rows (Revival.Game.DropdownFit)
+			// REVIVAL: ClearOptions set the picker back to the first entry, so it always showed that one whatever was picked.
+			int asked = months.IndexOf(_askedMonth);
+			DropdownDate.SetValueWithoutNotify(asked > 0 ? asked : 0);
+			DropdownDate.RefreshShownValue();
 		}
 
 		public void OnValueChange()

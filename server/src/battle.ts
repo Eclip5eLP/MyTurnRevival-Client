@@ -1610,7 +1610,8 @@ export function registerBattle() {
       // counts as on turn) and replace the mulligan's timer.
       if ((!b.started || b.inits) && ev.type !== 'DiscardEvent') return s.send(1112, { srvevents: [] }, { uid: hdr.uid });
       if (ev.type === 'UseCardEvent') {
-        const err = act(b, { op: 'useCard', t: ti(b, me), uid: String(ev.body.cardid), target: String(ev.body.defcellid ?? '') });
+        const held = me.cardsNow.find((c) => c.uid === String(ev.body.cardid));
+        const err = held && e.stunLocked(held) ? 8 : act(b, { op: 'useCard', t: ti(b, me), uid: String(ev.body.cardid), target: String(ev.body.defcellid ?? '') });
         // The client (FightController.OnMsgErrEvent) unlocks card play only for ErrEvent ty 6: any other code leaves the hand
         // locked for the rest of the turn. Every rejection here is "can't play this card now", so it is always sent as 6
         // (ui_fight_errorcode_6, reworded in content/cfg_patches); the engine's reason goes to the log.
