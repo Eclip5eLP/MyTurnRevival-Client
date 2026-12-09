@@ -15,7 +15,7 @@ export interface StateEntry {
   value: number;
   perStack: boolean;
 }
-/** Cfg_KeyWord 150007 Frost: cards with it deal Frost damage (doubled once by the Frost state's LE113). */
+/** Cfg_KeyWord 150007 Frost: cards with it deal Frost damage (doubled while the target has the Frost state's LE113). */
 const KEYWORD_FROST = 150007;
 const STATE_CHARGE = 56;
 const STATE_CHARGE_OFF = 225;
@@ -23,16 +23,12 @@ const STATE_CHARGE_OFF = 225;
  *  talent among liveAtkCells, where 1079, for an own Taunt, uses liveDefCells), 104152 / 104153 Death's Triumph (passes the Curse of
  *  Decay on among liveDefCells, the bearer included). Run from the bearer's side, the curse jumped to the Soul Reaper's own team. */
 const INSTALLER_SIDE = new Set([5, 104152, 104153]);
-/** The Attack card of Frostmage's talent 1 (110016001): double damage to every target under Frost, not once per Frost. */
-const FROST_ATTACK = 101611;
 
 export class BState {
   readonly kind = 4;
   temps = new Map<string, Value>();
   seq: StateEntry[] = [];
   disable = 0;
-  /** One-shot lasting effects already used up that stay in seq for the client (Frost's LE113: see Engine.damage). */
-  spent = new Set<string>();
   constructor(
     public uid: string,
     public cfgId: number,
@@ -783,24 +779,16 @@ export class Engine {
     // that still has LE103 is that first card. No script doubles a direct hit (only the delayed-damage ones do it themselves,
     // 2174101 / 2205101 ...): the original server did it natively.
     if (card && v > 0 && atkFlags.includes('F')) v *= 1 + Math.max(0, this.stateSum(card, 'LE103'));
-    // Frost (state 11, LE113): "the next Frost damage taken is doubled". A Frost hit is one from a card with the Frost keyword
-    // (150007); the doubling is used up once, the attack-card lock (LE23) stays. LE113 itself stays in the state: the client
-    // draws the ice on the hero's attack cards from it (PvpBaseCardView.FxLE113) and takes it off only when a state carrying
-    // LE113 is removed (PvpCardView.UpdateRoleBuffEvent, ty 2). Taking LE113 out with an update (ty 3) left the client's copy
-    // without it, so the ice stayed after Frost ended (live: ice on a hero with only Frostbite left).
+    // Frost (state 11, LE113): while the target has Frost, every Frost hit on it is doubled (zh 再次受到冰霜伤害时伤害翻倍, keyword
+    // 150007: 若目标已处于冰霜状态…使造成的伤害翻倍). A Frost hit is one from a card with the Frost keyword (150007). It used to be
+    // used up after one hit (live report 2026-12-09: only the next card was doubled). LE113 stays in the state: the client draws the
+    // ice on the hero's attack cards from it (PvpBaseCardView.FxLE113) and takes it off only when a state carrying LE113 is removed.
     // Only the card's own hit: a Frost counter (1061007) doubles for Frost by itself and runs while the card is still the
-    // current skill, which made it x4.
-    // Frostmage's talent Attack card has only the keyword too (no doubling in its script), but its text is "double damage to
-    // enemies under Frost": it always doubles and leaves the once-per-Frost doubling alone (live report 2026-12-08: normal damage
-    // after a second Frost card had used it up).
-    const always = card?.skillId === FROST_ATTACK;
+    // current skill, which made it x4. Frostmage's talent Attack card (101611) has the keyword too, so it doubles the same way.
     // Only direct hits ('F'): Frostfire Shot's talent (100331) triggers the target's Burn after its hit, which is Burn damage.
     const frost = card && v > 0 && atkFlags.includes('F') && seq(card.cfg.keyWords).map(num).includes(KEYWORD_FROST)
-      ? target.states.filter((st) => !st.disable && (always || !st.spent.has('LE113')) && st.seq.some((e) => e.key === 'LE113' && e.value > 0)) : [];
-    if (frost.length) {
-      v *= 2;
-      if (!always) for (const st of frost) st.spent.add('LE113');
-    }
+      && target.states.some((st) => !st.disable && st.seq.some((e) => e.key === 'LE113' && e.value > 0));
+    if (frost) v *= 2;
     this.midDamage = v;
     // Block ("blocks the next initiative damage", script 1031 on the "immune" trigger) only stops direct hits: the scripts tag
     // them 'AF' (cards, EX, area cards of either kind). Delayed damage (Burn 5045, Rot Curse, the 50xx "delay damage" scripts,

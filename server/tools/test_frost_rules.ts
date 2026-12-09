@@ -1,6 +1,6 @@
 // Frost rules (keyword 150007 / states 11, 68):
 // 1. "If the target already has Frost ... the damage dealt is doubled" (state 11 LE113): a second Ice Scroll on a frozen target
-//    deals double, once.
+//    deals double, and so does every Frost hit while Frost lasts.
 // 2. Frostbite (68): +1 stack each time Frost is newly applied; at 3 stacks it is removed and the target discards its Attack cards.
 import { table } from '../src/cfg.ts';
 import { Engine, BTeam, BCell, BCard } from '../src/battle/engine.ts';
@@ -22,8 +22,8 @@ const ice = () => {
 };
 const d1 = ice(), d2 = ice(), d3 = ice();
 console.log(`Ice Scroll damage: fresh ${d1}, on Frost ${d2}, again ${d3}`);
-let ok = d2 === 2 * d1 && d3 === d1;
-// The used-up doubling keeps LE113 in the Frost state: the client draws the ice on the attack cards from it and removes the
+let ok = d2 === 2 * d1 && d3 === 2 * d1;
+// The doubling keeps LE113 in the Frost state: the client draws the ice on the attack cards from it and removes the
 // ice only when a state carrying LE113 goes away (a ty-3 update without LE113 left the ice behind after Frost ended).
 const frostSt = foe.states.find((s) => Number(s.cfg.state_id) === 11);
 const keeps = !!frostSt?.seq.some((q) => q.key === 'LE113');
@@ -61,7 +61,7 @@ ok = ok && !left.includes(100110) && left.includes(100120) && stacks() === 0;
   dummy.states = dummy.states.filter((s) => Number(s.cfg.state_id) !== 11);
   const after = play(101611), [n, bolt] = hits;
   console.log(`talent: attack ${n}, bolt ${bolt}, then attack ${hits[2]}, attack ${hits[3]}, bolt ${hits[4]}, bolt ${hits[5]}, attack ${hits[6]}; Frost gone: ${after}`);
-  ok = ok && kit && hits.join() === [n, bolt, 2 * n, 2 * n, 2 * bolt, bolt, 2 * n].join() && after === n;
+  ok = ok && kit && hits.join() === [n, bolt, 2 * n, 2 * n, 2 * bolt, 2 * bolt, 2 * n].join() && after === n;
 }
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);
