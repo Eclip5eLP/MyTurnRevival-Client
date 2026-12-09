@@ -376,6 +376,7 @@ public static class CustomSettings
         _GT(typeof(UnityEngine.UI.VerticalLayoutGroup)),
         _GT(typeof(UnityEngine.WrapMode)),
         _GT(typeof(Revival.Game.NameBadges)),   // revival
+        _GT(typeof(Revival.Game.BossDeck)),   // revival
         _GT(typeof(TMPro.TMP_Text)),   // revival
         _GT(typeof(TMPro.TextMeshProUGUI)),   // revival
         _GT(typeof(UnityEngine.UI.GridLayoutGroup)),   // revival

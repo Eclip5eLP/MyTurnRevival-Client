@@ -195,6 +195,11 @@ namespace Game.UI.Logic
 			switch (_titleType)
 			{
 			case TeamLineupModel.TeamLineupChooseType.PreGroup:
+				// REVIVAL: a caller's own title (the boss battle, Revival.Game.BossDeck)
+				if (!string.IsNullOrEmpty(_titileName))
+				{
+					return _titileName;
+				}
 				// REVIVAL: "Ranked mode" while Ranked is picked (the Standard lobby's deck chooser)
 				if (Revival.Game.RankedMode.IsRanked)
 				{

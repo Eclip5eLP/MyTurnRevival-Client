@@ -210,7 +210,10 @@ function M:Render()
 	L:Label(b, string.format(T('tries'), st.tries or 0, st.maxTries or 3), 60, -240, 380, 50, 26, can and INK or Color.New(0.65, 0.15, 0.1, 1), LEFT)
 	local btn = L:Button(b, T('fight'), 400, -240, 220, 76, function()
 		if not can then UI.Toast(T('err_tries')) return end
-		UI.Send(9141, 'Protocol.request9141', {})
+		-- the deck chooser first, as the other modes' Start (its Fight calls M.StartFight); clients from before 3.1.0-p1.108 have
+		-- no Revival.Game.BossDeck and fight at once
+		local ok = pcall(function() Revival.Game.BossDeck.Choose(T('title')) end)
+		if not ok then M.StartFight() end
 	end, true)
 	if not can then Guild:Disable(btn) end
 end
@@ -238,6 +241,9 @@ function M.OnState(retCode, tb)
 	M.state = tb
 	try('render', function() M:Render() end)
 end
+function M.StartFight()
+	UI.Send(9141, 'Protocol.request9141', {})
+end
 function M.OnFight(retCode, tb)
 	if retCode ~= 0 or tb == nil then return end
 	if (tb.err or '') ~= '' then
@@ -246,6 +252,7 @@ function M.OnFight(retCode, tb)
 		return
 	end
 	M.result = nil
+	pcall(function() Revival.Game.BossDeck.Close() end)
 	M:Close()
 end
 function M.OnResult(retCode, tb)
