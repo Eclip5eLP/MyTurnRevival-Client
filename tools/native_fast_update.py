@@ -19,7 +19,12 @@ platform (native/Library/Bee/artifacts/<...>e00d0P.dag/Game.rsp) and the .cs fil
 what Unity makes but for build ids and paths. Entry.GameCodeVersion must have been raised (else it refuses). New assembly
 references, defines or package updates need a Unity build first (they change the .rsp).
 
-Not for: new or changed pictures/prefabs, a new Lua file in a new slot (Module.lua's list changes
+Pictures: content/images_replace/<picture>.png replaces that picture where it already is (same size, e.g. art with a stamp
+removed): the texture inside its bundle is re-encoded with UnityPy in the bundle's own format (ETC on Android, BC7 on
+Windows), same mipmaps, and the png is copied over the project's picture (next full build). A picture the bundle already
+holds (compared by look, see looks_different) is left alone.
+
+Not for: new pictures, a picture of another size, prefabs, a new Lua file in a new slot (Module.lua's list changes
 are fine: Module.lua is a content/lua script), the global 2.1 Lua. Those need tools/native_build.py.
 
   python -I tools/native_fast_update.py --version 3.1.0-p1.90              patch both platforms, list what changed
@@ -41,6 +46,7 @@ import urllib.request
 from pathlib import Path
 
 import UnityPy
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'cdn'))
@@ -121,6 +127,62 @@ def patch_bundle(env, changes: dict) -> bytes:
     return env.file.save(packer='lz4')
 
 
+IMAGES = ROOT / 'content' / 'images_replace'
+
+
+def image_changes(ab: Path, uf: list) -> dict:
+    """{bundle: (env, png path)} for content/images_replace pictures whose re-encoded texture differs from the bundle's."""
+    out = {}
+    names = [l.split('|')[0] for l in uf[1:] if '|' in l]
+    for png in sorted(IMAGES.glob('*.png')) if IMAGES.exists() else []:
+        hits = [n for n in names if n.endswith('/' + png.stem.lower() + '.bundle')]
+        if len(hits) != 1:
+            print(f'  images_replace/{png.name}: {len(hits)} bundles named so, skipped')
+            continue
+        env = UnityPy.load(str(ab / hits[0]))
+        texs = [o.read() for o in env.objects if o.type.name == 'Texture2D']
+        if len(texs) != 1:
+            sys.exit(f'{hits[0]}: {len(texs)} textures (only single-picture bundles)')
+        tex = texs[0]
+        img = Image.open(png).convert('RGBA')
+        if img.size != (tex.m_Width, tex.m_Height):
+            sys.exit(f'images_replace/{png.name}: size {img.size} != {(tex.m_Width, tex.m_Height)} in {hits[0]} (needs a full build)')
+        if not looks_different(tex.image, img):
+            continue  # already in the bundle (Unity's encoder and UnityPy's give other bytes for the same picture)
+        tex.set_image(img, target_format=tex.m_TextureFormat, mipmap_count=tex.m_MipCount)
+        out[hits[0]] = (env, tex, png)
+    return out
+
+
+def looks_different(cur, img) -> bool:
+    """Whether the bundle's picture is another picture than the png, not the same one through a texture encoder: more
+    than 0.3 % of the visible pixels off by over 60 in a colour channel (encoding the same picture: 0-0.01 %; the
+    Blizzard Heart / Goddess Tear art without its stamp: 2-3 %)."""
+    import numpy as np
+    a = np.asarray(cur.convert('RGB'), dtype=np.int16)
+    b = np.asarray(img, dtype=np.int16)
+    off = (np.abs(a - b[..., :3]).max(axis=-1) > 60) & (b[..., 3] > 0)
+    return off.mean() > 0.003
+
+
+def patch_image(env, tex) -> bytes:
+    """The bundle with the new texture stored inline (its .resS stream, which held only this texture, is dropped)."""
+    sd = tex.m_StreamData
+    streamed = bool(sd and sd.path)
+    if streamed:
+        sd.path, sd.offset, sd.size = '', 0, 0
+    tex.save()
+    if streamed:
+        for k in [k for k in env.file.files if k.endswith('.resS')]:
+            env.file.files.pop(k)
+    return env.file.save(packer='lz4')
+
+
+def hot_picture(png: Path) -> Path | None:
+    hits = [p for p in HOT.rglob('*.png') if p.stem.lower() == png.stem.lower()]
+    return hits[0] if len(hits) == 1 else None
+
+
 def hot_file(container_path: str) -> Path:
     """The Unity project file a bundle asset comes from (container paths are lowercased: match case-insensitively)."""
     rel = container_path[len('assets/hotres/'):]
@@ -194,16 +256,20 @@ def update_platform(folder: str, version: str, dry: bool, dll=None) -> list:
             plan[bundle] = (env, ch)
             for p in ch:
                 print(f'  {folder}: {bundle} <- {p}')
+    uf_names = (ab / 'updateFiles').read_text(encoding='utf-8').split(chr(10))
+    images = image_changes(ab, uf_names)
+    for bundle, (_, _, png) in images.items():
+        print(f'  {folder}: {bundle} <- images_replace/{png.name}')
     if dll is not None:
         old, new = code_version((ab / 'Game.dll.bytes').read_bytes()), code_version(dll)
         print(f'  {folder}: Game.dll {old} -> {new} ({len(dll)} B)')
         if old == new:
             sys.exit(f'Entry.GameCodeVersion is still {new}: raise it, so the log tells the two apart')
-    if not plan and dll is None:
+    if not plan and not images and dll is None:
         print(f'  {folder}: nothing changed')
         return []
     if dry:
-        return list(plan) + (['Game.dll.bytes'] if dll is not None else [])
+        return list(plan) + list(images) + (['Game.dll.bytes'] if dll is not None else [])
     uf = (ab / 'updateFiles').read_text(encoding='utf-8').split('\n')
     snap = (root / 'snapshot.txt').read_text(encoding='utf-8').split('\n')
     for bundle, (env, ch) in plan.items():
@@ -215,6 +281,16 @@ def update_platform(folder: str, version: str, dry: bool, dll=None) -> list:
         changed.append(f'Assetbundles/Android/{bundle}')
         for path, text in ch.items():  # the Unity project gets the same text (next full build)
             hot_file(path).write_text(text, encoding='utf-8', newline='\n')
+    for bundle, (env, tex, png) in images.items():
+        data = patch_image(env, tex)
+        (ab / bundle).write_bytes(data)
+        set_line(uf, bundle, data)
+        if any(l.startswith(bundle + '|') for l in snap):
+            set_line(snap, bundle, data)
+        changed.append(f'Assetbundles/Android/{bundle}')
+        hot = hot_picture(png)  # the Unity project gets the same picture (next full build)
+        if hot and hot.read_bytes() != png.read_bytes():
+            hot.write_bytes(png.read_bytes())
     if dll is not None:
         (ab / 'Game.dll.bytes').write_bytes(dll)
         set_line(uf, 'Game.dll.bytes', dll)
