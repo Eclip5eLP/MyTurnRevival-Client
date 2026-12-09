@@ -527,8 +527,9 @@ export function registerPeak() {
     const me = d?.sides.find((x) => x.userId === s.userId);
     const p = loadPlayer(s.userId);
     const hero = Number(r.carId) || 0;
-    const skin = Number(r.skin) || 0;
-    const owned = p?.roles.find((x) => x.rolecfgid === hero)?.skins.includes(skin);
+    // 0 = the hero's base skin (the 2.1 client sent 0 after the last skin; refusing it left the picture unchanged)
+    const skin = Number(r.skin) || hero * 10;
+    const owned = (skin === hero * 10 && !!table('Cfg_Hero_Json')[hero]) || p?.roles.find((x) => x.rolecfgid === hero)?.skins.includes(skin);
     if (!d || !me || !owned) return s.send(1475, { sUserId: s.userId, carId: hero, skin: skinOf(me ?? ({ skins: new Map() } as Side), hero) }, { uid: hdr.uid });
     me.skins.set(hero, skin);
     s.send(1475, { sUserId: me.userId, carId: hero, skin }, { uid: hdr.uid });

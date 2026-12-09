@@ -547,6 +547,10 @@ public class UIPeakStage1View : RecycleAsset
 	private void OnRsp1475(object[] param)
 	{
 		PeakModel.PeakStageObj peakStageObj = _peakModel.peakStageObj;
+		if (PlayerModel.IsMyTeam(peakStageObj.selectUserID) && _curHeroCard != null && _curHeroCard.id == peakStageObj.selectCardID && peakStageObj.selectSkinID != 0)
+		{
+			_curSkinID = peakStageObj.selectSkinID;   // REVIVAL: the skin the server confirmed is the one on screen
+		}
 		RefreshHeroSkin(peakStageObj.selectCardID, peakStageObj.selectUserID, peakStageObj.selectSkinID);
 	}
 
@@ -585,6 +589,7 @@ public class UIPeakStage1View : RecycleAsset
 			int defauleSkin = GetDefauleSkin();
 			int iD = _lastSelectCard.GetID();
 			ShowCardDetail(commonCardItem.GetID(), Singleton<PlayerModel>.Ref().AccountInfo.userId, defauleSkin);
+			_curSkinID = defauleSkin;   // REVIVAL: CreateSkillList (via ShowCardDetail) had set it back to 0, see OnCliCkSwitchSkin
 			_peakController.OnReq1471(iD, 1);
 			if (defauleSkin != 0)
 			{
@@ -627,18 +632,15 @@ public class UIPeakStage1View : RecycleAsset
 		if (_peakModel.IsTurnMy() && _curHeroCard != null)
 		{
 			List<SkinModel.Skin> list = _curHeroCard.skins.FindAll((SkinModel.Skin s) => s.status == CollectingStatus.InUse || s.status == CollectingStatus.Activated);
+			if (list.Count == 0)
+			{
+				return;
+			}
+			// REVIVAL 2026-12-09: the button did nothing (player report). The original went from the last skin to 0, which the server
+			// refused, and _curSkinID had been reset to 0 when the hero was shown, so the cycle started at the wrong skin. It now
+			// steps from the skin on screen (kept by OnClickHeroIcon / OnRsp1475) to the next owned one and wraps to the first.
 			int num = list.FindIndex((SkinModel.Skin s) => s.id == _curSkinID);
-			int curSkinID;
-			if (num == list.Count - 1)
-			{
-				curSkinID = 0;
-			}
-			else
-			{
-				// the original indexes 1 when the current skin is not in the list (csinc: idx == -1 ? 1 : idx + 1)
-				curSkinID = list[(num == -1) ? 1 : (num + 1)].id;
-			}
-			_curSkinID = curSkinID;
+			_curSkinID = list[(num + 1) % list.Count].id;
 			_peakController.OnReq1475(_curHeroCard.id, _curSkinID);
 		}
 	}
