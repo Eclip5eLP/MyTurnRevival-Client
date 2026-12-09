@@ -1,5 +1,5 @@
 {
- "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09.",
+ "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
  "1023001": {
   "id": 1023001,
   "effect_id": 1023,
@@ -159,5 +159,462 @@
   ],
   "hitAnim": "Hit",
   "showInterval": 0.25
+ },
+ "5007001": {
+  "id": 5007001,
+  "effect_id": 5007,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//回合开始时，结算光辉女神之泪（驱散自身负面）\ncells1=emptySeq();\nif(getCellAttr(target,hpNow)>0){\n    cells1=rightAppend(cells1,target);\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(c:cells1){\n    states1=getCellAttr(c,states);\n    states2=stateFilter(states1,stateId,EQ,109999);\n    n=size(states2);\n    states3=stateFilter(states1,stateId,EQ,7);\n    m=size(states3);\n    if(n>0 && m==0){//如果有该装备且未被缠绕\n        states2=stateFilter(states1,remove,EQ,1);\n        states3=stateFilter(states2,positive,EQ,-1);\n        states4=diff(states1,states3);\n        setCellAttr(c,states,states4);\n        addState(c,48,1);\n        showHitFx(c);\n        states5=stateFilter(states1,mark,EQ,5);\n        states6=stateFilter(states1,mark,EQ,6);\n        states5=link(states5,states6);\n        for(s:states5){\n            setStateAttr(s,disable,0);//将装备状态激活\n        }\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellDebuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "5037001": {
+  "id": 5037001,
+  "effect_id": 5037,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//回合结束时，暴风雪之心结算（给自己安装冰霜反击）\ncells1=emptySeq();\nif(getCellAttr(target,hpNow)>0){\n    cells1=rightAppend(cells1,target);\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(c:cells1){\n    states1=getCellAttr(c,states);\n    states2=stateFilter(states1,stateId,EQ,109989);\n    states2=stateFilter(states2,disable,EQ,0);\n    n=size(states2);\n    if(n>0){//如果有未休眠的该装备\n        state2=head(states2);\n        value1=head(getStateAttr(state2,seqValue));\n        add1=getStateSum(c,LE5_0);//获得通用伤害加成\n        add2=getStateSum(c,LE5_8);//获得技能类型伤害加成\n        if(1+add1<0){\n            add1=-1;\n        }\n        if(1+add2<0){\n            add2=-1;\n        }\n        add3=getStateSum(c,LE34_0);//获得通用伤害额外加成\n        add4=getStateSum(c,LE34_8);//获得技能类型伤害额外加成\n        if(1+add3<0){\n            add3=-1;\n        }\n        if(1+add4<0){\n            add4=-1;\n        }\n        addAtk=(1+add1)*(1+add2)*(1+add3)*(1+add4);\n        if(addAtk>=1){//攻击方加成取整\n            value1=toCeil(value1*addAtk);\n        }elseif(TRUE){\n            value1=toInt(value1*addAtk);\n        }\n        addState(c,58,1,LEX,value1);\n        showHitFx(c);\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Counter_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2001006": {
+  "id": 2001006,
+  "effect_id": 100010,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034005": {
+  "id": 2034005,
+  "effect_id": 100340,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034013": {
+  "id": 2034013,
+  "effect_id": 100340,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "if(count>0){\n//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n}\nif(count>0){\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034105": {
+  "id": 2034105,
+  "effect_id": 100341,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034113": {
+  "id": 2034113,
+  "effect_id": 100341,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "if(count>0){\n//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n}\nif(count>0){\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225005": {
+  "id": 2225005,
+  "effect_id": 102250,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225013": {
+  "id": 2225013,
+  "effect_id": 102250,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "if(count>0){\n//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n}\nif(count>0){\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225105": {
+  "id": 2225105,
+  "effect_id": 102251,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225113": {
+  "id": 2225113,
+  "effect_id": 102251,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "if(count>0){\n//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n}\nif(count>0){\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2234007": {
+  "id": 2234007,
+  "effect_id": 102340,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2424007": {
+  "id": 2424007,
+  "effect_id": 104240,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2424106": {
+  "id": 2424106,
+  "effect_id": 104241,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2424114": {
+  "id": 2424114,
+  "effect_id": 104241,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "if(count>0){\n//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,104651,1);\n        //诅咒：移除护盾和延迟治疗效果\n        stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n        states1=getCellAttr(t,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(t,states,states4);\n            addState(t,50,1);\n            showHitFx(t);\n        }\n    }\n    showPkgEnd(showId);\n}\n}\nif(count>0){\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    showId=showPkgId();\n    showPkgStart(showId);\n    for(t:liveDefCells()){\n        addState(t,103241,1,LEX,bwValue);\n        showHitFx(t);\n    }\n    showPkgEnd(showId);\n}\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2426007": {
+  "id": 2426007,
+  "effect_id": 104260,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2426107": {
+  "id": 2426107,
+  "effect_id": 104261,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2464007": {
+  "id": 2464007,
+  "effect_id": 104640,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2464107": {
+  "id": 2464107,
+  "effect_id": 104641,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2185007": {
+  "id": 2185007,
+  "effect_id": 101850,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2021107": {
+  "id": 2021107,
+  "effect_id": 100211,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2051107": {
+  "id": 2051107,
+  "effect_id": 100511,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2201107": {
+  "id": 2201107,
+  "effect_id": 102011,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2161107": {
+  "id": 2161107,
+  "effect_id": 101611,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2066007": {
+  "id": 2066007,
+  "effect_id": 100660,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2401107": {
+  "id": 2401107,
+  "effect_id": 104011,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2481107": {
+  "id": 2481107,
+  "effect_id": 104811,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//猩红末日魔剑 109800 诅咒\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=link(stateFilter(states1,stateId,EQ,109800),stateFilter(states1,stateId,EQ,109981));\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(equip==1){\n    addState(target1,104651,1);\n    //诅咒：移除护盾和延迟治疗效果\n    stateIdArray=[19,101031,109941,101051];//护盾和延迟治疗状态ID集合\n    states1=getCellAttr(target1,states);\n    states2=emptySeq();\n    for(stateId:stateIdArray){\n        states3=stateFilter(states1,stateId,EQ,stateId);\n        states2=link(states2,states3);\n    }\n    if(size(states2)>0){\n        states4=diff(states1,states2);\n        setCellAttr(target1,states,states4);\n        addState(target1,50,1);\n        showHitFx(target1);\n    }\n    if(count>0){\n        addState(target2,104651,1);\n        states1=getCellAttr(target2,states);\n        states2=emptySeq();\n        for(stateId:stateIdArray){\n            states3=stateFilter(states1,stateId,EQ,stateId);\n            states2=link(states2,states3);\n        }\n        if(size(states2)>0){\n            states4=diff(states1,states2);\n            setCellAttr(target2,states,states4);\n            addState(target2,50,1);\n            showHitFx(target2);\n        }\n    }\n}\n//铁丝陷阱 109986：被攻击的目标获得封锁(103241)\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109986);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    bwValue=head(getStateAttr(equipState,seqValue));\n    bwAdd1=getStateSum(theAtkCell(),LE5_0);\n    bwAdd2=getStateSum(theAtkCell(),LE5_8);\n    if(1+bwAdd1<0){\n        bwAdd1=-1;\n    }\n    if(1+bwAdd2<0){\n        bwAdd2=-1;\n    }\n    bwAdd3=getStateSum(theAtkCell(),LE34_0);\n    bwAdd4=getStateSum(theAtkCell(),LE34_8);\n    if(1+bwAdd3<0){\n        bwAdd3=-1;\n    }\n    if(1+bwAdd4<0){\n        bwAdd4=-1;\n    }\n    bwAddAtk=(1+bwAdd1)*(1+bwAdd2)*(1+bwAdd3)*(1+bwAdd4);\n    if(bwAddAtk>=1){\n        bwValue=toCeil(bwValue*bwAddAtk);\n    }elseif(TRUE){\n        bwValue=toInt(bwValue*bwAddAtk);\n    }\n    }\n}\nif(equip==1){\n    addState(target1,103241,1,LEX,bwValue);\n        showHitFx(target1);\n    if(count>0){\n        addState(target2,103241,1,LEX,bwValue);\n        showHitFx(target2);\n    }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
  }
 }
