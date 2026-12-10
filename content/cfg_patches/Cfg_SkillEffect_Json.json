@@ -1,5 +1,5 @@
 {
- "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Evil Sacrifice 2995201 (item 109952): 'Sacrifice an ally' dealt damage equal to the ally's HP, so a Shield, Bolster or Block kept it alive (live report 2026-12-10); it now sets the HP to 0, so it dies through anything (on-death effects such as Finale or Death Is Not the End still fire). Waves event challenges (Cfg_ArenaNPC triggerevent scripts, HP Blessing 104725 stacks) lowered after the new AI made them far harder (live 2026-12-07..10: Swimwear Hammer T3 1 win in 31, Promise of the Waves T2 3 of 9, T3 3 of 38): 138001 Swimwear Hammer T3 271 -> 201 (Craftswomen 370 -> 300 HP), 140001 Promise of the Waves T2 638 -> 580 (738 -> 680 with level 8 stats), 141001 T3 1080 -> 799 (1181 -> 900). 2026-12-10. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts",
  "1023001": {
   "id": 1023001,
   "effect_id": 1023,
@@ -159,6 +159,62 @@
   ],
   "hitAnim": "Hit",
   "showInterval": 0.25
+ },
+ "2995201": {
+  "id": 2995201,
+  "effect_id": 109952,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "",
+  "para3": "live=size(liveAtkCells());\nif(live>1){\nsetCellAttr(target,hpNow,0);//sacrificed: dies through Shield, Bolster and Block\nshowHitFx(target);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgBlood/Hero_Com_Hit_DmgBlood.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgBlood_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "138001": {
+  "id": 138001,
+  "effect_id": 138,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "  for(c:allAtkCells()){\n    addState(c,104725,201);\n    addState(c,224,1);\n    addState(c,219,1,LEX,5);\n    addState(c,198,1);\n    hpmax=getCellAttr(c,hpMax);\n    setCellAttr(c,hpNow,hpmax);\n    showHitFx(c);\n    }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "140001": {
+  "id": 140001,
+  "effect_id": 140,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "  for(c:allAtkCells()){\n    addState(c,104725,580);\n    addState(c,221,1);\n    addState(c,222,1);\n    addState(c,208,1);\n    hpmax=getCellAttr(c,hpMax);\n    setCellAttr(c,hpNow,hpmax);\n    showHitFx(c);\n    }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "141001": {
+  "id": 141001,
+  "effect_id": 141,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "  for(c:allAtkCells()){\n    addState(c,104725,799);\n    addState(c,221,1);\n    addState(c,222,1);\n    addState(c,197,1);\n    addState(c,208,1);\n    hpmax=getCellAttr(c,hpMax);\n    setCellAttr(c,hpNow,hpmax);\n    showHitFx(c);\n    }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
  },
  "5007001": {
   "id": 5007001,

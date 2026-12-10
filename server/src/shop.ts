@@ -408,11 +408,28 @@ export function buyGeneral(p: PlayerRecord, shopId: number, pickId = 0) {
  * Gift packs offered: the free Mystery Gift (id 1, refreshes daily) and the next step of the two evergreen key-pack chains
  * (Silver 411-415, Gold 421-425: each step needs the previous one bought, needBoughtDiscountId). The paid steps were real money
  * (buyType 1 = Cfg_Recharge id); the revival sells them for crystals through the patched SDK (pay.ts). buyType 2/3 rows are
- * crystals / gold (price buyParam) and go through request1712. Offers renew weekly.
+ * crystals / gold (price buyParam) and go through request1712.
+ * The key-pack chains start over on the 1st of every month (00:00 UTC): each step can be bought once a month (user decision
+ * 2026-12-10; they were once ever, as in the original, but the shop showed a weekly "Refreshes in" timer that never came true).
+ * Their timer counts down to that reset.
  */
 const CHAINS = [[411, 412, 413, 414, 415], [421, 422, 423, 424, 425]];
 type Bought = Record<string, number>;
-export const discountsBought = (p: PlayerRecord): Bought => ((p as PlayerRecord & { discountsBought?: Bought }).discountsBought ??= {});
+const thisMonth = () => new Date().toISOString().slice(0, 7);
+/** 1st of next month, 00:00 UTC: when the key-pack chains start over. */
+const nextMonthStart = () => {
+  const d = new Date();
+  return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000);
+};
+export const discountsBought = (p: PlayerRecord): Bought => {
+  const r = p as PlayerRecord & { discountsBought?: Bought; keyPacksMonth?: string };
+  const bought = (r.discountsBought ??= {});
+  if (r.keyPacksMonth !== thisMonth()) {
+    for (const id of CHAINS.flat()) delete bought[id];
+    r.keyPacksMonth = thisMonth();
+  }
+  return bought;
+};
 function discountOffers(p: PlayerRecord): Record<string, unknown>[] {
   const bought = discountsBought(p);
   const rows = table('Cfg_Discount_Json');
@@ -426,7 +443,7 @@ function discountOffers(p: PlayerRecord): Record<string, unknown>[] {
   return out;
 }
 function discountMsgs(p: PlayerRecord) {
-  return discountOffers(p).map((r) => ({ shopId: n(r.id), buyCount: discountsBought(p)[String(r.id)] ?? 0, endTime: n(r.id) === 1 ? nextMidnight() : nextMonday() }));
+  return discountOffers(p).map((r) => ({ shopId: n(r.id), buyCount: discountsBought(p)[String(r.id)] ?? 0, endTime: n(r.id) === 1 ? nextMidnight() : nextMonthStart() }));
 }
 /** May this gift pack be bought now (offered, not sold out)? Used by pay.ts for the crystal-priced former money packs. */
 export function discountOffered(p: PlayerRecord, id: number): boolean {

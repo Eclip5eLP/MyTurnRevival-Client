@@ -81,10 +81,11 @@ function winData(c?: CardRec) {
     rankingWinCount: r[2], rankBattleCount: r[3], peakWinCount: r[4], peakBattleCount: r[5] }));
 }
 
-/** Player.cards */
+/** Player.cards. maxStar = star (stars never go down); the hero details' "Switch view" art unlocks at maxStar >=
+ *  illustrationUnlockStars (500), so without it the art never unlocked. */
 export function cardsMsg(p: PlayerRecord) {
-  return Object.entries(cardsOf(p)).map(([id, c]) => ({ cardId: Number(id), star: c.star, standardWinCount: c.standardWinCount,
-    rankingWinCount: c.rankingWinCount }));
+  return Object.entries(cardsOf(p)).map(([id, c]) => ({ cardId: Number(id), star: c.star, maxStar: c.star,
+    standardWinCount: c.standardWinCount, rankingWinCount: c.rankingWinCount }));
 }
 
 /** Profile (response1608.cards): every card the player owns with its cardType (3 hero, 5 gear, 6 battle item, the Cfg_Item
@@ -96,14 +97,14 @@ export function profileCardsMsg(p: PlayerRecord) {
   const add = (id: number, type: number) => {
     if (!id || out.has(id)) return;
     const c = cards[id];
-    out.set(id, { cardId: id, cardType: type, star: c?.star ?? 0, standardWinCount: c?.standardWinCount ?? 0,
+    out.set(id, { cardId: id, cardType: type, star: c?.star ?? 0, maxStar: c?.star ?? 0, standardWinCount: c?.standardWinCount ?? 0,
       rankingWinCount: c?.rankingWinCount ?? 0, battleWinData: winData(c) });
   };
   for (const r of p.roles) add(r.rolecfgid, 3);
   for (const e of p.equips) add(e.equipId, 5);
   for (const i of p.items) if (i.itemnum > 0 && Number(table('Cfg_Item_Json')[i.itemid]?.itemType) === 6) add(i.itemid, 6);
   for (const [id, c] of Object.entries(cards)) if (!out.has(Number(id))) out.set(Number(id), { cardId: Number(id), cardType: 0,
-    star: c.star, standardWinCount: c.standardWinCount, rankingWinCount: c.rankingWinCount, battleWinData: winData(c) });
+    star: c.star, maxStar: c.star, standardWinCount: c.standardWinCount, rankingWinCount: c.rankingWinCount, battleWinData: winData(c) });
   return [...out.values()];
 }
 
