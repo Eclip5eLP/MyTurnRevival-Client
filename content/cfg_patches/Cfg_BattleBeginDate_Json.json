@@ -1,0 +1,48 @@
+{
+ "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "109961": {
+  "ItemId": 109961,
+  "itemName_gm": "未完成-噬灵魂匣",
+  "beginDate": 0
+ },
+ "109962": {
+  "ItemId": 109962,
+  "itemName_gm": "未完成-诱惑香水",
+  "beginDate": 0
+ },
+ "109963": {
+  "ItemId": 109963,
+  "itemName_gm": "未完成-大师秘籍",
+  "beginDate": 0
+ },
+ "109981": {
+  "ItemId": 109981,
+  "itemName_gm": "未完成-毁伤钉锤",
+  "beginDate": 0
+ },
+ "109986": {
+  "ItemId": 109986,
+  "itemName_gm": "未完成-铁丝陷阱",
+  "beginDate": 0
+ },
+ "109989": {
+  "ItemId": 109989,
+  "itemName_gm": "未完成-暴风雪之心",
+  "beginDate": 0
+ },
+ "109992": {
+  "ItemId": 109992,
+  "itemName_gm": "未完成-十字军纹章",
+  "beginDate": 0
+ },
+ "109995": {
+  "ItemId": 109995,
+  "itemName_gm": "未完成-烈焰领主王冠",
+  "beginDate": 0
+ },
+ "109999": {
+  "ItemId": 109999,
+  "itemName_gm": "未完成-光辉女神之泪",
+  "beginDate": 0
+ }
+}

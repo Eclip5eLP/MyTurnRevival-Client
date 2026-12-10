@@ -1,0 +1,69 @@
+{
+ "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "109981": {
+  "id": 109981,
+  "rare": 1,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E052.png",
+  "story_language": "story_E052",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ },
+ "109986": {
+  "id": 109986,
+  "rare": 1,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E057.png",
+  "story_language": "story_E057",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ },
+ "109989": {
+  "id": 109989,
+  "rare": 2,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E060.png",
+  "story_language": "story_E060",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ },
+ "109992": {
+  "id": 109992,
+  "rare": 2,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E063.png",
+  "story_language": "story_E063",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ },
+ "109995": {
+  "id": 109995,
+  "rare": 3,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E066.png",
+  "story_language": "story_E066",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ },
+ "109999": {
+  "id": 109999,
+  "rare": 3,
+  "maxLevel": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E070.png",
+  "story_language": "story_E070",
+  "initLevel": 1,
+  "peakRandom": 100,
+  "isActive": 1,
+  "beginDate": 0
+ }
+}
