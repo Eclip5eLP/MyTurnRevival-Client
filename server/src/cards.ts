@@ -82,7 +82,7 @@ function winData(c?: CardRec) {
 }
 
 /** Player.cards. maxStar = star (stars never go down); the hero details' "Switch view" art unlocks at maxStar >=
- *  illustrationUnlockStars (500), so without it the art never unlocked. */
+ *  illustrationUnlockStars (500, content/cfg_patches; 2.1 had 250), so without it the art never unlocked. */
 export function cardsMsg(p: PlayerRecord) {
   return Object.entries(cardsOf(p)).map(([id, c]) => ({ cardId: Number(id), star: c.star, maxStar: c.star,
     standardWinCount: c.standardWinCount, rankingWinCount: c.rankingWinCount }));
