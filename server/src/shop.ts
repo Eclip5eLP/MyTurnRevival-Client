@@ -3,6 +3,9 @@
 //
 // Requests (ShopController): 1711 Shop (pools), 1713 {shopId, type 1 single / 2 ten} draw, 1716 draw records, 1740 {index} gold
 // for crystals (Cfg_GlobalConfig buyGoldNums / goldPrices), 1741 general shops, 1742 {shopId, itemId} buy a general shop slot.
+import fs from 'node:fs';
+import path from 'node:path';
+import { config } from './config.ts';
 import { on } from './game.ts';
 import { event } from './admin.ts';
 import { glowsparActive } from './glowspar.ts';
@@ -421,9 +424,58 @@ const nextMonthStart = () => {
   const d = new Date();
   return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000);
 };
+/** Each player's key-pack steps as they were before the first monthly reset (2026-12-10 10:40 UTC), which cleared every chain at
+ *  once instead of from January: the 2026-12-09 backup (players/<id>.json, discountsBought) plus every chain purchase logged in
+ *  December (data/events, crystals "gift pack <id>"; nobody bought after the reset). Built once and kept in
+ *  data/keypacks-2026-12.json, because backups are deleted after 7 days. */
+let restoreMap: Record<string, Bought> | null = null;
+function preResetPacks(userId: number): Bought {
+  if (!restoreMap) {
+    const file = path.join(config.dataDir, 'keypacks-2026-12.json');
+    try {
+      restoreMap = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, Bought>;
+    } catch {
+      const map: Record<string, Bought> = {};
+      const chain = new Set(CHAINS.flat());
+      const add = (u: number, id: number) => { (map[u] ??= {})[id] = 1; };
+      try {
+        const dir = path.join(config.dataDir, 'backups', '2026-12-09', 'players');
+        for (const f of fs.readdirSync(dir).filter((x) => /^\d+\.json$/.test(x))) {
+          const old = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as { userId?: number; discountsBought?: Bought };
+          for (const [id, cnt] of Object.entries(old.discountsBought ?? {})) if (chain.has(Number(id)) && cnt > 0) add(Number(f.slice(0, -5)), Number(id));
+        }
+        const ev = path.join(config.dataDir, 'events');
+        for (const f of fs.readdirSync(ev).filter((x) => x.startsWith('2026-12-') && x.endsWith('.jsonl'))) {
+          for (const line of fs.readFileSync(path.join(ev, f), 'utf8').split('\n')) {
+            if (!line.includes('gift pack')) continue;
+            const e = JSON.parse(line) as { type?: string; u?: number; reason?: string };
+            const id = Number(/^gift pack (\d+)$/.exec(e.reason ?? '')?.[1]);
+            if (e.type === 'crystals' && e.u && chain.has(id)) add(e.u, id);
+          }
+        }
+        fs.writeFileSync(file, JSON.stringify(map));
+        log.info(`key packs: pre-reset state of ${Object.keys(map).length} players kept in ${file}`);
+      } catch (err) {
+        log.warn(`key packs: pre-reset state not built (${err})`);
+      }
+      restoreMap = map;
+    }
+  }
+  return restoreMap[userId] ?? {};
+}
 export const discountsBought = (p: PlayerRecord): Bought => {
-  const r = p as PlayerRecord & { discountsBought?: Bought; keyPacksMonth?: string };
+  const r = p as PlayerRecord & { discountsBought?: Bought; keyPacksMonth?: string; keyPacksUndo?: number };
   const bought = (r.discountsBought ??= {});
+  // The first version (deployed 2026-12-10 10:40 UTC) cleared every player's chains at once instead of from January. Undone
+  // (user decision): in December 2026 each player's chain steps are set once back to what they had before (preResetPacks).
+  if (!r.keyPacksUndo) {
+    if (thisMonth() === '2026-12') {
+      for (const id of CHAINS.flat()) delete bought[id];
+      Object.assign(bought, preResetPacks(p.userId));
+      r.keyPacksMonth = '2026-12';
+    }
+    r.keyPacksUndo = 1; // keyPacksDec: the first try (December purchases only), replaced
+  }
   if (r.keyPacksMonth !== thisMonth()) {
     for (const id of CHAINS.flat()) delete bought[id];
     r.keyPacksMonth = thisMonth();
