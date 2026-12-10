@@ -10,9 +10,9 @@ import { table, globalStr } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
 import { log } from './log.ts';
 import { resolveAward, selectOption, grant, itemRecords, shapeDust, mustPick, type ItemGrant } from './awards.ts';
+import { n, monthKey } from './util.ts';
 
 export const ITEM_CHEESE = 120603;
-const n = (v: unknown) => Number(v) || 0;
 
 interface ActiveRecordState {
   /** Season key YYYYMM the claims belong to. */
@@ -27,7 +27,6 @@ interface ActiveRecordState {
   pendingExtra?: { itemId: number; num: number }[];
 }
 
-const monthKey = (d = new Date()) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 const weekKey = () => {
   const d = new Date();
   d.setUTCHours(0, 0, 0, 0);

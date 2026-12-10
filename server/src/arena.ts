@@ -193,8 +193,6 @@ export function rankingMsg(p: PlayerRecord, mode: number) {
     lastWeekScore: 0, maxScore: r.maxScore, maxWeekScore: 0, winBattleCount: r.winBattleCount, monthRewardSt: r.monthRewardSt,
     lastMonthScore: r.lastMonthScore, extraRate: 0, freeTimes: 0, totalTimes: 0 };
 }
-export const standardMsg = (p: PlayerRecord) => rankingMsg(p, STANDARD);
-
 /**
  * Protocol.ArenaRecord list for the profile (response1608 rankRecords / standardRecords / peakRecords): this season first.
  * UIProfileInfoView.InitPVPInfo reads entry 0 of each list unchecked, so a list must never be empty.

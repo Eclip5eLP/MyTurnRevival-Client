@@ -9,8 +9,8 @@ import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, type PlayerRecord } from './players.ts';
 import { resolveAward, grant, type ItemGrant } from './awards.ts';
 import { economy } from './economy.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 const DAY = 86400;
 
 interface MailRecord {

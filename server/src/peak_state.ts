@@ -9,6 +9,7 @@
 import { globalStr } from './cfg.ts';
 import { rankingMsg, PEAK } from './arena.ts';
 import type { PlayerRecord } from './players.ts';
+import { monthKey } from './util.ts';
 
 export const MAX_WINS = 5;
 export const MAX_LOSSES = 2;
@@ -42,7 +43,6 @@ export function peakOf(p: PlayerRecord): PeakRecord {
   return r.peak;
 }
 
-const monthKey = (d = new Date()) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 
 /** The free entry refreshes daily at duelModeFreeTicketRefreshTime (hour, UTC; 6). */
 const refreshHour = () => Number(globalStr('duelModeFreeTicketRefreshTime')) || 0;

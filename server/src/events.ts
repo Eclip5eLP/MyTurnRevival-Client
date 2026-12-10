@@ -14,9 +14,8 @@ import { resolveAward, selectOption, grant } from './awards.ts';
 import { startBattle, battleEndHooks, battleTypeOf, ACTIVITY_BATTLE, type Deck } from './battle.ts';
 import type { Session } from './game.ts';
 import { taskMatches, type TaskEvent } from './tasks.ts';
+import { n, nowSec } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
-const nowSec = () => Math.floor(Date.now() / 1000);
 
 interface EventState { start: number; tasks: Record<string, { finishNum: number; state: number }> }
 type Events = PlayerRecord & { events?: Record<string, EventState> };

@@ -6,8 +6,8 @@ import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, rolesOf, equipsOf, type PlayerRecord } from './players.ts';
 import { resolveAward, grant } from './awards.ts';
 import { taskProgress } from './tasks.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 
 /** Pay a level-up row's costs; null when not affordable or at max level. */
 function pay(p: PlayerRecord, row: Record<string, unknown> | undefined) {

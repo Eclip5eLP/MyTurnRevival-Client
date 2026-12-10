@@ -24,7 +24,7 @@ ai.manaNow = 10;
 const hp = [a1.hpNow, a2.hpNow];
 const pick = e.aiPick(ai);
 if (pick) e.useCard(ai, pick.card.uid, pick.target?.cellid ?? '');
-console.log(`turn 1 (full HP): AI picks ${first || 'nothing'}; turn 2 after 55 damage: picks ${pick?.card.skillId ?? 'nothing'}, HP ${hp} -> ${a1.hpNow},${a2.hpNow} (max ${a1.hpMax},${a2.hpMax})`);
+console.log(`turn 1 (full HP): AI picks ${first || 'nothing'}; turn 2 after 55 damage: picks ${pick?.card.skillId ?? 'nothing'}, HP ${hp} -> ${a1.hpNow},${a2.hpNow} (max ${e.hpMax(a1)},${e.hpMax(a2)})`);
 const ok = first === 0 && pick?.card.skillId === 109964 && a1.hpNow > hp[0] && a2.hpNow > hp[1];
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);

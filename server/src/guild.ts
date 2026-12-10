@@ -48,6 +48,7 @@ import { profileHooks } from './lobby.ts';
 import { guildPostHooks, redirectBattleShare, setCircleGuildLookup, setGuildView, shareBattleToGuild } from './circle.ts';
 import { jsonStore, nowSec, cleanText } from './social_store.ts';
 import { cleanName, shownName } from './names.ts';
+import { n } from './util.ts';
 
 export const GUILD_PROTO = `syntax = "proto3";
 package Protocol;
@@ -100,7 +101,6 @@ message response9139 { int32 on = 1; }
 protobuf.parse(GUILD_PROTO, root, { keepCase: true });
 root.resolveAll();
 
-const n = (v: unknown) => Number(v) || 0;
 export const MAX_MEMBERS = 50;
 const APP_DAYS = 3;
 const MAX_APPS = 5;

@@ -1,4 +1,4 @@
-// Unreleased gear (Cfg_Item beginDate 2030) in real AI-vs-AI battles: team A wears the gear on all four heroes, team B wears
+// The gear released 2026-12-10 (was unreleased: Cfg_Item beginDate 2030) in real AI-vs-AI battles: team A wears the gear on all four heroes, team B wears
 // released gear. For each piece we count the statuses that show up only when it is worn (by name), effect script errors, and
 // battles that end normally. Usage: npx tsx tools/test_unreleased_gear.ts [battles per gear, default 20]
 import { table, globalStr } from '../src/cfg.ts';
@@ -9,7 +9,7 @@ const lang = table('Cfg_Language_Json');
 const en = (k: unknown) => String(lang[String(k ?? '')]?.en ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const STATES = table('Cfg_SkillState_Json');
 const stateName = (id: number) => en(STATES[id]?.name_language) || String(id);
-const GEAR: Record<number, string> = { 109981: 'Injure Mace', 109986: 'Barbwire', 109989: 'Blizzard Heart', 109992: 'Crusader Emblem',
+const GEAR: Record<number, string> = { 109981: 'Maiming Mace', 109986: 'Barbwire', 109989: 'Blizzard Heart', 109992: 'Crusader Emblem',
   109995: 'Firelord Crown', 109999: 'Goddess Tear' };
 const HEROES_A = [110003, 110010, 110021, 110005];
 const HEROES_B = [110006, 110010, 110004, 110011];

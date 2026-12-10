@@ -11,7 +11,7 @@ const n = stop ? Number(stop) : rec.actions.length;
 const show = (i: number) => {
   for (const t of e.teams) {
     console.log(`  team ${t.teamid} mana ${t.manaNow}: ` + t.cardsNow.map((c) => `${c.uid}=${c.skillId} mp ${e.cardMp(c)}`
-      + (c.states.length ? ` [${c.states.map((s) => `${s.cfg.state_id}x${s.stack ?? ''}`).join(',')}]` : '')).join('; '));
+      + (c.states.length ? ` [${c.states.map((s) => `${s.cfg.state_id}x${s.nowStack}`).join(',')}]` : '')).join('; '));
   }
   for (const c of e.teams.flatMap((t) => t.cells)) console.log(`  ${c.cellid} states ${c.states.map((s) => s.cfg.state_id).join(',')}`);
 };

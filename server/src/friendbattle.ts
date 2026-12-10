@@ -16,8 +16,8 @@ import { startBattle, battleTypeOf, FRIENDLY_TYPES } from './battle.ts';
 import { friendMsg, mutual } from './social.ts';
 import { log } from './log.ts';
 import { event } from './admin.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 const FAIR = new Set([3, 12]);
 const PSW = new Set([12, 13, 14, 17]);
 const INVITE_SECS = 60;

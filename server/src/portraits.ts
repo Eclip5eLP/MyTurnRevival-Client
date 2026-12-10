@@ -5,8 +5,8 @@
 // Heroes without any portrait (NPC / unreleased heroes) get none.
 import { table } from './cfg.ts';
 import type { PlayerRecord } from './players.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 let map: Map<number, number> | null = null; // skin id (hero base = heroId * 10) -> portrait item id
 
 function portraitMap(): Map<number, number> {

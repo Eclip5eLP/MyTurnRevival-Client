@@ -16,24 +16,11 @@ import { resolveAward, grant, selectOption, isReleased } from './awards.ts';
 import { sendMail } from './mail.ts';
 import { taskProgress } from './tasks.ts';
 import { careerEvent } from './career.ts';
+import { n, nowSec, nextMidnight, nextMonday } from './util.ts';
 
 export const ITEM_CRYSTAL = 120601;
-const n = (v: unknown) => Number(v) || 0;
 const ints = (key: string) => String(globalStr(key) ?? '').split(';').map(Number).filter((x) => !Number.isNaN(x));
 const DAY = 86400;
-const nowSec = () => Math.floor(Date.now() / 1000);
-const nextMidnight = () => {
-  const d = new Date();
-  d.setUTCHours(24, 0, 0, 0);
-  return Math.floor(d.getTime() / 1000);
-};
-/** Monday 00:00 UTC of next week. */
-const nextMonday = () => {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
-  d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7));
-  return Math.floor(d.getTime() / 1000);
-};
 
 interface Slot {
   shopId: number;
@@ -266,7 +253,7 @@ function rollShop(p: PlayerRecord, shopType: number): Slot[] {
     let pick = 0;
     let item = { itemId: 0, num: 0 };
     // entries naming an unreleased item (Cfg_Item.beginDate in the future, e.g. Shinobi 120266, dated 2031, no card art) are out
-    const open = ids.map((id, i) => ({ i, w: weights[i] ?? 1 })).filter((x) => {
+    const open = ids.map((_, i) => ({ i, w: weights[i] ?? 1 })).filter((x) => {
       const fixed = resolveFixed(ids[x.i]);
       return fixed.length === 0 || fixed.every(isReleased);
     });
@@ -424,6 +411,8 @@ const nextMonthStart = () => {
   const d = new Date();
   return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000);
 };
+// TODO(2027-01-01): remove this one-time fix (preResetPacks, the keyPacksUndo block below, tools/test_key_packs_dec.ts) and
+// data/keypacks-2026-12.json on the server: docs/NEXT_STEPS.md "Dated cleanups".
 /** Each player's key-pack steps as they were before the first monthly reset (2026-12-10 10:40 UTC), which cleared every chain at
  *  once instead of from January: the 2026-12-09 backup (players/<id>.json, discountsBought) plus every chain purchase logged in
  *  December (data/events, crystals "gift pack <id>"; nobody bought after the reset). Built once and kept in

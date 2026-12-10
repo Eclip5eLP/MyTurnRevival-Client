@@ -4,7 +4,7 @@ import { withDefaults } from './proto.ts';
 import { loadPlayer, savePlayer, rolesOf, equipsOf, addItem, talentsOf, favouriteCardOf, type PlayerRecord } from './players.ts';
 import { table, globalInts } from './cfg.ts';
 import { arenaOf, profileArenaRecords, STANDARD, RANKED } from './arena.ts';
-import { cardsMsg, cardsOf, profileCardsMsg } from './cards.ts';
+import { cardsOf, profileCardsMsg } from './cards.ts';
 import { achievementMsg } from './career.ts';
 import { follows, profileSocial, recordVisit } from './social.ts';
 import { shownName } from './names.ts';
@@ -27,12 +27,6 @@ function withTalents(r: LogEntry): LogEntry {
 }
 
 const PEAK = 6; // BattleType.Peak
-
-const nextMidnight = () => {
-  const d = new Date();
-  d.setUTCHours(24, 0, 0, 0);
-  return Math.floor(d.getTime() / 1000);
-};
 
 /** Called after a profile answer (1608): viewer, profile owner. */
 export const profileHooks: ((viewer: number, owner: number) => void)[] = [];

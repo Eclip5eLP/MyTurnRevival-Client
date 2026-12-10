@@ -1207,7 +1207,6 @@ export class Engine {
     const blocked = this.canUse(card, isEx);
     if (blocked) return blocked;
     const target = this.teams.flatMap((x) => x.cells).find((c) => c.cellid === targetCellId) ?? null;
-    const st = num(card.cfg.skill_type);
     this.withCtx({ atkTeam: t, atkCell: card.ownerCell, nowSkill: card, skillTarget: target, nowState: null, effRow: 0 }, () => {
       if (cost) {
         t.manaNow -= cost;

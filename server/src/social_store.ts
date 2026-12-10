@@ -27,7 +27,7 @@ export function jsonStore<T>(name: string, init: () => T) {
   return { get, save };
 }
 
-export const nowSec = () => Math.floor(Date.now() / 1000);
+export { nowSec } from './util.ts';
 /** Trim, drop control characters, cap the length. Empty = rejected by callers. */
 export const cleanText = (s: unknown, max: number) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
@@ -39,13 +39,4 @@ export function tooSoon(userId: number, key: string, gapMs: number): boolean {
   if (t - (lastUse.get(k) ?? 0) < gapMs) return true;
   lastUse.set(k, t);
   return false;
-}
-
-/** Per-user daily counter (UTC day), e.g. posts per day. */
-const daily = new Map<string, number>();
-export function dailyCount(userId: number, key: string, add = 0): number {
-  const k = `${new Date().toISOString().slice(0, 10)}:${userId}:${key}`;
-  const v = (daily.get(k) ?? 0) + add;
-  daily.set(k, v);
-  return v;
 }

@@ -35,6 +35,7 @@ import { followingOf, fansOf } from './social.ts';
 import { matchFromDuel } from './friendbattle.ts';
 import { jsonStore, nowSec, cleanText, tooSoon } from './social_store.ts';
 import { shownName } from './names.ts';
+import { n, nextMidnight } from './util.ts';
 
 /** "Share to guild" (Guild.lua): a battle post on the guild board, from a finished battle id or a fight already shared.
  * '' = posted; 'no_battle'; 'already_shared' (this player already put that battle on this guild's board). The caller saves p. */
@@ -99,7 +100,6 @@ const store = jsonStore<CircleDb>('circle', () => ({ nextId: 1, tweets: [], offi
 const db = () => store.get();
 const save = () => store.save();
 
-const n = (v: unknown) => Number(v) || 0;
 const PAGE = 30;
 const BATTLE_DAYS = 7;
 const MAX_TEXT = () => n(globalStr('maxCharFriendGroupMoment')) || 240;
@@ -346,11 +346,6 @@ function rarityOf(itemId: number): number {
 }
 const swapNum = (rarity: number) => globalInts('friendCardChangeNum')[rarity - 1] || [6, 3, 1][rarity - 1] || 1;
 const have = (p: PlayerRecord, itemId: number) => p.items.find((i) => i.itemid === itemId)?.itemnum ?? 0;
-const nextMidnight = () => {
-  const d = new Date();
-  d.setUTCHours(24, 0, 0, 0);
-  return Math.floor(d.getTime() / 1000);
-};
 const openOffers = (uid: number) => db().tweets.filter((t) => t.type === SWAP && t.uid === uid && !t.removed && t.swap!.status === 0 && !t.swap!.expired
   && t.t + SWAP_HOURS() * 3600 >= nowSec());
 

@@ -14,8 +14,8 @@ import { resolveAward, grant, type ItemGrant } from './awards.ts';
 import { economy, ITEM_CRYSTAL } from './economy.ts';
 import { currentSeason } from './active.ts';
 import { discountOffered, discountsBought, shopMsg, generalShopsMsg } from './shop.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 
 export function crystalPrice(rechargeId: number): number {
   const row = table('Cfg_Recharge_Json')[rechargeId];

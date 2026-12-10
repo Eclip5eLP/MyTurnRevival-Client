@@ -22,6 +22,7 @@ import { avatarIcons } from './guild.ts';
 import { shownName } from './names.ts';
 import { jsonStore, nowSec } from './social_store.ts';
 import type { ItemGrant } from './awards.ts';
+import { today } from './util.ts';
 
 protobuf.parse(`syntax = "proto3";
 package Protocol;
@@ -67,7 +68,6 @@ export function ranking(w: number): { userId: number; score: number }[] {
     .sort((a, b) => b.score - a.score || a.at - b.at);
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
 function triesUsed(userId: number): number {
   const t = store.get().tries[userId];
   return t?.day === today() ? t.n : 0;

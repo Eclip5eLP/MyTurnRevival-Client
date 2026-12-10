@@ -10,9 +10,8 @@ import { resolveAward, selectOption, grant, choiceSelectId } from './awards.ts';
 import { commonActivities, claimEventTask, isCommonEvent } from './events.ts';
 import { magicLimbecMsg, claimGlowspar, GLOWSPAR_EVENT, GLOWSPAR_TASK } from './glowspar.ts';
 import { log } from './log.ts';
+import { n, today } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
-const today = () => new Date().toISOString().slice(0, 10);
 
 const LAST_SECTION = 3;
 

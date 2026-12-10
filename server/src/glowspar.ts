@@ -8,15 +8,13 @@
 import { economy } from './economy.ts';
 import { resolveAward, grant } from './awards.ts';
 import type { PlayerRecord } from './players.ts';
+import { nextMidnight, today, monthKey } from './util.ts';
 
 export const GLOWSPAR_EVENT = 2;
 /** Cfg_Item 129901 (content/cfg_patches): Glowspar Extraction as a reward; awards.ts grant() turns it into days. */
 export const GLOWSPAR_ITEM = 129901;
 export const GLOWSPAR_TASK = 306002;
 const DAY = 86_400_000;
-const nextMidnight = () => Math.floor(new Date().setUTCHours(24, 0, 0, 0) / 1000);
-const today = () => new Date().toISOString().slice(0, 10);
-const monthKey = (d = new Date()) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 
 interface GlowsparState {
   expires: number; // ms

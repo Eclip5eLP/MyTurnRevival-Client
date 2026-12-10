@@ -31,6 +31,7 @@ import { listTweets, removeTweet, removeReply } from './circle.ts';
 import { socialSummary } from './social.ts';
 import { listBattles } from './battle.ts';
 import { BADGES, badgeOf, forgetBadge, setStaffBadgeLookup, type Badge } from './names.ts';
+import { n } from './util.ts';
 
 const dir = path.join(config.dataDir, 'admin');
 const stateFile = path.join(dir, 'state.json');
@@ -273,7 +274,6 @@ async function authorize(req: http.IncomingMessage): Promise<Who | null> {
   return who;
 }
 
-const n = (v: unknown) => Number(v) || 0;
 const items = (v: unknown): ItemGrant[] => (Array.isArray(v) ? v : []).map((x) => ({ itemId: n((x as ItemGrant).itemId), num: n((x as ItemGrant).num) }))
   .filter((x) => x.itemId > 0 && x.num > 0 && x.num <= 1_000_000 && table('Cfg_Item_Json')[x.itemId]);
 

@@ -4,7 +4,6 @@ import { shownName } from './names.ts';
 import fs from 'node:fs';
 import { glowsparExpires } from './glowspar.ts';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { config } from './config.ts';
 import { log } from './log.ts';
 import { noteGain } from './pstats.ts';
@@ -23,7 +22,6 @@ import { renameCool } from './profile.ts';
 import { checkComeback, comebackTime } from './comeback.ts';
 import { missingPortraits } from './portraits.ts';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(config.dataDir, 'players');
 fs.mkdirSync(dir, { recursive: true });
 

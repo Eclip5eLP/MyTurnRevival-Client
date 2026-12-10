@@ -10,13 +10,13 @@ import { table, globalStr } from './cfg.ts';
 import { addItem, rolesOf, equipsOf, type PlayerRecord } from './players.ts';
 import { missingPortraits } from './portraits.ts';
 import { log } from './log.ts';
+import { n } from './util.ts';
 
 export interface ItemGrant {
   itemId: number;
   num: number;
 }
 
-const n = (v: unknown) => Number(v) || 0;
 
 function weighted<T extends Record<string, unknown>>(rows: T[], key: string): T | undefined {
   const total = rows.reduce((s, r) => s + n(r[key]), 0);

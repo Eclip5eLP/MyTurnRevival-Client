@@ -14,8 +14,8 @@ import { resolveAward, grant } from './awards.ts';
 import { rankOf, RANKED, STANDARD } from './arena.ts';
 import { cardsOf, cardStar } from './cards.ts';
 import { progressHooks, taskMatches, type TaskEvent } from './tasks.ts';
+import { n } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 
 interface CareerState {
   claimed: number[];

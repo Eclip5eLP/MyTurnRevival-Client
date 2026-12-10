@@ -2,9 +2,7 @@
 // Crystals (120601) are the premium currency. There are no paid products, so they are only earned by playing; every source is
 // configurable and starts switched off until it is decided which sources to use.
 import fs from 'node:fs';
-import path from 'node:path';
 import { config } from './config.ts';
-import { fileURLToPath } from 'node:url';
 import { table } from './cfg.ts';
 import { log } from './log.ts';
 import { grant } from './awards.ts';

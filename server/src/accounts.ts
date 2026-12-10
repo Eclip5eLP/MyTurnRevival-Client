@@ -128,11 +128,6 @@ export function linkPenumbra(pid: number, userId: number) {
   (s.penumbra ??= {})[String(pid)] = userId;
   save();
 }
-export function unlinkPenumbra(pid: number) {
-  const s = load();
-  if (s.penumbra) delete s.penumbra[String(pid)];
-  save();
-}
 /** Record that a save lost its Penumbra link / device by a link choice (kept on disk for admin recovery). */
 export function markDetached(userId: number, penumbraId: number, reason: string) {
   const s = load();

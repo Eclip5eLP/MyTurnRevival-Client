@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import { event } from './admin.ts';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { on, type Session } from './game.ts';
 import { log } from './log.ts';
 import { config } from './config.ts';
@@ -221,11 +220,6 @@ function playerTeam(p: PlayerRecord, deck?: Deck): BTeam {
 }
 
 /**
- * AI opponent = a Cfg_ArenaNPC row. The client requires it: for an AI team, Team.LangNickName parses teamid as the NPC id and
- * shows that row's name. Matchable PvP AIs have matchNpc = 1 and isPvpAI = 1; lineupIntensity is their strength (0 = scripted
- * NPCs). TODO: pick by the player's lineup strength (Cfg_LineupStarMatch / StarTotalMatch) instead of the weakest band.
- */
-/**
  * Lineup strength for matchmaking ("lineupStar"): 100 per hero level + 30 per gear level of the active lineup. Cfg_LineupStarMatch
  * maps it to the AI intensity to look for (aiIntensity); the NPC band with the closest Cfg_ArenaNPC.lineupIntensity is used.
  */
@@ -244,6 +238,11 @@ function aiTeam(strength = 0): { team: BTeam; npc: Record<string, unknown> } {
   return { team: npcTeam(npc), npc };
 }
 
+/**
+ * AI opponent = a Cfg_ArenaNPC row. The client requires it: for an AI team, Team.LangNickName parses teamid as the NPC id and
+ * shows that row's name. Matchable PvP AIs have matchNpc = 1 and isPvpAI = 1; lineupIntensity is their strength (0 = scripted
+ * NPCs), picked by the player's lineupStar.
+ */
 export function pickNpc(strength: number): Record<string, unknown> {
   const npcs = Object.values(table('Cfg_ArenaNPC_Json')).filter((r) => r.matchNpc === 1 && r.isPvpAI === 1);
   const row = Object.values(table('Cfg_LineupStarMatch_Json')).find((r) => Number(r.lineupStarLowerInterval) <= strength
@@ -1038,7 +1037,8 @@ function resultFor(b: Battle, me: BTeam) {
   const lose = e.over === NO_WINNER ? e.other(me) : e.other(e.over!);
   const player = loadPlayer(b.meta.get(me)!.userId);
   const lineup = player?.lineups.find((l) => l.used === 1 && l.itype === 1);
-  // Rewards: a win pays Cfg_GlobalConfig battleWinGold. TODO: daily cap (battleGoldDayMax), stars/rank, cheese, first win.
+  // Rewards: a win pays Cfg_GlobalConfig battleWinGold (no daily cap: battleGoldDayMax is not applied); stars, card stars, pass
+  // XP and crystals below.
   // A skin trial (BattleType.Trial) and an event challenge (Activity_Battle, events.ts) are practice: no gold, stars, cards, pass XP
   // or task progress (the event task itself is the reward).
   const p = b.battleType === TRIAL || b.battleType === ACTIVITY_BATTLE || FRIENDLY_TYPES.has(b.battleType) ? null : player;
@@ -1167,8 +1167,6 @@ const modeOpts = (battleType: number) => ({ btlModel: battleType === TRIAL ? 'Tr
 /** AI strength: the 2.1 AI's "ease off below N% enemy HP" (engine evalFor) is off: it made the AI stop playing cards when the
  *  player got low and never finish anyone (players' complaint 2026-12-07; Ranked already had it halved). The tutorial keeps it. */
 const aiOpts = (tutorial: number | undefined) => (tutorial ? {} : { aiEase: 0 });
-/** Leave any Standard/Ranked queue (a mode with its own queue calls this when the player joins it). */
-export const leaveBattleQueue = (userId: number) => leaveQueue(userId);
 
 /** A battle in progress for this user (used by login to offer the battle reconnect). */
 export function activeBattle(userId: number): boolean {

@@ -5,9 +5,9 @@ import { on } from './game.ts';
 import { globalStr } from './cfg.ts';
 import { loadPlayer, savePlayer, type PlayerRecord } from './players.ts';
 import { resolveAward, grant } from './awards.ts';
+import { nowSec } from './util.ts';
 
 type Comeback = PlayerRecord & { comeback?: { until: number; claimed: boolean } };
-const nowSec = () => Math.floor(Date.now() / 1000);
 
 /** Called at login before lastLoginDate moves on: a long absence opens the offer. */
 export function checkComeback(p: PlayerRecord, prevDate: string, today: string) {

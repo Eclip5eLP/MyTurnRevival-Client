@@ -12,8 +12,8 @@ import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, type PlayerRecord } from './players.ts';
 import { resolveAward, grant } from './awards.ts';
 import { eventProgress } from './events.ts';
+import { n, nextMidnight, nextMonday } from './util.ts';
 
-const n = (v: unknown) => Number(v) || 0;
 
 interface TaskState {
   id: number;
@@ -26,17 +26,6 @@ interface Period {
 }
 type Tasks = Record<string, Period>; // by ActiveType 0/1/2
 
-const nextMidnight = () => {
-  const d = new Date();
-  d.setUTCHours(24, 0, 0, 0);
-  return Math.floor(d.getTime() / 1000);
-};
-const nextMonday = () => {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
-  d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7));
-  return Math.floor(d.getTime() / 1000);
-};
 const nextMonth = () => {
   const d = new Date();
   return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) / 1000);
