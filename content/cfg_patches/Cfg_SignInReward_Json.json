@@ -1,5 +1,5 @@
 {
- "_comment": "Rows 15-21 = section 3 \"Daily Check-in\": a copy of week 2 that repeats (server/src/signin.ts), day 1 gives 20 Crystals (award 7) instead of the gear.",
+ "_comment": "Rows 15-21 = section 3 \"Daily Check-in\": a copy of week 2 that repeats (server-rs/src/signin.rs), day 1 gives 20 Crystals (award 7) instead of the gear.",
  "15": {
   "id": 15,
   "signInDays": 1,

@@ -1,5 +1,5 @@
 {
- "_comment": "Collection shop (shopType 2): the two daily random-skin slots (13, 14) cost 3,000 Fantasy Plumes instead of 2,500 Gold, like the shop’s Appearance skins (Cfg_Discount). The client shows the price from buyNeedItemId + commonBuyNums, server/src/shop.ts charges the same. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0).",
+ "_comment": "Collection shop (shopType 2): the two daily random-skin slots (13, 14) cost 3,000 Fantasy Plumes instead of 2,500 Gold, like the shop’s Appearance skins (Cfg_Discount). The client shows the price from buyNeedItemId + commonBuyNums, server-rs/src/shop.rs charges the same. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0).",
  "13": {
   "id": 13,
   "shopType": 2,

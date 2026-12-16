@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using Game.Config;
 using Game.Manager;
 using Google.Protobuf.Collections;
-using LuaInterface;
 using SuperScrollView;
 using UnityEngine;
 using UnityEngine.Timeline;
@@ -251,34 +250,12 @@ namespace Tools
 			return Singleton<CfgMgr>.Ref().GetFile(tableName);
 		}
 
-		public static LuaByteBuffer GetLuaByteBuffer(byte[] buff)
-		{
-			if (buff != null)
-			{
-				return new LuaByteBuffer(buff);
-			}
-			// Original: `return null;` through LuaByteBuffer's implicit conversion from (null) MemoryStream, which throws
-			// NullReferenceException in stream.GetBuffer(). Kept as is.
-			return (System.IO.MemoryStream)null;
-		}
-
 		public static LoopListViewItem OnGetItemByIndex(LoopListView listView, int i)
 		{
 			LoopListViewItem loopListViewItem = listView.NewListViewItem("Item");
-			LuaManager.Instance.GetFunction("NoticeUIMgr.InitLeftLoopListItem").Call(i, loopListViewItem);
+			// REVIVAL: the notice board is C# now (Revival.Game.Notice.NoticeBoard, was Lua NoticeUIMgr.InitLeftLoopListItem)
+			Revival.Game.Notice.NoticeBoard.InitLeftLoopListItem(i, loopListViewItem);
 			return loopListViewItem;
-		}
-
-		public static LuaByteBuffer ReadPB(string pbName)
-		{
-			byte[] array = AssetBundleManager.Instance.LoadCode("Assets/HotRes/Lua/Proto/" + pbName);
-			if (array != null)
-			{
-				return new LuaByteBuffer(array);
-			}
-			Debug.LogError("data is null");
-			// Same as GetLuaByteBuffer(null): the original throws NullReferenceException here, after the log.
-			return (System.IO.MemoryStream)null;
 		}
 
 		public static void OpenURL(string url)

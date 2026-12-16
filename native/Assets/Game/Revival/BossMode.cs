@@ -1,5 +1,5 @@
 // REVIVAL: boss battles (server/src/bossmode.ts): this week's boss on the lobby's banner and on a card of the mode panel. Both open the
-// boss window (content/lua/Boss.lua). The pictures are put together from the event art (a hero cut-out over a scene) with a text in
+// boss window (BossWindow; content/lua/Boss.lua while Lua runs). The pictures are put together from the event art (a hero cut-out over a scene) with a text in
 // the client's language, so a new week needs no new files.
 //
 //   request9143 {} -> response9143 {1 nameKey, 2 role, 3 floor, 4 color}     asked for at every lobby; no answer (older server): no boss
@@ -73,7 +73,7 @@ namespace Revival.Game
                 _registered = net;
                 net.RegMessage(Pid, OnBoss);
             }
-            net.LuaSendMessage(Pid, new byte[0], null, false);
+            net.SendRawMessage(Pid, new byte[0], null, false);
         }
 
         static bool OnBoss(AddField ext, Stream stream)
@@ -108,8 +108,7 @@ namespace Revival.Game
 
         public static void Open()
         {
-            LuaInterface.LuaFunction open = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("Boss.OpenWindow") : null;
-            open?.Call();
+            BossWindow.OpenWindow();
         }
 
         /// <summary>The boss over its scene, filling `frame`. roleWidth: the hero's width as a part of the frame's; roleX: its middle (0..1).</summary>

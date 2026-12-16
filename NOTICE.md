@@ -12,3 +12,5 @@ The revival's own work (build scripts, patches, tools, documentation, translatio
 contributors.
 
 If you are a rights holder and want something changed or removed, please open an issue.
+
+- AssetsTools.NET 3.0.6 (MIT, https://github.com/nesrak1/AssetsTools.NET): Unity bundle reading/patching for the editor pipeline (native/Assets/Plugins/Editor/AssetsTools).

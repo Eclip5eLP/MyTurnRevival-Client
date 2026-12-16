@@ -1,5 +1,5 @@
 {
- "_comment": "Season Pass level 20 (Cfg_ActiveReward activeLv 21; the pass shows activeLv - 1): the free reward is 100 Crystals (was 50); the Limited reward is Glowspar Extraction: award 9900001 = 1 Glowspar Extraction (item 129901, the Glowspar crystal box as icon) + 50 Crystals; server/src/awards.ts turns the item into economy.glowspar.days. Season 21 level 40 (212041): the original row gives the Whitemage skin Lunareclipse Queen (award 20115 = item 125112) but kept the Cosmic Key placeholder icon and text (the season never ran before the shutdown); the patch shows the skin like seasons 10-20.",
+ "_comment": "Season Pass level 20 (Cfg_ActiveReward activeLv 21; the pass shows activeLv - 1): the free reward is 100 Crystals (was 50); the Limited reward is Glowspar Extraction: award 9900001 = 1 Glowspar Extraction (item 129901, the Glowspar crystal box as icon) + 50 Crystals; server-rs/src/awards.rs turns the item into economy.glowspar.days. Season 21 level 40 (212041): the original row gives the Whitemage skin Lunareclipse Queen (award 20115 = item 125112) but kept the Cosmic Key placeholder icon and text (the season never ran before the shutdown); the patch shows the skin like seasons 10-20.",
  "101021": {
   "id": 101021,
   "activeLv": 21,

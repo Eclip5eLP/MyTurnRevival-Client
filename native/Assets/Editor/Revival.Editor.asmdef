@@ -5,8 +5,7 @@
         "HybridCLR.Editor",
         "HybridCLR.Runtime",
         "Shell",
-        "UnityEngine.UI",
-        "ToLua.Editor"
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"

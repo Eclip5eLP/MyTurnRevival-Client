@@ -1,22 +1,31 @@
-// REVIVAL: Ranked mode (C# version of content/lua/RankedMode.lua, which the live APK needed because its C# could not change).
-// The mode panel gets a Ranked card (UIMainUILobbyTypeDialog); Ranked plays the Standard lobby (lobby type 0, battleType 5,
-// saved deck); the server (server/src/rankedmode.ts) only moves the Standard rank for players who picked Ranked and matches
-// ranked players only with each other (AI fallback as before).
+// REVIVAL: Ranked mode. C# replacement for content/lua/RankedMode.lua (the Lua file stays on disk until the final clean-up; the
+// port's Module.lua does not load it any more). The mode panel gets a Ranked card; Ranked plays the Standard lobby (lobby type 0,
+// battleType 5, saved deck); the server (server/src/rankedmode.ts) only moves the Standard rank for players who picked Ranked and
+// matches ranked players only with each other (AI fallback as before).
+//
+// Where the parts of the Lua module live now (the screens' own classes carry the UI, as it is their code that Lua patched):
+//   mode panel: Ranked card, one scrolling row, rules popups   UIMainUILobbyTypeDialog (PatchRankedCard, ShowStandardTips ...)
+//   lobby: the mode button's title (Standard / Ranked)         UILobbyMainUILayer (SetRankedModeTitle, OnRankedModeChanged)
+//   deck chooser title "Ranked mode"                           TeamLineupChooseDialog.GetTitleName
+//   result banner "Ranked", the "+N Crystal" row               UIBattleResultInfoLayer, UxBattleResultLayer (ShowCrystalRow)
+//   battle screen up -> request1605 ty 100                     PvpSceneController.ShowPvpControlUILayer
+//   hero info popup hidden under the starting hand             InitCardDialogLayer / BattleRoleInfoTips
+//   month picker dropdown lists                                DropdownFit;  shop portrait icon scale: UIShopCollectingItem
+// This file: the state (asked from the server once per lobby instance, set by the mode cards), the two server messages and the
+// red dot preload of the battle screen.
 //
 // Messages (revival-only id range 9100-9199; not in Protocol.proto, so encoded here by hand, field numbers as rankedmode.ts):
 //   request9103 {1 set (0 query / 1 set), 2 ranked 0|1} -> response9103 {1 ranked}
 //   push 9104 {1 ranked, 2 battleId, 3 crystals} right before a battle's result (1444): whether that battle was Ranked and the
 //   crystals it gave (the victory screen shows only gold: UxBattleResultLayer adds a Crystal row).
-// The ranked state is asked for once per lobby instance (UILobbyMainUILayer.OnEnter) and set by the mode cards.
+// The ranked state is asked for once per lobby instance (UILobbyMainUILayer.OnEnter) and set by the mode cards. Both messages are
+// registered by RevivalMsgs (the [RevivalMsg] handlers of RankedModeModule), never through PBNetMgr.RegMessage as well.
 //
 // Note: inside namespace Revival.Game, "Game" means Revival.Game, so game classes are named through the usings.
 using System;
-using System.IO;
 using System.Text.RegularExpressions;
 using Game.Manager;
-using Game.Manager.Net;
-using Google.Protobuf;
-using Protocol;
+using Revival.Game.Core;
 using Tools;
 using UnityEngine;
 
@@ -24,9 +33,7 @@ namespace Revival.Game
 {
     public static class RankedMode
     {
-        const int PidMode = 9103, PidBattle = 9104;
-
-        static PBNetMgr _registered;
+        const int PidMode = 9103;
 
         /// <summary>0/1 from the server; -1 until the first reply.</summary>
         public static int Ranked { get; private set; } = -1;
@@ -41,28 +48,17 @@ namespace Revival.Game
         /// <summary>The ranked state changed (reply or a mode card): the lobby re-titles its mode button.</summary>
         public static event Action Changed;
 
-        static void Log(string s) => Debug.Log("[RankedMode] " + s);
-
-        static void Ensure()
-        {
-            PBNetMgr net = Singleton<PBNetMgr>.Ref();
-            if (_registered == net) return;
-            _registered = net;
-            net.RegMessage(PidMode, OnMode);
-            net.RegMessage(PidBattle, OnBattle);
-        }
+        internal static void Log(string s) => Debug.Log("[RankedMode] " + s);
 
         /// <summary>Ask the server (set 0). Once per lobby instance (relogin, other account).</summary>
         public static void Query()
         {
-            Ensure();
             Send(0, 0);
         }
 
         /// <summary>A mode card was picked: Ranked (1) or Standard (0).</summary>
         public static void Set(int ranked)
         {
-            Ensure();
             Ranked = ranked;
             Send(1, ranked);
             Changed?.Invoke();
@@ -70,54 +66,98 @@ namespace Revival.Game
 
         static void Send(int set, int ranked)
         {
-            var ms = new MemoryStream();
-            var o = new CodedOutputStream(ms);
-            o.WriteTag(1, WireFormat.WireType.Varint);
-            o.WriteInt32(set);
-            o.WriteTag(2, WireFormat.WireType.Varint);
-            o.WriteInt32(ranked);
-            o.Flush();
-            Singleton<PBNetMgr>.Ref().LuaSendMessage(PidMode, ms.ToArray(), null, false);
+            RevivalMsgs.Send(PidMode, new PbWriter().Int(1, set).Int(2, ranked));
         }
 
-        static bool OnMode(AddField ext, Stream stream)
+        /// <summary>RankedMode:Reset (RevivalModules.Reset: logout / account change): the choice is asked for again.</summary>
+        internal static void Forget()
         {
-            if (ext.Errcode != 0) return false;
-            int ranked = 0;
-            var input = new CodedInputStream(stream);
-            uint tag;
-            while ((tag = input.ReadTag()) != 0)
-            {
-                if (WireFormat.GetTagFieldNumber(tag) == 1) ranked = input.ReadInt32();
-                else input.SkipLastField();
-            }
+            Ranked = -1;
+        }
+
+        /// <summary>response9103: the server's state.</summary>
+        internal static void OnMode(int ranked)
+        {
             Ranked = ranked;
             Log("ranked = " + ranked);
             Changed?.Invoke();
-            return true;
         }
 
-        static bool OnBattle(AddField ext, Stream stream)
+        /// <summary>push 9104: the battle that is about to show its result.</summary>
+        internal static void OnBattle(int ranked, string battleId, int crystals)
         {
-            if (ext.Errcode != 0) return false;
-            int ranked = 0, crystals = 0;
-            string battleId = "";
-            var input = new CodedInputStream(stream);
-            uint tag;
-            while ((tag = input.ReadTag()) != 0)
-            {
-                switch (WireFormat.GetTagFieldNumber(tag))
-                {
-                case 1: ranked = input.ReadInt32(); break;
-                case 2: battleId = input.ReadString(); break;
-                case 3: crystals = input.ReadInt32(); break;
-                default: input.SkipLastField(); break;
-                }
-            }
             LastBattleRanked = ranked == 1;
             LastCrystals = crystals;
             Log("battle " + battleId + " ranked = " + ranked + ", crystals = " + crystals);
-            return true;
+        }
+    }
+
+    /// <summary>The module: the two server messages of Ranked mode and the battle screen's red dot preload.</summary>
+    [RevivalModule(Order = 50)]
+    sealed class RankedModeModule : RevivalModule
+    {
+        const string BattleScreen = "UI_Battle_MainLayer_Prefab";
+        const string RedPointPrefab = "Assets/HotRes/UI/UI_Lobby/UI_Lobby_Basic/UI_Lobby_Base_RedPoint_Prefab.prefab";
+
+        public override string Name
+        {
+            get { return "RankedMode"; }
+        }
+
+        public override void OnInit()
+        {
+            RevivalHooks.On(RevivalHooks.LayerEnter, BattleScreen, OnBattleScreen);
+            RankedMode.Log("ready");
+        }
+
+        public override void Reset()
+        {
+            RankedMode.Forget();
+        }
+
+        [RevivalMsg(9103)]
+        void OnMode(int retCode, PbMsg msg)
+        {
+            if (retCode != 0)
+            {
+                return;
+            }
+            RankedMode.OnMode(msg.Int(1));
+        }
+
+        [RevivalMsg(9104)]
+        void OnBattleMode(int retCode, PbMsg msg)
+        {
+            if (retCode != 0)
+            {
+                return;
+            }
+            RankedMode.OnBattle(msg.Int(1), msg.Str(2), msg.Int(3));
+        }
+
+        // revival: card tiles in battle (the skin trial's Select Gear / Select Item lists) add a red dot (UxShareManager "RedPointUI"
+        // = UI_Lobby_Base_RedPoint_Prefab). With the CN 2.1 UI bundles that prefab is only in ui_lobby.bundle, which is not loaded in
+        // battle, so the client asked for a per-prefab bundle that does not exist and the list broke (NullReferenceException in
+        // RedPointController.CreateRedPoint). Loading the prefab once registers it. (The content's asset index, see
+        // AssetBundleManager.RevivalBundleOf, covers this too; kept as the Lua did it.)
+        static void OnBattleScreen(string name, GameObject go)
+        {
+            try
+            {
+                GameObject red = AssetBundleManager.Instance.LuaLoadPrefabNotPool(RedPointPrefab);
+                if (red != null)
+                {
+                    UnityEngine.Object.Destroy(red);
+                }
+                else
+                {
+                    RankedMode.Log("red dot preload failed");
+                }
+            }
+            catch (Exception e)
+            {
+                RankedMode.Log("red dot preload failed: " + e.Message);
+            }
         }
     }
 

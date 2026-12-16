@@ -126,7 +126,7 @@ namespace Game.UI.Logic
 				InitSDK();
 				InitServerList(ReplaceScene);
 			});
-			LuaManager.Instance.Init();
+			Revival.Game.Core.RevivalModules.Boot();   // REVIVAL: the revival modules (was the Lua start, Main.lua)
 		}
 
 		private void InitResolution()

@@ -1,16 +1,18 @@
-.venv/
 __pycache__/
 *.pyc
 tools/bin/
-work/
-dist/
-raw/
-extracted/
-client/keys/
-original/
-server/node_modules/
-server/data/
+# every generated folder (original APKs, unpacked/extracted/ripped data, native build outputs, server data)
+build/
+server-rs/target/
+
+# Markdown files are local-only and not pushed to GitHub.
+# (Files already tracked are unaffected by this rule.)
+*.md
 
 # the app's content snapshot, copied in only while NativeBuild.BuildShell runs
 native/Assets/StreamingAssets/
 native/Assets/StreamingAssets.meta
+
+# server settings and secrets (the .example files are tracked)
+.env
+server-rs/.env

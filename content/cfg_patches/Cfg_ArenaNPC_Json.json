@@ -1,5 +1,5 @@
 {
- "_comment": "Boss battles (server/src/boss.ts): one row per boss, the hero in slot 2.",
+ "_comment": "Boss battles (server-rs/src/boss.rs): one row per boss, the hero in slot 2.",
  "990045": {
   "id": 990045,
   "point": -1,

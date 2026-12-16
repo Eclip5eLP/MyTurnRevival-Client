@@ -325,6 +325,8 @@ namespace Game.Model
 				// REVIVAL: the usercenter hands out the game host for the APK: 10.0.2.2 (local development, the emulator's view of
 				// the host) or 127.0.0.1 (production: the in-app WebSocket relay); RevivalConfig.MapGameHost maps it (and starts
 				// the relay, RevivalNet, for 127.0.0.1).
+				// a regional node (server-rs cluster) hands its own WebSocket URL for the relay; none: the central server's
+				Revival.Game.RevivalConfig.GameWsOverride = json.AsObjectGet("wsUrl") != null ? json.AsObjectGetString("wsUrl") : null;
 				int gamePort = port;
 				string gameHost = Revival.Game.RevivalConfig.MapGameHost(ip, ref gamePort);
 				Singleton<LoginController>.Ref().SetServerInfo(gameHost, gamePort);

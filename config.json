@@ -1,0 +1,18 @@
+{
+  "_comment": "Deployment URLs for the whole project: the one place to set your own CDN link / game server. Read at build time by tools/native_build.ps1, native/Assets/Editor/NativeBuild.cs (baked into shell_cdn.txt / server.txt / manifest.json) and tools/fetch_apks.py, and at runtime by server/src/config.ts as defaults. Precedence everywhere: command-line flags (--cdn/--server/--mirror, Unity -cdn/-gameServer) and MT_* environment variables override this file; the old hardcoded values remain only as fallbacks when a key is absent. To self-host content: set cdn.nativeUrl (and androidNativeUrl) to your CDN (e.g. https://your-cdn.example.com/native/), rebuild the shells (--shell), and serve build/native/cdn/<Platform>/ there. server.downloadUrl is the website players are sent to for app updates/support;",
+  "cdn": {
+    "nativeUrl": "http://127.0.0.1:10824/native/",
+    "androidNativeUrl": "http://10.0.2.2:10824/native/"
+  },
+  "server": {
+    "nativeUrl": "http://127.0.0.1:10819",
+    "androidNativeUrl": "http://10.0.2.2:10819",
+    "host": "myturn.eclip5e.com",
+    "wsPort": 10822,
+    "downloadUrl": "https://myturn.eclip5e.com/"
+  },
+  "apkMirrorUrl": "https://myturn.eclip5e.com/usercenter/download/",
+  "nativeCdn": {
+    "root": "build/native/cdn"
+  }
+}

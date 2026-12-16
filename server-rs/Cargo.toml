@@ -1,0 +1,30 @@
+[package]
+name = "myturn-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "net", "time", "io-util", "macros", "sync", "fs", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+prost = "0.13"
+prost-reflect = "0.14"
+protox = "0.7"
+sha1 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+chrono = "0.4"
+regex = "1"
+ureq = { version = "2", features = ["json"] }
+mimalloc = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+# `cargo test` (no --release): quick to build, fast enough for the engine tests
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,3 +1,0 @@
-tolua 729e306 (github.com/topameng/tolua), MIT
-Editor/: tolua's wrap generator from the same commit (ToLuaMenu: no auto-generate prompt, GenLuaBinder public);
-Editor/Custom/CustomSettings.cs is written by tools/native_tolua_settings.py.

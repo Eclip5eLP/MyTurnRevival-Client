@@ -40,6 +40,8 @@ namespace Revival.Shell
         // the original FMODStudioSettings): music and sound effects. 6: content snapshot in the app, the original in-app
         // updater (content layout Assetbundles/Android with updateFiles).
         public const int ShellVersion = 6;
+        // Last-resort fallback only: the CDN URL to use is config.json (repo root), baked into shell_cdn.txt by
+        // NativeBuild.BuildShell (or passed as -cdn); this constant only serves builds made without either.
         public const string DefaultCdn = "http://127.0.0.1:10824/native/";
         public const string ContentFolder = "Assetbundles/Android";   // the original AssetBundleModel.PlatformPath
 

@@ -1,5 +1,5 @@
 {
- "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server/src/awards.ts turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server-rs/src/awards.rs turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
  "129901": {
   "itemId": 129901,
   "itemName_language": "itemName_glowspar",

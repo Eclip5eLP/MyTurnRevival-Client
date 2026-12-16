@@ -1,9 +1,0 @@
-// decoded from compiled descriptor: proto/proto_Request/MarqueeRequest.proto
-syntax = "proto3";
-package Protocol;
-
-message request2401 {
-}
-
-message request2402 {
-}

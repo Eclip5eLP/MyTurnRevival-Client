@@ -1,0 +1,84 @@
+syntax = "proto3";
+package Protocol;
+
+// ---- bossmode
+message BossRow { int32 rank = 1; int32 userId = 2; string name = 3; int32 score = 4; string avatarIcon = 5; string frameIcon = 6; }
+message request9140 { }
+message response9140 { string boss = 1; string nameKey = 2; string role = 3; string floor = 4; int32 endTime = 5; int32 tries = 6; int32 maxTries = 7;
+  int32 best = 8; int32 rank = 9; int32 players = 10; repeated BossRow rows = 11; }
+message request9141 { }
+message response9141 { string err = 1; }
+message response9142 { int32 score = 1; int32 best = 2; int32 record = 3; int32 rank = 4; int32 tries = 5; }
+message request9143 { }
+message response9143 { string nameKey = 1; string role = 2; string floor = 3; string color = 4; }
+
+// ---- guild
+message GuildBrief { int32 id = 1; string name = 2; string desc = 3; int32 icon = 4; int32 members = 5; int32 max = 6;
+  int32 joinMode = 7; int32 minLevel = 8; string leader = 9; int32 canJoin = 10; }
+message GuildMember { int32 userId = 1; string name = 2; int32 level = 3; int32 role = 4; string rank = 5; int32 weekCheese = 6;
+  int32 online = 7; int32 lastSeen = 8; int32 avatar = 9; string avatarIcon = 10; string frameIcon = 11; string rankIcon = 12; }
+message GuildChest { int32 type = 1; string period = 2; int32 cheese = 3; int32 target = 4; int32 endTime = 5; int32 full = 6;
+  int32 mine = 7; int32 state = 8; int32 claimUntil = 9; }
+message GuildFull { GuildBrief brief = 1; repeated GuildMember members = 2; int32 myRole = 3; repeated GuildChest chests = 4;
+  int32 applications = 5; int32 myWeekCheese = 6; int32 myRankWeek = 7; int32 created = 8; int32 seasonWins = 9; }
+message GuildTask { int32 id = 1; int32 period = 2; int32 kind = 3; int32 target = 4; int32 step = 5; int32 cheese = 6;
+  int32 claimed = 7; int32 para = 8; }
+message GuildRankRow { int32 rank = 1; GuildBrief guild = 2; int32 score = 3; }
+message request9120 { }
+message response9120 { int32 inGuild = 1; GuildFull guild = 2; int32 createCost = 3; repeated GuildBrief browse = 4; int32 maxMembers = 5;
+  int32 seasonEnd = 6; }
+message request9121 { string search = 1; }
+message response9121 { repeated GuildBrief list = 1; }
+message request9122 { int32 guildId = 1; }
+message response9122 { GuildFull guild = 1; }
+message request9123 { string name = 1; string desc = 2; int32 icon = 3; int32 joinMode = 4; int32 minLevel = 5; }
+message response9123 { string err = 1; int32 guildId = 2; }
+message request9124 { string name = 1; string desc = 2; int32 icon = 3; int32 joinMode = 4; int32 minLevel = 5; }
+message response9124 { string err = 1; }
+message request9125 { int32 guildId = 1; }
+message response9125 { string err = 1; int32 result = 2; }
+message request9126 { }
+message response9126 { string err = 1; }
+message request9127 { int32 userId = 1; int32 action = 2; }
+message response9127 { string err = 1; }
+message request9128 { }
+message response9128 { repeated GuildMember list = 1; }
+message request9129 { int32 userId = 1; int32 accept = 2; }
+message response9129 { string err = 1; }
+message request9130 { }
+message response9130 { repeated GuildTask tasks = 1; int32 dayEnd = 2; int32 weekEnd = 3; }
+message request9131 { int32 id = 1; }
+message response9131 { string err = 1; int32 cheese = 2; }
+message request9132 { int32 type = 1; string period = 2; }
+message response9132 { string err = 1; }
+message request9133 { int32 scope = 1; int32 by = 2; }
+message response9133 { repeated GuildRankRow rows = 1; int32 myRank = 2; int32 myScore = 3; }
+message response9135 { int32 userId = 1; int32 guildId = 2; string name = 3; int32 icon = 4; }
+message request9137 { string text = 1; int32 kind = 2; }
+message response9137 { string err = 1; }
+message request9139 { int32 on = 1; }
+message response9139 { int32 on = 1; }
+
+// ---- homehero
+message HomeHeroSkin { int32 skinId = 1; string nameKey = 2; string tex = 3; }
+message HomeHeroOwned { int32 heroId = 1; string nameKey = 2; repeated HomeHeroSkin skins = 3; }
+message request9101 { int32 reserved = 1; }
+message response9101 { int32 heroId = 1; int32 skinId = 2; repeated HomeHeroOwned heroes = 3; }
+message request9102 { int32 heroId = 1; int32 skinId = 2; }
+message response9102 { int32 heroId = 1; int32 skinId = 2; int32 ok = 3; }
+
+// ---- linkwindow
+message LinkSave { int32 userId = 1; string nickname = 2; int32 level = 3; int32 wins = 4; string ranked = 5; int32 heroes = 6; }
+message request9110 { }
+message response9110 { int32 linked = 1; string penumbraName = 2; int32 userId = 3; string nickname = 4; int32 level = 5;
+  int32 pending = 6; LinkSave pendLinked = 7; LinkSave pendDevice = 8; int32 result = 9; string resultName = 10; }
+message request9111 { }
+message response9111 { string url = 1; }
+message response9112 { int32 result = 1; string username = 2; }
+message request9113 { int32 choice = 1; }
+message response9113 { int32 ok = 1; string error = 2; }
+
+// ---- rankedmode
+message request9103 { int32 set = 1; int32 ranked = 2; }
+message response9103 { int32 ranked = 1; }
+message response9104 { int32 ranked = 1; string battleId = 2; int32 crystals = 3; }

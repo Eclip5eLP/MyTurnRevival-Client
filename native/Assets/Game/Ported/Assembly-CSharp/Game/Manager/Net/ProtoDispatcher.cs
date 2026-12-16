@@ -8,7 +8,6 @@ using System.IO;
 using System.Net;
 using Game.UI.UIMgr;
 using Google.Protobuf;
-using LuaInterface;
 using LZ4;
 using Protocol;
 using Tool;
@@ -31,8 +30,6 @@ namespace Game.Manager.Net
 		public static byte[] defaultEmptyMsg = new byte[0];
 
 		public static byte[] cacheBuffer = new byte[524288];
-
-		private LuaFunction m_ReceiveCallback;
 
 		private long _messageCount;
 
@@ -68,7 +65,7 @@ namespace Game.Manager.Net
 			return Frame(lv1Msg, action);
 		}
 
-		public byte[] LuaBuildMessage(int messageID, byte[] lv2, Action<AddField> action)
+		public byte[] BuildRawMessage(int messageID, byte[] lv2, Action<AddField> action)
 		{
 			Lv1Msg lv1Msg = new Lv1Msg();
 			AddField addField = new AddField
@@ -86,7 +83,7 @@ namespace Game.Manager.Net
 			return Frame(lv1Msg, action);
 		}
 
-		// Shared tail of BuildMessage/LuaBuildMessage (inlined twice in the original).
+		// Shared tail of BuildMessage/BuildRawMessage (inlined twice in the original).
 		private byte[] Frame(Lv1Msg lv1Msg, Action<AddField> action)
 		{
 			byte[] body = lv1Msg.ToByteArray();
@@ -141,7 +138,6 @@ namespace Game.Manager.Net
 					_sendActions[lv1Msg.Fields.Uid](lv1Msg.Fields);
 					_sendActions.Remove(lv1Msg.Fields.Uid);
 				}
-				_LuaReceive(messageID, errorID, array);
 				return result;
 			}
 			catch (Exception ex)
@@ -149,27 +145,6 @@ namespace Game.Manager.Net
 				DoOnMainThread.HideNetWorkLoading(messageID);
 				Debug.LogFormat("协议解析异常:{0}", ex);
 				return result;
-			}
-		}
-
-		private void _LuaReceive(int id, int retCode, byte[] buffer)
-		{
-			try
-			{
-				if (m_ReceiveCallback == null)
-				{
-					m_ReceiveCallback = LuaManager.Instance.GetFunction("Game.OnReceiveMsg");
-				}
-				m_ReceiveCallback.BeginPCall();
-				m_ReceiveCallback.Push(id);
-				m_ReceiveCallback.Push(retCode);
-				m_ReceiveCallback.Push(buffer);
-				m_ReceiveCallback.PCall();
-				m_ReceiveCallback.EndPCall();
-			}
-			catch (Exception ex)
-			{
-				Debug.LogError(ex.ToString());
 			}
 		}
 

@@ -1,7 +1,0 @@
-// decoded from compiled descriptor: proto/proto_Request/SystemOpenRequest.proto
-syntax = "proto3";
-package Protocol;
-
-message request2301 {
-  optional int32 systemID = 1;
-}

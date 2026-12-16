@@ -32,6 +32,5 @@
   <assembly fullname="Google.Protobuf" preserve="all"/>
   <assembly fullname="ICSharpCode.SharpZipLib" preserve="all"/>
   <assembly fullname="Unity.Timeline" preserve="all"/>
-  <assembly fullname="ToLua" preserve="all"/>
   <assembly fullname="Shell" preserve="all"/>
 </linker>

@@ -1,6 +1,7 @@
 // Android: native libraries are extracted at install (android:extractNativeLibs="true"), like the original 2.1 APK (Unity
-// 2018's default). Unity 6 / AGP 8 keep them inside the APK instead, and FMOD for Unity 2.00.09 loads its libraries with
-// java.lang.System.loadLibrary through JNI (RuntimeUtils.EnforceLibraryOrder), which then fails with
+// 2018's default). Unity 6 / AGP 8 keep them inside the APK instead, and FMOD for Unity loads its libraries with
+// java.lang.System.loadLibrary through JNI (its Java init; RuntimeUtils.EnforceLibraryOrder is patched to go through
+// NativeLibs.java first), which otherwise fails with
 // "dlopen failed: library libfmod.so not found" and leaves the game without sound.
 using System.IO;
 using System.Text.RegularExpressions;

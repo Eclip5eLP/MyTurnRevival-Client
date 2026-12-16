@@ -1,5 +1,5 @@
 // REVIVAL: the boss window's Fight opens the deck chooser first, as the other modes' Start does (MainUIController
-// .OnEnterTeamLineupChoose); only the chooser's own Fight starts the boss battle. Called from content/lua/Boss.lua.
+// .OnEnterTeamLineupChoose); only the chooser's own Fight starts the boss battle. Called from BossWindow (content/lua/Boss.lua).
 // The chooser edits and selects the Standard decks (TeamLineup itype 1), which is what the server fights the boss with
 // (bossmode.ts request9141).
 using Game.Controller;
@@ -12,13 +12,12 @@ namespace Revival.Game
 {
     public static class BossDeck
     {
-        /// <summary>Opens the deck chooser titled `title`; its Fight calls Lua Boss.StartFight (request9141).</summary>
+        /// <summary>Opens the deck chooser titled `title`; its Fight calls BossWindow.StartFight (Lua Boss.StartFight while Lua runs; request9141).</summary>
         public static void Choose(string title)
         {
             Singleton<TeamLineupController>.Ref().ShowTeamLineupChooseDialog(TeamLineupModel.TeamLineupChooseType.PreGroup, delegate
             {
-                LuaInterface.LuaFunction start = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("Boss.StartFight") : null;
-                start?.Call();
+                BossWindow.StartFight();
             }, Close, title ?? "");
         }
 

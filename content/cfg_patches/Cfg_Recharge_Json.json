@@ -1,5 +1,5 @@
 {
- "_comment": "Former real-money products sold for crystals (server/src/pay.ts): currency CRY shows 'Crystals' (UI_Shop_CRY), price = ceil(USD x 15) crystals, stored x100 like cents, also in every per-country entry (the client shows the device country's entry).",
+ "_comment": "Former real-money products sold for crystals (server-rs/src/pay.rs): currency CRY shows 'Crystals' (UI_Shop_CRY), price = ceil(USD x 15) crystals, stored x100 like cents, also in every per-country entry (the client shows the device country's entry).",
  "101": {
   "id": 101,
   "name_language": "discountName_SilverKeyPack1",

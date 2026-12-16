@@ -1,8 +1,0 @@
-// decoded from compiled descriptor: any.proto
-syntax = "proto3";
-package google.protobuf;
-
-message Any {
-  optional string type_url = 1;
-  optional bytes value = 2;
-}

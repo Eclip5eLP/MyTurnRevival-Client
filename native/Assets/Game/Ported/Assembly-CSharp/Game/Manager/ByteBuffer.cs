@@ -4,7 +4,6 @@
 using System;
 using System.IO;
 using System.Text;
-using LuaInterface;
 
 namespace Game.Manager
 {
@@ -119,11 +118,6 @@ namespace Game.Manager
 			writer.Write(v);
 		}
 
-		public void WriteBuffer(LuaByteBuffer strBuffer)
-		{
-			WriteBytes(strBuffer.buffer);
-		}
-
 		public byte ReadByte()
 		{
 			return reader.ReadByte();
@@ -185,11 +179,6 @@ namespace Game.Manager
 		{
 			int count = (int)reader.ReadUInt32();
 			return reader.ReadBytes(count);
-		}
-
-		public LuaByteBuffer ReadBuffer()
-		{
-			return new LuaByteBuffer(stream.ToArray());
 		}
 
 		public byte[] ToBytes()

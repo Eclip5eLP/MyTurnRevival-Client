@@ -1,5 +1,0 @@
-{
-  "_comment": "tools/ui_fill_fields.py: sizes for 2.1 UI array fields the CN 1.6 prefabs lack (count, default 10; Color[] may give colors) or have too few entries of (min_count: pad with inert placeholders). Keys: Class.field.",
-  "UILobbyMainUILayer.RedTransfrom": {"min_count": 4},
-  "UILobbyMainUILayer.HighlightEffect": {"min_count": 4}
-}

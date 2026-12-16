@@ -126,7 +126,7 @@ namespace Game.UI.UIMgr
 			{
 				BaseLayer exiting = GetSingleUI(list[num].LayerType).GetComponent<BaseLayer>();
 				exiting.OnExit();
-				Revival.Game.LuaHooks.Layer("Exit", exiting);   // REVIVAL: Lua mod hook
+				Revival.Game.LayerEvents.Layer("Exit", exiting);   // REVIVAL: screen event for the revival modules
 				DestroySingleUI(list[num].LayerType);
 			}
 			List<List<Intent>> list2 = new List<List<Intent>>();
@@ -531,7 +531,7 @@ namespace Game.UI.UIMgr
 			BaseLayer component = GetSingleUI(curIntent.LayerType).GetComponent<BaseLayer>();
 			DestroySingleUI(curIntent.LayerType);
 			component.OnExit();
-			Revival.Game.LuaHooks.Layer("Exit", component);   // REVIVAL: Lua mod hook
+			Revival.Game.LayerEvents.Layer("Exit", component);   // REVIVAL: screen event for the revival modules
 		}
 
 		private bool OnExitLayer(Intent intent)
@@ -562,7 +562,7 @@ namespace Game.UI.UIMgr
 			{
 				BaseLayer resumed = GetSingleUI(lastIntent.LayerType).GetComponent<BaseLayer>();
 				resumed.OnResume();
-				Revival.Game.LuaHooks.Layer("Resume", resumed);   // REVIVAL: Lua mod hook
+				Revival.Game.LayerEvents.Layer("Resume", resumed);   // REVIVAL: screen event for the revival modules
 			}
 		}
 
@@ -599,7 +599,7 @@ namespace Game.UI.UIMgr
 			nextIntent.CheckOutState();
 			component.OnEnter(nextIntent);
 			component.OnRegisterEvent();
-			Revival.Game.LuaHooks.Layer("Enter", component);   // REVIVAL: Lua mod hook (the layer is set up, not drawn yet)
+			Revival.Game.LayerEvents.Layer("Enter", component);   // REVIVAL: screen event for the revival modules (the layer is set up, not drawn yet)
 			return component;
 		}
 
@@ -617,7 +617,7 @@ namespace Game.UI.UIMgr
 			Intent intent = PeekIntent(list);
 			BaseLayer component = GetSingleUI(intent.LayerType).GetComponent<BaseLayer>();
 			component.OnPause();
-			Revival.Game.LuaHooks.Layer("Pause", component);   // REVIVAL: Lua mod hook
+			Revival.Game.LayerEvents.Layer("Pause", component);   // REVIVAL: screen event for the revival modules
 			if (nextIntent.CheckAction(Intent.ACTION_MASK_ALL) && !intent.CheckAction(Intent.ACTION_NOT_AUTO_CLOSE_LAYER) && component.GetUIRootCanvas() != null)
 			{
 				component.EnableLayer(false);

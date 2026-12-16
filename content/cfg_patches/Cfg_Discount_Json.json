@@ -1,5 +1,5 @@
 {
- "_comment": "Former real-money gift packs (buyType 1 = Cfg_Recharge id) sold for crystals in-game: buyType 2 (crystals), buyParam = ceil(USD x 15). The client then shows the crystal icon + amount like gold prices and buys through request1712 (server/src/shop.ts) instead of the SDK pay call. Appearance offers (discountType 3, the shop's limited-time skins / card backs / frames): the client patch makes the price item 120600 + buyType (client/native_patches.py ParseCollectingItem), so buyType 1 = Crystals (was 2), 7 = Fantasy Plumes; the 2,500 Gold skins (was buyType 3) cost 3,000 Plumes.",
+ "_comment": "Former real-money gift packs (buyType 1 = Cfg_Recharge id) sold for crystals in-game: buyType 2 (crystals), buyParam = ceil(USD x 15). The client then shows the crystal icon + amount like gold prices and buys through request1712 (server-rs/src/shop.rs) instead of the SDK pay call. Appearance offers (discountType 3, the shop's limited-time skins / card backs / frames): the client patch makes the price item 120600 + buyType (client/native_patches.py ParseCollectingItem), so buyType 1 = Crystals (was 2), 7 = Fantasy Plumes; the 2,500 Gold skins (was buyType 3) cost 3,000 Plumes.",
  "4": {
   "id": 4,
   "name_language": "discountName_returnGift",

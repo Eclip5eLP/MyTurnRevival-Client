@@ -1,8 +1,0 @@
-// decoded from compiled descriptor: proto/proto_Response/LineupResponse.proto
-syntax = "proto3";
-package Protocol;
-import "proto/proto_Share/ShareData.proto";
-
-message response1201 {
-  optional Protocol.Lineup linedata = 1;
-}

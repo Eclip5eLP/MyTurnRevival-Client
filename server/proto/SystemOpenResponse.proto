@@ -1,6 +1,0 @@
-// decoded from compiled descriptor: proto/proto_Response/SystemOpenResponse.proto
-syntax = "proto3";
-package Protocol;
-
-message response2301 {
-}
