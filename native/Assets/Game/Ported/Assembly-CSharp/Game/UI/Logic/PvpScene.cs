@@ -7,6 +7,7 @@ using Game.Manager;
 using Game.Model;
 using Game.Model.PVP;
 using Game.UI.UIMgr;
+using Revival.Game.Battle;
 using Tools;
 using UnityEngine;
 
@@ -197,18 +198,12 @@ namespace Game.UI.Logic
 			{
 				if (item.Value.isActive == 1)
 				{
-					string scene_path = item.Value.scene_path;
-					string sceneCurtain_path = item.Value.sceneCurtain_path;
 					_audioIDs = item.Value.audio_id;
-					string abName = scene_path.Substring(0, scene_path.LastIndexOf('/')) + AssetBundleModel.AssetBundleSuffix;
-					AssetBundleManager.Instance.LoadAssetBundle(abName);
-					GameObject gameObject = AssetBundleManager.Instance.LoadPrefabNotPool<GameObject>(scene_path);
-					gameObject.transform.SetParent(sceneObjRoot.transform, false);
-					Transform transform = gameObject.transform.Find("Location");
-					AssetBundleManager.Instance.LoadPrefabNotPool<GameObject>(sceneCurtain_path).transform.SetParent(transform.transform, false);
 					break;
 				}
 			}
+			// REVIVAL: the board is the player's own choice (Cosmetics page), not the table's
+			BattleMaps.Spawn(BattleMaps.Selected, sceneObjRoot.transform);
 		}
 
 		public void InitMusic()

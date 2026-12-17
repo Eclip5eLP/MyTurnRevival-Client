@@ -53,6 +53,7 @@ namespace Game.UI.Logic
 			Singleton<CollectingModel>.Ref().Init();
 			StartCoroutine(InitUICo());
 			Singleton<PlayerController>.Ref().OnReq1605(Constant.EnumGameModelType.Collecting);
+			Revival.Game.Battle.BattleMapPicker.Attach(gameObject);   // REVIVAL: the "Battle map" tab
 		}
 
 		private void InitUISync()

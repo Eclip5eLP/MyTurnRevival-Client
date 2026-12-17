@@ -125,6 +125,23 @@ def print(*args, **kw):   # noqa: A001  (timestamped and flushed, so a running b
     _print(f'[{time.time() - _T0:5.0f}s]', *args, flush=True, **kw)
 
 
+def own_boards(native: Path, content: Path, bundle_map: dict):
+    """content/native/battlegrounds/<stage>/Assets/**: battle boards of our own (native/Assets/Editor/StageBoards.cs),
+    copied into the project, one bundle per board folder as the rip names them."""
+    n = 0
+    for root in sorted((content / 'native' / 'battlegrounds').glob('*/Assets')):
+        for src in sorted(p for p in root.rglob('*') if p.is_file()):
+            rel = src.relative_to(root).as_posix()                     # hotres/battleground/<board>/<file>
+            dst = native / 'Assets' / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            if not rel.endswith('.meta'):
+                bundle = 'assets/' + '/'.join(rel.split('/')[:3]).lower() + '.bundle'
+                bundle_map.setdefault(bundle, []).append('Assets/' + rel)
+                n += 1
+    print(f'boards of our own: {n} assets (content/native/battlegrounds)')
+
+
 def fresh(d: Path):
     if d.exists():
         shutil.rmtree(d)
@@ -684,6 +701,9 @@ def _import():
     # 6e. English hero voices (the 0.7 English APK's recordings): clips + their bundles
     import native_voice_en
     native_voice_en.install(bundle_map)
+
+    # 6f. battle boards of our own, the Battle map choices besides the rip's
+    own_boards(NATIVE, CONTENT, bundle_map)
 
     # 7. bundle map for NativeBuild: only files that are still there (package shaders replace some), each asset in one
     #    bundle (bundles of the original share a few assets, e.g. TMP shaders; Unity allows one bundle per asset)
