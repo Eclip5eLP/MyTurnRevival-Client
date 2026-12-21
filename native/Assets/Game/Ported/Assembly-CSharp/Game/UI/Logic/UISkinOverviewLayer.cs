@@ -1,7 +1,12 @@
-// Ported from the 2.1 arm64 build (Game.UI.Logic.UISkinOverviewLayer). All methods ported. Revival: GenerateDataSet lists unowned (Locked) skins too (docs/CLIENT_PATCHES.md).
+// Ported from the 2.1 arm64 build (Game.UI.Logic.UISkinOverviewLayer). All methods ported. Revival: GenerateDataSet lists unowned (Locked) skins too (docs/CLIENT_PATCHES.md),
+// and every skin has a Try button (a training battle with it, as the shop's Try).
 using Game.Config;
+using Game.Controller;
 using Game.Model;
 using Game.UI.UIMgr;
+using Tools;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.UI.Logic
 {
@@ -16,6 +21,67 @@ namespace Game.UI.Logic
 			}
 			Cfg_Item_JsonData itemCfg = Cfg_Item_JsonReader.GetConfig(skinId);
 			return itemCfg != null ? itemCfg.avatarIcon : null;
+		}
+
+		// REVIVAL: Try (owned or not): a copy of the Use button, next to it; alone in its place for a skin that is not owned.
+		private GameObject _tryButton;
+
+		private float _clickTime;
+
+		private const float TRY_OFFSET = 130f;
+
+		protected override void InitUI()
+		{
+			if (_tryButton == null && ReplaceButton != null)
+			{
+				_tryButton = Object.Instantiate(ReplaceButton, ReplaceButton.transform.parent, false);
+				_tryButton.name = "TryButton";
+				Button button = _tryButton.GetComponent<Button>();
+				button.onClick = new Button.ButtonClickedEvent(); // the copy would Use the skin too
+				button.onClick.AddListener(OnTryClicked);
+				LanguageTextTools label = _tryButton.GetComponentInChildren<LanguageTextTools>(true);
+				if (label != null)
+				{
+					label.key = "UI_Lobby_Shop_Buy_Confirm_Prefab_1"; // "Try"
+				}
+			}
+			base.InitUI();
+		}
+
+		protected override void SetCollectionButtonState(CollectingStatus status)
+		{
+			base.SetCollectionButtonState(status);
+			if (_tryButton == null)
+			{
+				return;
+			}
+			bool owned = status == CollectingStatus.Activated || status == CollectingStatus.InUse;
+			Place(_tryButton, owned ? -TRY_OFFSET : 0f);
+			Place(ReplaceButton, owned ? TRY_OFFSET : 0f);
+			Place(InUsingObj, owned ? TRY_OFFSET : 0f);
+			_tryButton.SetActive(_selectedItem != null && _selectedItem.Item != null);
+		}
+
+		private static void Place(GameObject obj, float x)
+		{
+			RectTransform rect = obj != null ? obj.transform as RectTransform : null;
+			if (rect != null)
+			{
+				rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
+			}
+		}
+
+		private void OnTryClicked()
+		{
+			int skinId = _selectedItem != null && _selectedItem.Item != null ? _selectedItem.Item.ID : 0;
+			Cfg_HeroSkin_JsonData config = skinId > 0 ? Cfg_HeroSkin_JsonReader.GetConfig(skinId) : null;
+			if (config == null || Time.time - _clickTime <= 1f)
+			{
+				return;
+			}
+			_clickTime = Time.time;
+			Singleton<PvpSceneController>.Ref().Req1501(config.heroId, skinId);
+			Singleton<PlayerController>.Ref().OnReq1605(Constant.EnumGameModelType.Trial);
 		}
 
 		public override void OnClose()
