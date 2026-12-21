@@ -91,6 +91,20 @@
   "en": "Your account was signed in on another device.",
   "ja": "Your account was signed in on another device."
  },
+ "common_battleType_arena": {
+  "id": "common_battleType_arena",
+  "zh": "轮选模式",
+  "zht": "輪選模式",
+  "en": "Draft Mode",
+  "ja": "ドラフト"
+ },
+ "common_battleType_peak": {
+  "id": "common_battleType_peak",
+  "zh": "排位赛",
+  "zht": "排位賽",
+  "en": "Ranked Mode",
+  "ja": "ランクマッチ"
+ },
  "160520": {
   "id": "160520",
   "zh": "维护即将开始，结束前无法进行新的对战。",
