@@ -77,6 +77,7 @@ namespace Game.UI.Logic
 
 		public override void OnEnter(Intent intent)
 		{
+			Revival.Game.CircleFilter.Send(); // REVIVAL: before the lists are asked for
 			base.OnEnter(intent);
 			StartCoroutine("InitHighlightBar");
 			OnCircleRedPointRefreshEvent(MomentModel.CircleType.Friends);
@@ -96,6 +97,7 @@ namespace Game.UI.Logic
 		protected override void InitUI()
 		{
 			base.InitUI();
+			Revival.Game.CircleFilter.AddButton(ExchangeButton != null ? ExchangeButton.transform : null); // REVIVAL
 			LoadBackgroundAsync();
 			SetExchangeState(GetTotalExchangeCount());
 		}

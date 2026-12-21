@@ -1949,5 +1949,45 @@
   "en": "<size=24><color=#5b2c18>Rules</color></size>\r\n<color=#5f311a>\r\n　　· You can trade cards once per day\r\n　　· Your daily trade resets at 00:00 (UTC)\r\n　　· The exchange rate for Gold, Silver and Bronze is 1:3:6\r\n　　· A successful trade triggers <color=#2C00FF>◆</color><color=#1615FF>◆</color><color=#012AFF>◆</color><color=#003FFF>◆</color><color=#1555FF>Friend</color><color=#006AFF>ship </color><color=#157FFF>Ma</color><color=#0094FF>gic</color><color=#15AAFF>◆</color><color=#00BFFF>◆</color><color=#15D4FF>◆</color><color=#00E9FF>◆</color>, doubling the cards\r\n　　· Trades older than 24 hours are returned automatically when you log in\r\n　　· You can cancel a trade you started\r\n</color>",
   "ja": "<size=24><color=#5b2c18>ルール説明</color></size>\r\n<color=#5f311a>\r\n　　・カードは1日1回交換できます\r\n　　・交換回数は毎日00:00（UTC）にリセットされます\r\n　　・ゴールド、シルバー、ブロンズの交換比率は1:3:6です\r\n　　・交換が成功すると<color=#2C00FF>◆</color><color=#1615FF>◆</color><color=#012AFF>◆</color><color=#003FFF>◆</color><color=#1555FF>友情</color><color=#006AFF>の</color><color=#157FFF>魔</color><color=#0094FF>法</color><color=#15AAFF>◆</color><color=#00BFFF>◆</color><color=#15D4FF>◆</color><color=#00E9FF>◆</color>が発動し、カードが2倍になります\r\n　　・24時間を過ぎた交換は、ログイン時に自動で返却されます\r\n　　・自分が始めた交換は取り消せます\r\n</color>",
   "de": "<size=24><color=#5b2c18>Regeln</color></size>\r\n<color=#5f311a>\r\n　　· Du kannst einmal am Tag Karten tauschen\r\n　　· Dein täglicher Tausch wird um 00:00 Uhr (UTC) erneuert\r\n　　· Der Tauschkurs für Gold, Silber und Bronze ist 1:3:6\r\n　　· Ein erfolgreicher Tausch löst <color=#2C00FF>◆</color><color=#1615FF>◆</color><color=#012AFF>◆</color><color=#003FFF>◆</color><color=#1555FF>Freund</color><color=#006AFF>schafts</color><color=#157FFF>ma</color><color=#0094FF>gie</color><color=#15AAFF>◆</color><color=#00BFFF>◆</color><color=#15D4FF>◆</color><color=#00E9FF>◆</color> aus und verdoppelt die Karten\r\n　　· Nach 24 Stunden werden Karten aus einem Tausch beim Anmelden automatisch zurückgegeben\r\n　　· Du kannst einen eigenen Tausch abbrechen\r\n</color>"
+ },
+ "circleFilter_label": {
+  "id": "circleFilter_label",
+  "zh": "显示：{0}",
+  "zht": "顯示：{0}",
+  "en": "Show: {0}",
+  "ja": "表示：{0}",
+  "de": "Zeigen: {0}"
+ },
+ "circleFilter_0": {
+  "id": "circleFilter_0",
+  "zh": "全部",
+  "zht": "全部",
+  "en": "All",
+  "ja": "すべて",
+  "de": "Alle"
+ },
+ "circleFilter_1": {
+  "id": "circleFilter_1",
+  "zh": "动态",
+  "zht": "動態",
+  "en": "Posts",
+  "ja": "投稿",
+  "de": "Beiträge"
+ },
+ "circleFilter_2": {
+  "id": "circleFilter_2",
+  "zh": "录像",
+  "zht": "錄像",
+  "en": "Replays",
+  "ja": "リプレイ",
+  "de": "Replays"
+ },
+ "circleFilter_3": {
+  "id": "circleFilter_3",
+  "zh": "卡牌交换",
+  "zht": "卡牌交換",
+  "en": "Trades",
+  "ja": "トレード",
+  "de": "Tausch"
  }
 }

@@ -13166,5 +13166,10 @@
  "itemDesc_portrait_little_53": "A mini portrait of the Summer Craftswoman.",
  "itemDesc_I022": "　　A chest that devours the souls around it. Once opened, it drains the magic of friend and foe alike.",
  "itemDesc_I023": "　　One whiff and every enemy only has eyes for the wearer. Use with care: the attention is not always welcome.",
- "itemDesc_I024": "　　The secret notes of a great master. Study them closely and a familiar technique becomes second nature."
+ "itemDesc_I024": "　　The secret notes of a great master. Study them closely and a familiar technique becomes second nature.",
+ "circleFilter_label": "Show: {0}",
+ "circleFilter_0": "All",
+ "circleFilter_1": "Posts",
+ "circleFilter_2": "Replays",
+ "circleFilter_3": "Trades"
 }

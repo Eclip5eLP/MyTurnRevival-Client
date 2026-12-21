@@ -281,6 +281,16 @@ namespace Game.UI.Logic
 			OnReqPlayerNameProto();
 		}
 
+		// REVIVAL: the Circle's filter changed (Revival/CircleFilter.cs): load the list again
+		[EventMethod("CircleFilter.ChangedEvent")]
+		private void OnFilterChangedEvent(params object[] param)
+		{
+			if (_initialized)
+			{
+				RequestRefreshDataList(null);
+			}
+		}
+
 		[EventMethod("FriendController.LoadMoreMomentsEvent")]
 		private void OnLoadMoreMomentsEvent(params object[] param)
 		{

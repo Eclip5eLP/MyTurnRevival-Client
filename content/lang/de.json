@@ -10702,5 +10702,10 @@
  "itemDesc_glowspar": "30 Tage Glanzspat-Extraktion: Hol dir täglich 20 Kristalle und kaufe Magiestaub im Kartenshop mit 20 % Rabatt.",
  "itemDesc_I022": "　　Eine Truhe, die die Seelen um sich herum verschlingt. Einmal geöffnet, zehrt sie an der Magie von Freund und Feind.",
  "itemDesc_I023": "　　Ein Hauch davon, und jeder Gegner hat nur noch Augen für den Träger. Mit Vorsicht zu genießen: Die Aufmerksamkeit ist nicht immer willkommen.",
- "itemDesc_I024": "　　Die geheimen Notizen eines großen Meisters. Wer sie genau studiert, dem geht eine vertraute Technik in Fleisch und Blut über."
+ "itemDesc_I024": "　　Die geheimen Notizen eines großen Meisters. Wer sie genau studiert, dem geht eine vertraute Technik in Fleisch und Blut über.",
+ "circleFilter_label": "Zeigen: {0}",
+ "circleFilter_0": "Alle",
+ "circleFilter_1": "Beiträge",
+ "circleFilter_2": "Replays",
+ "circleFilter_3": "Tausch"
 }
