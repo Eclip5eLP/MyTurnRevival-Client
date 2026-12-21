@@ -2160,7 +2160,7 @@
   "effect_id": 109972,
   "needShow": 0,
   "para1": "target=theAtkCell();",
-  "para2": "a=0.5;",
+  "para2": "a=0.3;",
   "para3": "card1=getNowSkill();\nvalue1=getEquipAttr(card1,equipStdAtk);\nvalue1=toCeil(a*value1);\nstate1=addState(target,109972,1,LEX,value1);\nstates1=getCellAttr(target,states);\nstates2=stateFilter(states1,stateId,EQ,7);\nn=size(states2);\nif(n>0){\n  setStateAttr(state1,disable,1);\n}\nshowHitFx(target);",
   "hitFx": [],
   "colorAnim": "",
