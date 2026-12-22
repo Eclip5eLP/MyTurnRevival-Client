@@ -1,4 +1,4 @@
-// Ported from the 2.1 arm64 build (Game.Controller.PvpInitCardController). All methods ported. Revival: none needed.
+// Ported from the 2.1 arm64 build (Game.Controller.PvpInitCardController). All methods ported. Revival: ShowMaskDialog.
 using System;
 using System.Collections.Generic;
 using Game.Model.PVP;
@@ -180,7 +180,10 @@ namespace Game.Controller
 		public void ShowMaskDialog()
 		{
 			Intent intent = new Intent(LayerType.InitCardDialogLayer);
-			intent.SetAction(Intent.ACTION_TOUCH_NONE | Intent.ACTION_BG_NONE | Intent.ACTION_ANIM_NONE);
+			// REVIVAL: ACTION_NOT_AUTO_CLOSE_LAYER. A popup opened just before this dialog (hand / deck info, status help, ...) closes
+			// with CloseLayer(), which takes the top layer: that was this dialog, and the player had no Confirm button. With the
+			// flag it takes the one below, the popup. This dialog itself is only ever closed by name (CloseMaskDialog).
+			intent.SetAction(Intent.ACTION_TOUCH_NONE | Intent.ACTION_BG_NONE | Intent.ACTION_ANIM_NONE | Intent.ACTION_NOT_AUTO_CLOSE_LAYER);
 			LayerManager.ShowLayer(intent);
 		}
 
