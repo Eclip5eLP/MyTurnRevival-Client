@@ -152,8 +152,7 @@ namespace Game.UI.Logic
 		protected virtual void OnDestroy()
 		{
 			Debug.Log(typeof(T) + "'s OnDestroy");
-			MessageCenter.RemoveMsgListener(typeof(T));
-			MessageCenter.RemoveMsgListener(GetType());
+			MessageCenter.RemoveMsgListenersOf(this);   // REVIVAL: only its own, not by type
 		}
 	}
 }

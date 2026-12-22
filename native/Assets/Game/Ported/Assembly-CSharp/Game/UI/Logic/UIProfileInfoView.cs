@@ -372,22 +372,28 @@ namespace Game.UI.Logic
 			LayerManager.ShowLayer(intent);
 		}
 
+		// REVIVAL: the three handlers below keep the new value in the profile too (the original only changes what is drawn), so it
+		// is still there after a look at another tab.
 		[EventMethod("PlayerController.ChangeNameEvent")]
 		private void OnChangeNameEvent(params object[] param)
 		{
-			NameTxt.text = Singleton<PlayerModel>.Ref().AccountInfo.nickname;
+			_profile.nickname = Singleton<PlayerModel>.Ref().AccountInfo.nickname;
+			InitProfileInfo();
 		}
 
 		[EventMethod("PlayerController.ChangeSignEvent")]
 		private void OnChangeSignEvent(params object[] param)
 		{
-			SignTxt.text = Singleton<PlayerModel>.Ref().BaseInfo.sign;
+			_profile.sign = Singleton<PlayerModel>.Ref().BaseInfo.sign;
+			InitProfileInfo();
 		}
 
 		[EventMethod("PlayerController.ChangeAvatarEvent")]
 		private void OnChangeAvatarEvent(params object[] param)
 		{
-			_playerAvatar.Init(Singleton<PlayerModel>.Ref().BaseInfo.avatarID, Singleton<PlayerModel>.Ref().BaseInfo.avatarFrameID);
+			_profile.avatarID = Singleton<PlayerModel>.Ref().BaseInfo.avatarID;
+			_profile.avatarFrameID = Singleton<PlayerModel>.Ref().BaseInfo.avatarFrameID;
+			InitProfileInfo();
 		}
 
 		[EventMethod("CollectingController.CollectionItemActivetedEvent")]

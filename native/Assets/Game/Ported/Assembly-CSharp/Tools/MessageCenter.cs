@@ -92,6 +92,22 @@ namespace Tools
 			}
 		}
 
+		// REVIVAL: the listeners of this one object. The original views and layers clean up by type, which also takes the listeners
+		// of another live copy: RevivalUI borrows parts from throwaway copies of the game's prefabs, and discarding one made the
+		// open profile deaf (a new signature or portrait only showed after reopening it).
+		public static void RemoveMsgListenersOf(object target)
+		{
+			foreach (string messageType in _messages.Keys.ToList())
+			{
+				List<MessageDelegate> list = _messages[messageType];
+				list.RemoveAll((MessageDelegate handler) => ReferenceEquals(handler.Target, target));
+				if (list.Count == 0)
+				{
+					_messages.Remove(messageType);
+				}
+			}
+		}
+
 		public static void ClearALLMsgListener()
 		{
 			if (_messages == null)
