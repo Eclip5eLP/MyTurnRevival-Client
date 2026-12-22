@@ -35,6 +35,15 @@ namespace Game.UI.Logic
 				}
 				BuffFrame.gameObject.SetActive(cfg.remove == 0);
 				string text = string.Format(cfg.desc, (int)value, stacknum);
+				if (cfg.IsEventRule)
+				{
+					// Revival: some of these names are longer than the line and ran into the text below.
+					TextBuffName.resizeTextMaxSize = TextBuffName.fontSize;
+					TextBuffName.resizeTextMinSize = 10;
+					TextBuffName.resizeTextForBestFit = true;
+					TextBuffName.verticalOverflow = VerticalWrapMode.Truncate;
+					text = Cfg_SkillState_JsonData.EventRuleText(text);
+				}
 				TextBuffName.text = cfg.name;
 				TextBuff.text = text;
 				RefreshBuff(cfg, stacknum, duration, showValue);

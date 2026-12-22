@@ -2169,5 +2169,31 @@
   ],
   "hitAnim": "",
   "showInterval": 0.25
+ },
+ "146001": {
+  "id": 146001,
+  "effect_id": 146,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "  for(c:allAtkCells()){\n    addState(c,104725,638);\n    addState(c,104724,2);\n    addState(c,225,1);\n    addState(c,242,1);//REVIVAL: shows the rule\n    addState(c,229,1);\n    hpmax=getCellAttr(c,hpMax);\n    setCellAttr(c,hpNow,hpmax);\n    showHitFx(c);\n    }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "147001": {
+  "id": 147001,
+  "effect_id": 147,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "  for(c:allAtkCells()){\n    addState(c,104725,1120);\n    addState(c,225,1);\n    addState(c,242,1);//REVIVAL: shows the rule\n    addState(c,226,1);\n    addState(c,229,1);\n    addState(c,104724,10);\n    hpmax=getCellAttr(c,hpMax);\n    setCellAttr(c,hpNow,hpmax);\n    showHitFx(c);\n    }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
  }
 }

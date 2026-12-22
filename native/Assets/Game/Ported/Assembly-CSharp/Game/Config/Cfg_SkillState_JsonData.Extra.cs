@@ -11,6 +11,20 @@ namespace Game.Config
 		{
 		}
 
+		// Revival: mark 7 = a special rule of an event opponent (Cfg_SkillState_Json), labelled as one.
+		public bool IsEventRule
+		{
+			get
+			{
+				return mark == 7;
+			}
+		}
+
+		public static string EventRuleText(string text)
+		{
+			return string.Format(Game.Manager.LanguageMgr.LanguageUI("eventRule"), text);
+		}
+
 		// Ported (2.1 arm64).
 		public string GetLastingFx(int skinID, int specialStateFlag = -1)
 		{

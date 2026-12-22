@@ -456,6 +456,10 @@ namespace Game.UI.Logic
 			{
 				ToastManage.MakeBattleUIText(value.toast, defender.heroPos.GetMiddleBip().gameObject);
 			}
+			if (value.IsEventRule && stateEventInfo.actionType == StateActionType.Add)
+			{
+				ToastManage.MakeBattleUIText(Cfg_SkillState_JsonData.EventRuleText(value.name), defender.heroPos.GetMiddleBip().gameObject);
+			}
 			if (value.hide == 1 || value.hidestatusbar == 1)
 			{
 				return;

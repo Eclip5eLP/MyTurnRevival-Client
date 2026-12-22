@@ -1989,5 +1989,13 @@
   "en": "Trades",
   "ja": "トレード",
   "de": "Tausch"
+ },
+ "eventRule": {
+  "id": "eventRule",
+  "zh": "<color=#fbc535>活动规则：</color>{0}",
+  "zht": "<color=#fbc535>活動規則：</color>{0}",
+  "en": "<color=#fbc535>Event rule:</color> {0}",
+  "ja": "<color=#fbc535>イベントルール：</color>{0}",
+  "de": "<color=#fbc535>Event-Regel:</color> {0}"
  }
 }
