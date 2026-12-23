@@ -109,6 +109,13 @@ namespace Game.UI.Logic
 				{
 					continue;
 				}
+				// REVIVAL: a skin that was never released is not listed unless owned, as the other collection lists do it (the
+				// Machine Emperor has no art and no model in this version).
+				Cfg_Item_JsonData skinItem = skin.status == CollectingStatus.Locked ? Cfg_Item_JsonReader.GetConfig(skin.cfg.itemId) : null;
+				if (skinItem != null && !Singleton<TimeTools>.Ref().IsEqualOrGreaterThan(skinItem.beginDate))
+				{
+					continue;
+				}
 				// The default skin (id a multiple of the hero id) shows the hero's level-up item icon.
 				bool defaultSkin = skin.id % skin.cfg.heroId == 0;
 				int iconId = defaultSkin ? heroCard.cfgLvUp.consumeId1 : skin.id;
