@@ -97,6 +97,7 @@ message response9132 { string err = 1; }
 message request9133 { int32 scope = 1; int32 by = 2; }
 message response9133 { repeated GuildRankRow rows = 1; int32 myRank = 2; int32 myScore = 3; }
 message response9135 { int32 userId = 1; int32 guildId = 2; string name = 3; int32 icon = 4; }
+message response9134 { int32 tasks = 1; int32 chests = 2; int32 requests = 3; }
 message request9137 { string text = 1; int32 kind = 2; }
 message response9137 { string err = 1; }
 message request9139 { int32 on = 1; }
@@ -607,11 +608,15 @@ function M:SetTitle(s)
 end
 
 -- the left tabs (the profile's Tab01..05 look: TabDefault, TabActive highlight, title colours)
-function M:Tabs(keys, active, red)
+function M:Tabs(keys, active)
 	local g = self.tabGroup
 	if g == nil or tolua.isnull(g) then return end
 	local tmpl = g:GetChild(0)
-	for k = g.childCount - 1, 1, -1 do UnityEngine.Object.Destroy(g:GetChild(k).gameObject) end
+	for k = g.childCount - 1, 1, -1 do
+		local old = g:GetChild(k).gameObject
+		old.name = 'Old' -- it stays until the end of the frame: TabDots must not find it
+		UnityEngine.Object.Destroy(old)
+	end
 	show(tmpl, false)
 	for i, key in ipairs(keys) do
 		local e = UI.Clone(tmpl, g, 'Tab_' .. key)
@@ -627,13 +632,30 @@ function M:Tabs(keys, active, red)
 		setTxt(title, T(key), on and TAB_ON or TAB_OFF)
 		fit(title, 11)
 		UI.OnClick(e, function() M:ShowTab(key) end)
-		if red ~= nil and red[key] then
-			local dot = UI.Box(e, 'Red', 40, 26, 22, 22)
-			local di = dot.gameObject:AddComponent(typeof(UnityEngine.UI.Image))
-			di.sprite = sprite(SPR.red)
-		end
 	end
 	tmpl:SetAsLastSibling()
+	self:TabDots()
+end
+
+-- red dots (response9134): what can be claimed or decided, on the lobby's Guild button and on the window's tabs
+function M:Dot(parent, x, y, size, on)
+	local dot = parent:Find('Red')
+	if dot == nil then
+		if not on then return end
+		dot = UI.Box(parent, 'Red', x, y, size, size)
+		local di = dot.gameObject:AddComponent(typeof(UnityEngine.UI.Image))
+		di.sprite = sprite(SPR.red)
+		di.raycastTarget = false
+	end
+	show(dot, on)
+end
+function M:TabDots()
+	local g, d = self.tabGroup, self.dots or {}
+	if g == nil or tolua.isnull(g) then return end
+	for key, n in pairs({ overview = d.chests or 0, tasks = d.tasks or 0, requests = d.requests or 0 }) do
+		local tab = g:Find('Tab_' .. key)
+		if tab ~= nil then self:Dot(tab, 40, 26, 22, n > 0) end
+	end
 end
 
 -- the parchment's content, cleared for each page
@@ -657,7 +679,7 @@ function M:ShowTab(key)
 		if key == 'requests' and (g.myRole or 0) < 1 then key = 'overview'; self.tab = key end
 		local keys = {}
 		for _, k in ipairs(IN_TABS) do if k ~= 'requests' or g.myRole >= 1 then keys[#keys + 1] = k end end
-		self:Tabs(keys, key, { requests = (g.applications or 0) > 0 })
+		self:Tabs(keys, key)
 		self:SetTitle(g.brief.name)
 		if key == 'overview' then self:RenderOverview(g)
 		elseif key == 'memberTab' then self:RenderMembers(g)
@@ -1502,6 +1524,8 @@ function M:PatchLobby()
 		icon.material = nil
 		icon.color = WHITE
 	end
+	local d = self.dots
+	if d ~= nil then self:Dot(UI.Path(b, 'RedPointTran'), 0, 0, 31, d.tasks + d.chests + d.requests > 0) end
 	if b == self.lobbyBtn then return end
 	self.lobbyBtn = b
 	UI.OnClick(b, function() M:Open() end)
@@ -1575,6 +1599,11 @@ function M.OnMine(retCode, tb)
 	local ok, err = pcall(M.ShowTab, M, tab)
 	if not ok then log('show: ' .. tostring(err)) end
 end
+function M.OnDots(retCode, tb)
+	if retCode ~= 0 or tb == nil then return end
+	M.dots = { tasks = tb.tasks or 0, chests = tb.chests or 0, requests = tb.requests or 0 }
+	M:TabDots()
+end
 function M.OnList(retCode, tb)
 	if retCode ~= 0 or tb == nil then return end
 	M.browse = tb.list
@@ -1637,7 +1666,7 @@ end
 
 function M:OnInit()
 	local ids = {}
-	for _, id in ipairs({ 9120, 9121, 9122, 9123, 9124, 9125, 9126, 9127, 9128, 9129, 9130, 9131, 9132, 9133, 9135, 9137, 9139 }) do ids[id] = 'response' .. id end
+	for _, id in ipairs({ 9120, 9121, 9122, 9123, 9124, 9125, 9126, 9127, 9128, 9129, 9130, 9131, 9132, 9133, 9134, 9135, 9137, 9139 }) do ids[id] = 'response' .. id end
 	if not UI.Proto(PROTO, 'revival_guild.proto', ids) then return end
 	UI.On('response9120', M.OnMine)
 	UI.On('response9121', M.OnList)
@@ -1653,6 +1682,7 @@ function M:OnInit()
 	UI.On('response9131', M.OnTaskClaim)
 	UI.On('response9132', M.OnChest)
 	UI.On('response9133', M.OnRanking)
+	UI.On('response9134', M.OnDots)
 	UI.On('response9135', M.OnBadge)
 	UI.On('response9137', M.OnShare)
 	UI.On('response9139', M.OnGuildView)

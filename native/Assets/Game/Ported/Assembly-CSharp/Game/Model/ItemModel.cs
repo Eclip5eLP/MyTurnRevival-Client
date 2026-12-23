@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Game.Manager;
+using Game.Manager.RedMgr;
 using Game.Config;
 using Google.Protobuf.Collections;
 using Protocol;
@@ -232,6 +233,7 @@ namespace Game.Model
 				if (!Singleton<TutorialModel>.Ref().IsTutorialLevel())
 				{
 					AddNewItemToNewItemDic(pItem);
+					Singleton<RedPointController>.Ref().OnNewCosmetic(pItem.cfg.GetItemType()); // REVIVAL
 					CardDetailModel.CheckUnlock(pItem);
 				}
 			}

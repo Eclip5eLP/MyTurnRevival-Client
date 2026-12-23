@@ -413,6 +413,9 @@ namespace Game.Manager.RedMgr
 			case 16:
 				Singleton<ItemModel>.Ref().RemoveNewAddCard(ItemType.FlashCard, id);
 				break;
+			case (int)Revival.Game.BattleMaps.RedPos: // REVIVAL
+				Singleton<ItemModel>.Ref().RemoveNewAddCard(ItemType.Map, id);
+				break;
 			}
 		}
 

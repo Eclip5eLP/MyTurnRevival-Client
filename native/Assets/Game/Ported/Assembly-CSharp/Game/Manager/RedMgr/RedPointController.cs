@@ -203,6 +203,9 @@ namespace Game.Manager.RedMgr
 			case "Lobby.Collect.CardCollet.Monument":
 				redPointData = redPointModel.GetMonumentRedPointParams();
 				break;
+			case Revival.Game.BattleMaps.RedNode: // REVIVAL
+				redPointData = new int[2] { 0, Singleton<Game.Model.ItemModel>.Ref().GetNewAddItemNum(Game.Config.ItemType.Map) };
+				break;
 			case "Lobby.TaskOut":
 				redPointData = redPointModel.GetTaskParams();
 				break;
@@ -249,6 +252,24 @@ namespace Game.Manager.RedMgr
 			}
 		}
 
+		/// <summary>REVIVAL: a cosmetic was added to the bag. The original only looked again at the next visit to the lobby.</summary>
+		public void OnNewCosmetic(Game.Config.ItemType type)
+		{
+			switch (type)
+			{
+			case Game.Config.ItemType.CardBack:
+			case Game.Config.ItemType.Emotion:
+			case Game.Config.ItemType.Monument:
+			case Game.Config.ItemType.Map:
+				SetRedPointNodeData("Lobby.Collect.CardCollet");
+				break;
+			case Game.Config.ItemType.Avatar:
+			case Game.Config.ItemType.AvatarFrame:
+				SetRedPointNodeData("Lobby.PlayerInfo");
+				break;
+			}
+		}
+
 		public void OnSyncStateRedPointMessage(RedPosType redPosType)
 		{
 			string message = string.Empty;
@@ -282,6 +303,9 @@ namespace Game.Manager.RedMgr
 				break;
 			case RedPosType.Monument:
 				SetRedPointLeafNodeData("Lobby.Collect.CardCollet.Monument");
+				break;
+			case Revival.Game.BattleMaps.RedPos: // REVIVAL
+				SetRedPointLeafNodeData(Revival.Game.BattleMaps.RedNode);
 				break;
 			case RedPosType.Activity:
 				SetRedPointLeafNodeData("Lobby.Active");

@@ -73,6 +73,10 @@ namespace Revival.Game
         }
 
         public const int PerLine = 3;
+        /// <summary>The maps' own red dot: its kind (after the game's RedPosType values) and its place in the red dot tree.</summary>
+        public const Protocol.RedPosType RedPos = (Protocol.RedPosType)100;
+        public const string RedNode = "Lobby.Collect.CardCollet.Map";
+
         const string RowName = "UIMapGroupItem"; // MyCollectingLayer.UIGroupItemName(CollectingType.Map)
 
         // The card back's frame (UI_Lobby_Card_Card_back, 163 x 285) is 6 thick left and right and 9 at the top, its name strip 49 high. Those keep
@@ -82,7 +86,7 @@ namespace Revival.Game
         static readonly Vector2 Cell = new Vector2(Border.x + Picture.x + Border.z, Border.w + Picture.y + Border.y);
         static Sprite _frame;
 
-        /// <summary>Adds the tab and the row prefab; before the list view is set up.</summary>
+        /// <summary>Adds the tab (with its red dot) and the row prefab; before the list view is set up.</summary>
         public static void AddTab(MyCollectingLayer layer)
         {
             LoopListView view = layer.LoopListView;
@@ -139,6 +143,8 @@ namespace Revival.Game
                 text.key = "UI_Lobby_MyCollecting_Maps";
                 text.GetComponent<Text>().text = LanguageMgr.LanguageUI(text.key);
             }
+            if (tab.transform.Find(layer.MuRedPoint.name) is RectTransform dot)
+                Singleton<global::Game.Manager.RedMgr.RedPointController>.Ref().CreateRedPoint(dot, RedNode);
         }
 
         static void Place(RectTransform rt)

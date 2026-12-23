@@ -26,6 +26,7 @@ namespace Game.Manager.RedMgr
 			"Lobby.Collect.CardCollet.CardBack",
 			"Lobby.Collect.CardCollet.Emoji",
 			"Lobby.Collect.CardCollet.Monument",
+			Revival.Game.BattleMaps.RedNode, // REVIVAL
 			"Lobby.Active",
 			"Lobby.BattlePass",
 			"Lobby.Friend",

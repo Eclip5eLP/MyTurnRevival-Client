@@ -179,10 +179,6 @@ namespace Game.UI.Logic
 				UICollectingItem uICollectingItem = items[i];
 				if (uICollectingItem.gameObject.activeSelf && uICollectingItem.IsNew)
 				{
-					if (item.CollectingType == CollectingType.Map)
-					{
-						continue; // REVIVAL: the server keeps no red dots for maps; a tap clears the mark (UICollectingItem)
-					}
 					InViewPointDic(uICollectingItem.Item.ActivateItemID, uICollectingItem.GetRedPosType());
 				}
 			}
@@ -303,6 +299,7 @@ namespace Game.UI.Logic
 			Singleton<RedPointController>.Ref().SetRedPointLeafNodeData("Lobby.Collect.CardCollet.CardBack");
 			Singleton<RedPointController>.Ref().SetRedPointLeafNodeData("Lobby.Collect.CardCollet.Emoji");
 			Singleton<RedPointController>.Ref().SetRedPointLeafNodeData("Lobby.Collect.CardCollet.Monument");
+			Singleton<RedPointController>.Ref().SetRedPointLeafNodeData(Revival.Game.BattleMaps.RedNode); // REVIVAL
 		}
 	}
 }

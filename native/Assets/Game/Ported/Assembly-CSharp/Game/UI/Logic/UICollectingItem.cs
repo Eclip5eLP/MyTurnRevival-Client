@@ -181,6 +181,8 @@ namespace Game.UI.Logic
 		{
 			switch (CollectingType)
 			{
+			case CollectingType.Map: // REVIVAL
+				return Revival.Game.BattleMaps.RedPos;
 			case CollectingType.Emoji:
 				return RedPosType.Face;
 			case CollectingType.Tombstone:
@@ -208,12 +210,7 @@ namespace Game.UI.Logic
 
 		public void OnClickNewObj()
 		{
-			if (NewObj != null && NewObj.activeSelf && CollectingType == CollectingType.Map)
-			{
-				Singleton<ItemModel>.Ref().RemoveNewAddCard(Game.Config.ItemType.Map, _collectingItem.ActivateItemID); // REVIVAL
-				SetNewShow(false);
-			}
-			else if (NewObj != null && NewObj.activeSelf)
+			if (NewObj != null && NewObj.activeSelf)
 			{
 				Singleton<RedPointController>.Ref().OnSyncStateRedPosProto(GetRedPosType(), _collectingItem.ActivateItemID, 1);
 				SetNewShow(false);
