@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -1997,5 +1997,117 @@
   "en": "<color=#fbc535>Event rule:</color> {0}",
   "ja": "<color=#fbc535>イベントルール：</color>{0}",
   "de": "<color=#fbc535>Event-Regel:</color> {0}"
+ },
+ "skillDesc_H051EX_T1": {
+  "id": "skillDesc_H051EX_T1",
+  "zh": "造成 {0} 伤害\r\n<color=#fbc535>延迟</color>：对全体敌方\r\n造成 {1} 伤害",
+  "zht": "造成 {0} 傷害\r\n<color=#fbc535>延遲</color>：對全體敵方\r\n造成 {1} 傷害",
+  "en": "Deal {0} damage\r\n<color=#fbc535>Delay</color>: {1} damage\r\nto all enemies",
+  "ja": "{0} ダメージを与える\r\n<color=#fbc535>遅延</color>：敵全体に\r\n{1} ダメージ",
+  "de": "Verursache {0} Schaden\r\n<color=#fbc535>Verzögert</color>: {1} Schaden\r\nan allen Gegnern"
+ },
+ "skillDesc_extra_H051EX_T1": {
+  "id": "skillDesc_extra_H051EX_T1",
+  "zh": "造成 {0} 伤害，<color=#fbc535>延迟</color>：对全体敌方造成 {1} 伤害",
+  "zht": "造成 {0} 傷害，<color=#fbc535>延遲</color>：對全體敵方造成 {1} 傷害",
+  "en": "Deal {0} damage. <color=#fbc535>Delay</color>: {1} damage to all enemies.",
+  "ja": "{0} ダメージを与える。<color=#fbc535>遅延</color>：敵全体に {1} ダメージ。",
+  "de": "Verursache {0} Schaden. <color=#fbc535>Verzögert</color>: {1} Schaden an allen Gegnern."
+ },
+ "skillDesc_H051C1_T2": {
+  "id": "skillDesc_H051C1_T2",
+  "zh": "切换以下一种真气：\r\n<color=#fbc535>青龙</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n换成新真气时获得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>咏唱</color> 可用 {0} 次",
+  "zht": "切換以下一種真氣：\r\n<color=#fbc535>青龍</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n換成新真氣時獲得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>詠唱</color> 可用 {0} 次",
+  "en": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color> <color=#fbc535>White Tiger</color>\r\n<color=#fbc535>Vermilion Bird</color> <color=#fbc535>Black Tortoise</color>\r\nNew Qi: gain <color=#fbc535>Charge</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
+  "ja": "気を1つ選んで切り替える\r\n<color=#fbc535>青龍</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n新しい気なら<color=#fbc535>力溜め</color>を得る\r\n<color=#fbc535>詠唱</color> 、{0} 回使用可能",
+  "de": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color> <color=#fbc535>Weißer Tiger</color>\r\n<color=#fbc535>Zinnobervogel</color> <color=#fbc535>Schwarze Schildkröte</color>\r\nNeues Qi: Erhalte <color=#fbc535>Aufladung</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar"
+ },
+ "skillDesc_H051C3_T3": {
+  "id": "skillDesc_H051C3_T3",
+  "zh": "全体友方获得\r\n{0} 能量和 {1} 护盾\r\n使自身技能卡\r\n费用 -1 <color=#fbc535>咏唱</color>",
+  "zht": "全體友方獲得\r\n{0} 能量和 {1} 護盾\r\n使自身技能卡\r\n費用 -1 <color=#fbc535>詠唱</color>",
+  "en": "All allies gain\r\n{0} Energy and {1} Shield\r\nThis hero's Skill cards\r\ncost 1 less <color=#fbc535>Chant</color>",
+  "ja": "味方全員は {0} エネルギーと\r\n{1} シールドを得る\r\n自身のスキルカードの\r\nコストを -1 <color=#fbc535>詠唱</color>",
+  "de": "Alle Verbündeten erhalten\r\n{0} Energie und {1} Schild\r\nSkillkarten dieses\r\nHelden kosten 1 weniger <color=#fbc535>Ritual</color>"
+ },
+ "HeroTalent_name_110051001": {
+  "id": "HeroTalent_name_110051001",
+  "zh": "[天赋1]麒麟之怒",
+  "zht": "[天賦1]麒麟之怒",
+  "en": "[Talent 1] Wrath of the Kylin",
+  "ja": "[天賦1]麒麟の怒り",
+  "de": "[Talent 1] Zorn des Kylin"
+ },
+ "HeroTalent_desc_110051001": {
+  "id": "HeroTalent_desc_110051001",
+  "zh": "EX霸者麒麟的延迟伤害减半，但对全体敌方生效",
+  "zht": "EX霸者麒麟的延遲傷害減半，但對全體敵方生效",
+  "en": "EX Overlord Kylin's Delay deals half the damage, but hits all enemies.",
+  "ja": "EX技「麒麟の覇気」の遅延ダメージは半分になるが、敵全体に当たる。",
+  "de": "Die Verzögerung von EX \"Kylin, der Bezwinger\" verursacht den halben Schaden, trifft aber alle Gegner."
+ },
+ "HeroTalent_story_110051001": {
+  "id": "HeroTalent_story_110051001",
+  "zh": "“谁敢对朕的子民动手，便是与整个麒麟谷为敌。”",
+  "zht": "“誰敢對朕的子民動手，便是與整個麒麟谷為敵。”",
+  "en": "\"Whoever raises a hand against one of Our subjects raises it against Us all.\"",
+  "ja": "「我が民に手を上げる者は、麒麟谷すべてを敵に回すと知れ。」",
+  "de": "\"Wer die Hand gegen einen Unserer Untertanen erhebt, erhebt sie gegen Uns alle.\""
+ },
+ "HeroTalent_name_110051002": {
+  "id": "HeroTalent_name_110051002",
+  "zh": "[天赋2]四灵流转",
+  "zht": "[天賦2]四靈流轉",
+  "en": "[Talent 2] Flow of the Four Spirits",
+  "ja": "[天賦2]四霊の流れ",
+  "de": "[Talent 2] Strom der vier Geister"
+ },
+ "HeroTalent_desc_110051002": {
+  "id": "HeroTalent_desc_110051002",
+  "zh": "灵兽真气法力消耗-1，每当切换到不同的真气时，获得1层蓄力",
+  "zht": "靈獸真氣法力消耗-1，每當切換到不同的真氣時，獲得1層蓄力",
+  "en": "Spirit Beast Qi costs 1 less Mana. Each time it switches you to a different Qi, gain 1 Charge.",
+  "ja": "「霊獣召喚」のコスト -1。別の気に切り替えるたび、力溜めを1得る。",
+  "de": "\"Qi der Geistertiere\" kostet 1 Mana weniger. Jedes Mal, wenn du damit zu einem anderen Qi wechselst, erhältst du 1 Aufladung."
+ },
+ "HeroTalent_story_110051002": {
+  "id": "HeroTalent_story_110051002",
+  "zh": "东西南北，四灵镇守山谷，却只听从一人的号令。",
+  "zht": "東西南北，四靈鎮守山谷，卻只聽從一人的號令。",
+  "en": "East, west, south, north: four spirits guard the valley, and all four answer to one voice.",
+  "ja": "東西南北、四霊が谷を守り、ただ一人の声に従う。",
+  "de": "Ost, West, Süd, Nord: Vier Geister bewachen das Tal, und alle vier folgen einer Stimme."
+ },
+ "HeroTalent_name_110051003": {
+  "id": "HeroTalent_name_110051003",
+  "zh": "[天赋3]王座庇护",
+  "zht": "[天賦3]王座庇護",
+  "en": "[Talent 3] Shelter of the Throne",
+  "ja": "[天賦3]玉座の庇護",
+  "de": "[Talent 3] Schutz des Throns"
+ },
+ "HeroTalent_desc_110051003": {
+  "id": "HeroTalent_desc_110051003",
+  "zh": "君临天下法力消耗-1，并使全体友方获得{0}护盾",
+  "zht": "君臨天下法力消耗-1，並使全體友方獲得{0}護盾",
+  "en": "Rule the World costs 1 less Mana and also grants all allies {0} Shield.",
+  "ja": "「君臨天下」のコスト -1。さらに味方全員に {0} シールドを付与する。",
+  "de": "\"Herrscher der Welt\" kostet 1 Mana weniger und gibt allen Verbündeten zusätzlich {0} Schild."
+ },
+ "HeroTalent_story_110051003": {
+  "id": "HeroTalent_story_110051003",
+  "zh": "王座并非安歇之所，而是立于百姓与风暴之间的高墙。",
+  "zht": "王座並非安歇之所，而是立於百姓與風暴之間的高牆。",
+  "en": "A throne is not a place to rest. It is the wall that stands between the people and the storm.",
+  "ja": "玉座は休む場所ではない。民と嵐の間に立つ壁である。",
+  "de": "Ein Thron ist kein Ort zum Ausruhen. Er ist die Mauer zwischen dem Volk und dem Sturm."
+ },
+ "skillState_desc_105132": {
+  "id": "skillState_desc_105132",
+  "zh": "技能卡费用降低 1",
+  "zht": "技能卡費用降低 1",
+  "en": "Skill cards cost 1 less.",
+  "ja": "スキルカードのコスト -1。",
+  "de": "Skillkarten kosten 1 weniger."
  }
 }

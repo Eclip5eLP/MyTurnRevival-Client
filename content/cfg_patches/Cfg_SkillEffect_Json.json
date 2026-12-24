@@ -1,5 +1,5 @@
 {
- "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Evil Sacrifice 2995201 (item 109952): 'Sacrifice an ally' dealt damage equal to the ally's HP, so a Shield, Bolster or Block kept it alive (live report 2026-12-10); it now sets the HP to 0, so it dies through anything (on-death effects such as Finale or Death Is Not the End still fire). Waves event challenges (Cfg_ArenaNPC triggerevent scripts, HP Blessing 104725 stacks) lowered after the new AI made them far harder (live 2026-12-07..10: Swimwear Hammer T3 1 win in 31, Promise of the Waves T2 3 of 9, T3 3 of 38): 138001 Swimwear Hammer T3 271 -> 201 (Craftswomen 370 -> 300 HP), 140001 Promise of the Waves T2 638 -> 580 (738 -> 680 with level 8 stats), 141001 T3 1080 -> 799 (1181 -> 900). 2026-12-10. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts 1065003 (new row, 2026-12-12): Crusader Emblem's state 46 also gives LE35_7, so a Choose option played by the boosted Skill card (BCard.parent, engine cardSum) gets the +50% too: Alchemist's Healing Spray heal / damage and Ground Elixir Shield got none (live report). Modifiers in one place (2026-12-13, tools/unify_modifiers.py, docs/MODIFIER_AUDIT.md): the ~100 rows that multiplied getStateSum(..., LE5_n) & co. themselves call the engine's judgeDamage / judgeTaken / judgeHealing / judgeReceived, their damageCal / healCal pass NONE, stored hits / heals / energy land through delayDamage / delayHeal / delayAnger. Item pools (2026-12-14): Chaotic Cube 2994801 (109948), Cosmos Cube 3072101 (1009) and Tactical Pack 2994901 (109949) pick from a fixed list of item cards that ended at 109960 / 109964; the battle items released 2026-12-10 (109961 Soul Chest, 109962 Perfume O'Love, 109963 Guru Scroll) could never come from them (live report).",
+ "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Evil Sacrifice 2995201 (item 109952): 'Sacrifice an ally' dealt damage equal to the ally's HP, so a Shield, Bolster or Block kept it alive (live report 2026-12-10); it now sets the HP to 0, so it dies through anything (on-death effects such as Finale or Death Is Not the End still fire). Waves event challenges (Cfg_ArenaNPC triggerevent scripts, HP Blessing 104725 stacks) lowered after the new AI made them far harder (live 2026-12-07..10: Swimwear Hammer T3 1 win in 31, Promise of the Waves T2 3 of 9, T3 3 of 38): 138001 Swimwear Hammer T3 271 -> 201 (Craftswomen 370 -> 300 HP), 140001 Promise of the Waves T2 638 -> 580 (738 -> 680 with level 8 stats), 141001 T3 1080 -> 799 (1181 -> 900). 2026-12-10. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts 1065003 (new row, 2026-12-12): Crusader Emblem's state 46 also gives LE35_7, so a Choose option played by the boosted Skill card (BCard.parent, engine cardSum) gets the +50% too: Alchemist's Healing Spray heal / damage and Ground Elixir Shield got none (live report). Modifiers in one place (2026-12-13, tools/unify_modifiers.py, docs/MODIFIER_AUDIT.md): the ~100 rows that multiplied getStateSum(..., LE5_n) & co. themselves call the engine's judgeDamage / judgeTaken / judgeHealing / judgeReceived, their damageCal / healCal pass NONE, stored hits / heals / energy land through delayDamage / delayHeal / delayAnger. Item pools (2026-12-14): Chaotic Cube 2994801 (109948), Cosmos Cube 3072101 (1009) and Tactical Pack 2994901 (109949) pick from a fixed list of item cards that ended at 109960 / 109964; the battle items released 2026-12-10 (109961 Soul Chest, 109962 Perfume O'Love, 109963 Guru Scroll) could never come from them (live report). Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents.",
  "1023001": {
   "id": 1023001,
   "effect_id": 1023,
@@ -2195,5 +2195,153 @@
   "hitAudio": [],
   "hitAnim": "",
   "showInterval": 0.0
+ },
+ "5053001": {
+  "id": 5053001,
+  "effect_id": 5053,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//Overlord Kylin lands\nvalue1=head(getStateAttr(getNowState(),seqValue));\ndelayDamage(target,value1,getNowState());",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgDie/Hero_Com_Hit_DmgDie.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgDie_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "2515002": {
+  "id": 2515002,
+  "effect_id": 105150,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "cards1=getTeamAttr(target,cardsNow);\ncards2=cardFilter(cards1,ownerCell,EQ,theAtkCell());//攻击者自己的卡\ncards3=cardFilter(cards2,skillType,EQ,2);//基础技能卡\ncards4=cardFilter(cards2,skillType,EQ,4);//衍生卡\ncards3=link(cards3,cards4);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(c:cards3){\n    states1=getCardAttr(c,states);\n    states1=stateFilter(states1,stateId,EQ,23);\n    n=size(states1);\n    stack=0;\n    if(n>0){\n        state1=head(states1);\n        stack=getStateAttr(state1,nowStack);\n    }\n    mp0=getCardAttr(c,cardCfgMp);\n    if(mp0>stack){//最多将基础法力消耗减到0\n        addState(c,23,1);\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2512101": {
+  "id": 2512101,
+  "effect_id": 105121,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "value0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\ndamageCal(0,target,value0,AF,all);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgWhite_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "2512102": {
+  "id": 2512102,
+  "effect_id": 105121,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "value1=judgeDamage(theAtkCell(),value0,AD);\nfor(t:target){\n  addState(t,105121,1,LEX,value1);\n  showHitFx(t);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Rotten_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2513501": {
+  "id": 2513501,
+  "effect_id": 105135,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "card1=createCard(theAtkCell(),105131);\ncard2=createCard(theAtkCell(),105132);\ncard3=createCard(theAtkCell(),105133);\ncard4=createCard(theAtkCell(),105134);\naddState(card1,104,1);\naddState(card2,104,1);\naddState(card3,104,1);\naddState(card4,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards1=rightAppend(cards1,card2);\ncards1=rightAppend(cards1,card3);\ncards1=rightAppend(cards1,card4);\nsetTeamAttr(target,selectLib1,cards1);\nselectCard(1,2);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2513502": {
+  "id": 2513502,
+  "effect_id": 105135,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "a=3;",
+  "para3": "//可使用 a 次\ncard0=getNowSkill();\nstates1=getCardAttr(card0,states);\nstates2=stateFilter(states1,stateId,EQ,44);\nn=size(states2);\nreUseTimes1=0;//以临时变量temp_reUsseTimes来记录该卡的已使用次数,默认为0;\nif(n>0){//如果使用的卡牌上有已使用标记，则取其上的临时变量\n    reUseTimes1=getCardAttr(card0,temp_reUseTimes);\n}\nm=a-2;\nif(reUseTimes1<=m){\n    cell1=getCardAttr(card0,ownerCell);\n    hp1=getCellAttr(theAtkCell(),hpNow);\n    if(hp1>0){//如果自己还活着\n        skillId1=getCardAttr(card0,skillId);\n        card1=createCard(cell1,skillId1);\n        reUseTimes1=reUseTimes1+1;\n        setCardAttr(card1,temp_reUseTimes,reUseTimes1);//卡牌使用次数+1\n        addState(card1,44,reUseTimes1);//安装使用次数计数\n        //看被复制的技能卡是否有记录皮肤ID,如果有，则给卡牌安装状态记录皮肤ID\n        states20=stateFilter(states1,stateId,EQ,20);\n        if(size(states20)>0){\n            state20=head(states20);\n            skin=0;\n            seqValue=getStateAttr(state20,seqValue);\n            if(size(seqValue)>0){\n                skin=last(seqValue);\n            }\n            if(skin>0){//如果有记录皮肤\n                addState(card1,20,1,LE117,skin);\n            }\n        }\n    }elseif(TRUE){//如果自己已经死了，直接变成羁绊之泪\n        card1=createCard(theAtkTeam(),1000);\n    }\n    addState(card1,101,1);\n    cards1=getTeamAttr(target,cardsNow);\n    cards2=rightAppend(cards1,card1);\n    setTeamAttr(target,cardsNow,cards2);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "3513501": {
+  "id": 3513501,
+  "effect_id": 205135,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "cards3=getTeamAttr(target,selectLib2);\nfor(t:cards3){\n  now1=stateFilter(getCellAttr(theAtkCell(),states),stateId,EQ,getCardAttr(t,skillId));\n  n0=size(now1);\n  useCard(target,t);\n  if(n0==0){\n    states3=stateFilter(getCellAttr(theAtkCell(),states),stateId,EQ,56);\n    curCharge=0;\n    if(size(states3)>0){\n      curCharge=getStateAttr(head(states3),nowStack);\n    }\n    if(curCharge<toInt(getGlobalConfig(chargeLimit))){\n      addState(theAtkCell(),56,1);\n      showHitFx(theAtkCell());\n    }\n  }\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Chant_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2515101": {
+  "id": 2515101,
+  "effect_id": 105151,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=30;",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addCellAnger(t,a);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2515102": {
+  "id": 2515102,
+  "effect_id": 105151,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "cards1=getTeamAttr(target,cardsNow);\ncards2=cardFilter(cards1,ownerCell,EQ,theAtkCell());//攻击者自己的卡\ncards3=cardFilter(cards2,skillType,EQ,2);//基础技能卡\ncards4=cardFilter(cards2,skillType,EQ,4);//衍生卡\ncards3=link(cards3,cards4);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(c:cards3){\n    states1=getCardAttr(c,states);\n    states1=stateFilter(states1,stateId,EQ,23);\n    n=size(states1);\n    stack=0;\n    if(n>0){\n        state1=head(states1);\n        stack=getStateAttr(state1,nowStack);\n    }\n    mp0=getCardAttr(c,cardCfgMp);\n    if(mp0>stack){//最多将基础法力消耗减到0\n        addState(c,23,1);\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2515103": {
+  "id": 2515103,
+  "effect_id": 105151,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=1;",
+  "para3": "//抉择全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nadd1=getStateSum(theAtkCell(),LE31_0);//考虑攻击者的护盾加成\nadd2=getStateSum(theAtkCell(),LE31_2);\nif(1+add1<0){\n  add1=-1;\n}\nif(1+add2<0){\n  add2=-1;\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  add3=getStateSum(t,LE32_0);//考虑被攻击者的护盾加成\n  add4=getStateSum(t,LE32_2);\n  if(1+add3<0){\n    add3=-1;\n  }\n  if(1+add4<0){\n    add4=-1;\n  }\n  addSum=(1+add1)*(1+add2)*(1+add3)*(1+add4);\n  value1=addSum*value0;\n  delta=limit*hpMax-curShield;//delta=护盾上限-当前护盾\n  if(delta>=value1){//如果不会超出护盾上限\n    addState(t,19,1,LE18,value0);\n  }elseif(delta>0 && delta<value1){//如果超出护盾上限且当前值没有超出护盾上限\n    value2=delta/addSum;\n    addState(t,19,1,LE18,value2);\n  }\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
  }
 }

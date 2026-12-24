@@ -11066,7 +11066,7 @@
  "skillState_desc_105021": "Your next melody this turn affects all allies or all enemies.",
  "skillState_desc_105121": "Take {0} damage at the end of this turn.",
  "skillState_desc_105131": "Attack cards and Skill cards give you 20 Energy.",
- "skillState_desc_105132": "Skill cards cost 1 less. Stacks.",
+ "skillState_desc_105132": "Skill cards cost 1 less.",
  "skillState_desc_105133": "Attack cards deal double damage.",
  "skillState_desc_105134": "When dealing direct damage, gain Shield equal to double the damage dealt.",
  "skillState_desc_105141": "Your next Attack card this turn deals 50% more damage.",
