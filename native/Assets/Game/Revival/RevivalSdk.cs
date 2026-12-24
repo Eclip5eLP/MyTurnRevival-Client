@@ -61,6 +61,8 @@ namespace Revival.Game
             Application.OpenURL(RevivalSite() + "account.html");
         }
 
+        public const string SupportUrl = "https://discord.gg/nCDUuaDCx7";   // "Contact support" (login screen, lobby menu)
+
         // Website from the login reply's appUrl (the server decides), else the live site
         private static string RevivalSite()
         {
@@ -239,8 +241,8 @@ namespace Revival.Game
 
         public void ServiceShowService(int serverId, int playerId, string playerName, int playerLevel, int vipLevel, string gameVersion, string uuid, bool enterGame)
         {
-            // The Feiyu support page is gone; open the revival website (as the APK's RevivalWeb.support)
-            Application.OpenURL(RevivalSite());
+            // The Feiyu support page is gone; players get help on the community Discord
+            Application.OpenURL(SupportUrl);
         }
 
         public string GetDataAppId()

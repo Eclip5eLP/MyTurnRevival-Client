@@ -53,7 +53,7 @@ choose) as events and receives the resulting event stream (damage, states, new c
 - **Server**: a new server replaces Feiyu's login, game and CDN servers. A local copy for development is in `server/`
   (`docs/TEST_SERVER.md`).
 - **Client** (`client/build.py`): login host and port rewritten in the metadata; a relay inside the app carries the game
-  connection over `wss://` (so it passes HTTPS-only hosting); payments, user-center and support links redirected; dead SDKs
+  connection over `wss://` (so it passes HTTPS-only hosting); payments and user-center links redirected, "Contact support" opens the community Discord; dead SDKs
   removed; a few behaviour fixes as arm64 byte patches. Each change and its reason: `docs/CLIENT_PATCHES.md`.
 - **Content** (`content/`, applied by `cdn/build.py`): English translation of the whole game (`lang/`), config changes
   (`cfg_patches/`: economy, events, seasons, new items), Lua changes and additions (`lua/`), English versions of Chinese-only

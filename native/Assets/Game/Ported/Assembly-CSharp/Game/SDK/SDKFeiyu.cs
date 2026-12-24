@@ -1,4 +1,4 @@
-// Partly ported: GetChannelId, DoUserCenter/ServiceShowService -> revival website (the rest of this Feiyu SDK wrapper is still a stub; the revival runs without the SDK).
+// Partly ported: GetChannelId, DoUserCenter -> revival website, ServiceShowService -> Discord (the rest of this Feiyu SDK wrapper is still a stub; the revival runs without the SDK).
 namespace Game.SDK
 {
 	public class SDKFeiyu : SDKInterface
@@ -94,8 +94,8 @@ namespace Game.SDK
 
 		public void ServiceShowService(int serverId, int playerId, string playerName, int playerLevel, int vipLevel, string gameVersion, string uuid, bool enterGame)
 		{
-			// REVIVAL: the Feiyu support page is gone; open the revival website (as the APK's RevivalWeb.support)
-			UnityEngine.Application.OpenURL(RevivalSite());
+			// REVIVAL: the Feiyu support page is gone; open the community Discord
+			UnityEngine.Application.OpenURL(Revival.Game.RevivalSdk.SupportUrl);
 		}
 
 		public void ConfirmMigrationCode(string migrationCode)
