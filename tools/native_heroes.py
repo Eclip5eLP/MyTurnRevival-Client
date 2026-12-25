@@ -7,6 +7,8 @@ content/native/heroes/<H###_S#>/ holds
   charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285)
   charm.png   256 x 256: portrait (head about 150 px high, face at 133, 112)
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
+  illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
+  SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
 A folder of an original skin changes its three bundles (char, sglpic_charl, sglpic_charm). Any other folder makes a new skin with bundles
 of its own, from the hero's S0 ones; the config rows (Cfg_HeroSkin ...) are the main repo's tools/content_moon_skin.py.
 
@@ -28,9 +30,14 @@ SRC = ROOT / 'content' / 'native' / 'heroes'
 POSES = ('Idle', 'Atk', 'Cast', 'Hit')
 KINDS = {'char': 'assets/hotres/char/char_{}.bundle', 'charl': 'assets/hotres/sglpic/sglpic_charl/sglpic_charl_multiple_{}_x0.bundle',
          'charm': 'assets/hotres/sglpic/sglpic_charm/sglpic_charm_multiple_{}_x0.bundle'}
+# pictures made from another hero's bundle of the same kind
+OTHERS = {'illustration': 'assets/hotres/sglpic/sglpic_illustration/sglpic_illustration_{}_x0.bundle', 'card': 'assets/hotres/sglpic/sglpic_card/{}.bundle'}
+TEMPLATES = {'illustration': 'assets/hotres/sglpic/sglpic_illustration/sglpic_illustration_h049_s0_x0.bundle', 'card': 'assets/hotres/sglpic/sglpic_card/sglpic_card_h022c1a.bundle'}
 # the windows the game cuts out of the pictures (x, y from the lower left, width, height); index = sprite number
 WINDOWS = {'charl': [(0, 304, 1024, 720), (341, 421, 366, 430), (0, 573, 1024, 256), (258, 572, 766, 256), (439, 361, 153, 546), (261, 572, 537, 256), (0, 0, 1024, 1024)],
-           'charm': [(0, 0, 256, 256), (0, 53, 256, 160), (53, 64, 160, 160), (35, 0, 200, 256), (30, 95, 192, 96)]}
+           'charm': [(0, 0, 256, 256), (0, 53, 256, 160), (53, 64, 160, 160), (35, 0, 200, 256), (30, 95, 192, 96)],
+           'illustration': [(0, 0, 600, 780), (115, 225, 366, 430)], 'card': [(102, 24, 307, 208)]}
+SIZES = {'charl': (1024, 1024), 'charm': (256, 256), 'illustration': (600, 780), 'card': (512, 256)}
 
 
 def base_of(name: str) -> str:
@@ -38,16 +45,26 @@ def base_of(name: str) -> str:
 
 
 def heroes() -> dict:
-    """{bundle: (kind, source folder)}"""
-    return {path.format(p.parent.name.lower()): (kind, p.parent) for p in sorted(SRC.glob('*/hero.json')) for kind, path in KINDS.items()}
+    """{bundle: (kind, source folder or picture)}"""
+    out = {}
+    for p in sorted(SRC.glob('*/hero.json')):
+        out.update({path.format(p.parent.name.lower()): (kind, p.parent) for kind, path in KINDS.items()})
+        if (p.parent / 'illustration.png').exists():
+            out[OTHERS['illustration'].format(p.parent.name.lower())] = ('illustration', p.parent / 'illustration.png')
+        out.update({OTHERS['card'].format(c.stem.lower()): ('card', c) for c in sorted(p.parent.glob('SglPic_Card_*.png'))})
+    return out
 
 
 def like(kind: str, src: Path) -> str:
     """The bundle it is made from."""
+    if kind in TEMPLATES:
+        return TEMPLATES[kind]
     return KINDS[kind].format(base_of(src.name).lower())
 
 
 def source_hash(kind: str, src: Path) -> str:
+    if kind in TEMPLATES:
+        return hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.parent.name}:{src.name}'.encode() + src.read_bytes()).hexdigest()
     spec = json.loads((src / 'hero.json').read_text(encoding='utf-8'))
     h = hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.name}'.encode())  # a change of this tool makes them anew
     if kind == 'char':
@@ -123,7 +140,44 @@ def renamed(v, old: str, new: str):
     return v
 
 
+def picture(content: Path, kind: str, png: Path) -> bytes:
+    """An illustration or a card in a bundle of its own: another hero's one with the texture, the names and the windows replaced."""
+    import UnityPy
+    from UnityPy.enums import TextureFormat
+    from UnityPy.export.Texture2DConverter import image_to_texture2d
+    art = Image.open(png).convert('RGBA')
+    if art.size != SIZES[kind]:
+        raise SystemExit(f'{png}: {art.size}, not {SIZES[kind]}')
+    name = png.stem if kind == 'card' else f'SglPic_Illustration_{png.parent.name}_X0'
+    path = f'assets/hotres/sglpic/sglpic_{kind}/{name.lower()}'
+    env = UnityPy.load(str(content / TEMPLATES[kind]))
+    for o in env.objects:
+        t = o.read_typetree()
+        if o.type.name == 'Texture2D':
+            fmt = TextureFormat(t['m_TextureFormat'])
+            if fmt == TextureFormat.ETC_RGB4 and art.getchannel('A').getextrema()[0] < 255:
+                fmt = TextureFormat.ETC2_RGBA8
+            data, fmt = image_to_texture2d(art, fmt)
+            t.update({'m_Name': name, 'm_Width': art.width, 'm_Height': art.height, 'm_TextureFormat': int(fmt), 'm_CompleteImageSize': len(data), 'm_MipCount': 1,
+                      'image data': data, 'm_StreamData': {'offset': 0, 'size': 0, 'path': ''}})
+        elif o.type.name == 'Sprite':
+            n = t['m_Name'].rsplit('_', 1)[1]
+            w = WINDOWS[kind][int(n)]
+            quad(t, w, w[2] / 2, w[3] / 2, 120.0, art.size)
+            t['m_Name'] = f'{name}_{n}'
+        elif o.type.name == 'AssetBundle':
+            t['m_Name'] = t['m_AssetBundleName'] = f'{path}.bundle'
+            t['m_Container'] = [(f'{path}.png', v) for _, v in t['m_Container']]
+        o.save_typetree(t)
+    (_, inner), = [(k, v) for k, v in env.file.files.items() if '.' not in k]
+    env.file.files.clear()
+    env.file.files['CAB-' + source_hash(kind, png)] = inner
+    return env.file.save(packer='lz4')
+
+
 def bundle(content: Path, kind: str, src: Path) -> bytes:
+    if kind in TEMPLATES:
+        return picture(content, kind, src)
     import UnityPy
     from UnityPy.enums import TextureFormat
     from UnityPy.export.Texture2DConverter import image_to_texture2d
@@ -138,9 +192,8 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
     art, place, target = None, {}, None
     if kind != 'char':
         art = Image.open(src / f'{kind}.png').convert('RGBA')
-        full = WINDOWS[kind][6 if kind == 'charl' else 0][2:]
-        if art.size != full:
-            raise SystemExit(f'{name}/{kind}.png: {art.size}, not {full}')
+        if art.size != SIZES[kind]:
+            raise SystemExit(f'{name}/{kind}.png: {art.size}, not {SIZES[kind]}')
         target = next(o.path_id for o in env.objects if o.type.name == 'Texture2D')
     elif poses:
         art, place = pack(src, poses)
