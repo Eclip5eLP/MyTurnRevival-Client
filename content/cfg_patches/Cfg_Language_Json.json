@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py. Delayed debuffs (skillState_desc_42, 45, 102021, 103151, 103941, 104151, 104152, 109942-109944): they land at the end of the carrier's next turn, not of \"this turn\"; Decay (42) may land in the same turn (Voodoo Doll).",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8909,5 +8909,75 @@
   "en": "Take {0} damage at the end of your next turn.",
   "ja": "次の自分のターン終了時、{0} ダメージを受ける。",
   "de": "Erleidet am Ende deines nächsten Zuges {0} Schaden."
+ },
+ "skillState_desc_45": {
+  "id": "skillState_desc_45",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_102021": {
+  "id": "skillState_desc_102021",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_103151": {
+  "id": "skillState_desc_103151",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、 {0} ダメージを受ける。"
+ },
+ "skillState_desc_103941": {
+  "id": "skillState_desc_103941",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_104151": {
+  "id": "skillState_desc_104151",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_104152": {
+  "id": "skillState_desc_104152",
+  "zh": "自身下回合结束时受到{0}伤害，并将其传递给生命最高的友方",
+  "zht": "自身下回合結束時受到{0}傷害，並將其傳遞給生命最高的友方",
+  "en": "Take {0} damage at the end of this turn and pass it to your friend with highest life",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_109942": {
+  "id": "skillState_desc_109942",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_109943": {
+  "id": "skillState_desc_109943",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_109944": {
+  "id": "skillState_desc_109944",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "skillState_desc_42": {
+  "id": "skillState_desc_42",
+  "zh": "自身回合结束时受到{0}伤害",
+  "zht": "自身回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your turn. ",
+  "ja": "このターンの終了時、{0} ダメージを受ける。"
  }
 }
