@@ -1,5 +1,5 @@
 // Ported from the 2.1 arm64 build (Game.UI.Logic.EmptyDialogLayer incl. <>c, <Show>d__8). All methods ported.
-// Revival: none.
+// Revival: Show counts real seconds.
 using System.Collections;
 using Game.Controller;
 using Game.Manager;
@@ -49,7 +49,8 @@ namespace Game.UI.Logic
 				}
 				count++;
 				TextMsg.text = string.Format("{0}{1}({2})", _msg, _dotStrs[count % _dotStrs.Length], _maxReconnectTime);
-				yield return Constant.WaitSec1;
+				// REVIVAL: real time: a replay at 2x counted twice as fast, a paused one not at all (live report 2026-12-25).
+				yield return new UnityEngine.WaitForSecondsRealtime(1f);
 				_maxReconnectTime--;
 			}
 		}

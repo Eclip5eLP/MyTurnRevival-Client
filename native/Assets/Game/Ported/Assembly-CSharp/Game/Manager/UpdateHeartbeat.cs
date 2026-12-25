@@ -94,9 +94,29 @@ namespace Game.Manager
 
 		public void RunHeartbeat()
 		{
-			CancelInvoke("Heartbeat");
 			_lastTime = Time.realtimeSinceStartup;
-			InvokeRepeating("Heartbeat", _heartbeatFrequency, _heartbeatFrequency);
+			_nextHeartbeat = _lastTime + _heartbeatFrequency;
+		}
+
+		// REVIVAL: heartbeat and reconnect go by real time. The original's Invoke / InvokeRepeating follow Time.timeScale, which a
+		// replay sets to its speed, and to almost 0 while it is paused: no heartbeat went out and no reconnect was tried.
+		private float _nextHeartbeat = float.MaxValue;
+
+		private float _reconnectAt = float.MaxValue;
+
+		private void Update()
+		{
+			float now = Time.realtimeSinceStartup;
+			if (now >= _nextHeartbeat)
+			{
+				_nextHeartbeat = now + _heartbeatFrequency;
+				Heartbeat();
+			}
+			if (now >= _reconnectAt)
+			{
+				_reconnectAt = float.MaxValue;
+				RunReConnect();
+			}
 		}
 
 		private void Heartbeat()
@@ -168,15 +188,14 @@ namespace Game.Manager
 
 		public void StopReConnect()
 		{
-			CancelInvoke("RunReConnect");
+			_reconnectAt = float.MaxValue;
 			_isStopReconnect = true;
 		}
 
 		private void ReConnect()
 		{
 			_isStopReconnect = false;
-			CancelInvoke("RunReConnect");
-			Invoke("RunReConnect", 1f);
+			_reconnectAt = Time.realtimeSinceStartup + 1f;
 		}
 
 		private void RunReConnect()
