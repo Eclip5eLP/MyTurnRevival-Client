@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moonlit Hare: tools/content_moon_skin.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8597,5 +8597,85 @@
   "en": "\"One for you, one for me. No, the wine you may keep.\"",
   "ja": "「あなたに一つ、私に一つ。いえ、お酒はどうぞそのままで」",
   "de": "\"Eins für dich, eins für mich. Nein, den Wein darfst du behalten.\""
+ },
+ "itemName_H038_S1_X0": {
+  "id": "itemName_H038_S1_X0",
+  "zh": "蜜糖旋律",
+  "zht": "蜜糖旋律",
+  "en": "Sugar Melody",
+  "ja": "砂糖のメロディ",
+  "de": "Zuckermelodie"
+ },
+ "itemDesc_H038_S1_X0": {
+  "id": "itemDesc_H038_S1_X0",
+  "zh": "琴师皮肤蜜糖旋律",
+  "zht": "琴師皮膚蜜糖旋律",
+  "en": "Musician skin: Sugar Melody",
+  "ja": "琴師スキン：砂糖のメロディ",
+  "de": "Musikerin-Skin: Zuckermelodie"
+ },
+ "itemName_portrait_H038_S1_X0": {
+  "id": "itemName_portrait_H038_S1_X0",
+  "zh": "蜜糖旋律头像",
+  "zht": "蜜糖旋律頭像",
+  "en": "Sugar Melody Portrait",
+  "ja": "砂糖のメロディ",
+  "de": "Porträt: Zuckermelodie"
+ },
+ "itemDesc_portrait_H038_S1_X0": {
+  "id": "itemDesc_portrait_H038_S1_X0",
+  "zh": "皮肤“蜜糖旋律”的头像。",
+  "zht": "皮膚“蜜糖旋律”的頭像。",
+  "en": "A portrait from the skin \"Sugar Melody\".",
+  "ja": "スキン「砂糖のメロディ」のアイコン。",
+  "de": "Ein Porträt aus dem Skin \"Zuckermelodie\"."
+ },
+ "skinTips_H038_S1_X0": {
+  "id": "skinTips_H038_S1_X0",
+  "zh": "糖浆作弦，焦糖为架\r\n调音全凭味道\r\n“再来一曲？再来一块马卡龙”",
+  "zht": "糖漿作弦，焦糖為架\r\n調音全憑味道\r\n“再來一曲？再來一塊馬卡龍”",
+  "en": "Strings of syrup, a frame of caramel.\r\nShe tunes it by taste.\r\n\"One more song? One more macaron.\"",
+  "ja": "弦はシロップ、胴はキャラメル。\r\n調律は味見で。\r\n「もう一曲？ マカロンをもう一つ」",
+  "de": "Saiten aus Sirup, ein Rahmen aus Karamell.\r\nGestimmt wird nach Geschmack.\r\n\"Noch ein Lied? Noch ein Macaron.\""
+ },
+ "itemName_H048_S1_X0": {
+  "id": "itemName_H048_S1_X0",
+  "zh": "无尽寒冬",
+  "zht": "無盡寒冬",
+  "en": "Endless Winter",
+  "ja": "終わらぬ冬",
+  "de": "Endloser Winter"
+ },
+ "itemDesc_H048_S1_X0": {
+  "id": "itemDesc_H048_S1_X0",
+  "zh": "堕落之翼皮肤无尽寒冬",
+  "zht": "墮落之翼皮膚無盡寒冬",
+  "en": "Fallen Wings skin: Endless Winter",
+  "ja": "堕落の翼スキン：終わらぬ冬",
+  "de": "Gefallene Schwinge-Skin: Endloser Winter"
+ },
+ "itemName_portrait_H048_S1_X0": {
+  "id": "itemName_portrait_H048_S1_X0",
+  "zh": "无尽寒冬头像",
+  "zht": "無盡寒冬頭像",
+  "en": "Endless Winter Portrait",
+  "ja": "終わらぬ冬",
+  "de": "Porträt: Endloser Winter"
+ },
+ "itemDesc_portrait_H048_S1_X0": {
+  "id": "itemDesc_portrait_H048_S1_X0",
+  "zh": "皮肤“无尽寒冬”的头像。",
+  "zht": "皮膚“無盡寒冬”的頭像。",
+  "en": "A portrait from the skin \"Endless Winter\".",
+  "ja": "スキン「終わらぬ冬」のアイコン。",
+  "de": "Ein Porträt aus dem Skin \"Endloser Winter\"."
+ },
+ "skinTips_H048_S1_X0": {
+  "id": "skinTips_H048_S1_X0",
+  "zh": "她落下之处，白雪染红\r\n她离去之后，冰雪永不消融\r\n“春天是一个承诺。我的兑现方式，有些不同”",
+  "zht": "她落下之處，白雪染紅\r\n她離去之後，冰雪永不消融\r\n“春天是一個承諾。我的兌現方式，有些不同”",
+  "en": "Where she lands, the snow turns red.\r\nWhere she has been, it never thaws.\r\n\"Spring is a promise. I keep mine differently.\"",
+  "ja": "舞い降りた場所の雪は赤く染まる。\r\n去った場所の雪は二度と溶けない。\r\n「春とは約束。私の守り方は、少し違う」",
+  "de": "Wo sie landet, färbt sich der Schnee rot.\r\nWo sie war, taut er nie mehr.\r\n\"Der Frühling ist ein Versprechen. Ich halte meine anders.\""
  }
 }

@@ -1,5 +1,5 @@
 {
- "_comment": "Portraits of skins: the original rows show a placeholder (SglPic_Portrait_001); these show the portrait item's own picture. Kylin's skin Moonlit Hare: tools/content_moon_skin.py.",
+ "_comment": "Portraits of skins: the original rows show a placeholder (SglPic_Portrait_001); these show the portrait item's own picture. Skins of our own: tools/content_own_skins.py.",
  "554": {
   "id": 554,
   "order": 189,
@@ -3575,7 +3575,7 @@
   "order": 446,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H048_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H048_S1_X0.png|2",
   "activeItem": 126811,
   "resourceType": 120607,
   "consume": 500,
@@ -3715,7 +3715,7 @@
   "order": 456,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H038_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H038_S1_X0.png|2",
   "activeItem": 126821,
   "resourceType": 120607,
   "consume": 500,

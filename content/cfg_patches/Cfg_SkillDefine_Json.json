@@ -6089,7 +6089,7 @@
   "skill_id": 105022,
   "name_language": "skillName_H038EXa",
   "skillDesc_language": "skillDesc_H033C4a",
-  "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H033C4a.png",
+  "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H038EXa.png",
   "skillFx": [
    "Assets/HotRes/Char/Char_H038_S0/Char_H038_S0_X0_CastVFX.prefab",
    ""
@@ -6135,7 +6135,7 @@
   "skill_id": 105023,
   "name_language": "skillName_H038EXb",
   "skillDesc_language": "skillDesc_H033C4b",
-  "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H033C4b.png",
+  "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H038EXb.png",
   "skillFx": [
    "Assets/HotRes/Char/Char_H038_S0/Char_H038_S0_X0_CastVFX.prefab",
    ""

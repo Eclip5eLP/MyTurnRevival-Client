@@ -11,7 +11,7 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
   SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
 A folder of an original skin changes its three bundles (char, sglpic_charl, sglpic_charm). Any other folder makes a new skin with bundles
-of its own, from the hero's S0 ones; the config rows (Cfg_HeroSkin ...) are the main repo's tools/content_moon_skin.py.
+of its own, from the hero's S0 ones; the config rows (Cfg_HeroSkin ...) are the main repo's tools/content_own_skins.py.
 
 The game stands every pose on the lower edge of its picture (GameActor.SetAction), so nothing may be left below the soles. The head and
 middle anchors do not follow the picture (official heroes: about 2.2 and 1.4 high).
@@ -117,20 +117,27 @@ def resize(t: dict, units: float) -> None:
 
 
 def pack(src: Path, poses: dict):
-    """(atlas, {pose: rectangle})"""
-    size, place, x, y, row = 1024, {}, 2, 2, 0
-    atlas = Image.new('RGBA', (size, size))
+    """(atlas, {pose: rectangle}): 1024 x 1024, or the smallest sheet that holds them"""
     pics = {n: Image.open(src / f'{n}.png').convert('RGBA') for n in poses}
-    for n in sorted(pics, key=lambda q: -pics[q].height):
-        w, h = pics[n].size
-        if x + w + 2 > size:
-            x, y, row = 2, y + row + 4, 0
-        if y + h + 2 > size:
-            raise SystemExit(f'{src.name}: the poses do not fit into {size} x {size}')
+    best = None
+    for wide in range(1024, 2049, 128):
+        place, x, y, row = {}, 2, 2, 0
+        for n in sorted(pics, key=lambda q: -pics[q].height):
+            w, h = pics[n].size
+            if x + w + 2 > wide:
+                x, y, row = 2, y + row + 4, 0
+            place[n] = (x, y, w, h)
+            x, row = x + w + 4, max(row, h)
+        high = max(1024, (y + row + 2 + 3) // 4 * 4)
+        if high <= 2048 and max(p.width for p in pics.values()) + 4 <= wide and (best is None or wide * high < best[0] * best[1]):
+            best = wide, high, place
+    if best is None:
+        raise SystemExit(f'{src.name}: the poses do not fit into 2048 x 2048')
+    wide, high, place = best
+    atlas = Image.new('RGBA', (wide, high))
+    for n, (x, y, w, h) in place.items():
         atlas.paste(pics[n], (x, y))
-        place[n] = (x, size - y - h, w, h)
-        x, row = x + w + 4, max(row, h)
-    return atlas, place
+    return atlas, {n: (x, high - y - h, w, h) for n, (x, y, w, h) in place.items()}
 
 
 def renamed(v, old: str, new: str):
