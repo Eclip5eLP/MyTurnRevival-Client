@@ -1,5 +1,5 @@
 {
- "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Evil Sacrifice 2995201 (item 109952): 'Sacrifice an ally' dealt damage equal to the ally's HP, so a Shield, Bolster or Block kept it alive (live report 2026-12-10); it now sets the HP to 0, so it dies through anything (on-death effects such as Finale or Death Is Not the End still fire). Waves event challenges (Cfg_ArenaNPC triggerevent scripts, HP Blessing 104725 stacks) lowered after the new AI made them far harder (live 2026-12-07..10: Swimwear Hammer T3 1 win in 31, Promise of the Waves T2 3 of 9, T3 3 of 38): 138001 Swimwear Hammer T3 271 -> 201 (Craftswomen 370 -> 300 HP), 140001 Promise of the Waves T2 638 -> 580 (738 -> 680 with level 8 stats), 141001 T3 1080 -> 799 (1181 -> 900). 2026-12-10. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts 1065003 (new row, 2026-12-12): Crusader Emblem's state 46 also gives LE35_7, so a Choose option played by the boosted Skill card (BCard.parent, engine cardSum) gets the +50% too: Alchemist's Healing Spray heal / damage and Ground Elixir Shield got none (live report). Modifiers in one place (2026-12-13, tools/unify_modifiers.py, docs/MODIFIER_AUDIT.md): the ~100 rows that multiplied getStateSum(..., LE5_n) & co. themselves call the engine's judgeDamage / judgeTaken / judgeHealing / judgeReceived, their damageCal / healCal pass NONE, stored hits / heals / energy land through delayDamage / delayHeal / delayAnger. Item pools (2026-12-14): Chaotic Cube 2994801 (109948), Cosmos Cube 3072101 (1009) and Tactical Pack 2994901 (109949) pick from a fixed list of item cards that ended at 109960 / 109964; the battle items released 2026-12-10 (109961 Soul Chest, 109962 Perfume O'Love, 109963 Guru Scroll) could never come from them (live report). Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents.",
+ "_comment": "Fatigue (states 28/29, dur_effect 1023): 'Skill and Gear cards cost +1'. The shipped script installed LE14_0, which the client's cost display (PvpCardBuffController.ResetCardPower: LE13/LE14 _0 + _<skill_type> of the card's hero, team and card) applies to EVERY card type, attack cards too; the server computes the cost the same way (engine.ts cardMp). Installing LE14_2 / LE14_4 / LE14_8 instead makes Fatigue hit Skill (2), derived Skill (4) and Gear (8) cards only, on both sides. 2026-12-01. Talents that did not match their texts: 2494102 Dark Moon 1 (3 Charge, was 1.5), 2272101 Arcane Source 2 (Shield per Mana 1x Attack, was 0.8x), 1061001 Succubus 2 (3 Energy, was 2), 1054001 Dark Moon 2 (Dark Reflection keeps -2 when it changes again). Craftsmanship 2115001 and Tactical Research 2073001/2073101 start with refillCardsLib(target): on an empty draw pile they did nothing (the reset counter createCount is never set), 2026-12-09. Tracking Shot 2323001/2323101: its bonus counts the stacks (state 103231) of every friendly hero, not only the one playing it: a Detective's copy got no bonus from the Sniper's shots, 2026-12-09. Evil Sacrifice 2995201 (item 109952): 'Sacrifice an ally' dealt damage equal to the ally's HP, so a Shield, Bolster or Block kept it alive (live report 2026-12-10); it now sets the HP to 0, so it dies through anything (on-death effects such as Finale or Death Is Not the End still fire). Waves event challenges (Cfg_ArenaNPC triggerevent scripts, HP Blessing 104725 stacks) lowered after the new AI made them far harder (live 2026-12-07..10: Swimwear Hammer T3 1 win in 31, Promise of the Waves T2 3 of 9, T3 3 of 38): 138001 Swimwear Hammer T3 271 -> 201 (Craftswomen 370 -> 300 HP), 140001 Promise of the Waves T2 638 -> 580 (738 -> 680 with level 8 stats), 141001 T3 1080 -> 799 (1181 -> 900). 2026-12-10. Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts 1065003 (new row, 2026-12-12): Crusader Emblem's state 46 also gives LE35_7, so a Choose option played by the boosted Skill card (BCard.parent, engine cardSum) gets the +50% too: Alchemist's Healing Spray heal / damage and Ground Elixir Shield got none (live report). Modifiers in one place (2026-12-13, tools/unify_modifiers.py, docs/MODIFIER_AUDIT.md): the ~100 rows that multiplied getStateSum(..., LE5_n) & co. themselves call the engine's judgeDamage / judgeTaken / judgeHealing / judgeReceived, their damageCal / healCal pass NONE, stored hits / heals / energy land through delayDamage / delayHeal / delayAnger. Item pools (2026-12-14): Chaotic Cube 2994801 (109948), Cosmos Cube 3072101 (1009) and Tactical Pack 2994901 (109949) pick from a fixed list of item cards that ended at 109960 / 109964; the battle items released 2026-12-10 (109961 Soul Chest, 109962 Perfume O'Love, 109963 Guru Scroll) could never come from them (live report). Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
  "1023001": {
   "id": 1023001,
   "effect_id": 1023,
@@ -2356,6 +2356,318 @@
   "hitAudio": [
    "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Counter_Wav.wav"
   ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2503001": {
+  "id": 2503001,
+  "effect_id": 105030,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=30;",
+  "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    addCellAnger(t,a);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  addCellAnger(target,a);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2504001": {
+  "id": 2504001,
+  "effect_id": 105040,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.6;",
+  "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveDefCells()){\n    damageCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a),AF,all);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  damageCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a),AF,all);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgWhite_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2505001": {
+  "id": 2505001,
+  "effect_id": 105050,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=2.5;",
+  "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    healCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  healCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_HealWhite/Hero_Com_Hit_HealWhite.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_HealWhite_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2503101": {
+  "id": 2503101,
+  "effect_id": 105031,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=30;\nb=30;",
+  "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    addCellAnger(t,a);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  addCellAnger(target,a);\n  if(target!=theAtkCell()){\n    addCellAnger(theAtkCell(),b);\n  }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2504101": {
+  "id": 2504101,
+  "effect_id": 105041,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.6;",
+  "para3": "dead0=0;\nfor(t:allDefCells()){\n  if(getCellAttr(t,hpNow)<=0){\n    dead0=dead0+1;\n  }\n}\nstates1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveDefCells()){\n    value9=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    if(getCellAttr(t,hpNow)*2<getCellAttr(t,hpMax)){\n      value9=value9*2;\n    }\n    damageCal(1,t,value9,AF,all);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  value9=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n  if(getCellAttr(target,hpNow)*2<getCellAttr(target,hpMax)){\n    value9=value9*2;\n  }\n  damageCal(0,target,value9,AF,all);\n}\nkills=0;\nfor(t:allDefCells()){\n  if(getCellAttr(t,hpNow)<=0){\n    kills=kills+1;\n  }\n}\nif(kills>dead0 && getCellAttr(theAtkCell(),hpNow)>0){\n  addState(theAtkCell(),105021,1);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgWhite_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2505101": {
+  "id": 2505101,
+  "effect_id": 105051,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=2.5;\nb=2.5;",
+  "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    healCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  healCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  if(target!=theAtkCell()){\n    healCal(0,theAtkCell(),toCeil(getCellAttr(theAtkCell(),atkNow)*b));\n  }\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_HealWhite/Hero_Com_Hit_HealWhite.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_HealWhite_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502001": {
+  "id": 2502001,
+  "effect_id": 105020,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "addState(theAtkCell(),105021,1);\ncard1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellDebuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502002": {
+  "id": 2502002,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,48,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502003": {
+  "id": 2502003,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n    states1=getCellAttr(t,states);\n    states2=stateFilter(states1,remove,EQ,1);\n    states3=stateFilter(states2,positive,EQ,-1);\n    states4=diff(states1,states3);\n    setCellAttr(t,states,states4);\n    showHitFx(t);\n    states5=stateFilter(states1,mark,EQ,5);\n    states6=stateFilter(states1,mark,EQ,6);\n    states5=link(states5,states6);\n    for(s:states5){\n        setStateAttr(s,disable,0);//将装备状态激活\n    }\n    thisEquipStates=stateFilter(states1,stateId,EQ,109900);\n    states7=stateFilter(states1,stateId,EQ,7);\n    if(size(thisEquipStates)<0 && size(states7)>0){//如果有无尽力量头盔，且驱散前有缠绕状态\n        for(c:liveAtkCells()){\n            if(t!=c){\n                addState(c,62,1);\n            }\n        }\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellDebuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502004": {
+  "id": 2502004,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,48,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502005": {
+  "id": 2502005,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  states1=getCellAttr(t,states);\n  states2=stateFilter(states1,remove,EQ,1);\n  states3=stateFilter(states2,positive,EQ,1);\n  states4=diff(states1,states3);\n  setCellAttr(t,states,states4);\n  showHitFx(t);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502006": {
+  "id": 2502006,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,50,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502007": {
+  "id": 2502007,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  states1=getCellAttr(t,states);\n  states2=stateFilter(states1,remove,EQ,1);\n  states3=stateFilter(states2,positive,EQ,1);\n  states4=diff(states1,states3);\n  setCellAttr(t,states,states4);\n  showHitFx(t);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502008": {
+  "id": 2502008,
+  "effect_id": 9105020,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,50,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502101": {
+  "id": 2502101,
+  "effect_id": 105021,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "skills=cardFilter(getCellAttr(theAtkCell(),roleSkills),skillType,EQ,2);\nif(size(skills)>0){\n  cards3=getTeamAttr(theAtkTeam(),cardsNow);\n  new1=head(shuffle(skills));\n  addState(new1,23,1);\n  addState(new1,101,1);\n  setTeamAttr(theAtkTeam(),cardsNow,rightAppend(cards3,new1));\n}\naddState(theAtkCell(),105021,1);\ncard1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellDebuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3502001": {
+  "id": 3502001,
+  "effect_id": 205020,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "cards3=getTeamAttr(target,selectLib2);\nfor(t:cards3){\n  useCard(target,t);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2502201": {
+  "id": 2502201,
+  "effect_id": 105022,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n    states1=getCellAttr(t,states);\n    states2=stateFilter(states1,remove,EQ,1);\n    states3=stateFilter(states2,positive,EQ,-1);\n    states4=diff(states1,states3);\n    setCellAttr(t,states,states4);\n    showHitFx(t);\n    states5=stateFilter(states1,mark,EQ,5);\n    states6=stateFilter(states1,mark,EQ,6);\n    states5=link(states5,states6);\n    states7=stateFilter(states1,stateId,EQ,7);\n    if(size(states7)>0){\n    for(s:states5){\n        setStateAttr(s,disable,0);//将装备状态激活\n    }\n}\n    thisEquipStates=stateFilter(states1,stateId,EQ,109900);\n    states7=stateFilter(states1,stateId,EQ,7);\n    if(size(thisEquipStates)<0 && size(states7)>0){//如果有无尽力量头盔，且驱散前有缠绕状态\n        for(c:liveAtkCells()){\n            if(t!=c){\n                addState(c,62,1);\n            }\n        }\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellDebuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502202": {
+  "id": 2502202,
+  "effect_id": 105022,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,48,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502203": {
+  "id": 2502203,
+  "effect_id": 105023,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  states1=getCellAttr(t,states);\n  states2=stateFilter(states1,remove,EQ,1);\n  states3=stateFilter(states2,positive,EQ,1);\n  states4=diff(states1,states3);\n  setCellAttr(t,states,states4);\n  showHitFx(t);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellBuff/Hero_Com_Hit_SpDispellBuff.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpDispellBuff_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2502204": {
+  "id": 2502204,
+  "effect_id": 105023,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,50,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
   "hitAnim": "",
   "showInterval": 0.25
  }

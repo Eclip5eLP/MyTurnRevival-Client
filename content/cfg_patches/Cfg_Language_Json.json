@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moonlit Hare: tools/content_moon_skin.py.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moonlit Hare: tools/content_moon_skin.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8429,5 +8429,173 @@
   "en": "September 28",
   "ja": "9月28日",
   "de": "28. September"
+ },
+ "skillDesc_H038EX": {
+  "id": "skillDesc_H038EX",
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方负面状态\r\n或 全体敌方正面状态\r\n本回合下一张乐曲\r\n对整个一方生效",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或 全體敵方正面狀態\r\n本回合下一張樂曲\r\n對整個一方生效",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or all enemies' buffs.\r\nThe next melody this turn\r\naffects the whole side",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\nこのターンの次の曲は\r\n片方の陣営全体に効果を与える",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs aller Gegner.\r\nDie nächste Melodie in diesem\r\nZug trifft die ganze Seite"
+ },
+ "skillDesc_extra_H038EX": {
+  "id": "skillDesc_extra_H038EX",
+  "zh": "乐曲指该英雄的技能卡。本回合下一张乐曲对全体友方（能量、治疗）或全体敌方（伤害）生效，无需选择目标。",
+  "zht": "樂曲指該英雄的技能卡。本回合下一張樂曲對全體友方（能量、治療）或全體敵方（傷害）生效，無需選擇目標。",
+  "en": "Melodies are this hero's Skill cards. The next one this turn affects all allies (Energy, healing) or all enemies (damage) and needs no target.",
+  "ja": "曲とは、このヒーローのスキルカードのこと。このターンの次の曲は、味方全体（エネルギー、回復）または敵全体（ダメージ）に効果を与え、対象を選ぶ必要がない。",
+  "de": "Melodien sind die Skillkarten dieses Helden. Die nächste in diesem Zug wirkt auf alle Verbündeten (Energie, Heilung) oder alle Gegner (Schaden) und braucht kein Ziel."
+ },
+ "skillDesc_H038C1": {
+  "id": "skillDesc_H038C1",
+  "zh": "给予一名友方\r\n {0} 能量",
+  "zht": "給予一名友方\r\n {0} 能量",
+  "en": "Give an ally\r\n{0} Energy",
+  "ja": "味方1体に\r\n{0} エネルギーを付与",
+  "de": "Verleihe einem\r\nVerbündeten {0} Energie"
+ },
+ "skillDesc_H038C2": {
+  "id": "skillDesc_H038C2",
+  "zh": "对一名敌方\r\n造成 {0} 伤害",
+  "zht": "對一名敵方\r\n造成 {0} 傷害",
+  "en": "Deal {0} damage\r\nto an enemy",
+  "ja": "敵1体に\r\n{0} ダメージを与える",
+  "de": "Füge einem Gegner\r\n{0} Schaden zu"
+ },
+ "skillDesc_H038C3": {
+  "id": "skillDesc_H038C3",
+  "zh": "回复一名友方\r\n {0} 生命",
+  "zht": "回復一名友方\r\n {0} 生命",
+  "en": "Heal an ally\r\nfor {0} HP",
+  "ja": "味方1体のHPを\r\n{0} 回復",
+  "de": "Heile einen Verbündeten\r\num {0} HP"
+ },
+ "skillState_desc_105021": {
+  "id": "skillState_desc_105021",
+  "zh": "本回合该英雄的下一张乐曲（技能卡）对整个一方生效，无需选择目标",
+  "zht": "本回合該英雄的下一張樂曲（技能卡）對整個一方生效，無需選擇目標",
+  "en": "This turn, this hero's next melody (Skill card) affects the whole side and needs no target.",
+  "ja": "このターン、このヒーローの次の曲（スキルカード）は片方の陣営全体に効果を与え、対象を選ぶ必要がない。",
+  "de": "In diesem Zug trifft die nächste Melodie (Skillkarte) dieses Helden die ganze Seite und braucht kein Ziel."
+ },
+ "skillName_H038EXa": {
+  "id": "skillName_H038EXa",
+  "zh": "清心",
+  "zht": "清心",
+  "en": "Soothing Strings",
+  "ja": "清心",
+  "de": "Sanfte Saiten"
+ },
+ "skillName_H038EXb": {
+  "id": "skillName_H038EXb",
+  "zh": "破阵",
+  "zht": "破陣",
+  "en": "Storming Strings",
+  "ja": "破陣",
+  "de": "Stürmische Saiten"
+ },
+ "skillDesc_H038EX_T1": {
+  "id": "skillDesc_H038EX_T1",
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方负面状态\r\n或 全体敌方正面状态\r\n获得随机乐曲，费用 -1，本回合\r\n下一张乐曲对整个一方生效",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或 全體敵方正面狀態\r\n獲得隨機樂曲，費用 -1，本回合\r\n下一張樂曲對整個一方生效",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or all enemies' buffs.\r\nGet a melody, cost -1. The next\r\nthis turn affects the whole side",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\nランダムな曲（コスト -1）を得る\r\nこのターンの次の曲は陣営全体に効果",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs aller Gegner.\r\nErhalte eine Melodie, Kosten -1. Die\r\nnächste trifft die ganze Seite"
+ },
+ "skillDesc_H038C2_T2": {
+  "id": "skillDesc_H038C2_T2",
+  "zh": "对一名敌方造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合下一张\r\n乐曲对整个一方生效",
+  "zht": "對一名敵方造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合下一張\r\n樂曲對整個一方生效",
+  "en": "Deal {0} damage to an enemy\r\n(double below half HP).\r\nIf it kills, the next melody\r\nthis turn affects the whole side",
+  "ja": "敵1体に {0} ダメージを与える\r\n（HPが半分未満なら2倍）\r\n倒した場合、このターンの次の曲は\r\n陣営全体に効果を与える",
+  "de": "Füge einem Gegner {0} Schaden zu\r\n(doppelt unter halben HP).\r\nStirbt er, trifft die nächste Melodie\r\nin diesem Zug die ganze Seite"
+ },
+ "skillDesc_H038C1_T3": {
+  "id": "skillDesc_H038C1_T3",
+  "zh": "给予一名友方 {0} 能量\r\n若为其他友方\r\n自身也获得 {0} 能量",
+  "zht": "給予一名友方 {0} 能量\r\n若為其他友方\r\n自身也獲得 {0} 能量",
+  "en": "Give an ally {0} Energy.\r\nIf it is another hero,\r\nthis hero gains {0} too",
+  "ja": "味方1体に {0} エネルギーを付与\r\n他の味方の場合\r\n自身も {0} 得る",
+  "de": "Verleihe einem Verbündeten\r\n{0} Energie. Ist es ein anderer\r\nHeld, erhält dieser Held auch {0}"
+ },
+ "skillDesc_H038C3_T3": {
+  "id": "skillDesc_H038C3_T3",
+  "zh": "回复一名友方 {0} 生命\r\n若为其他友方\r\n自身也回复 {0} 生命",
+  "zht": "回復一名友方 {0} 生命\r\n若為其他友方\r\n自身也回復 {0} 生命",
+  "en": "Heal an ally for {0} HP.\r\nIf it is another hero,\r\nheal this hero for {0} too",
+  "ja": "味方1体のHPを {0} 回復\r\n他の味方の場合\r\n自身も {0} 回復",
+  "de": "Heile einen Verbündeten um\r\n{0} HP. Ist es ein anderer Held,\r\nheile auch diesen Helden um {0}"
+ },
+ "HeroTalent_name_110050001": {
+  "id": "HeroTalent_name_110050001",
+  "zh": "[天赋1]余音绕梁",
+  "zht": "[天賦1]餘音繞梁",
+  "en": "[Talent 1] Lingering Sound",
+  "ja": "[天賦1]余韻嫋々",
+  "de": "[Talent 1] Nachklang"
+ },
+ "HeroTalent_desc_110050001": {
+  "id": "HeroTalent_desc_110050001",
+  "zh": "EX十面埋伏额外获得一张自身的随机乐曲，其法力消耗-1",
+  "zht": "EX十面埋伏額外獲得一張自身的隨機樂曲，其法力消耗-1",
+  "en": "EX Ambush on All Sides also puts a random melody of hers into your hand. It costs 1 less Mana.",
+  "ja": "EX技「十面埋伏」で、さらに自身のランダムな曲を1枚手札に加える。その曲のコスト -1。",
+  "de": "EX \"Hinterhalt von allen Seiten\" gibt dir zusätzlich eine ihrer Melodien (zufällig) auf die Hand. Sie kostet 1 Mana weniger."
+ },
+ "HeroTalent_story_110050001": {
+  "id": "HeroTalent_story_110050001",
+  "zh": "一曲终了，已过三日，屋梁仍在轻轻和唱。",
+  "zht": "一曲終了，已過三日，屋梁仍在輕輕和唱。",
+  "en": "The last note faded three days ago. The rafters are still humming along.",
+  "ja": "最後の音が消えて三日。梁はまだ口ずさんでいる。",
+  "de": "Der letzte Ton verklang vor drei Tagen. Die Dachbalken summen noch immer mit."
+ },
+ "HeroTalent_name_110050002": {
+  "id": "HeroTalent_name_110050002",
+  "zh": "[天赋2]琴中藏剑",
+  "zht": "[天賦2]琴中藏劍",
+  "en": "[Talent 2] Blade in the Zither",
+  "ja": "[天賦2]琴中の剣",
+  "de": "[Talent 2] Klinge in der Zither"
+ },
+ "HeroTalent_desc_110050002": {
+  "id": "HeroTalent_desc_110050002",
+  "zh": "平沙落雁对生命低于一半的敌方造成双倍伤害，若击杀敌方，本回合自身下一张乐曲对整个一方生效",
+  "zht": "平沙落雁對生命低於一半的敵方造成雙倍傷害，若擊殺敵方，本回合自身下一張樂曲對整個一方生效",
+  "en": "Wild Geese on the Sands deals double damage to enemies below half HP. If it kills an enemy, her next melody this turn affects the whole side.",
+  "ja": "「平沙落雁」はHPが半分未満の敵に2倍のダメージを与える。敵を倒した場合、このターンの自身の次の曲は陣営全体に効果を与える。",
+  "de": "\"Wildgänse im Sand\" verursacht doppelten Schaden an Gegnern unter der Hälfte ihrer HP. Tötet es einen Gegner, trifft ihre nächste Melodie in diesem Zug die ganze Seite."
+ },
+ "HeroTalent_story_110050002": {
+  "id": "HeroTalent_story_110050002",
+  "zh": "她讨厌争斗，所以总在第二段之前就让它结束。",
+  "zht": "她討厭爭鬥，所以總在第二段之前就讓它結束。",
+  "en": "She hates fighting. That is why she makes sure it is over by the second verse.",
+  "ja": "争いは嫌い。だから二番に入る前に終わらせる。",
+  "de": "Sie hasst Kämpfe. Deshalb sorgt sie dafür, dass sie bis zur zweiten Strophe vorbei sind."
+ },
+ "HeroTalent_name_110050003": {
+  "id": "HeroTalent_name_110050003",
+  "zh": "[天赋3]有福同享",
+  "zht": "[天賦3]有福同享",
+  "en": "[Talent 3] Shared Sweets",
+  "ja": "[天賦3]甘味のおすそ分け",
+  "de": "[Talent 3] Geteilte Süßigkeiten"
+ },
+ "HeroTalent_desc_110050003": {
+  "id": "HeroTalent_desc_110050003",
+  "zh": "以单体乐曲为其他友方提供能量或治疗时，自身也获得等量效果",
+  "zht": "以單體樂曲為其他友方提供能量或治療時，自身也獲得等量效果",
+  "en": "When she gives another ally Energy or healing with a single-target melody, she receives the same amount.",
+  "ja": "単体への曲で他の味方にエネルギーや回復を与えると、自身も同じ量を得る。",
+  "de": "Gibt sie mit einer Melodie einem einzelnen anderen Verbündeten Energie oder Heilung, erhält sie selbst genauso viel."
+ },
+ "HeroTalent_story_110050003": {
+  "id": "HeroTalent_story_110050003",
+  "zh": "“你一块，我一块。酒就不必了，你自己留着吧。”",
+  "zht": "“你一塊，我一塊。酒就不必了，你自己留著吧。”",
+  "en": "\"One for you, one for me. No, the wine you may keep.\"",
+  "ja": "「あなたに一つ、私に一つ。いえ、お酒はどうぞそのままで」",
+  "de": "\"Eins für dich, eins für mich. Nein, den Wein darfst du behalten.\""
  }
 }

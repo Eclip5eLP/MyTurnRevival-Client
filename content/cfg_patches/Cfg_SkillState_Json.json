@@ -1,5 +1,5 @@
 {
- "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Thorn Crown (109972) and Firelord Crown (109995) swapped their moments (2026-12-21): Thorn gains Counter on every hit, Firelord Burn Counter at the end of the turn. mark 7 (revival) = a special rule of an event opponent: icon under its HP bar, \"Event rule: ...\" in the tooltip and as a pop-up at the start. 242 = Warm-Up (225 / 229, both hidden because Thunder Fist 2 uses them too) made visible. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents.",
+ "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Thorn Crown (109972) and Firelord Crown (109995) swapped their moments (2026-12-21): Thorn gains Counter on every hit, Firelord Burn Counter at the end of the turn. mark 7 (revival) = a special rule of an event opponent: icon under its HP bar, \"Event rule: ...\" in the tooltip and as a pop-up at the start. 242 = Warm-Up (225 / 229, both hidden because Thunder Fist 2 uses them too) made visible. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
  "109999": {
   "state_id": 109999,
   "icon": "Assets/HotRes/SglPic/SglPic_UnitS/SglPic_UnitS_Multiple_E070.png",
@@ -1438,6 +1438,38 @@
   "trig_pro": 10000,
   "trig_effect": 205134,
   "priority": 116,
+  "synchronization": 0,
+  "durationPoint": 2,
+  "ownerDeadValid": 0
+ },
+ "105021": {
+  "state_id": 105021,
+  "icon": "Assets/HotRes/UI/UI_Common/UI_Common_State/UI_Common_State_Chant.png",
+  "lastingFx": [
+   "Assets/HotRes/Hero/Hero_Com_State_Odin/Hero_Com_State_Odin.prefab"
+  ],
+  "toast_language": "",
+  "name_language": "skillState_name_105021",
+  "desc_language": "skillState_desc_105021",
+  "state_value": "",
+  "state_type": 0,
+  "hide": 0,
+  "hidestatusbar": 0,
+  "mark": 0,
+  "positive": 1,
+  "remove": 0,
+  "dead_clear": 0,
+  "duration": 1,
+  "stack_effet": 2,
+  "stack_type": 3,
+  "stack_limit": 1,
+  "dur_effect": 0,
+  "trigger": "",
+  "stackImpact": 0,
+  "trig_times": 0,
+  "trig_pro": 0,
+  "trig_effect": 0,
+  "priority": 111,
   "synchronization": 0,
   "durationPoint": 2,
   "ownerDeadValid": 0
