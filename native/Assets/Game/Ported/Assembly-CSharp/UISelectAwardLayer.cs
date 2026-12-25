@@ -1,5 +1,6 @@
 // Ported from the 2.1 arm64 build (UISelectAwardLayer). All methods ported.
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using Game.Config;
@@ -152,6 +153,11 @@ public class UISelectAwardLayer : BaseDialogLayer
 
 	private bool _isSmall;
 
+	// REVIVAL: a list of skins (skin selector, up to 186): 7 x 2 smaller cards per page, made one per frame, the open page first
+	private bool _skins;
+
+	private const float SkinScale = 0.72f;
+
 	public override void OnEnter(Intent intent)
 	{
 		base.OnEnter(intent);
@@ -169,6 +175,8 @@ public class UISelectAwardLayer : BaseDialogLayer
 			_noReceiveTips = extras.GetString(NoReceivedTips);
 			_bottomTipsVisible = extras.GetBool(BottomTipsVisible);
 			_isSmall = extras.GetBool(IsSmall);
+			_skins = m_ItemRecords.Count > 5 && m_ItemRecords.TrueForAll((ItemRecord r) => Cfg_Item_JsonReader.GetConfig(r.ItemId)?.GetItemType() == ItemType.Skin);
+			_isSmall = _isSmall && !_skins;
 			if (_isSmall)
 			{
 				gridLayoutGroup.padding.top = -30;
@@ -181,6 +189,14 @@ public class UISelectAwardLayer : BaseDialogLayer
 				TitleInfo.SetActive(false);
 				TextTitle.SetActive(true);
 				TextSubtitle.SetActive(false);
+			}
+			if (_skins)
+			{
+				Col = 7;
+				gridLayoutGroup.constraintCount = 2;
+				gridLayoutGroup.cellSize = new Vector2(130f, 188f);
+				gridLayoutGroup.spacing = new Vector2(1000f / 7f - 130f, 4f);
+				gridLayoutGroup.padding = new RectOffset(6, 7, 0, 0);
 			}
 			uIMutilAwardScrollRect.LeftMove = OnClickLeftPage;
 			uIMutilAwardScrollRect.RightMove = OnClickRightPage;
@@ -205,8 +221,9 @@ public class UISelectAwardLayer : BaseDialogLayer
 	{
 		if (_isHideEffect && _lastTime + 0.65f < Time.realtimeSinceStartup)
 		{
-			int pageEnd = CurrPageIndex * 5;
-			if (_selectedIndex < pageEnd && _selectedIndex >= pageEnd - 5)
+			int perPage = _skins ? 14 : 5;
+			int pageEnd = CurrPageIndex * perPage;
+			if (_selectedIndex < pageEnd && _selectedIndex >= pageEnd - perPage)
 			{
 				HighlightBgEffectObj.gameObject.SetActive(true);
 				_isHideEffect = false;
@@ -360,8 +377,43 @@ public class UISelectAwardLayer : BaseDialogLayer
 		}
 	}
 
+	private IEnumerator FillSkins()
+	{
+		bool[] done = new bool[m_ItemRecords.Count];
+		for (int n = 0; n < done.Length; n++)
+		{
+			int i = Array.IndexOf(done, false, Mathf.Clamp((CurrPageIndex - 1) * 14, 0, done.Length - 1));
+			i = i < 0 ? Array.IndexOf(done, false) : i;
+			done[i] = true;
+			Transform item = CreateItem(m_ItemRecords[i], i + 1);
+			if (item != null)
+			{
+				UnityEngine.Object.DestroyImmediate(sContent.GetChild(i).gameObject);
+				item.SetSiblingIndex(i);
+				TweenToScale(item, SCALE_MIN, Vector3.one * SkinScale, Ease.OutQuad, 0.15f);
+				CommonSkinAward skin = item.GetComponent<CommonSkinAward>();
+				if (skin != null && skin.TextNum != null)
+				{
+					skin.TextNum.transform.parent.gameObject.SetActive(false);   // "Skin" under every card
+				}
+			}
+			yield return null;
+		}
+	}
+
 	private void CreateItems()
 	{
+		if (_skins)
+		{
+			for (int k = 0; k < m_ItemRecords.Count; k++)
+			{
+				UnityEngine.Object.Instantiate(NullObj).transform.SetParent(sContent, false);
+			}
+			StartCoroutine(FillSkins());
+			_touchEnabled = true;
+			TouchCanvasGrp.enabled = true;
+			return;
+		}
 		Cfg_Award_JsonData value = null;
 		if (m_ItemRecords != null && m_ItemRecords.Count >= 1)
 		{

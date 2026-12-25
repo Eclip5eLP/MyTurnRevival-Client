@@ -125,7 +125,7 @@ namespace Game.UI.Logic
 				_curPlayingHeroVoiceItem.playing = false;
 			}
 			heroVoiceItem.playing = true;
-			float length = AudioMgr.PlayVocal(heroVoiceItem.VoicePath, OnVoicePlayEnd);
+			float length = AudioMgr.PlayLine(heroVoiceItem.VoicePath, heroVoiceItem.VoiceWords, OnVoicePlayEnd);
 			_curPlayingHeroVoiceItem = heroVoiceItem;
 			UITools.DispatchMessage("UIHeroDetailInfoLayer.PlayVoiceWordsEvent", true, heroVoiceItem.VoiceWords, length);
 		}

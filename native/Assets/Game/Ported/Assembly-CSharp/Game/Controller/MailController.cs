@@ -73,6 +73,10 @@ namespace Game.Controller
 					{
 						if (mail.attachments != null && mail.attachments.Count >= 1)
 						{
+							if (Revival.Game.MailChoice.Open(mail.attachments, (id, anim) => OnReq1802(mail.id, id, anim)))   // REVIVAL
+							{
+								return;
+							}
 							Cfg_Item_JsonData cfgItem = Cfg_Item_JsonReader.GetConfigByItemType(ItemType.TargetedCard);
 							if (cfgItem != null && mail.attachments != null)
 							{

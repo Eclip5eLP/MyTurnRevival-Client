@@ -421,6 +421,25 @@ namespace Game.Manager
 			return audioMgr.PlayVocalInternal(vocalPath, audioMgr._mStorySource, ref audioMgr._vocalCallbackCo, callback);
 		}
 
+		// REVIVAL: a spoken line with its text on screen. Without a recording (Sue, whose lines are ours) the text stays for as long as it takes to
+		// read; the original ended it at once and left the box open. No text and no recording: nothing (0).
+		public static float PlayLine(string vocalPath, string words, Action callback = null)
+		{
+			if (Instance == null || string.IsNullOrWhiteSpace(words) || (!string.IsNullOrEmpty(vocalPath) && Instance.LoadAsset(vocalPath) != null))
+			{
+				return PlayVocal(vocalPath, callback);
+			}
+			Instance.StopVocalInternal();
+			float time = 0f;
+			foreach (char c in words)
+			{
+				time += c > 0x2E80 ? 0.16f : 0.055f;   // CJK characters say more
+			}
+			time += 2f;
+			Instance._vocalCallbackCo = Instance.StartCoroutine(Instance.VocalCallback(time, callback));
+			return time;
+		}
+
 		public static void StopVocal()
 		{
 			if (!(Instance == null))
@@ -540,6 +559,10 @@ namespace Game.Manager
 				{
 					FmodComponent.Instance.SetBGMVolume(x);
 				}, MusicVolume, BGMFadeTime).SetId(BG_MUSIC_FADE_ANIM_ID);
+			}
+			else
+			{
+				StopVocalCallbackCo(_vocalCallbackCo);   // REVIVAL: a line without a recording (PlayLine)
 			}
 		}
 

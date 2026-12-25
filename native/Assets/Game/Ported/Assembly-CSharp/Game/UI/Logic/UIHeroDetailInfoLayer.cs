@@ -441,7 +441,7 @@ namespace Game.UI.Logic
 		{
 			if (voice != null)
 			{
-				float time = AudioMgr.PlayVocal(voice.VoicePath, OnVoicePlayEnd);
+				float time = AudioMgr.PlayLine(voice.VoicePath, voice.VoiceWords, OnVoicePlayEnd);
 				SetDialogState(true, voice.VoiceWords, time);
 			}
 		}
@@ -453,6 +453,7 @@ namespace Game.UI.Logic
 
 		private void SetDialogState(bool playing, string content = "", float time = 0f)
 		{
+			playing = playing && !string.IsNullOrWhiteSpace(content);   // REVIVAL: no empty box
 			if (DialogBox != null && DialogBox.activeSelf != playing)
 			{
 				DialogBox.SetActive(playing);

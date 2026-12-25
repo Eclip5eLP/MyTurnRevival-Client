@@ -1,5 +1,5 @@
 {
- "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server/src/awards.ts turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
+ "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server/src/awards.ts turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py.",
  "129901": {
   "itemId": 129901,
   "itemName_language": "itemName_glowspar",
@@ -2201,5 +2201,27 @@
   "dropWeightPara2": 0,
   "peakRandom": 0,
   "beginDate": 1924963200
+ },
+ "120640": {
+  "itemId": 120640,
+  "itemName_language": "itemName_selectOneSkin",
+  "itemName_gm": "Star Pick: Skin",
+  "itemDesc_language": "itemDesc_selectOneSkin",
+  "itemUnlock_language": "",
+  "itemType_gm": 18,
+  "icon": "Assets/HotRes/SglPic/SglPic_Item/SglPic_Item_SkinPick.png",
+  "icon2": "",
+  "avatarIcon": "",
+  "itemType": 24,
+  "para1": 119,
+  "para2": 0,
+  "para3": 0,
+  "overflowLimit": 0,
+  "overflowChangeItem": 0,
+  "overflowChangeItemNum": 0.0,
+  "dropWeightPara": 0,
+  "dropWeightPara2": 0,
+  "peakRandom": 0,
+  "beginDate": 0
  }
 }

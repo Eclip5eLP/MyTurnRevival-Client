@@ -96,6 +96,10 @@ namespace Game.UI.Logic
 		{
 			Singleton<MailModel>.Ref().IsAutoOpenMail = false;
 			attachmentsAnimEvent();
+			if (Revival.Game.MailChoice.Open(_mail.attachments, (id, anim) => _mailController.OnReq1802(_mail.id, id, anim, null)))   // REVIVAL
+			{
+				return;
+			}
 			Cfg_Item_JsonData cfgItem = Cfg_Item_JsonReader.GetConfigByItemType(ItemType.TargetedCard);
 			if (cfgItem != null && _mail.attachments != null)
 			{

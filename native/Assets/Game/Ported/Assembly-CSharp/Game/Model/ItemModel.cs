@@ -354,6 +354,10 @@ namespace Game.Model
 			{
 				return Singleton<CardModel>.Ref().GetActiveBaseCardByItemID(itemId) != null;
 			}
+			if (config != null && config.GetItemType() == ItemType.Skin && SkinModel.OwnSkin(config.para1))   // REVIVAL: skin selector
+			{
+				return true;
+			}
 			return GetItem(itemId) != null;
 		}
 
@@ -385,6 +389,10 @@ namespace Game.Model
 			for (int i = 0; i < selectAwards.Count; i++)
 			{
 				Cfg_SelectAward_JsonData cfg = selectAwards[i];
+				if (cfg.needOwnItem < 0)
+				{
+					continue;   // REVIVAL: only when nothing else is left, below
+				}
 				bool owned = OwnsCard(cfg.itemId);
 				int num = cfg.itemNum;
 				if (itemNum != -1)
@@ -409,6 +417,14 @@ namespace Game.Model
 				itemRecord.ItemNum = num;
 				itemRecord.AwardSelectId = cfg.id;
 				repeatedField.Add(itemRecord);
+			}
+			// REVIVAL: every skin owned already: what the skin selector gives instead (needOwnItem -1)
+			if (repeatedField.Count == 0)
+			{
+				foreach (Cfg_SelectAward_JsonData cfg in selectAwards.Where(x => x.needOwnItem < 0))
+				{
+					repeatedField.Add(new ItemRecord { ItemId = cfg.itemId, ItemNum = cfg.itemNum, AwardSelectId = cfg.id });
+				}
 			}
 			return repeatedField;
 		}

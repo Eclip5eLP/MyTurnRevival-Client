@@ -653,9 +653,9 @@ namespace Game.UI.Logic
 				return;
 			}
 			Cfg_HeroSkin_JsonData config = Cfg_HeroSkin_JsonReader.GetConfig(SkinModel.GetCfgSkinID(0, _baseCard.id));
-			if (config != null && !string.IsNullOrEmpty(config.levelupVoice))
+			if (config != null && !(string.IsNullOrEmpty(config.levelupVoice) && string.IsNullOrEmpty(config.levelupWords)))
 			{
-				float length = AudioMgr.PlayVocal(config.levelupVoice, OnUpgradeVoicePlayEnd);
+				float length = AudioMgr.PlayLine(config.levelupVoice, config.levelupWords, OnUpgradeVoicePlayEnd);
 				UITools.DispatchMessage("UIHeroDetailInfoLayer.PlayVoiceWordsEvent", true, config.levelupWords, length);
 			}
 		}

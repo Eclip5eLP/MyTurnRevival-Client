@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8733,5 +8733,157 @@
   "en": "Deal {0} damage to\r\n<color=#63b336>all enemies</color> (double\r\nbelow half HP). Kill: next\r\nmelody: the whole side",
   "ja": "<color=#63b336>敵全体</color>に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の曲\r\nは陣営全体に効果",
   "de": "{0} Schaden an <color=#63b336>allen Gegnern</color>\r\n(doppelt unter halben HP).\r\nStirbt eines: Nächste\r\nMelodie: ganze Seite"
+ },
+ "hero_H038_Unlock": {
+  "id": "hero_H038_Unlock",
+  "zh": "我是素女，来自麒麟谷的琴师。不管你为何而来，先请坐吧，我正要弹一曲。",
+  "zht": "我是素女，來自麒麟谷的琴師。不管你為何而來，先請坐吧，我正要彈一曲。",
+  "en": "I am Sue, a musician from the Kylin Valley. Whatever brings you here, sit down first. I was just about to start a song.",
+  "ja": "麒麟谷の琴奏者、スーと申します。ご用件の前に、まずはお掛けください。ちょうど一曲始めるところでした。",
+  "de": "Ich bin Sue, Musikerin aus dem Kylin-Tal. Was auch immer dich herführt, setz dich erst mal. Ich wollte gerade ein Lied anfangen."
+ },
+ "hero_H038_Levelup": {
+  "id": "hero_H038_Levelup",
+  "zh": "新的琴弦，还有一盒点心？你太客气了。不过，我可不会还给你哦。",
+  "zht": "新的琴弦，還有一盒點心？你太客氣了。不過，我可不會還給你哦。",
+  "en": "New strings, and a box of sweets too? You shouldn't have. But I'm not giving them back.",
+  "ja": "新しい弦に、お菓子まで？ お気遣いなく。……でも、お返しはしませんよ。",
+  "de": "Neue Saiten und dazu eine Schachtel Süßes? Das wäre nicht nötig gewesen. Zurück bekommst du sie aber nicht."
+ },
+ "hero_H038_Victory": {
+  "id": "hero_H038_Victory",
+  "zh": "事情解决了。刚才弹到哪儿了？对了，第二段。",
+  "zht": "事情解決了。剛才彈到哪兒了？對了，第二段。",
+  "en": "That's settled, then. Now, where was I? Ah yes, the second verse.",
+  "ja": "これで片付きましたね。さて、どこまで弾きましたっけ。そうそう、二番からです。",
+  "de": "Damit wäre das geklärt. Wo war ich? Ach ja, bei der zweiten Strophe."
+ },
+ "hero_H038_Likes": {
+  "id": "hero_H038_Likes",
+  "zh": "琴、剑，还有一切甜食。要是点心刚出炉，顺序可能会变。",
+  "zht": "琴、劍，還有一切甜食。要是點心剛出爐，順序可能會變。",
+  "en": "My zither, my sword and anything sweet. If the pastries are fresh, the order may change.",
+  "ja": "琴と剣、それから甘いもの。焼きたてのお菓子があれば、順番は変わるかもしれません。",
+  "de": "Meine Zither, mein Schwert und alles, was süß ist. Bei frischem Gebäck kann sich die Reihenfolge ändern."
+ },
+ "hero_H038_Dislikes": {
+  "id": "hero_H038_Dislikes",
+  "zh": "酒、难吃的菜，还有争斗。偏偏我却来到了酒馆……",
+  "zht": "酒、難吃的菜，還有爭鬥。偏偏我卻來到了酒館……",
+  "en": "Wine, bad cooking and fighting. And of all places, I end up in a tavern...",
+  "ja": "お酒、美味しくない料理、それに争いごと。なのに、よりによって酒場に来てしまうなんて……",
+  "de": "Wein, schlechtes Essen und Streit. Und ausgerechnet ich lande in einer Taverne ..."
+ },
+ "hero_H038_Bound1": {
+  "id": "hero_H038_Bound1",
+  "zh": "你又来了？那我弹首安静的曲子吧。看你的样子，今天一定很累。",
+  "zht": "你又來了？那我彈首安靜的曲子吧。看你的樣子，今天一定很累。",
+  "en": "You came by again? Then I'll play something calm. You look like you've had a long day.",
+  "ja": "また来てくださったのですね。では、静かな曲を。長い一日だったというお顔ですから。",
+  "de": "Du bist wieder da? Dann spiele ich etwas Ruhiges. Du siehst aus, als hättest du einen langen Tag gehabt."
+ },
+ "hero_H038_Bound2": {
+  "id": "hero_H038_Bound2",
+  "zh": "常有人问，琴师为什么要带剑。我讨厌争斗，所以希望它快点结束。",
+  "zht": "常有人問，琴師為什麼要帶劍。我討厭爭鬥，所以希望它快點結束。",
+  "en": "People ask why a musician needs a sword. I hate fighting, so I like it to be over quickly.",
+  "ja": "琴奏者になぜ剣が要るのか、とよく聞かれます。争いが嫌いだから、早く終わらせたいのです。",
+  "de": "Man fragt mich oft, wozu eine Musikerin ein Schwert braucht. Ich hasse Kämpfe. Darum sollen sie schnell vorbei sein."
+ },
+ "hero_H038_Bound3": {
+  "id": "hero_H038_Bound3",
+  "zh": "在家乡，我还没碰到琴弦，大家就开始鼓掌了。你却会等到最后一个音。我更喜欢这样。",
+  "zht": "在家鄉，我還沒碰到琴弦，大家就開始鼓掌了。你卻會等到最後一個音。我更喜歡這樣。",
+  "en": "At home, people applauded before I had even touched a string. You wait until the last note. I like that better.",
+  "ja": "故郷では、弦に触れる前から拍手をいただきました。あなたは最後の音まで待ってくださる。その方が嬉しいです。",
+  "de": "Zu Hause klatschten die Leute, bevor ich eine Saite berührt hatte. Du wartest bis zum letzten Ton. Das ist mir lieber."
+ },
+ "hero_H038_Bound4": {
+  "id": "hero_H038_Bound4",
+  "zh": "最后一块点心，我给你留着呢。嗯……留了一半。谁让我等了那么久。",
+  "zht": "最後一塊點心，我給你留著呢。嗯……留了一半。誰讓我等了那麼久。",
+  "en": "I saved the last piece of cake for you. Well, half of it. It was a long wait.",
+  "ja": "最後のお菓子、あなたの分を取っておきました。……半分だけ。待つ時間が長かったものですから。",
+  "de": "Das letzte Stück Kuchen habe ich für dich aufgehoben. Na ja, die Hälfte. Du hast lange gebraucht."
+ },
+ "hero_H038_Bound5": {
+  "id": "hero_H038_Bound5",
+  "zh": "我为你写了一首曲子，但最后一个音还空着。不管你回到哪个世界，总有一天要回来听完它。",
+  "zht": "我為你寫了一首曲子，但最後一個音還空著。不管你回到哪個世界，總有一天要回來聽完它。",
+  "en": "I wrote a song for you, but I left out the last note. Whichever world you return to, come back someday to hear it.",
+  "ja": "あなたのために曲を書きました。でも、最後の一音は空けてあります。どの世界へ帰っても、いつか聴きに来てくださいね。",
+  "de": "Ich habe ein Lied für dich geschrieben, aber der letzte Ton fehlt noch. In welche Welt du auch zurückkehrst, komm eines Tages wieder und hör ihn dir an."
+ },
+ "hero_H038_D001": {
+  "id": "hero_H038_D001",
+  "zh": "真的非打不可吗？至少让我把这首曲子弹完吧。",
+  "zht": "真的非打不可嗎？至少讓我把這首曲子彈完吧。",
+  "en": "Do we really have to fight? Let me at least finish this song.",
+  "ja": "本当に戦わなければいけませんか？ せめてこの曲が終わるまで待ってください。",
+  "de": "Müssen wir wirklich kämpfen? Lass mich wenigstens das Lied zu Ende spielen."
+ },
+ "hero_H038_Think": {
+  "id": "hero_H038_Think",
+  "zh": "嗯，这时候该弹哪一首呢……",
+  "zht": "嗯，這時候該彈哪一首呢……",
+  "en": "Now, which piece would fit here...?",
+  "ja": "さて、この場に合う曲は……",
+  "de": "Welches Stück würde hier wohl passen ...?"
+ },
+ "hero_H038_Hurry": {
+  "id": "hero_H038_Hurry",
+  "zh": "停顿也是音乐的一部分，不过这次有点久了。",
+  "zht": "停頓也是音樂的一部分，不過這次有點久了。",
+  "en": "Pauses belong to music. This one is getting long, though.",
+  "ja": "間も音楽のうちです。でも、少し長すぎませんか？",
+  "de": "Pausen gehören zur Musik. Aber diese wird langsam lang."
+ },
+ "hero_H038_Ready": {
+  "id": "hero_H038_Ready",
+  "zh": "接下来是终曲，请静静聆听。",
+  "zht": "接下來是終曲，請靜靜聆聽。",
+  "en": "And now, the finale. Please listen closely.",
+  "ja": "それでは、終曲です。どうかご清聴を。",
+  "de": "Und nun das Finale. Hört bitte gut zu."
+ },
+ "hero_H038_Cannot": {
+  "id": "hero_H038_Cannot",
+  "zh": "稍等，琴弦还没调好。",
+  "zht": "稍等，琴弦還沒調好。",
+  "en": "One moment, my strings aren't tuned yet.",
+  "ja": "少々お待ちを。まだ弦が合っていません。",
+  "de": "Einen Moment, die Saiten sind noch nicht gestimmt."
+ },
+ "hero_H038_Dead": {
+  "id": "hero_H038_Dead",
+  "zh": "最后一根弦……断了……",
+  "zht": "最後一根弦……斷了……",
+  "en": "The last string... has snapped...",
+  "ja": "最後の弦が……切れてしまいました……",
+  "de": "Die letzte Saite ... ist gerissen ..."
+ },
+ "heroBirth_H038": {
+  "id": "heroBirth_H038",
+  "zh": "3月3日",
+  "zht": "3月3日",
+  "en": "March 3",
+  "ja": "3月3日",
+  "de": "3. März"
+ },
+ "itemName_selectOneSkin": {
+  "id": "itemName_selectOneSkin",
+  "zh": "星辰指定：皮肤",
+  "zht": "星辰指定：皮膚",
+  "en": "Star Pick: Skin",
+  "ja": "星辰指名：スキン",
+  "de": "Sternenwahl: Skin"
+ },
+ "itemDesc_selectOneSkin": {
+  "id": "itemDesc_selectOneSkin",
+  "zh": "从已拥有英雄的未拥有皮肤中任选一个获得。若已全部拥有，则改为获得350个绮梦之羽",
+  "zht": "從已擁有英雄的未擁有皮膚中任選一個獲得。若已全部擁有，則改為獲得350個綺夢之羽",
+  "en": "Choose any skin you don't have yet, for a hero you own. If you already have them all, you receive 350 Fantasy Plumes instead.",
+  "ja": "所持しているヒーローの、まだ持っていないスキンを1つ選んで獲得。すべて所持している場合は、代わりに夢幻の羽を350枚獲得。",
+  "de": "Wähle einen beliebigen Skin, den du noch nicht hast, für einen Helden, den du besitzt. Hast du schon alle, erhältst du stattdessen 350 Traumfedern."
  }
 }

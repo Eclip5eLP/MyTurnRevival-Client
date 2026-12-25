@@ -245,3 +245,5 @@ Run these without `-I` (they import each other).
 - `Revival/ExChoice.cs`: an EX that asks for one of several cards first sends the EX at once, without a target selection; the animation follows the choice (server: `afterChooseEffect`).
 - `Revival/ExtraCards.cs`: the "i" of the deck contents shows any number of generated cards up to four; config: `derivedSkill` of the hero and its talents, skill_type 4 or 7.
 - `Revival/StateCardText.cs`: a card with `stateSkillTarget` shows the text `<skillDesc_language>_<state id>` (if there is one) while that state is on its hero.
+- `AudioMgr.PlayLine(path, words, callback)`: a spoken line with its text; without a recording it lasts as long as it takes to read. Use it wherever a line and its text go together.
+- `Revival/MailChoice.cs`: claiming a mail with a choice box or Madust opens the picker. `UISelectAwardLayer`: a list of skins gets 7 x 2 small cards per page, made one per frame.
