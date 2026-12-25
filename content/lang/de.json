@@ -1653,7 +1653,6 @@
  "UI_Friend_SelectMode_Tips03": "—Kampf im<color=#FFB447> Zufallspool-Draft </color>\r\n—Talente<color=#FFB447> frei wählbar </color>",
  "UI_Friend_SelectMode_Tips04": "—Kampf im<color=#FFB447> Tagespool-Draft </color>\r\n—Talent<color=#FFB447> nur Kosmischer Ursprung </color>",
  "UI_Friend_Invition_Title": "Freundschaftsspiel-Einladung",
- "UI_Friend_Invition_Content": "#lädt dich ein: {0}",
  "UI_Friend_Pwd_Waiting": "Suche mit \"{0}\"",
  "UI_Friend_Pwd_Copy": "Passwort kopieren",
  "UI_FriendGroup_Pwd_Model": "Passwortspiel",

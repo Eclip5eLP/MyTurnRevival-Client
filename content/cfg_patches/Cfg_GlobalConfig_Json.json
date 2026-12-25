@@ -4,6 +4,10 @@
   "id": "distillerMagicDustDiscount",
   "value": "80"
  },
+ "circleFriendlyMatchTime": {
+  "id": "circleFriendlyMatchTime",
+  "value": "600"
+ },
  "pvpRoundTimeLimit": {
   "id": "pvpRoundTimeLimit",
   "value": "60"

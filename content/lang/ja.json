@@ -1653,7 +1653,6 @@
  "UI_Friend_SelectMode_Tips03": "—<color=#FFB447> ランダムプールドラフト </color>で対戦\r\n—天賦は<color=#FFB447> 自由に選択可能 </color>",
  "UI_Friend_SelectMode_Tips04": "—<color=#FFB447> 本日のプールドラフト </color>で対戦\r\n—天賦は<color=#FFB447> 万象の本源のみ </color>",
  "UI_Friend_Invition_Title": "フレンドバトル招待",
- "UI_Friend_Invition_Content": "#{0}に招待します",
  "UI_Friend_Pwd_Waiting": "「{0}」でマッチング中",
  "UI_Friend_Pwd_Copy": "コードをコピー",
  "UI_FriendGroup_Pwd_Model": "マッチングコード対戦",

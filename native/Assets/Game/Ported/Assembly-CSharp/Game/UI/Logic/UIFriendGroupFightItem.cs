@@ -99,7 +99,7 @@ namespace Game.UI.Logic
 			MomentModel.FightingADuelModel.DuelStatus status = fight.Status;
 			WaitingObj.SetActive(status == MomentModel.FightingADuelModel.DuelStatus.Waiting);
 			FightingObj.SetActive(status != MomentModel.FightingADuelModel.DuelStatus.Waiting);
-			SetAcceptButtonEnabled(Singleton<PlayerModel>.Ref().AccountInfo.userId != Moment.PublisherId);
+			SetAcceptButtonEnabled(Singleton<PlayerModel>.Ref().AccountInfo.userId != Moment.PublisherId || Revival.Game.BattleRooms.IsLobby(fight.BattleType)); // REVIVAL: one's own lobby opens
 			if (status != MomentModel.FightingADuelModel.DuelStatus.Waiting)
 			{
 				if (fight.ReviewerId >= 1)
@@ -159,7 +159,7 @@ namespace Game.UI.Logic
 			{
 				return string.Empty;
 			}
-			return LanguageMgr.LanguageUI((fight.Status == MomentModel.FightingADuelModel.DuelStatus.Waiting) ? "UI_Lobby_FriendGroup_Moments_Prefab_26" : "UI_Lobby_FriendGroup_Moments_Prefab_24");
+			return LanguageMgr.LanguageUI((fight.Status == MomentModel.FightingADuelModel.DuelStatus.Waiting && !Revival.Game.BattleRooms.IsLobby(fight.BattleType)) ? "UI_Lobby_FriendGroup_Moments_Prefab_26" : "UI_Lobby_FriendGroup_Moments_Prefab_24");
 		}
 
 		public override void OnRequestDeleteMoment(Action callback)
@@ -243,6 +243,16 @@ namespace Game.UI.Logic
 				label = string.Format(LanguageMgr.LanguageUI("UI_Lobby_FriendGroup_Moments_Prefab_50"), LanguageMgr.LanguageUI("common_battleType_vs_standard"));
 				break;
 			}
+			// REVIVAL: a shared lobby: its mode and players; the button joins it
+			bool lobby = Revival.Game.BattleRooms.IsLobby(battleType);
+			if (lobby)
+			{
+				iconPath = string.Format(BATTLE_ICON_PATH_FORMAT, 2);
+				label = Revival.Game.BattleRooms.LobbyTitle(fightingADuelModel);
+			}
+			LanguageTextTools fixedText = AcceptButtonTxt.GetComponent<LanguageTextTools>();
+			if (fixedText != null) fixedText.enabled = false; // it writes "Accept" again each time the panel comes up
+			AcceptButtonTxt.text = LanguageMgr.LanguageUI(lobby ? "lobbyPost_join" : "UI_Lobby_FriendGroup_Moments_Prefab_9"); // the cards are reused
 			if (!string.IsNullOrEmpty(iconPath))
 			{
 				BattleTypeIcon.sprite = UITools.LoadObject<Sprite>(LoadConfigMgr.GetResourceCode(iconPath));
@@ -406,6 +416,11 @@ namespace Game.UI.Logic
 		public void OnAcceptButtonClicked()
 		{
 			// Non-virtual call to the base check in the arm64.
+			if (Moment != null && Revival.Game.BattleRooms.IsLobby(fightingADuelModel.BattleType)) // REVIVAL
+			{
+				Revival.Game.BattleRooms.Join(Moment.TweetId);
+				return;
+			}
 			if (!base.IsInteractionForbbidden() && Moment != null)
 			{
 				Singleton<FriendController>.Ref().OnReq1951(Moment.PublisherId, 1, Moment.TweetId, Moment.PublisherId);

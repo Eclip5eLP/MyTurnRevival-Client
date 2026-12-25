@@ -548,6 +548,31 @@ function M:Input(parent, placeholder, value, x, y, w, h, limit)
 	return f
 end
 
+-- the Settings dialog's switch between two choices (value 0 left / 1 right)
+function M:Switch(parent, x, y, left, right, value, onChange)
+	local sw = UI.Clone(self.parts.switch, parent, 'Switch')
+	UI.Place(sw, x, y, 221, 60)
+	sw.localScale = Vector3.New(1.4, 1, 1)
+	UI.StripLang(sw)
+	show(UI.Path(sw, '(txt)Label'), false)
+	local A, B = UI.Path(sw, 'ToggleFpsA'), UI.Path(sw, 'ToggleFpsB')
+	local function paint()
+		show(UI.Path(B, 'Background/Checkmark'), value == 0)
+		show(UI.Path(A, 'Background/Checkmark'), value == 1)
+		setTxt(UI.Path(B, '(txt)Label'), left, value == 0 and WHITE or TAB_OFF, 18)
+		setTxt(UI.Path(A, '(txt)Label'), right, value == 1 and WHITE or TAB_OFF, 18)
+	end
+	for _, tg in ipairs({ A, B }) do
+		local t = tg:GetComponent(typeof(UnityEngine.UI.Toggle))
+		if t ~= nil then UnityEngine.Object.DestroyImmediate(t) end
+		local bt = tg.gameObject:AddComponent(typeof(UnityEngine.UI.Button))
+		UI.OnClick(bt, function() value = (tg == A) and 1 or 0; paint(); onChange(value) end)
+		UI.Path(tg, '(txt)Label').localScale = Vector3.New(1 / 1.4, 1, 1)
+	end
+	paint()
+	return sw
+end
+
 -- the cheese icon + a number (guild points)
 function M:Points(parent, n, x, y, size, color)
 	local box = UI.Box(parent, 'Points', x, y, 160, size)
@@ -582,8 +607,16 @@ function M:Open(tab)
 	if self:Parts() == nil then return end
 	self:Close()
 	self.tab = tab
-	self.layer = UI.Layer('RevivalGuild', 1, nil)
-	local panel = UI.Clone(UI.Path(self.parts.profile, 'Panel'), self.layer.transform, 'Panel')
+	local s = self:Screen('RevivalGuild', function() M:Close() end)
+	self.layer, self.title, self.tabGroup, self.right = s.layer, s.title, s.tabGroup, s.right
+	self:SetTitle(T('guilds'))
+	UI.Send(9120, 'Protocol.request9120', {})
+end
+
+-- that screen, empty: { layer, title (Text), tabGroup, right (the parchment) }; also the lobby window's (Lobby.lua)
+function M:Screen(name, onBack)
+	local s = { layer = UI.Layer(name, 1, nil) }
+	local panel = UI.Clone(UI.Path(self.parts.profile, 'Panel'), s.layer.transform, 'Panel')
 	setImg(UI.Path(panel, 'Background'), SPR.background)
 	-- top bar: the strip and the back button with the title (resources and player info are C#-driven: left out)
 	local root = UI.Path(panel, 'TopFrameRoot')
@@ -591,16 +624,15 @@ function M:Open(tab)
 	destroyChildren(bar, { Background = true, BtnBack = true })
 	local back = UI.Path(bar, 'BtnBack')
 	show(back, true)
-	self.title = UI.Path(back, 'ChangeNameObj/Title')
+	s.title = UI.Path(back, 'ChangeNameObj/Title')
 	show(UI.Path(back, 'ChangeNameObj/Sign'), false)
-	UI.OnClick(back, function() M:Close() end)
-	self.tabGroup = UI.Path(panel, 'Panel/LeftPanel/LeftTapGroup/UITabGroup')
+	UI.OnClick(back, onBack)
+	s.tabGroup = UI.Path(panel, 'Panel/LeftPanel/LeftTapGroup/UITabGroup')
 	-- the profile's own tabs came with the clone: hidden until the guild tabs are built (9120's answer), so they never show
-	if self.tabGroup ~= nil then for k = 0, self.tabGroup.childCount - 1 do show(self.tabGroup:GetChild(k), false) end end
-	self.right = UI.Path(panel, 'Panel/RightPanel')
-	destroyChildren(self.right)
-	self:SetTitle(T('guilds'))
-	UI.Send(9120, 'Protocol.request9120', {})
+	if s.tabGroup ~= nil then for k = 0, s.tabGroup.childCount - 1 do show(s.tabGroup:GetChild(k), false) end end
+	s.right = UI.Path(panel, 'Panel/RightPanel')
+	destroyChildren(s.right)
+	return s
 end
 
 function M:SetTitle(s)
@@ -609,7 +641,10 @@ end
 
 -- the left tabs (the profile's Tab01..05 look: TabDefault, TabActive highlight, title colours)
 function M:Tabs(keys, active)
-	local g = self.tabGroup
+	self:TabRow(self.tabGroup, keys, active, T, function(key) M:ShowTab(key) end)
+	self:TabDots()
+end
+function M:TabRow(g, keys, active, label, onTab)
 	if g == nil or tolua.isnull(g) then return end
 	local tmpl = g:GetChild(0)
 	for k = g.childCount - 1, 1, -1 do
@@ -629,12 +664,11 @@ function M:Tabs(keys, active)
 		local on = key == active
 		show(UI.Path(e, 'Highlight'), on)
 		local title = UI.Path(e, 'Title')
-		setTxt(title, T(key), on and TAB_ON or TAB_OFF)
+		setTxt(title, label(key), on and TAB_ON or TAB_OFF)
 		fit(title, 11)
-		UI.OnClick(e, function() M:ShowTab(key) end)
+		UI.OnClick(e, function() onTab(key) end)
 	end
 	tmpl:SetAsLastSibling()
-	self:TabDots()
 end
 
 -- red dots (response9134): what can be claimed or decided, on the lobby's Guild button and on the window's tabs
@@ -1066,26 +1100,7 @@ function M:Form(parent, g, x0, submitLabel, onSubmit)
 	desc.lineType = UI.Enum('UnityEngine.UI.InputField+LineType, UnityEngine.UI', 'MultiLineSubmit')
 	-- joining: the Settings switch (two options)
 	self:Label(parent, T('joining'), L, 0, 400, 34, 22, MUTED, UnityEngine.TextAnchor.MiddleLeft)
-	local sw = UI.Clone(self.parts.switch, parent, 'Joining')
-	UI.Place(sw, L + 40, -45, 221, 60)
-	sw.localScale = Vector3.New(1.4, 1, 1)
-	UI.StripLang(sw)
-	show(UI.Path(sw, '(txt)Label'), false)
-	local A, B = UI.Path(sw, 'ToggleFpsA'), UI.Path(sw, 'ToggleFpsB')
-	local function paint()
-		show(UI.Path(B, 'Background/Checkmark'), s.joinMode == 0)
-		show(UI.Path(A, 'Background/Checkmark'), s.joinMode == 1)
-		setTxt(UI.Path(B, '(txt)Label'), T('anyoneShort'), s.joinMode == 0 and WHITE or TAB_OFF, 18)
-		setTxt(UI.Path(A, '(txt)Label'), T('applyShort'), s.joinMode == 1 and WHITE or TAB_OFF, 18)
-	end
-	for _, tg in ipairs({ A, B }) do
-		local t = tg:GetComponent(typeof(UnityEngine.UI.Toggle))
-		if t ~= nil then UnityEngine.Object.DestroyImmediate(t) end
-		local bt = tg.gameObject:AddComponent(typeof(UnityEngine.UI.Button))
-		UI.OnClick(bt, function() s.joinMode = (tg == A) and 1 or 0; paint() end)
-	end
-	for _, tg in ipairs({ A, B }) do UI.Path(tg, '(txt)Label').localScale = Vector3.New(1 / 1.4, 1, 1) end
-	paint()
+	self:Switch(parent, L + 40, -45, T('anyoneShort'), T('applyShort'), s.joinMode, function(v) s.joinMode = v end)
 	-- minimum level: - value +
 	local lvl = self:Label(parent, T('minLevel') .. ': ' .. s.minLevel, L, -115, 240, 40, 22, INK)
 	self:Button(parent, '-', L - 160, -115, 70, 56, function() s.minLevel = math.max(1, s.minLevel == 5 and 1 or s.minLevel - 5); lvl.text = T('minLevel') .. ': ' .. s.minLevel end)

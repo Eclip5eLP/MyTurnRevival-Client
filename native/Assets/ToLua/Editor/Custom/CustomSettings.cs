@@ -378,6 +378,7 @@ public static class CustomSettings
         _GT(typeof(Revival.Game.NameBadges)),   // revival
         _GT(typeof(Revival.Game.BossDeck)),   // revival
         _GT(typeof(Revival.Game.ProfileTap)),   // revival
+        _GT(typeof(Revival.Game.BattleRooms)),   // revival
         _GT(typeof(Revival.Game.PreLink)),   // revival (the Link Account window's Log out)
         _GT(typeof(TMPro.TMP_Text)),   // revival
         _GT(typeof(TMPro.TextMeshProUGUI)),   // revival
