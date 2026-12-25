@@ -849,6 +849,15 @@ namespace Game.UI.Logic
 			{
 				return;
 			}
+			if (_card.MagicCardType != null && _card.MagicCardType.ContainsKey(state.StateCfgId))   // REVIVAL: the text changes with it (StateCardText)
+			{
+				RefreshCard();
+				CardPowerFull(Array.Empty<object>());
+				if (stateEventInfo.actionType == StateActionType.Add)
+				{
+					PlayCardScaleAnim();
+				}
+			}
 			if (PvpBuffController.CheckBuffByTypesJustOne(state, PowerStateTypes(_card)))
 			{
 				ChangeCardPower();

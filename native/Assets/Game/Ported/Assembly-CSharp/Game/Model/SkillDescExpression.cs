@@ -19,7 +19,7 @@ namespace Game.Model
 
 		public static string RunParameterExpr(ExpressionParam exprParam)
 		{
-			string skillDesc = exprParam.CfgSkillDefine.skillDesc;
+			string skillDesc = exprParam.Text ?? exprParam.CfgSkillDefine.skillDesc;   // REVIVAL: Text
 			string value = LoadConfigMgr.GetGlobalConfig("atkNowRatio").value;
 			exprParam.CurAtk = Mathf.FloorToInt(float.Parse(value) * (float)exprParam.CurAtk);
 			string text = RunParameterExpr(exprParam.CfgSkillDefine.descPara1, exprParam);

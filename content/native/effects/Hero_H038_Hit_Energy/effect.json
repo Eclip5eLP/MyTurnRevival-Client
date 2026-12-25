@@ -4,19 +4,29 @@
   "Hero_Com_Hit_Object_087_png": "sue_note.png"
  },
  "tint": [
-  1.0,
-  0.8,
-  0.32
+  0.7,
+  0.5,
+  0.14
  ],
  "systems": {
   "fuwen": {
    "tint": [
-    1.0,
-    0.95,
-    0.75
+    0.75,
+    0.58,
+    0.25
    ],
    "size": 0.8,
-   "still": true
+   "still": true,
+   "once": true
+  },
+  "glow": {
+   "hide": true
+  },
+  "guangshu": {
+   "hide": true
+  },
+  "tiaodai": {
+   "hide": true
   }
  }
 }

@@ -8,6 +8,8 @@ namespace Game.Model
 	{
 		public Cfg_SkillDefine_JsonData CfgSkillDefine { get; set; }
 
+		public string Text { get; set; }   // REVIVAL: instead of the skill's own (StateCardText)
+
 		public int SkillLv { get; set; }
 
 		public int CurAtk { get; set; }

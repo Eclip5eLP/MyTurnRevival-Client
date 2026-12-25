@@ -10,6 +10,7 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
                "glow": [r, g, b]}                   the attack effect flashes the figure's outline in this colour (0-1): made from its attack pose.
                                                    A copied effect flashes the hero it was copied from.
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
+               "attack": {"size": 0.6, "time": 0.55, "at": [x, y]}, optional: what flies off in an attack: size and duration as factors, its place
   attack.png  1024 x 1024, optional: what flies off in an attack, 6 x 6 frames, Sue's 6 x 5 (the main repo's tools/effect_art.py)
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
   SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
@@ -180,6 +181,7 @@ def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
     t, moved = atk.read_typetree(), {}
     if poses:
         pose, (ax, ay) = Image.open(src / 'Atk.png').convert('RGBA'), poses['Atk']
+        ay += (Image.open(src / 'Idle.png').height - pose.height) / 2   # effects start at the middle of the standing pose, every pose stands on the ground
     else:
         pose = atk.read().image.convert('RGBA')
         ax, ay = t['m_Pivot']['x'] * pose.width, t['m_Pivot']['y'] * pose.height
@@ -265,6 +267,9 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
     anchors = {k: spec[k] for k in ('head', 'middle') if k in spec} if kind == 'char' else {}
     effects, moved = attack_glow(env, src, poses, spec['glow']) if kind == 'char' and 'glow' in spec else ({}, {})
 
+    flying = {c['component']['m_PathID'] for o in env.objects if kind == 'char' and 'attack' in spec and o.type.name == 'GameObject'
+              and o.read_typetree()['m_Name'].startswith('pugong') for c in o.read_typetree()['m_Component']}
+
     for o in env.objects:
         what = o.type.name
         if what == 'Shader':
@@ -292,6 +297,12 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
             for frame in t.get('ActorPosActionFrames') or t.get('ActorFrame') or ():
                 for k, (x, y) in anchors.items():
                     frame[f'{k.capitalize()}BipPos'].update(x=x, y=y)
+        elif what == 'ParticleSystem' and o.path_id in flying and 'time' in spec.get('attack', {}):
+            life = t['InitialModule']['startLifetime']
+            life['scalar'], life['minScalar'] = life['scalar'] * spec['attack']['time'], life['minScalar'] * spec['attack']['time']
+        elif what == 'Transform' and o.path_id in flying:
+            t['m_LocalScale'].update({k: t['m_LocalScale'][k] * spec['attack'].get('size', 1) for k in 'xy'})
+            t['m_LocalPosition'].update(zip('xy', spec['attack'].get('at', [t['m_LocalPosition'][k] for k in 'xy'])))
         elif what == 'Transform' and o.path_id in moved:
             (x, y), (sx, sy) = moved[o.path_id]
             t['m_LocalPosition'].update(x=x, y=y)

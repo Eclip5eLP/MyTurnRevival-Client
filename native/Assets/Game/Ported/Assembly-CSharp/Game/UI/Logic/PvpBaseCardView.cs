@@ -434,6 +434,7 @@ namespace Game.UI.Logic
 			UiName.text = _cfgSkill.name;
 			ExpressionParam expressionParam = new ExpressionParam();
 			expressionParam.CfgSkillDefine = _cfgSkill;
+			expressionParam.Text = Revival.Game.StateCardText.Of(_cfgSkill, role);   // REVIVAL
 			expressionParam.EquipLv = equipCard?.lv ?? 1;
 			expressionParam.CurAtk = ((role != null) ? Tools.Singleton<PvpNCardController>.Ref().GetAtkValueAdd(role.Atk, _card) : 0);
 			expressionParam.CurHp = role?.CurHp ?? 0;

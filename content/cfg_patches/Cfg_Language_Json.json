@@ -8685,5 +8685,53 @@
   "en": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color>, <color=#fbc535>White Tiger</color>,\r\n<color=#fbc535>Vermilion Bird</color>,\r\n<color=#fbc535>Black Tortoise</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
   "ja": "以下のいずれかの気に切り替える\r\n<color=#fbc535>青龍</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n<color=#fbc535>詠唱</color> {0} 回使用可能",
   "de": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color>, <color=#fbc535>Weißer Tiger</color>,\r\n<color=#fbc535>Zinnobervogel</color>,\r\n<color=#fbc535>Schwarze Schildkröte</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar"
+ },
+ "skillDesc_H038C1_105021": {
+  "id": "skillDesc_H038C1_105021",
+  "zh": "给予<color=#63b336>全体友方</color>\r\n {0} 能量",
+  "zht": "給予<color=#63b336>全體友方</color>\r\n {0} 能量",
+  "en": "Give <color=#63b336>all allies</color>\r\n{0} Energy",
+  "ja": "<color=#63b336>味方全体</color>に\r\n{0} エネルギーを付与",
+  "de": "Verleihe <color=#63b336>allen\r\nVerbündeten</color>\r\n{0} Energie"
+ },
+ "skillDesc_H038C1_T3_105021": {
+  "id": "skillDesc_H038C1_T3_105021",
+  "zh": "给予<color=#63b336>全体友方</color>\r\n {0} 能量",
+  "zht": "給予<color=#63b336>全體友方</color>\r\n {0} 能量",
+  "en": "Give <color=#63b336>all allies</color>\r\n{0} Energy",
+  "ja": "<color=#63b336>味方全体</color>に\r\n{0} エネルギーを付与",
+  "de": "Verleihe <color=#63b336>allen\r\nVerbündeten</color>\r\n{0} Energie"
+ },
+ "skillDesc_H038C3_105021": {
+  "id": "skillDesc_H038C3_105021",
+  "zh": "回复<color=#63b336>全体友方</color>\r\n {0} 生命",
+  "zht": "回復<color=#63b336>全體友方</color>\r\n {0} 生命",
+  "en": "Heal <color=#63b336>all allies</color>\r\nfor {0} HP",
+  "ja": "<color=#63b336>味方全体</color>のHPを\r\n{0} 回復",
+  "de": "Heile <color=#63b336>alle\r\nVerbündeten</color>\r\num {0} HP"
+ },
+ "skillDesc_H038C3_T3_105021": {
+  "id": "skillDesc_H038C3_T3_105021",
+  "zh": "回复<color=#63b336>全体友方</color>\r\n {0} 生命",
+  "zht": "回復<color=#63b336>全體友方</color>\r\n {0} 生命",
+  "en": "Heal <color=#63b336>all allies</color>\r\nfor {0} HP",
+  "ja": "<color=#63b336>味方全体</color>のHPを\r\n{0} 回復",
+  "de": "Heile <color=#63b336>alle\r\nVerbündeten</color>\r\num {0} HP"
+ },
+ "skillDesc_H038C2_105021": {
+  "id": "skillDesc_H038C2_105021",
+  "zh": "对<color=#63b336>全体敌方</color>\r\n造成 {0} 伤害",
+  "zht": "對<color=#63b336>全體敵方</color>\r\n造成 {0} 傷害",
+  "en": "Deal {0} damage\r\nto <color=#63b336>all enemies</color>",
+  "ja": "<color=#63b336>敵全体</color>に\r\n{0} ダメージを与える",
+  "de": "Füge <color=#63b336>allen\r\nGegnern</color>\r\n{0} Schaden zu"
+ },
+ "skillDesc_H038C2_T2_105021": {
+  "id": "skillDesc_H038C2_T2_105021",
+  "zh": "对<color=#63b336>全体敌方</color>造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合下一张\r\n乐曲对整个一方生效",
+  "zht": "對<color=#63b336>全體敵方</color>造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合下一張\r\n樂曲對整個一方生效",
+  "en": "Deal {0} damage to\r\n<color=#63b336>all enemies</color> (double\r\nbelow half HP). Kill: next\r\nmelody: the whole side",
+  "ja": "<color=#63b336>敵全体</color>に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の曲\r\nは陣営全体に効果",
+  "de": "{0} Schaden an <color=#63b336>allen Gegnern</color>\r\n(doppelt unter halben HP).\r\nStirbt eines: Nächste\r\nMelodie: ganze Seite"
  }
 }

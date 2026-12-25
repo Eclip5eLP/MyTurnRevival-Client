@@ -70,6 +70,7 @@ namespace Game.UI.Logic
 			int playerLv = isEnemy ? pvpSceneModel.GetOtherTeam().playerLv : pvpSceneModel.GetMyTeam().playerLv;
 			ExpressionParam expressionParam = new ExpressionParam();
 			expressionParam.CfgSkillDefine = value;
+			expressionParam.Text = Revival.Game.StateCardText.Of(value, role);   // REVIVAL
 			expressionParam.EquipLv = equipCard?.lv ?? 1;
 			expressionParam.CurAtk = ((role != null) ? Singleton<PvpNCardController>.Ref().GetAtkValueAdd(role.Atk, _card) : 0);
 			expressionParam.CurHp = role?.CurHp ?? 0;

@@ -5943,7 +5943,8 @@
   "atkTips1_language": "",
   "atkTips2_language": "",
   "skillIndex": 3,
-  "skillDesc_extra_language": "skillDesc_H051C1_T2"
+  "skillDesc_extra_language": "skillDesc_H051C1_T2",
+  "askFirst": 1
  },
  "105151": {
   "skill_id": 105151,
@@ -6470,5 +6471,54 @@
   "atkTips2_language": "",
   "skillIndex": 5,
   "skillDesc_extra_language": "skillDesc_extra_H038C3"
+ },
+ "105130": {
+  "skill_id": 105130,
+  "name_language": "skillName_H051C1",
+  "skillDesc_language": "skillDesc_H051C1",
+  "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H051C1.png",
+  "skillFx": [
+   "Assets/HotRes/Char/Char_H051_S0/Char_H051_S0_X0_CastVFX.prefab",
+   ""
+  ],
+  "skillAudio": [],
+  "skillAnim": "Cast",
+  "leftFx": [],
+  "leftAudio": [],
+  "rightFx": [],
+  "rightAudio": [],
+  "removeTime": 1.0,
+  "owner": 110051,
+  "skill_type": 2,
+  "skill_type_extra": 0,
+  "unDirectUse": 0,
+  "mp": 1,
+  "xp": 0,
+  "skipCheck": 0,
+  "skillTarget": 0,
+  "stateSkillTarget": [],
+  "AITarget": "//生命+护盾最低敌方\nfor(t:liveDefCells()){\n  states1=getCellAttr(t,states);\n  states2=stateFilter(states1,stateId,EQ,19);//如果该角色有护盾，取其护盾值\n  n=size(states2);\n  if(n>0){\n    state1=head(states2);\n    shield1=head(getStateAttr(state1,seqValue));\n  }elseif(TRUE){\n    shield1=0;\n  }\n  hp1=getCellAttr(t,hpNow);\n  temp_hp1=hp1+shield1;\n  setCellAttr(t,temp_hp,toInt(temp_hp1));//记录角色临时变量temp_hp=当前血量+当前护盾值\n}\ncells1=cellSort(liveDefCells(),temp_hp,ASC);\nresult=head(taunt(cells1));\nresult;",
+  "AIWeight": "//技能卡-进攻-难度降低\n//获得队伍生命比例\nresult=15;\ntotalHpRate=0;\nfor(c:allDefCells()){\n    hpNow=getCellAttr(c,hpNow);\n    hpMax=getCellAttr(c,hpMax);\n    totalHpRate=totalHpRate+toInt(100*hpNow/hpMax/size(allAtkCells()));\n}\nif(totalHpRate<50){\n    result=0;\n}\n//如果是复合卡,且角色自身有冰冻，则权重为0\nif(result>0){\n    card1=getNowSkill();\n    skillId=getCardAttr(card1,skillId);\n    extraSkills=[100340,102250,102340,104240,104260,104640,108240];\n    isExtra=0;\n    for(s:extraSkills){\n        if(skillId==s){\n            isExtra=1;\n        }\n    }\n    if(isExtra>0){\n        cell1=getCardAttr(card1,ownerCell);\n        states1=getCellAttr(cell1,states);\n        states2=stateFilter(states1,stateId,EQ,11);\n        if(size(states2)>0){\n            result=0;\n        }\n    }\n}\n//留牌数判断\ncards1=getTeamAttr(theAtkTeam(),cardsNow);\nnum1=size(cards1);\nnum0=getGlobalConfig(aiCardNumLeft);\nif(num1<=num0){//如果手牌<=留牌数，则不出牌\n    result=0;\n}\nresult;",
+  "AITargetHard": "//生命+护盾最低敌方\nfor(t:liveDefCells()){\n  states1=getCellAttr(t,states);\n  states2=stateFilter(states1,stateId,EQ,19);//如果该角色有护盾，取其护盾值\n  n=size(states2);\n  if(n>0){\n    state1=head(states2);\n    shield1=head(getStateAttr(state1,seqValue));\n  }elseif(TRUE){\n    shield1=0;\n  }\n  hp1=getCellAttr(t,hpNow);\n  temp_hp1=hp1+shield1;\n  setCellAttr(t,temp_hp,toInt(temp_hp1));//记录角色临时变量temp_hp=当前血量+当前护盾值\n}\ncells1=cellSort(liveDefCells(),temp_hp,ASC);\nresult=head(taunt(cells1));\nresult;",
+  "AIWeightHard": "//充能or咏唱\ncard1=getNowSkill();\nmp1=getCardAttr(card1,cardMP);\nif(mp1==0){//如果法力消耗已经为0\n result=68;\n}elseif(TRUE){//否则优先级放在攻击卡后\n result=14;\n}\ncard1=getNowSkill();\ncell1=getCardAttr(card1,ownerCell);\nhpRate1=getCellAttr(cell1,hpNow)/getCellAttr(cell1,hpMax)*10000;\nstates1=getCellAttr(cell1,states);\nstates2=stateFilter(states1,stateId,EQ,103241);//如果该角色有行动封锁\n  n=size(states2);\n  if(n>0&&hpRate1<6000){\n    result=0;\n }\nresult;",
+  "inst_effect": 105130,
+  "afterChooseEffect": 205130,
+  "keyWords": [
+   150017
+  ],
+  "extraSkillID": "",
+  "A": "",
+  "B": "",
+  "C": "",
+  "D": "",
+  "descPara1": "3-cardStateStack(44)",
+  "descPara2": "",
+  "descPara3": "",
+  "descPara4": "",
+  "atkTips1_language": "",
+  "atkTips2_language": "",
+  "skillIndex": 3,
+  "skillDesc_extra_language": "skillDesc_extra_H051C1",
+  "askFirst": 1
  }
 }
