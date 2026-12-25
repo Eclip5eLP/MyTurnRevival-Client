@@ -9086,27 +9086,27 @@
  },
  "EventTask_82000001": {
   "id": "EventTask_82000001",
-  "zh": "<color=#DAF1FF>参与<color=#76DCF2> 3 </color>场对战</color>",
-  "zht": "<color=#DAF1FF>參與<color=#76DCF2> 3 </color>場對戰</color>",
-  "en": "<color=#DAF1FF>Play <color=#76DCF2> 3 </color> matches</color>",
-  "ja": "<color=#DAF1FF>バトルを<color=#76DCF2> 3 </color>回プレイ</color>",
-  "de": "<color=#DAF1FF>Bestreite <color=#76DCF2> 3 </color> Spiele</color>"
+  "zh": "<color=#DAF1FF>参与<color=#76DCF2> 20 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>參與<color=#76DCF2> 20 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 20 </color> matches</color>",
+  "ja": "<color=#DAF1FF>バトルを<color=#76DCF2> 20 </color>回プレイ</color>",
+  "de": "<color=#DAF1FF>Bestreite <color=#76DCF2> 20 </color> Spiele</color>"
  },
  "EventTask_82000002": {
   "id": "EventTask_82000002",
-  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 30 </color>次</color>",
-  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 30 </color>次</color>",
-  "en": "<color=#DAF1FF>Play <color=#76DCF2> 30 </color> Skill cards</color>",
-  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 30 </color>回使用</color>",
-  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 30 </color> Skillkarten</color>"
+  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 400 </color>次</color>",
+  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 400 </color>次</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 400 </color> Skill cards</color>",
+  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 400 </color>回使用</color>",
+  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 400 </color> Skillkarten</color>"
  },
  "EventTask_82000003": {
   "id": "EventTask_82000003",
-  "zh": "<color=#DAF1FF>赢得<color=#76DCF2> 3 </color>场对战</color>",
-  "zht": "<color=#DAF1FF>贏得<color=#76DCF2> 3 </color>場對戰</color>",
-  "en": "<color=#DAF1FF>Win <color=#76DCF2> 3 </color> matches</color>",
-  "ja": "<color=#DAF1FF><color=#76DCF2> 3 </color>回勝利する</color>",
-  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 3 </color> Spiele</color>"
+  "zh": "<color=#DAF1FF>赢得<color=#76DCF2> 12 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>贏得<color=#76DCF2> 12 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Win <color=#76DCF2> 12 </color> matches</color>",
+  "ja": "<color=#DAF1FF><color=#76DCF2> 12 </color>回勝利する</color>",
+  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 12 </color> Spiele</color>"
  },
  "EventTask_82000004": {
   "id": "EventTask_82000004",
@@ -9118,27 +9118,27 @@
  },
  "EventTask_82000005": {
   "id": "EventTask_82000005",
-  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 250 </color>次</color>",
-  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 250 </color>次</color>",
-  "en": "<color=#DAF1FF>Play <color=#76DCF2> 250 </color> Skill cards</color>",
-  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 250 </color>回使用</color>",
-  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 250 </color> Skillkarten</color>"
+  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 1200 </color>次</color>",
+  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 1200 </color>次</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 1200 </color> Skill cards</color>",
+  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 1200 </color>回使用</color>",
+  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 1200 </color> Skillkarten</color>"
  },
  "EventTask_82000006": {
   "id": "EventTask_82000006",
-  "zh": "<color=#DAF1FF>累计治疗<color=#76DCF2> 5000 </color>点生命</color>",
-  "zht": "<color=#DAF1FF>累計治療<color=#76DCF2> 5000 </color>點生命</color>",
-  "en": "<color=#DAF1FF>Heal <color=#76DCF2> 5000 </color> HP</color>",
-  "ja": "<color=#DAF1FF>HPを合計<color=#76DCF2> 5000 </color>回復</color>",
-  "de": "<color=#DAF1FF>Heile <color=#76DCF2> 5000 </color> HP</color>"
+  "zh": "<color=#DAF1FF>累计治疗<color=#76DCF2> 7000 </color>点生命</color>",
+  "zht": "<color=#DAF1FF>累計治療<color=#76DCF2> 7000 </color>點生命</color>",
+  "en": "<color=#DAF1FF>Heal <color=#76DCF2> 7000 </color> HP</color>",
+  "ja": "<color=#DAF1FF>HPを合計<color=#76DCF2> 7000 </color>回復</color>",
+  "de": "<color=#DAF1FF>Heile <color=#76DCF2> 7000 </color> HP</color>"
  },
  "EventTask_82000007": {
   "id": "EventTask_82000007",
-  "zh": "<color=#DAF1FF>使用琴师赢得<color=#76DCF2> 15 </color>场对战</color>",
-  "zht": "<color=#DAF1FF>使用琴師贏得<color=#76DCF2> 15 </color>場對戰</color>",
-  "en": "<color=#DAF1FF>Win <color=#76DCF2> 15 </color> matches with Musician</color>",
-  "ja": "<color=#DAF1FF>琴奏者を編成して<color=#76DCF2> 15 </color>回勝利</color>",
-  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 15 </color> Spiele mit der Musikerin</color>"
+  "zh": "<color=#DAF1FF>使用琴师赢得<color=#76DCF2> 30 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>使用琴師贏得<color=#76DCF2> 30 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Win <color=#76DCF2> 30 </color> matches with Musician</color>",
+  "ja": "<color=#DAF1FF>琴奏者を編成して<color=#76DCF2> 30 </color>回勝利</color>",
+  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 30 </color> Spiele mit der Musikerin</color>"
  },
  "EventTask_82000008": {
   "id": "EventTask_82000008",
