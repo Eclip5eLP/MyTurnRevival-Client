@@ -769,7 +769,7 @@
   "needShow": 0,
   "para1": "",
   "para2": "",
-  "para3": "//处理冰霜反击\nstates1=getCellAttr(stateOwner(getNowState()),states);\nstates2=stateFilter(states1,stateId,EQ,58);\nif(size(states2)>0){\n    state2=head(states2);\n    card1=getNowSkill();\n    target=getCardAttr(card1,ownerCell);\n    if(classOf(target)==2){//判断对象的类型(0:未知类型1:队伍2:角色3:卡牌4:状态)\n        value1=head(getStateAttr(state2,seqValue));\n        value2=judgeTaken(target,judgeDamage(theAtkCell(),value1,DEF),AI);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\n        states1=getCellAttr(target,states);\n        states2=stateFilter(states1,stateId,EQ,11);\n        if(size(states2)>0){\n            value2=2*value2;\n        }elseif(TRUE){\n            useEffect(5047,target);\n        }\n        damageCal(0,target,value2,F,NONE);\n    }\n}",
+  "para3": "//处理冰霜反击\nstates1=getCellAttr(stateOwner(getNowState()),states);\nstates2=stateFilter(states1,stateId,EQ,58);\nif(size(states2)>0){\n    state2=head(states2);\n    card1=getNowSkill();\n    target=getCardAttr(card1,ownerCell);\n    if(classOf(target)==2){//判断对象的类型(0:未知类型1:队伍2:角色3:卡牌4:状态)\n        value1=head(getStateAttr(state2,seqValue));\n        value2=judgeTaken(target,judgeDamage(theAtkCell(),value1,DEF),AI);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\n        states1=getCellAttr(target,states);\n        states2=stateFilter(states1,stateId,EQ,11);\n        if(size(states2)>0){\n            value2=2*value2;\n        }elseif(TRUE){\n            useEffect(5047,target);\n        }\n        damageCal(0,target,value2,C,NONE);\n    }\n}",
   "hitFx": [
    "Assets/HotRes/Hero/Hero_Com_Hit_DmgIce/Hero_Com_Hit_DmgIce.prefab"
   ],
@@ -1900,7 +1900,7 @@
   "needShow": 0,
   "para1": "target=liveAtkCells();",
   "para2": "a=1.6;\nb=0.4;",
-  "para3": "value1=toCeil(getCellAttr(theAtkCell(),atkNow)*b);\nvalue2=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nvalue1=judgeDamage(theAtkCell(),value1,AD);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\ncard1=getNowSkill();\nstates1=getCardAttr(card1,states);\nstates2=stateFilter(states1,stateId,EQ,17);\nif(size(states2)>0){\n    value1=value1*2;\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:liveAtkCells()){\n   if(t!=theAtkCell()){\n    addState(t,52,1,LEX,value1);\n     }\n    showHitFx(t);\n}\n addState(theAtkCell(),52,1,LEX,value2);//给自己额外加 150%\n    showHitFx(theAtkCell());\nshowPkgEnd(showId);",
+  "para3": "value1=toCeil(getCellAttr(theAtkCell(),atkNow)*b);\nvalue2=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nvalue1=judgeDamage(theAtkCell(),value1,AD);\nvalue2=judgeDamage(theAtkCell(),value2,AD);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\ncard1=getNowSkill();\nstates1=getCardAttr(card1,states);\nstates2=stateFilter(states1,stateId,EQ,17);\nif(size(states2)>0){\n    value1=value1*2;\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:liveAtkCells()){\n   if(t!=theAtkCell()){\n    addState(t,52,1,LEX,value1);\n     }\n    showHitFx(t);\n}\n addState(theAtkCell(),52,1,LEX,value2);//给自己额外加 150%\n    showHitFx(theAtkCell());\nshowPkgEnd(showId);",
   "hitFx": [],
   "colorAnim": "",
   "hitAudio": [
@@ -2340,6 +2340,21 @@
   "colorAnim": "",
   "hitAudio": [
    "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2163101": {
+  "id": 2163101,
+  "effect_id": 101631,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=2;\nb=0.5;",
+  "para3": "value1=toCeil(getCellAttr(theAtkCell(),atkNow)*b);\nvalue1=judgeDamage(theAtkCell(),value1,AC);\naddState(target,58,1,LEX,value1);\nshowHitFx(target);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Counter_Wav.wav"
   ],
   "hitAnim": "",
   "showInterval": 0.25

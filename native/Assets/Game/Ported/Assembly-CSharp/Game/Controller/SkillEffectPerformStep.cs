@@ -1,7 +1,7 @@
 // Ported from the 2.1 arm64 build (Game.Controller.SkillEffectPerformStep incl. <>c__DisplayClass10_0 /
 // <>c__DisplayClass11_0, written as the lambdas they were compiled from). All methods ported, incl. the .ctor field
 // initializers; the AddAttribInfo switch read from the .so jump table, the 0.1 s hit audio/voice stagger from the .so.
-// Revival: none needed.
+// Revival: a step ends on the latest HP and Shield (DoPlay).
 using System;
 using System.Collections.Generic;
 using Game.Config;
@@ -68,6 +68,7 @@ namespace Game.Controller
 				hpData.hasHpValue = true;
 				hpData.hurtState = eventInfo.hurtState;
 				hpData.HpValue = eventInfo.effectValue;
+				roleData.HpValue = eventInfo.effectValue;
 				hpData.HpShowValue += eventInfo.ShowValue;
 				break;
 			}
@@ -110,6 +111,7 @@ namespace Game.Controller
 				HpData hpData = roleData.GetOrNewHpData(eventInfo.hurtState);
 				hpData.hasShieldValue = true;
 				hpData.ShieldValue = eventInfo.effectValue;
+				roleData.ShieldValue = eventInfo.effectValue;
 				hpData.ShieldShowValue += eventInfo.ShowValue;
 				break;
 			}
@@ -153,6 +155,20 @@ namespace Game.Controller
 					{
 						roleData.Defeneder.Shield = hpData.ShieldValue;
 						roleData.Defeneder.ChangeShield = hpData.ShieldShowValue;
+					}
+					// REVIVAL: hits are grouped by what they did (HP lost, HP gained, nothing: blocked or absorbed), each with its own last
+					// value. Shown in the order of their first hit, the older value of a later group stayed: a hero killed after an
+					// earlier blocked hit of the same card kept standing with the HP from back then (live report 2026-12-25).
+					if (j == roleData.hpDataList.Count - 1)
+					{
+						if (roleData.hasHpEvent)
+						{
+							roleData.Defeneder.CurHp = roleData.HpValue;
+						}
+						if (roleData.hasShieldEvent)
+						{
+							roleData.Defeneder.Shield = roleData.ShieldValue;
+						}
 					}
 					UITools.DispatchMessage("RoleEvent.UpdateHp", roleData.Defeneder, roleData.IsCrit, hpData.hurtState, hpData.hasShieldValue ? FrameEvent.Shield : FrameEvent.HP, IsSingleEffectPerform);
 					if (hpData.hurtState.Contains("F"))

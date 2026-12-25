@@ -1,6 +1,6 @@
 // Ported from the 2.1 arm64 build (Game.Controller.DefenderAttribuData incl. <>c__DisplayClass8_0, written as the
 // lambda it was compiled from). All methods ported, incl. the .ctor field initializers.
-// Revival: none needed.
+// Revival: HpValue / ShieldValue.
 using System.Collections.Generic;
 using Game.Model.PVP;
 
@@ -23,6 +23,11 @@ namespace Game.Controller
 		public bool hasRageEvent;
 
 		public List<HpData> hpDataList = new List<HpData>();
+
+		// REVIVAL: the hero's latest HP / Shield in this step, whatever kind of hit it came from (see SkillEffectPerformStep.DoPlay).
+		public int HpValue;
+
+		public int ShieldValue;
 
 		public int RageValue;
 
