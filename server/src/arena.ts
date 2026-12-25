@@ -50,6 +50,8 @@ export interface RankRecord {
   lastMonthScore: number;
   /** Season key of lastMonthScore (set at the rollover since 2026-12-01; older records: the month before `season`). */
   lastSeason?: string;
+  /** Best points of lastSeason (since 2026-12-21; older records only have its final score). */
+  lastMonthMax?: number;
   /** Settled season reward waiting for request1449: Cfg_RankReward lookup (mods, rankId row id, month). */
   pendingReward?: { rankId: number; month: number };
   /** Ranking.monthRewardSt: 0 none, 1 available, 2 received. */
@@ -115,12 +117,21 @@ export function rankOf(p: PlayerRecord, mode: number): RankRecord {
       rec.monthRewardSt = 1;
     }
     rec.lastMonthScore = rec.score;
+    rec.lastMonthMax = Math.max(rec.maxScore, rec.score);
     rec.lastSeason = rec.season; // which season lastMonthScore is (ranking.ts season archive)
     rec.best = Math.max(rec.best ?? 0, rec.maxScore, rec.score);
     Object.assign(rec, { score: 0, rank: 1, streak: 0, maxScore: 0, season: now, chest: [] });
   }
   rec.rank = Number(tierRow(mode, rec.score)?.rank) || 1;
   return rec;
+}
+
+/** Extra win points: whoever reached rank 11 last month (the tiers with Cfg_Rank.extraPoint) gets them until rank 11 is reached again. */
+function comebackPoint(mode: number, rec: RankRecord): number {
+  const y = Number(rec.season.slice(0, 4)), m = Number(rec.season.slice(4));
+  if (rec.lastSeason && rec.lastSeason !== seasonKey(new Date(Date.UTC(y, m - 2, 1)))) return 0; // did not play last month
+  if (Number(tierRow(mode, rec.maxScore)?.extraPoint)) return 0;
+  return Number(tierRow(mode, rec.lastMonthMax ?? rec.lastMonthScore)?.extraPoint) || 0;
 }
 
 /** Apply a battle result. Returns the star change (Standard; for GrStar.stars). A Standard battle moves the Standard rank
@@ -143,6 +154,7 @@ export function applyResult(p: PlayerRecord, battleType: number, won: boolean, r
   const row = tierRow(battleType, rec.score);
   if (won) {
     rec.winBattleCount++;
+    rec.score += comebackPoint(battleType, rec);
     rec.streak = Math.max(1, rec.streak + 1);
     rec.score += Number(row?.winPoint) || 0;
     if (rec.streak >= 2) rec.score += Number(row?.winStreakPoint) || 0;

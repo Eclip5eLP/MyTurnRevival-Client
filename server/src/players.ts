@@ -257,7 +257,7 @@ export function allPlayers(): PlayerRecord[] {
  * a small copy of each player in memory with only what those read: built from disk once, refreshed by every savePlayer.
  * Views are copies: changing one never changes a save. Treat them as read-only (rankOf's season rollover on them is harmless).
  */
-const VIEW_KEYS = ['userId', 'uuid', 'nickname', 'signature', 'avatar', 'playerLv', 'arena', 'cards', 'cardStars', 'cardStarFix', 'badge', 'tester'];
+const VIEW_KEYS = ['userId', 'uuid', 'nickname', 'signature', 'avatar', 'playerLv', 'arena', 'cards', 'cardStars', 'cardStarFix', 'badge'];
 type View = { v: PlayerRecord; hash: string }; // hash of the view's JSON: tells a changed view from an unchanged one
 let views: Map<number, View> | null = null;
 let viewVersion = 0;

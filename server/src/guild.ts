@@ -26,6 +26,7 @@
 //   9130 {} -> {tasks[], dayEnd, weekEnd}            9131 {id} -> {err, cheese} claim a finished guild task
 //   9132 {type 1 week / 2 month, period} -> {err} claim a chest (items via 1604: the game's "Received Items" popup + bag refresh)
 //   9133 {scope 1 season / 2 all time, by 1 points / 2 wins} -> {rows[], myRank, myScore}
+//   push 9134 {tasks, chests, requests} red dots: finished tasks, full chests, applications waiting
 //   push 9135 {userId, guildId, name, icon} after a profile answer (1608): the profile's guild badge
 //   9137 {kind} -> {err}          share to the guild board: 1 my last finished battle (result screen); 2 a replay dialog: my next
 //                                 battle share (the game's share window, 1931) goes to the guild board (circle.ts); 3 cancels 2
@@ -33,11 +34,11 @@
 //   9139 {on} -> {on}             the Circle's Guild tab: the player's guild view on / off (circle.ts setGuildView)
 // Errors are short strings (err), the client words them.
 import protobuf from 'protobufjs';
-import { on, sessionOf } from './game.ts';
+import { on, sessionOf, type Session } from './game.ts';
 import { root } from './proto.ts';
 import { log } from './log.ts';
 import { table } from './cfg.ts';
-import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
+import { loadPlayer, savePlayer, saveHooks, addItem, type PlayerRecord } from './players.ts';
 import { grant, resolveAward, isReleased, type ItemGrant } from './awards.ts';
 import { economy, ITEM_CRYSTAL } from './economy.ts';
 import { rankOf, STANDARD, RANKED, PEAK } from './arena.ts';
@@ -92,6 +93,7 @@ message request9132 { int32 type = 1; string period = 2; }
 message response9132 { string err = 1; }
 message request9133 { int32 scope = 1; int32 by = 2; }
 message response9133 { repeated GuildRankRow rows = 1; int32 myRank = 2; int32 myScore = 3; }
+message response9134 { int32 tasks = 1; int32 chests = 2; int32 requests = 3; }
 message response9135 { int32 userId = 1; int32 guildId = 2; string name = 3; int32 icon = 4; }
 message request9137 { string text = 1; int32 kind = 2; }
 message response9137 { string err = 1; }
@@ -228,7 +230,7 @@ export function addCheese(g: Guild, uid: number, amount: number, t = nowSec()) {
     const c = currentChest(g, type, t);
     c.cheese += amount;
     c.by[String(uid)] = (c.by[String(uid)] ?? 0) + amount;
-    if (!c.fullAt && c.cheese >= c.target) c.fullAt = t;
+    if (!c.fullAt && c.cheese >= c.target) { c.fullAt = t; pushDotsTo(g); }
   }
 }
 /** 0 filling, 1 claimable, 2 claimed, 3 not for you (gave nothing / claimed this period's chest in another guild), 4 expired. */
@@ -422,7 +424,7 @@ export function briefMsg(g: Guild, p?: PlayerRecord | null) {
   return { id: g.id, name: g.name, desc: g.desc, icon: g.icon, members: memberIds(g).length, max: MAX_MEMBERS, joinMode: g.joinMode,
     minLevel: g.minLevel, leader: leader ? shownName(leader.userId, leader.nickname, leader) : '', canJoin: canJoin(g, p ?? null) };
 }
-function rankRow(p: PlayerRecord) {
+export function rankRow(p: PlayerRecord) {
   const r = rankOf(p, STANDARD);
   return Object.values(table('Cfg_Rank_Json')).find((x) => n(x.mods) === STANDARD && n(x.rank) === r.rank);
 }
@@ -507,11 +509,10 @@ export function editGuild(p: PlayerRecord, r: Parameters<typeof checkSettings>[0
 }
 /** Remove a player's open applications everywhere (they joined or created a guild). */
 function dropApps(uid: number) {
-  for (const g of Object.values(db().guilds)) delete g.apps[String(uid)];
+  for (const g of Object.values(db().guilds)) if (g.apps[String(uid)]) { delete g.apps[String(uid)]; pushDotsTo(g); }
 }
 function addMember(g: Guild, p: PlayerRecord, t = nowSec()) {
   g.members[String(p.userId)] = { joined: t, role: MEMBER };
-  delete g.apps[String(p.userId)];
   pg(p).id = g.id;
   dropApps(p.userId);
 }
@@ -527,6 +528,7 @@ export function joinGuild(p: PlayerRecord, gid: number, t = nowSec()): { err: st
   const mine = Object.values(db().guilds).filter((x) => x.apps[String(p.userId)]).length;
   if (!g.apps[String(p.userId)] && mine >= MAX_APPS) return { err: 'too_many_apps' };
   g.apps[String(p.userId)] = t;
+  pushDotsTo(g);
   return { err: '', result: 2 };
 }
 function expireApps(t = nowSec()) {
@@ -590,7 +592,7 @@ export function decideApp(p: PlayerRecord, uid: number, accept: boolean, t = now
   if (roleOf(g, p.userId) < OFFICER) return { err: 'not_allowed' };
   expireApps(t);
   if (!g.apps[String(uid)]) return { err: 'not_found' };
-  if (!accept) { delete g.apps[String(uid)]; return { err: '' }; }
+  if (!accept) { delete g.apps[String(uid)]; pushDotsTo(g); return { err: '' }; }
   const ap = loadPlayer(uid);
   if (!ap) { delete g.apps[String(uid)]; return { err: 'not_found' }; }
   if (guildOf(ap)) { delete g.apps[String(uid)]; return { err: 'in_guild' }; }
@@ -676,9 +678,38 @@ export function noteWin(winnerId: number, battleType: number, t = nowSec()) {
   saveGuilds();
 }
 
+// ----------------------------------------------------------------------------------------------------------- red dots
+/** What waits for the player in the guild window: finished tasks and full chests to claim, applications (officers, the leader). */
+export function guildDots(p: PlayerRecord, t = nowSec()) {
+  const g = guildOf(p);
+  if (!g) return { tasks: 0, chests: 0, requests: 0 };
+  return { tasks: tasksMsg(p, g, t).filter((x) => !x.claimed && Number(x.step) >= Number(x.target)).length,
+    chests: chestsMsg(g, p, t).filter((x) => x.state === 1).length,
+    requests: roleOf(g, p.userId) >= OFFICER ? Object.keys(g.apps).length : 0 };
+}
+const lastDots = new WeakMap<Session, string>();
+/** response9134: the red dots on the lobby's Guild button and the window's tabs. Sent at login and with 9120, then when a save or
+ *  another member (pushDotsTo) changes them; saves before the login's own push send nothing. */
+export function pushGuildDots(p: PlayerRecord, always = false, s = sessionOf(p.userId)) {
+  if (!s || (!always && !lastDots.has(s))) return;
+  const dots = guildDots(p);
+  const key = JSON.stringify(dots);
+  if (!always && lastDots.get(s) === key) return;
+  lastDots.set(s, key);
+  s.send(9134, dots);
+}
+/** To the guild's members who are online: a chest is full, an application came or went. */
+function pushDotsTo(g: Guild) {
+  for (const uid of memberIds(g)) {
+    const p = sessionOf(uid) && loadPlayer(uid);
+    if (p) pushGuildDots(p);
+  }
+}
+
 // ------------------------------------------------------------------------------------------------------------ handlers
 export function registerGuilds() {
   progressHooks.push((p, conType, amount, ev) => guildTaskProgress(p, conType, amount, ev));
+  saveHooks.push((p) => pushGuildDots(p));
   battleEndHooks.push((info) => {
     if (info.winnerId) noteWin(info.winnerId, info.battleType);
     for (const side of info.teams) if (side.userId) lastBattle.set(side.userId, info.battleId);
@@ -699,6 +730,7 @@ export function registerGuilds() {
   withPlayer(9120, (p) => {
     const g = guildOf(p);
     if (g) checkLeader(g);
+    pushGuildDots(p, true);
     return { inGuild: g ? 1 : 0, guild: g ? fullMsg(g, p, true) : undefined, createCost: createCost(p), browse: g ? [] : browse(p), maxMembers: MAX_MEMBERS,
       seasonEnd: periodEnd('month', monthKey()) };
   });

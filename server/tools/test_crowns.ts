@@ -1,4 +1,4 @@
-// Firelord Crown (109995): 2 Mana, 4 Burn Counter at the end of the wearer's turn. Thorn Crown (109972): 2 Mana, 5 Counter on every hit taken.
+// Firelord Crown (109995): 2 Mana, 4 Burn Counter at the end of the wearer's turn. Thorn Crown (109972): 2 Mana, 3 Counter on every hit taken (5 until 2026-12-21).
 // Until 2026-12-21 it was the other way round (Firelord 5 per hit, which piled up with permanent Burn: +25% win rate in simulations).
 // Usage (from server/): npx tsx tools/test_crowns.ts
 import { table, globalStr } from '../src/cfg.ts';
@@ -48,7 +48,7 @@ check(`Thorn Crown costs 2 (${t.cost})`, !t.r && t.cost === 2);
 t.e.endTurn(t.a);
 check('no Counter without a hit', !val(t.w, COUNTER));
 const th = [hit(t), hit(t), hit(t), hit(t)];
-check(`5 more with every hit: ${th}`, String(th) === '0,5,10,15' && val(t.w, COUNTER) === 20);
+check(`3 more with every hit: ${th}`, String(th) === '0,3,6,9' && val(t.w, COUNTER) === 12);
 check('no Burn from it', !val(t.foe, BURN));
 t.e.endTurn(t.b);
 t.e.endTurn(t.a);
@@ -65,10 +65,10 @@ for (const [name, gear, id] of [['Firelord', FIRE, BURN_COUNTER], ['Thorn', THOR
   check(`${name} Crown does nothing while Entangled`, !val(x.w, id));
   x.e.endTurn(x.b); x.e.endTurn(x.a);
   hit(x);
-  check('  and works again afterwards', val(x.w, id) === (gear === FIRE ? 4 : 5));
+  check('  and works again afterwards', val(x.w, id) === (gear === FIRE ? 4 : 3));
 }
 const d = table('Cfg_SkillDefine_Json');
-check('the cards show 4 and 5', Number(d[FIRE].A) * 10 === 4 && Number(d[THORN].A) * 10 === 5);
+check('the cards show 4 and 3', Number(d[FIRE].A) * 10 === 4 && Number(d[THORN].A) * 10 === 3);
 if (!ok) process.exit(1);
 console.log('crowns: all checks passed');
 process.exit(0);

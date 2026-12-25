@@ -65,14 +65,22 @@ export function resolveAward(awardId: number): ItemGrant[] {
 /** The Cfg_SelectAward choice `itemId` of a selectId, if it is one of its options. */
 /** One option of a choice box (Cfg_SelectAward selectId). The client (UI_Lobby_Basic_MutilSelectAwardLayer) sends the option's
  *  ROW id (e.g. 103041), not its item id; both are accepted. An option with needOwnItem (a hero's Soul Prism, offered for
- *  heroes the player already has) needs that item, when the player record is given. */
+ *  heroes the player already has) needs that item, when the player record is given. A skin (the selector "Star Pick: Skin" 120640)
+ *  must be one the player does not have; needOwnItem -1 is what the box gives when nothing else is left to pick. */
 export function selectOption(selectId: number, pick: number, p?: PlayerRecord): ItemGrant | null {
   const rows = Object.values(table('Cfg_SelectAward_Json')).filter((x) => n(x.selectId) === selectId);
   const r = rows.find((x) => n(x.id) === pick) ?? rows.find((x) => n(x.itemId) === pick);
   if (!r) return null;
-  const need = n(r.needOwnItem);
-  if (need && p && !ownsItem(p, need)) return null;
+  if (p && !canPick(p, r)) return null;
+  if (p && n(r.needOwnItem) < 0 && rows.some((x) => n(x.needOwnItem) >= 0 && canPick(p, x))) return null;
   return { itemId: n(r.itemId), num: n(r.itemNum) || 1 };
+}
+
+/** As the client's list (ItemModel.GetTargetedItems). An owned hero or gear may still be picked: its copy is worth something. */
+function canPick(p: PlayerRecord, r: Record<string, unknown>): boolean {
+  const need = n(r.needOwnItem), item = n(r.itemId);
+  if (need > 0 && !ownsItem(p, need)) return false;
+  return !(n(r.ownFilter) === 1 && n(table('Cfg_Item_Json')[item]?.itemType) === 8 && ownsItem(p, item));
 }
 
 /**
@@ -126,6 +134,7 @@ function ownsItem(p: PlayerRecord, itemId: number): boolean {
   const type = n(it.itemType), para = n(it.para1);
   if (type === 3) return p.roles.some((r) => r.rolecfgid === para);
   if (type === 5) return p.equips.some((e) => e.equipId === para);
+  if (type === 8 && p.roles.some((r) => r.skins.includes(para))) return true;
   return p.items.some((i) => i.itemid === itemId && i.itemnum > 0);
 }
 

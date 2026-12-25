@@ -21,18 +21,20 @@
 // comments come from the config). Stored in <dataDir>/social/circle.json. Moderators remove posts/comments (admin.ts).
 import { on, sessions, sessionOf } from './game.ts';
 import { log } from './log.ts';
+import protobuf from 'protobufjs';
 import { root } from './proto.ts';
 import { table, globalStr, globalInts } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
-import { arenaOf } from './arena.ts';
+import { arenaOf, RANKED } from './arena.ts';
 import { grant, frameOf } from './awards.ts';
 import { careerEvent } from './career.ts';
 import { pstatsOf } from './pstats.ts';
 import { taskProgress } from './tasks.ts';
 import { event } from './admin.ts';
-import { battleEndHooks, FRIENDLY_TYPES, activeBattle, type BattleEndInfo } from './battle.ts';
+import { battleEndHooks, playHooks, FRIENDLY_TYPES, activeBattle, type BattleEndInfo } from './battle.ts';
 import { followingOf, fansOf } from './social.ts';
 import { matchFromDuel } from './friendbattle.ts';
+import { matchesStopped } from './maintenance.ts';
 import { jsonStore, nowSec, cleanText, tooSoon } from './social_store.ts';
 import { shownName } from './names.ts';
 import { n, nextMidnight } from './util.ts';
@@ -82,6 +84,8 @@ interface TweetRec {
   fight?: FightRec; swap?: SwapRec; removed?: boolean;
   /** a guild board post (guild.ts): only that guild's members see it, in the Circle's Guild tab */
   guild?: number;
+  /** a shared lobby (lobbies.ts): its id. The post lives as long as the lobby. */
+  lobby?: string;
 }
 interface BattleRec { t: number; type: number; winner: number; sides: Side[] }
 interface CircleDb {
@@ -95,8 +99,10 @@ interface CircleDb {
   daily: Record<string, { day: string; posts: number; duels: number; offers: Record<string, number>; accepts: number }>;
   /** Completed trades per user (cardSwapCount). */
   swapCount: Record<string, number>;
+  /** battles under way that came from a battle post (career "Circle" wins) */
+  postBattles: string[];
 }
-const store = jsonStore<CircleDb>('circle', () => ({ nextId: 1, tweets: [], official: {}, battles: {}, daily: {}, swapCount: {} }));
+const store = jsonStore<CircleDb>('circle', () => ({ nextId: 1, tweets: [], official: {}, battles: {}, daily: {}, swapCount: {}, postBattles: [] }));
 const db = () => store.get();
 const save = () => store.save();
 
@@ -107,7 +113,11 @@ const MAX_REPLIES = () => n(globalStr('circleCommentsLimit')) || 100;
 const MAX_TWEETS = () => n(globalStr('friendMomentListLimit')) * 10 || 5000; // kept server-wide (cfg: 500 per list)
 const DAILY_POSTS = () => n(globalStr('friendMomentDailyMoodRestriction')) || 25;
 const DAILY_DUELS = () => n(globalStr('friendMomentDailyConfrontationRestriction')) || 25;
-const DUEL_SECS = () => n(globalStr('circleFriendlyMatchTime')) || 180;
+const DUEL_SECS = () => Number(process.env.MT_POST_SECS) || n(globalStr('circleFriendlyMatchTime')) || 180;
+/** A battle post stays this long after its poster's connection is gone (a short disconnect). */
+const DUEL_AWAY_SECS = Number(process.env.MT_POST_AWAY_SECS) || 60;
+/** Battle posts: Fair Decks, Duel Decks (the draft types have no pick phase for two friends). */
+export const POST_TYPES = new Set([3, 10]);
 const SWAP_HOURS = () => n(globalStr('friendCardChangeTimeLimit')) || 24;
 const OFFICIAL_BASE = 100000000;
 
@@ -160,6 +170,11 @@ function swapMsg(tw: TweetRec) {
 function tweetAny(tw: TweetRec) {
   if (tw.type === SWAP) return any('SwapInfo', swapMsg(tw));
   const w = who(tw.uid);
+  const lobby = tw.lobby ? lobbyPostOf(tw.lobby) : null;
+  if (lobby) {
+    tw.text = lobby.name;
+    tw.fight = { ...tw.fight!, battleType: 100 + lobby.mode, tvid: lobby.count };
+  }
   return any('Tweet', {
     tweetId: tw.id, time: tw.t, publisherId: tw.uid, content: tw.text, avatar: w.avatar, avatarStars: w.avatarStars, nickName: w.nickName,
     likes: tw.likes, replys: tw.replys.map(replyMsg), tweetType: tw.type, ...(tw.fight ? { battleMsgs: fightMsg(tw, tw.fight) } : {}),
@@ -191,14 +206,57 @@ function officialAny(o: OfficialPost) {
 }
 
 // ------------------------------------------------------------------------------------------------ feed
+// Battle posts (type DUEL): status 1 waits for an opponent, 2 both choose their decks. The post is gone once it is cancelled, 10 minutes
+// old, its battle started, or its poster left (offline, another battle, a seat at a lobby table). Posts from before 2026-12-25 stayed
+// as result posts (status 4).
+const waitingPost = (uid: number) => db().tweets.find((t) => t.type === DUEL && !t.lobby && t.uid === uid && !t.removed && t.fight!.status < 4);
+/** Tells the poster's client about its waiting post (lobbies.ts, 9160). */
+export const postHooks: ((uid: number) => void)[] = [];
+export function postStateOf(uid: number) {
+  const tw = waitingPost(uid);
+  return tw ? { postId: tw.id, postSecs: Math.max(0, tw.t + DUEL_SECS() - nowSec()), postStatus: tw.fight!.status, postMode: tw.fight!.battleType } : null;
+}
+const pairing = new Set<string>(); // posts whose two players choose their decks right now
+/** Ends the player's battle post (by default only a waiting one: during the deck choice the match decides). */
+export function dropPost(uid: number, any = false) {
+  const tw = waitingPost(uid);
+  if (!tw || (!any && tw.fight!.status !== 1)) return;
+  removeTweet(tw.id);
+  for (const h of postHooks) h(uid);
+}
+const awaySince = new Map<string, number>();
 function expire() {
   const t = nowSec();
   for (const tw of db().tweets) {
-    if (tw.type === DUEL && tw.fight?.status === 1 && tw.t + DUEL_SECS() < t) tw.removed = true;
+    if (tw.type !== DUEL || tw.lobby || tw.removed || tw.fight!.status >= 4 || pairing.has(tw.id)) continue;
+    if (sessionOf(tw.uid)) awaySince.delete(tw.id); else if (!awaySince.has(tw.id)) awaySince.set(tw.id, t);
+    // status 2 / 3 without a match under way: the server restarted meanwhile
+    if (tw.fight!.status > 1 || tw.t + DUEL_SECS() <= t || t - (awaySince.get(tw.id) ?? t) >= DUEL_AWAY_SECS) {
+      awaySince.delete(tw.id);
+      dropPost(tw.uid, true);
+    }
   }
 }
-const visible = (tw: TweetRec) => !tw.removed && !(tw.type === SWAP && (tw.swap!.status !== 0 || tw.swap!.expired
+const visible = (tw: TweetRec) => !tw.removed && !(tw.lobby && !lobbyPostOf(tw.lobby)) && !(tw.type === SWAP && (tw.swap!.status !== 0 || tw.swap!.expired
   || tw.t + SWAP_HOURS() * 3600 < nowSec()));
+
+// Shared lobbies (lobbies.ts): a DUEL post with battle type 100 + the lobby's mode, the lobby's name as text and "players/max" as tvid;
+// the client draws it with a Join button (Revival/LobbyPost.cs).
+let lobbyPostOf: (lobbyId: string) => { name: string; mode: number; count: string } | null = () => null;
+let lobbyPostGone: (lobbyId: string) => void = () => {};
+export function setLobbyLookup(f: typeof lobbyPostOf, gone: typeof lobbyPostGone) { lobbyPostOf = f; lobbyPostGone = gone; }
+/** Shares a lobby; returns the post's id. */
+export function postLobby(uid: number, lobby: string): string {
+  const tw = newTweet(uid, DUEL, '', { lobby, fight: { pub: { uid, items: [], lineup: [] }, winner: 0, tvid: '', status: 1, battleType: 100 } });
+  save();
+  announce(tw);
+  return tw.id;
+}
+/** The lobby's name, mode or number of players changed. */
+export function updateLobbyPost(id: string) {
+  const tw = findTweet(id);
+  if (tw) update(tw, WORLD);
+}
 
 // Guild board: the Circle's Guild tab (Guild.lua) switches the player's "guild view" on and shows the World view, whose requests
 // (1933 World) then get the guild's posts; a post made in the guild view (1931) is a guild post. Guild posts stay out of World and
@@ -212,7 +270,18 @@ const inGuildView = (uid: number) => guildView.get(uid) === true && guildIdOf(ui
  *  that loaded and saved its own copy was overwritten by the caller's older one (live report 2026-12-07). */
 export const guildPostHooks: ((p: PlayerRecord) => void)[] = [];
 
+// Filter of the Circle feeds (revival-only message 9150 {filter} -> {filter}; the port's UICircleLayer filter button, sent when the Circle
+// opens and on every change): 0 everything, 1 posts (text, lineups, challenges), 2 replays, 3 card trades. Kept per session, as the guild view.
+protobuf.parse('syntax = "proto3"; package Protocol; message request9150 { int32 filter = 1; } message response9150 { int32 filter = 1; }', root, { keepCase: true });
+root.resolveAll();
+const circleFilter = new Map<number, number>();
+const KIND = (t: TweetRec) => (t.type === BATTLE ? 2 : t.type === SWAP ? 3 : 1);
+const shows = (uid: number, t: TweetRec) => { const f = circleFilter.get(uid) ?? 0; return !f || KIND(t) === f; };
+
 export function feed(uid: number, circle: number): TweetRec[] {
+  return feedAll(uid, circle).filter((t) => shows(uid, t));
+}
+function feedAll(uid: number, circle: number): TweetRec[] {
   expire();
   const gid = guildIdOf(uid);
   if (circle === WORLD && inGuildView(uid)) {
@@ -234,12 +303,11 @@ const findTweet = (id: string) => db().tweets.find((t) => t.id === String(id) &&
 /** A new post: the poster sees it through 1934 (inserted into the given circle, Mine and World); followers get a badge. */
 function announce(tw: TweetRec) {
   if (tw.guild) { // a guild post: the poster sees it in the guild view (World; the client adds it to World and Mine either way)
-    sessionOf(tw.uid)?.send(1934, { cricleType: MINE, tweet: tweetAny(tw) });
+    if (shows(tw.uid, tw)) sessionOf(tw.uid)?.send(1934, { cricleType: MINE, tweet: tweetAny(tw) });
     return;
   }
   const body = { cricleType: FRIENDS, tweet: tweetAny(tw) };
-  sessionOf(tw.uid)?.send(1934, body);
-  for (const f of fansOf(tw.uid)) sessionOf(f)?.send(1934, body);
+  for (const u of [tw.uid, ...fansOf(tw.uid)]) if (shows(u, tw)) sessionOf(u)?.send(1934, body);
 }
 /** An updated post: everyone online gets 1935 (the client only replaces a post it has loaded). */
 function update(tw: TweetRec | OfficialPost, circle: number) {
@@ -279,24 +347,14 @@ function onBattleEnd(info: BattleEndInfo) {
   const sides = info.teams.map((x) => sideOf(x.userId, x.team, x.avatar));
   // the AI won: its NPC id (winner 0 with an NPC uid on the other side would read as nobody's win)
   const aiWin = info.winnerId ? 0 : info.teams.findIndex((x) => !x.userId && String(x.team.teamid) === info.winnerTeam);
-  // a Ranked battle stays battleType Standard here: the 2.1 Circle card has no text for Ranking (7) and showed Draft's
-  db().battles[info.battleId] = { t, type: info.battleType, winner: info.winnerId || (aiWin >= 0 ? sides[aiWin].uid : 0), sides };
+  // a Ranked battle is stored as RANKED (7), as in the battle log; the client's texts for it say Ranked (common_battleType_peak)
+  db().battles[info.battleId] = { t, type: info.ranked ? RANKED : info.battleType, winner: info.winnerId || (aiWin >= 0 ? sides[aiWin].uid : 0), sides };
   for (const [id, b] of Object.entries(db().battles)) if (b.t < t - BATTLE_DAYS * 86400) delete db().battles[id];
-  // a Circle challenge that turned into this battle: show the result on the post
-  if (FRIENDLY_TYPES.has(info.battleType) && humans.length === 2) {
-    const ids = humans.map((h) => h.userId);
-    const tw = db().tweets.find((x) => x.type === DUEL && x.fight && x.fight.status >= 2 && x.fight.status < 4
-      && ids.includes(x.fight.pub.uid) && ids.includes(x.fight.rev?.uid ?? -1));
-    if (tw) {
-      const f = tw.fight!;
-      f.status = 4;
-      f.winner = info.winnerId;
-      f.tvid = info.battleId;
-      noteCircleWin(info.winnerId);
-      f.pub = { ...sideOf(f.pub.uid, info.teams.find((x) => x.userId === f.pub.uid)!.team) };
-      f.rev = { ...sideOf(f.rev!.uid, info.teams.find((x) => x.userId === f.rev!.uid)!.team) };
-      update(tw, WORLD);
-    }
+  // a battle that came from a battle post (the post itself is gone since its start)
+  const fromPost = db().postBattles.indexOf(info.battleId);
+  if (fromPost >= 0) {
+    db().postBattles.splice(fromPost, 1);
+    noteCircleWin(info.winnerId);
   }
   save();
 }
@@ -369,7 +427,7 @@ export function swapsMsg(uid: number) {
 /** Player.duels: my waiting Circle challenge, if any. */
 export function duelsMsg(uid: number) {
   expire();
-  return db().tweets.filter((t) => t.type === DUEL && t.uid === uid && !t.removed && t.fight!.status < 4).map((t) => fightMsg(t, t.fight!));
+  return db().tweets.filter((t) => t.type === DUEL && !t.lobby && t.uid === uid && !t.removed && t.fight!.status < 4).map((t) => fightMsg(t, t.fight!));
 }
 /** Player.tweets: not needed by the 2.1 client (the feed is paged with 1933). */
 
@@ -390,6 +448,7 @@ export function removeTweet(id: string): boolean {
   if (!tw) return false;
   if (tw.type === SWAP && tw.swap!.status === 0) refundOffer(tw);
   tw.removed = true;
+  if (tw.lobby) lobbyPostGone(tw.lobby); // also when its poster or a moderator deleted it
   save();
   for (const s of sessions) if (s.userId) for (const c of [FRIENDS, WORLD, MINE]) s.send(1936, { cricleType: c, tweetId: tw.id });
   return true;
@@ -483,9 +542,16 @@ export function recountTodayOffers(): number {
 
 export function registerCircle() {
   battleEndHooks.push(onBattleEnd);
+  playHooks.push((uid) => dropPost(uid));
+  setInterval(expire, 5000).unref();
   const fixed = recountTodayOffers();
   if (fixed) log.info(`circle: ${fixed} daily trade-offer count(s) given back (offers cancelled before the 1943 fix)`);
 
+  on(9150, (s, req, hdr) => {
+    const f = Math.max(0, Math.min(3, n((req as { filter?: number }).filter)));
+    if (f) circleFilter.set(s.userId, f); else circleFilter.delete(s.userId);
+    s.send(9150, { filter: f }, { uid: hdr.uid });
+  });
   on(1933, (s, req, hdr) => {
     const r = req as { page?: number; cricleType?: number };
     if (!n(r.page)) settleAndPush(s.userId); // the Circle opens: finished or expired offers of mine (what 1942 was for)
@@ -532,7 +598,7 @@ export function registerCircle() {
     if (type === BATTLE) taskProgress(p, 25, 1); // share N battle replays
     savePlayer(p);
     save();
-    event('circle-post', s.userId, { tweetId: tw.id, type, text });
+    event('circle-post', s.userId, { tweetId: tw.id, kind: type, text });
     s.send(1931, {}, { uid: hdr.uid });
     announce(tw);
   });
@@ -583,6 +649,7 @@ export function registerCircle() {
     const r = req as { tweetId?: string; cricleType?: number };
     const tw = findTweet(String(r.tweetId ?? ''));
     if (!tw || tw.uid !== s.userId) return s.send(1936, { cricleType: n(r.cricleType), tweetId: String(r.tweetId ?? '') }, { uid: hdr.uid, errcode: 1 });
+    if (tw.lobby) return void removeTweet(tw.id);
     if (tw.type === SWAP && tw.swap!.status === 0) refundOffer(tw);
     tw.removed = true;
     save();
@@ -702,13 +769,13 @@ export function registerCircle() {
     const fail = () => s.send(1950, { status: n(r.status), time: 0, tweetId: '' }, { uid: hdr.uid, errcode: 1 });
     if (!p) return fail();
     if (n(r.status) === 2) {
-      for (const tw of db().tweets) if (tw.type === DUEL && tw.uid === s.userId && !tw.removed && tw.fight!.status === 1) tw.removed = true;
-      save();
+      dropPost(s.userId);
       return s.send(1950, { status: 2, time: 0, tweetId: String(r.tweetId ?? '') }, { uid: hdr.uid });
     }
     const bt = n(r.batteType) || 3;
     expire();
-    if (!FRIENDLY_TYPES.has(bt) || duelsMsg(s.userId).length || today(s.userId).duels >= DAILY_DUELS() || tooSoon(s.userId, 'duel', 5000)) return fail();
+    if (matchesStopped()) return s.send(1950, { status: 1, time: 0, tweetId: '' }, { uid: hdr.uid, errcode: 160520 });
+    if (!POST_TYPES.has(bt) || activeBattle(s.userId) || duelsMsg(s.userId).length || today(s.userId).duels >= DAILY_DUELS() || tooSoon(s.userId, 'duel', 5000)) return fail();
     today(s.userId).duels++;
     const lineup = p.lineups.find((l) => l.used === 1 && l.itype === 1) ?? p.lineups[0];
     const side: Side = { uid: s.userId, items: lineup?.itemsid ?? [], lineup: (lineup?.members ?? []).map((m) => {
@@ -720,6 +787,7 @@ export function registerCircle() {
     save();
     s.send(1950, { status: 1, time: tw.t + DUEL_SECS(), tweetId: tw.id }, { uid: hdr.uid });
     announce(tw);
+    for (const h of postHooks) h(s.userId);
   });
 
   on(1951, (s, req, hdr) => {
@@ -727,24 +795,40 @@ export function registerCircle() {
     expire();
     const tw = findTweet(id);
     const f = tw?.fight;
-    if (!tw || tw.type !== DUEL || !f || f.status !== 1 || tw.uid === s.userId || !sessionOf(tw.uid)) {
+    if (!tw || tw.type !== DUEL || tw.lobby || !f || f.status !== 1 || tw.uid === s.userId || !sessionOf(tw.uid)) {
       return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 1 });
     }
-    if (!matchFromDuel(tw.uid, s.userId, f.battleType)) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 2 });
+    if (matchesStopped()) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 160520 });
+    const publisher = tw.uid;
+    const ok = matchFromDuel(publisher, s.userId, f.battleType, (battleId, by) => {
+      pairing.delete(id);
+      if (battleId) {
+        db().postBattles.push(battleId);
+        db().postBattles.splice(0, Math.max(0, db().postBattles.length - 200));
+      }
+      if (battleId !== null || by.includes(publisher)) return dropPost(publisher, true);
+      f.status = 1; // the other one backed out: the post waits again
+      f.rev = undefined;
+      save();
+      update(tw, WORLD);
+      expire();
+      for (const h of postHooks) h(publisher);
+    });
+    if (!ok) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 2 });
+    pairing.add(id);
+    dropPost(s.userId); // the accepter's own waiting post
     f.status = 2;
     f.rev = { uid: s.userId, lineup: [], items: [] };
     save();
     s.send(1951, { tweetId: id }, { uid: hdr.uid });
     update(tw, WORLD);
+    for (const h of postHooks) h(publisher);
   });
 
   on(1955, (s, req, hdr) => {
     const id = String((req as { tweetId?: string }).tweetId ?? '');
     const tw = findTweet(id);
-    if (tw && tw.type === DUEL && tw.uid === s.userId && tw.fight!.status === 1) {
-      tw.removed = true;
-      save();
-    }
+    if (tw && tw.type === DUEL && tw.uid === s.userId) { if (tw.lobby) removeTweet(tw.id); else dropPost(s.userId); }
     s.send(1955, { tweetId: id }, { uid: hdr.uid });
   });
 }

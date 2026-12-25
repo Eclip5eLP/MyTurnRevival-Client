@@ -22,7 +22,7 @@ import { sendMail } from './mail.ts';
 import * as guildAdmin from './guild.ts';
 import { endSessions, accountStats, penumbraOf, detachedSaves, clearDetached, accountOfPenumbra, linkPenumbra, devicesOfUser,
   moveDevice, markDetached, forgetUser } from './accounts.ts';
-import { grant, type ItemGrant } from './awards.ts';
+import { type ItemGrant } from './awards.ts';
 import { table } from './cfg.ts';
 import { penumbraUser } from './link.ts';
 import { backupNow } from './backup.ts';
@@ -32,7 +32,7 @@ import { socialSummary } from './social.ts';
 import { listBattles } from './battle.ts';
 import { BADGES, badgeOf, forgetBadge, setStaffBadgeLookup, type Badge } from './names.ts';
 import { n } from './util.ts';
-import { planMaintenance, cancelPlan, endMaintenance, startMaintenance, currentPlan, preparedRelease } from './maintenance.ts';
+import { planMaintenance, cancelPlan, endMaintenance, startMaintenance, currentPlan, preparedRelease, defaultTexts, editTexts, maintenanceNotice, type Texts } from './maintenance.ts';
 import { referrals } from './referrals.ts';
 
 const dir = path.join(config.dataDir, 'admin');
@@ -51,7 +51,6 @@ interface AdminState {
   giftCodes: Record<string, GiftCode>;
   notices?: unknown[]; // overrides content/notices.json when set
   downloads?: { on: boolean; message: string }; // APK downloads (download.ts); missing = on
-  appUpdate?: { on: boolean; message: string }; // old APK must update to the Unity port (usercenter loginWeb); missing = off
 }
 
 let state: AdminState | null = null;
@@ -146,16 +145,23 @@ function cleanNotice(x: unknown) {
   if (out.endDate === '0') out.endDate = '4102444800'; // no end
   return out;
 }
-
-/** "Require the new app": while on, the old Unity 2018 APK gets the game's own forced-update dialog at login (loginWeb code
- *  30: descc is the text, Confirm opens maintainUrl) instead of playing. It is told apart by the content version it reports
- *  (resVersion = our APK CDN's 3.0.x); the port reports its own (3.1.0-...), or nothing before its first download. */
-export const appUpdateState = () => st().appUpdate ?? { on: false, message: '' };
-export const APP_UPDATE_TEXT = 'A new version of My Turn is out! Tap Confirm to open the download page, then install the new app over this one: your account and progress stay.';
-export function oldAppMustUpdate(resVersion: string): string | null {
-  const u = appUpdateState();
-  return u.on && /^3\.0\./.test(resVersion.trim()) ? u.message || APP_UPDATE_TEXT : null;
+/** A new entry on top of the news list (maintenance.ts). */
+export function addNotice(x: object) {
+  st().notices = [cleanNotice(x), ...(noticesOverride() ?? fileNotices())].slice(0, 20);
+  save();
 }
+/** The texts of a planned maintenance as the admin page sends them; a field that is missing gets its default. */
+function planTexts(x: unknown, d: Texts): Texts {
+  const o = (x ?? {}) as Record<string, any>;
+  const str = (v: unknown, or: string, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : or);
+  const entry = (k: 'planned' | 'running' | 'done' | 'mail') => ({ title: str(o[k]?.title, d[k].title, NOTICE_KEYS.title), content: str(o[k]?.content, d[k].content, NOTICE_KEYS.content) });
+  const mail = entry('mail');
+  return { planned: entry('planned'), running: entry('running'), done: entry('done'), mail: mail.title ? mail : d.mail, banner: str(o.banner, d.banner, 300) };
+}
+
+/** The retired Unity 2018 APK gets the game's own forced-update dialog at login (loginWeb code 30) instead of playing. It is told
+ *  apart by the content version it reports (3.0.x); the port reports its own (3.1.0-...), or nothing before its first download. */
+export const isOldApp = (resVersion: string) => /^3\.0\./.test(resVersion.trim());
 
 /** Gift code from the game's gift-code box (link.ts). */
 export function redeemGiftCode(code: string, userId: number): 'unknown' | 'expired' | 'used' | GiftCode {
@@ -246,7 +252,7 @@ function playerSummary(p: PlayerRecord) {
     userId: p.userId, nickname: p.nickname ?? '', level: p.playerLv, createdAt: p.createdAt, lastLogin: p.lastLoginDate, loginDays: p.loginDays,
     gold: item(120600), crystals: item(120601), heroes: p.roles?.length ?? 0, online: !!sessionOf(p.userId),
     penumbra: penumbraOf(p.userId) ?? null, ban: banOf(p.userId), mails: (p as PlayerRecord & { mails?: unknown[] }).mails?.length ?? 0,
-    // name badge (names.ts): what is shown, and the admin's own setting ('' = automatic from staff role / tester)
+    // name badge (names.ts): what is shown, and the admin's own setting ('' = automatic from staff role)
     badge: badgeOf(p.userId, p), badgeSet: (p as PlayerRecord & { badge?: string }).badge ?? '',
   };
 }
@@ -298,6 +304,7 @@ async function authorize(req: http.IncomingMessage): Promise<Who | null> {
   return who;
 }
 
+const planMinutes = (body: { minutes?: unknown }) => Math.min(1440, Math.max(0, n(body.minutes)));
 const items = (v: unknown): ItemGrant[] => (Array.isArray(v) ? v : []).map((x) => ({ itemId: n((x as ItemGrant).itemId), num: n((x as ItemGrant).num) }))
   .filter((x) => x.itemId > 0 && x.num > 0 && x.num <= 1_000_000 && table('Cfg_Item_Json')[x.itemId]);
 
@@ -333,7 +340,7 @@ function itemCatalog() {
 const routes: Record<string, (c: Ctx) => unknown> = {
   'GET /api/overview': () => ({ online: [...sessions].filter((s) => s.userId).length, ...accountStats(), maintenance: st().maintenance,
     bans: Object.keys(st().bans).length, battles: listBattles().length, uptime: Math.round(process.uptime()),
-    downloads: downloadsState(), appUpdate: appUpdateState(), saves: playerCount() }),
+    downloads: downloadsState(), saves: playerCount() }),
   // battles in progress with the players' nicknames (AI opponents are 0)
   'GET /api/battles': () => listBattles().map((b) => ({ ...b, names: b.players.map((u) => (u ? loadPlayer(u)?.nickname ?? '' : 'AI')) })),
   'GET /api/online': () => [...sessions].filter((s) => s.userId).map((s) => ({ userId: s.userId, ip: s.ip, nickname: loadPlayer(s.userId)?.nickname ?? '' })),
@@ -397,12 +404,6 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     audit(by, 'downloads', st().downloads!);
     return st().downloads;
   },
-  'POST /api/app-update': ({ by, body }) => {
-    st().appUpdate = { on: !!body.on, message: String(body.message ?? '').slice(0, 300) };
-    save();
-    audit(by, 'app-update', st().appUpdate!);
-    return st().appUpdate;
-  },
   'POST /api/unban': ({ by, body }) => {
     delete st().bans[String(n(body.userId))];
     save();
@@ -410,30 +411,7 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     return { ok: true };
   },
   'GET /api/bans': () => Object.entries(st().bans).map(([id, b]) => ({ userId: Number(id), nickname: loadPlayer(Number(id))?.nickname ?? '', ...b })),
-  // Test accounts: every released hero card, gear card and battle item the save does not have yet (tester builds and decks).
-  'POST /api/player/unlock-all': ({ by, body }) => {
-    const p = loadPlayer(n(body.userId));
-    if (!p) return { error: 'not found' };
-    const now = Date.now() / 1000;
-    const heroes = new Set((p.roles ?? []).map((r) => r.rolecfgid));
-    const gear = new Set((p.equips ?? []).map((e) => e.equipId));
-    const want: ItemGrant[] = [];
-    for (const r of Object.values(table('Cfg_Item_Json'))) {
-      const type = n(r.itemType);
-      if (![3, 5, 6].includes(type) || n(r.beginDate) > now) continue;
-      const owned = type === 3 ? heroes.has(n(r.para1)) : type === 5 ? gear.has(n(r.para1))
-        : (p.items ?? []).some((i) => i.itemid === n(r.itemId) && i.itemnum > 0);
-      if (!owned) want.push({ itemId: n(r.itemId), num: 1 });
-    }
-    grant(p, want);
-    (p as PlayerRecord & { tester?: boolean }).tester = true;
-    savePlayer(p);
-    forgetBadge(p.userId); // a tester save wears the Tester badge (names.ts) unless set otherwise
-    kick(p.userId); // the client reloads the save at its next login
-    audit(by, 'unlock-all', { userId: p.userId, items: want.length });
-    return { granted: want.length };
-  },
-  // Name badge next to the player's name in the game (names.ts). '' = automatic (linked staff role, tester save), 'none' = hidden.
+  // Name badge next to the player's name in the game (names.ts). '' = automatic (linked staff role), 'none' = hidden.
   'POST /api/player/badge': ({ by, body }) => {
     const p = loadPlayer(n(body.userId));
     if (!p) return { error: 'not found' };
@@ -467,10 +445,21 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     return m;
   },
   // planned maintenance (maintenance.ts)
-  'GET /api/plan': () => ({ plan: currentPlan(), release: preparedRelease() }),
+  'GET /api/plan': () => {
+    const plan = currentPlan();
+    return { plan: plan && { ...plan, texts: plan.texts ?? defaultTexts(plan) }, release: preparedRelease() };
+  },
+  'POST /api/plan/default-texts': ({ body }) => defaultTexts({ at: n(body.at), minutes: planMinutes(body), gift: items(body.gift) }),
+  'POST /api/plan/texts': ({ by, body }) => {
+    const plan = currentPlan();
+    const texts = plan && planTexts(body.texts, defaultTexts(plan));
+    if (!texts || !editTexts(texts)) return { error: 'nothing is planned' };
+    audit(by, 'maintenance-texts', { ...texts });
+    return { ok: true };
+  },
   'POST /api/plan': ({ by, body }) => {
-    const r = planMaintenance(by, { at: n(body.at), minutes: Math.min(1440, Math.max(0, n(body.minutes))), install: !!body.install, untilInstalled: !!body.untilInstalled,
-      gift: items(body.gift), note: String(body.note ?? '').trim().slice(0, 2000) });
+    const at = n(body.at), minutes = planMinutes(body), gift = items(body.gift);
+    const r = planMaintenance(by, { at, minutes, install: !!body.install, untilInstalled: !!body.untilInstalled, gift, texts: planTexts(body.texts, defaultTexts({ at, minutes, gift })) });
     if (!('error' in r)) audit(by, 'maintenance-plan', { ...r });
     return r;
   },
@@ -496,13 +485,14 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     audit(by, 'giftcode-delete', { code: body.code });
     return { ok: true };
   },
-  // News (the in-game notice board and the website, usercenter getNewNotify): the admin list replaces content/notices.json
-  // while set; reset = back to the file. All values are strings (the client's own format, content/README.md).
-  'GET /api/notices': () => ({ custom: !!st().notices, notices: noticesOverride() ?? fileNotices() }),
+  // News (the in-game notice board and the website, usercenter getNewNotify). content/notices.json is only what a server without
+  // an own list starts with. All values are strings (the client's own format, content/README.md).
+  'GET /api/notices': () => ({ notices: noticesOverride() ?? fileNotices(), maintenance: maintenanceNotice() }),
   'POST /api/notices': ({ by, body }) => {
-    st().notices = Array.isArray(body.notices) ? body.notices.slice(0, 20).map(cleanNotice) : undefined;
+    if (!Array.isArray(body.notices)) return { error: 'notices missing' };
+    st().notices = body.notices.slice(0, 20).map(cleanNotice);
     save();
-    audit(by, 'notices', { count: st().notices?.length ?? 0 });
+    audit(by, 'notices', { count: st().notices!.length });
     return { ok: true };
   },
   'GET /api/stats': ({ q }) => stats(Math.min(90, Math.max(1, n(q.get('days')) || 7))),

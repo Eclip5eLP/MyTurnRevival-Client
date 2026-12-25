@@ -54,6 +54,29 @@ const m0 = meteor(false), m1 = meteor(true);
 check(`Meteor Shower stores ${m0.stored}, with Crusader Emblem ${m1.stored} (+50%)`, m0.stored > 0 && m1.stored === Math.ceil(m0.stored * 1.5 - 1e-9));
 check(`Meteor Shower dealt ${m1.dealt} at turn end, ${m1.credited} counted for the Evoker`, m1.dealt === 4 * m1.stored && m1.credited === m1.dealt);
 
+// Bolster (state 13, -50% damage taken) / Vulnerable (14, +25%) on the target of a Delay card count once, when the damage lands: they were
+// counted when the card was played as well, a quarter with Bolster on both turns (live report 2026-12-21).
+function delayed(hero: number, skill: number, state: number, atCast: boolean, atLanding: boolean) {
+  const { e, A, B } = setup(`dl${skill}${state}${atCast}${atLanding}`, hero);
+  const c = B.cells[0];
+  const hp0 = c.hpNow;
+  if (atCast) e.addState(c, state, 1, []);
+  play(e, A, skill, c.cellid);
+  if (atCast) c.states = c.states.filter((s) => s.cfgId !== state);
+  e.endTurn(A);
+  e.startTurn(B);
+  if (atLanding) e.addState(c, state, 1, []);
+  e.endTurn(B);
+  return hp0 - c.hpNow;
+}
+for (const [name, hero, skill] of [['Meteor Shower', 110039, 103940], ['Curse of Decay', 110041, 104150], ['Bomb Chest', 110031, 103150]] as [string, number, number][]) {
+  const d = (state: number, a: boolean, b: boolean) => delayed(hero, skill, state, a, b);
+  const full = d(13, false, false), half = Math.floor(full / 2);
+  check(`${name} ${full}; Bolster when played ${d(13, true, false)}, when it lands ${d(13, false, true)}, both ${d(13, true, true)}`,
+    full > 0 && d(13, true, false) === full && d(13, false, true) === half && d(13, true, true) === half);
+  check(`${name} with Vulnerable both times ${d(14, true, true)} (+25% once)`, d(14, true, true) === Math.ceil(full * 1.25));
+}
+
 // Lightning Storm (Thunder God 110020): its script did stages A and C, then damageCal(..., BCDEFG) applied C again
 function storm(b: number) {
   const { e, A, B } = setup('ls' + b, 110020);

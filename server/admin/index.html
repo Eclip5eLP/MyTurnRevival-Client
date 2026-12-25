@@ -162,20 +162,11 @@ details summary { cursor: pointer; color: var(--muted); }
     </section>
     <section class="board" data-admin>
       <header><h2>Downloads</h2></header>
-      <div class="switch"><button id="dlsw" role="switch" aria-checked="false" aria-label="APK downloads"></button><span class="state" id="dlstate"></span></div>
+      <div class="switch"><button id="dlsw" role="switch" aria-checked="false" aria-label="Downloads"></button><span class="state" id="dlstate"></span></div>
       <input id="dlmsg" placeholder="Message on the download page while off (optional)">
       <div class="row"><button class="b gold" id="dlsave">Save</button></div>
-      <p class="hint">Off: the website hides the download button and shows the message, and the server refuses the APK file itself
-        (including links people saved). Players who have the game keep playing.</p>
-    </section>
-    <section class="board" data-admin>
-      <header><h2>Require the new app</h2></header>
-      <div class="switch"><button id="ausw" role="switch" aria-checked="false" aria-label="Require the new app"></button><span class="state" id="austate"></span></div>
-      <textarea id="aumsg" placeholder="Text of the update dialog (empty = the standard text)"></textarea>
-      <div class="row"><button class="b gold" id="ausave">Save</button></div>
-      <p class="hint">On: the old app (Unity 2018 APK) shows the game's own "update required" dialog at login instead of playing;
-        Confirm opens the website's download page. The new app (Android and Windows) is never affected. Players on the old app who are
-        already in the game see it at their next login.</p>
+      <p class="hint">Off: the website hides the download button and shows the message, and the server refuses the files themselves,
+        Android and Windows (including links people saved). Players who have the game keep playing.</p>
     </section>
     <section class="board" data-admin>
       <header><h2>Maintenance</h2><span id="mstate" class="pill"></span></header>
@@ -197,12 +188,18 @@ details summary { cursor: pointer; color: var(--muted); }
         <div class="switch"><button id="puntil" role="switch" aria-checked="false" aria-label="Only as long as the installation takes"></button><span>Only as long as the installation takes <span class="hint">the length is then just the estimate in the news</span></span></div>
         <div class="switch"><button id="pgift" role="switch" aria-checked="false" aria-label="Gift for everyone"></button><span>Gift for everyone by mail</span></div>
         <input id="pitems" value="120601x100" placeholder="Items: itemId x count, e.g. 120600x500, 120637x5" hidden>
-        <textarea id="pnote" placeholder="What is new (optional): shown in the news once the maintenance is complete"></textarea>
-        <div class="row"><button class="b gold" id="pgo">Schedule</button></div>
       </div>
-      <div class="row"><button class="b red" id="pcancel" hidden>Cancel the maintenance</button></div>
-      <p class="hint">The news entry (game and website) appears at once and changes to "Maintenance complete" at the end. Players online see a banner in the last hour.
-        New matches stop 10 minutes before. If the installation fails, the old version comes back and the server opens again.</p>
+      <div id="ptexts" style="display:grid;gap:14px" hidden>
+        <h2 style="font-size:17px">What players read</h2>
+        <p class="hint">Exactly these texts are shown. An empty title or banner is not shown at all.</p>
+        <div data-pt="planned" style="display:grid;gap:6px"><b>Announcement</b><span class="hint">News in the game and on the website, from now until the start</span><input data-pk="title" maxlength="120" placeholder="Title"><textarea data-pk="content" maxlength="6000" placeholder="Text" style="min-height:150px"></textarea></div>
+        <div data-pt="banner" style="display:grid;gap:6px"><b>Banner</b><span class="hint">Scrolls through the game in the last hour before the start</span><input data-pk="" maxlength="300" placeholder="No banner"></div>
+        <div data-pt="running" style="display:grid;gap:6px"><b>While the server is down</b><span class="hint">News; the first line is also what the login shows</span><input data-pk="title" maxlength="120" placeholder="Title"><textarea data-pk="content" maxlength="6000" placeholder="Text" style="min-height:150px"></textarea></div>
+        <div data-pt="done" style="display:grid;gap:6px"><b>When it is over</b><span class="hint">Put your changes here, e.g. with the title "Update 23 December". Becomes an ordinary news entry: with the title "Maintenance complete" it goes after three days, with any other title it stays</span><input data-pk="title" maxlength="120" placeholder="Title"><textarea data-pk="content" maxlength="6000" placeholder="Text" style="min-height:200px"></textarea></div>
+        <div data-pt="mail" style="display:grid;gap:6px"><b>Mail with the gift</b><input data-pk="title" maxlength="120" placeholder="Title"><textarea data-pk="content" maxlength="6000" placeholder="Text" style="min-height:150px"></textarea></div>
+      </div>
+      <div class="row"><button class="b gold" id="pgo">Schedule</button><button class="b gold" id="ptsave" hidden>Save the texts</button><button class="b red" id="pcancel" hidden>Cancel the maintenance</button></div>
+      <p class="hint">The announcement appears at once. New matches stop 10 minutes before. If the installation fails, the old version comes back and the server opens again.</p>
     </section>
     <section class="board" style="grid-column:1/-1">
       <header><h2>Battles in progress</h2></header>
@@ -232,15 +229,9 @@ details summary { cursor: pointer; color: var(--muted); }
           <div class="row"><button class="b red" id="ban">Ban</button><button class="b wood" id="unban">Unban</button><button class="b wood" id="kick">Kick</button></div>
         </div>
         <div style="display:grid;gap:8px" data-admin>
-          <h3>Tester</h3>
-          <p class="hint">Gives this save every released hero, gear card and battle item it does not have yet, for testing. The player is
-            kicked so the game reloads with everything.</p>
-          <div class="row"><button class="b gold" id="unlockall">Unlock all cards</button></div>
-        </div>
-        <div style="display:grid;gap:8px" data-admin>
           <h3>Name badge</h3>
           <p class="hint">The gold Official icon next to the player's name in the game, tinted per role. Automatic = from the linked
-            Penumbra account's staff role (admin: Developer, moderator: Moderator), else Tester for a save with "Unlock all cards".
+            Penumbra account's staff role (admin: Developer, moderator: Moderator).
             The player is kicked so every name refreshes. Now shown: <b id="badgenow">–</b></p>
           <div class="row"><select id="badge"><option value="">Automatic</option><option value="developer">Developer</option>
             <option value="moderator">Moderator</option><option value="tester">Tester</option><option value="official">Official</option>
@@ -311,7 +302,7 @@ details summary { cursor: pointer; color: var(--muted); }
   <div data-view="events" hidden>
     <section class="board">
       <header><h2>Event log</h2></header>
-      <p class="hint">Logins, battles, summons, purchases, crystals, downloads and comments, newest first (up to 500).</p>
+      <p class="hint">Logins, battles, summons, purchases, crystals, guilds, downloads, trades and Circle posts, newest first (up to 500).</p>
       <div class="row"><label>Days <select id="edays"><option>1</option><option>3</option><option>7</option><option>30</option></select></label>
         <input id="euser" placeholder="User id (optional)"><input id="etype" placeholder="Type, e.g. login, battle (optional)"><button class="b gold" id="eload">Show</button></div>
       <div class="scroll tall"><table id="events"></table></div>
@@ -331,17 +322,43 @@ details summary { cursor: pointer; color: var(--muted); }
   <div data-view="circle" hidden>
     <section class="board">
       <header><h2>Circle</h2></header>
-      <p class="hint">Newest Circle posts with their comments (up to 300). Removing a post refunds an open card trade. The 2.1 client has no
-        report button, so check the event log (circle-post / circle-comment) for new activity.</p>
+      <p class="hint">Newest Circle posts with their comments (up to 300). Removing a post refunds an open card trade. Players cannot report posts in the
+        game, so have a look here now and then.</p>
       <div class="row"><input id="tuser" placeholder="Player id (empty = everyone)" style="flex:1"><button class="b gold" id="tload">Show</button></div>
       <div class="scroll tall"><table id="circle"></table></div>
+    </section>
+  </div>
+
+  <!-- ======================= guilds -->
+  <div data-view="guilds" hidden style="display:grid;gap:18px">
+    <section class="board">
+      <header><h2>Guilds <small id="gdcount"></small></h2></header>
+      <div class="scroll tall"><table id="guilds"></table></div>
+    </section>
+    <section class="board" id="gd" hidden>
+      <div class="player-head"><h2 id="gdtitle">Guild</h2><span class="grow" style="flex:1"></span><button class="b wood small" id="gdclose">Close</button></div>
+      <input id="gdname" placeholder="Name (3-16 characters)" maxlength="16">
+      <textarea id="gddesc" placeholder="Description" maxlength="120"></textarea>
+      <div class="row"><button class="b gold" id="gdsave">Save</button></div>
+      <div class="grid2" data-admin>
+        <div style="display:grid;gap:8px">
+          <h3>Guild cheese</h3>
+          <p class="hint">Counts for this week's and this month's guild chest, credited to the leader.</p>
+          <div class="row"><input id="gdcheese" type="number" min="1" placeholder="Amount" style="width:130px"><button class="b wood" id="gdgive">Give</button></div>
+        </div>
+        <div class="danger-zone">
+          <h3>Disband</h3>
+          <p class="hint">Every member leaves and the guild is gone for good.</p>
+          <div class="row"><button class="b red" id="gddel">Disband this guild…</button></div>
+        </div>
+      </div>
     </section>
   </div>
 
   <!-- ======================= news -->
   <div data-view="news" hidden style="display:grid;gap:18px">
     <section class="board">
-      <header><h2>News</h2><span id="nstate" class="pill"></span><span class="grow"></span><button class="b wood small" id="nreset">Back to notices.json</button></header>
+      <header><h2>News</h2></header>
       <p class="hint">The notice board the game opens at login (and the news on the website). Changes are live at once: the game asks for
         the news every time it opens the board. Shown from the start time until the end time; the list order is the board's order.</p>
       <div class="scroll"><table id="news"></table></div>
@@ -375,7 +392,7 @@ details summary { cursor: pointer; color: var(--muted); }
     <section class="board">
       <header><h2>Staff</h2></header>
       <p class="hint">Game-only roles, separate from Penumbra. Moderators can look up and kick players, ban for up to 30 days, unban, read the
-        event log and remove card comments and Circle posts. Admins can do everything. Ask a new staff member to sign in once: the page then
+        event log, remove card comments and Circle posts, and change guild names and descriptions. Admins can do everything. Ask a new staff member to sign in once: the page then
         shows their Penumbra id to add here.</p>
       <div class="row"><input id="sid" placeholder="Penumbra user id"><input id="sname" placeholder="Name (for this list)">
         <select id="srole"><option value="moderator">Moderator</option><option value="admin">Admin</option></select><button class="b gold" id="sadd">Add / change</button></div>
@@ -454,16 +471,16 @@ details summary { cursor: pointer; color: var(--muted); }
 
   // ---- navigation
   const VIEWS = { overview: ['Overview', 'icon_notice'], players: ['Players', 'icon_contact'], mail: ['Mail & gifts', 'icon_mail'],
-    news: ['News', 'icon_notice'], stats: ['Statistics', 'icon_ranking'], events: ['Event log', 'icon_rule'], comments: ['Comments', 'icon_t'], circle: ['Circle', 'icon_t'],
+    news: ['News', 'icon_notice'], stats: ['Statistics', 'icon_ranking'], events: ['Event log', 'icon_rule'], comments: ['Comments', 'icon_t'], circle: ['Circle', 'icon_t'], guilds: ['Guilds', 'icon_contact'],
     items: ['Item lookup', 'icon_rule'], staff: ['Staff', 'icon_contact'], audit: ['Audit log', 'icon_rule'] };
-  const MOD_VIEWS = ['overview', 'players', 'events', 'comments', 'circle', 'items'];
+  const MOD_VIEWS = ['overview', 'players', 'events', 'comments', 'circle', 'guilds', 'items'];
   let role = 'admin';
   function buildNav() {
     const views = Object.keys(VIEWS).filter((v) => role !== 'moderator' || MOD_VIEWS.includes(v));
     $('nav').innerHTML = views.map((v) => `<button data-v="${v}"><img src="assets/${VIEWS[v][1]}.png" alt="">${VIEWS[v][0]}</button>`).join('');
     document.querySelectorAll('[data-admin]').forEach((e) => (e.hidden = role === 'moderator'));
   }
-  const loaders = { overview: loadOverview, players: loadPlayers, events: loadEvents, comments: loadComments, circle: loadCircle, news: loadNews, mail: loadCodes, stats: loadStats, items: loadItems, staff: loadStaff, audit: loadAudit };
+  const loaders = { overview: loadOverview, players: loadPlayers, events: loadEvents, comments: loadComments, circle: loadCircle, guilds: loadGuilds, news: loadNews, mail: loadCodes, stats: loadStats, items: loadItems, staff: loadStaff, audit: loadAudit };
   function show(v) {
     document.querySelectorAll('[data-view]').forEach((e) => (e.hidden = e.dataset.view !== v));
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
@@ -485,7 +502,6 @@ details summary { cursor: pointer; color: var(--muted); }
     $('mstate').textContent = o.maintenance.on ? 'Maintenance on' : 'Open'; $('mstate').className = 'pill ' + (o.maintenance.on ? 'bad' : 'ok');
     $('mmsg').value = o.maintenance.message; $('mwl').value = o.maintenance.whitelist.join(', ');
     if (o.downloads) { dlOn = o.downloads.on; $('dlmsg').value = o.downloads.message || ''; paintDl(); }
-    if (o.appUpdate) { auOn = o.appUpdate.on; $('aumsg').value = o.appUpdate.message || ''; paintAu(); }
     if (role !== 'moderator') loadPlan();
     const bl = await api('GET', '/api/battles');
     $('battles').innerHTML = table(['Started', 'Mode', 'Players', 'Round', 'Watching'], bl.map((b) => `<tr><td>${when(b.started)}</td><td>${esc(modeName(b))}</td>`
@@ -494,18 +510,26 @@ details summary { cursor: pointer; color: var(--muted); }
     $('online').innerHTML = table(['User', 'Nickname', 'Address', ''], on.map((s) => `<tr><td>${s.userId}</td><td>${esc(s.nickname)}</td><td><code>${esc(s.ip)}</code></td><td><button class="b wood small" data-kick="${s.userId}">Kick</button></td></tr>`), 'Nobody is online.');
   }
   $('dlsw').onclick = () => { dlOn = !dlOn; paintDl(); };
-  let auOn = false;
-  const paintAu = () => { $('ausw').setAttribute('aria-checked', String(auOn)); $('austate').textContent = auOn ? 'Old app must update' : 'Old app allowed'; $('austate').style.color = auOn ? 'var(--gold)' : 'var(--muted)'; };
-  $('ausw').onclick = () => { auOn = !auOn; paintAu(); };
-  $('ausave').onclick = async () => {
-    if (auOn && !confirm('Players on the old app will be asked to install the new one and cannot play until they do. Save?')) return;
-    const r = await api('POST', '/api/app-update', { on: auOn, message: $('aumsg').value }); auOn = r.on; paintAu(); toast(r.on ? 'The old app must update now' : 'The old app may play again');
-  };
   $('dlsave').onclick = async () => { const r = await api('POST', '/api/downloads', { on: dlOn, message: $('dlmsg').value }); dlOn = r.on; paintDl(); toast(r.on ? 'Downloads are on' : 'Downloads are off'); };
   $('online').onclick = async (e) => { const id = e.target.dataset.kick; if (id) { await api('POST', '/api/kick', { userId: Number(id) }); toast('Kicked ' + id); loadOverview(); } };
   const setM = async (on) => { const r = await api('POST', '/api/maintenance', { on, message: $('mmsg').value, whitelist: $('mwl').value.split(',').map((x) => Number(x.trim())).filter(Boolean) }); toast(r.error ? r.error : on ? 'Maintenance started' : 'Maintenance ended'); loadOverview(); };
   // planned maintenance: the box updates itself while one is running
   let plan = null, release = null, planTimer = null;
+  // the texts: the server's defaults follow date, length and gift until a field is changed by hand
+  let ptFor = '', ptSeq = 0; const ptTouched = new Set();
+  const ptFields = () => [...document.querySelectorAll('#ptexts [data-pk]')].map((el) => ({ el, k: el.parentElement.dataset.pt, f: el.dataset.pk }));
+  const fillTexts = (t) => { for (const { el, k, f } of ptFields()) if (!ptTouched.has(el)) el.value = f ? t[k][f] : t[k]; };
+  const readTexts = () => { const t = {}; for (const { el, k, f } of ptFields()) if (f) (t[k] ??= {})[f] = el.value; else t[k] = el.value; return t; };
+  const planInput = () => ({ at: new Date($('pat').value).getTime(), minutes: Number($('pmin').value) || 0, gift: isOn('pgift') ? parseItems($('pitems').value) : [] });
+  const showMail = (on) => { document.querySelector('[data-pt=mail]').style.display = on ? 'grid' : 'none'; };
+  async function defaultPlanTexts() {
+    const x = planInput(), seq = ++ptSeq;
+    $('ptexts').hidden = !x.at; $('ptexts').style.display = x.at ? 'grid' : 'none'; showMail(x.gift.length);
+    if (!x.at) return;
+    const t = await api('POST', '/api/plan/default-texts', x);
+    if (seq === ptSeq) fillTexts(t);
+  }
+  $('ptexts').addEventListener('input', (e) => ptTouched.add(e.target));
   const flip = (id, on) => $(id).setAttribute('aria-checked', String(on)), isOn = (id) => $(id).getAttribute('aria-checked') === 'true';
   const PLAN = { planned: ['Planned', 'warn'], deploying: ['Installing', 'bad'], closed: ['Running', 'bad'], done: ['Complete', 'ok'], cancelled: ['Cancelled', ''] };
   async function loadPlan() {
@@ -513,6 +537,9 @@ details summary { cursor: pointer; color: var(--muted); }
     const live = plan && ['planned', 'deploying', 'closed'].includes(plan.state);
     $('pstate').textContent = plan ? PLAN[plan.state][0] : 'None'; $('pstate').className = 'pill ' + (plan ? PLAN[plan.state][1] : '');
     $('pform').hidden = live; $('pform').style.display = live ? 'none' : 'grid'; $('pcancel').hidden = plan?.state !== 'planned';
+    $('pgo').hidden = live; $('ptsave').hidden = !live;
+    if (ptFor !== (live ? plan.id : '')) { ptFor = live ? plan.id : ''; ptTouched.clear(); if (!live) defaultPlanTexts(); }
+    if (live) { ptSeq++; $('ptexts').hidden = false; $('ptexts').style.display = 'grid'; showMail(plan.gift.length); fillTexts(plan.texts); }
     const inst = plan?.installed ? (plan.installed.ok ? 'Release installed' : `<b style="color:#ff9c86">Release NOT installed: ${esc(plan.installed.text)}. The old version is running.</b>`) : plan?.install ? 'Installs the prepared release' : '';
     $('pinfo').innerHTML = !plan || plan.state === 'cancelled' ? '' : `<div><b>${when(plan.at)}</b>${plan.minutes ? `, ${plan.untilInstalled ? 'about ' : ''}${plan.minutes} minutes` : ''}${plan.untilInstalled ? ', only as long as needed' : plan.minutes ? '' : ', until ended by hand'}</div>`
       + [inst, plan.gift.length ? `Gift: ${plan.gift.map((g) => `${g.itemId} x ${g.num}`).join(', ')}${plan.mailed ? ` (sent to ${plan.mailed} players)` : ''}` : '', plan.doneAt ? `Open again since ${when(plan.doneAt)}` : ''].filter(Boolean).map((t) => `<div>${t}</div>`).join('');
@@ -524,16 +551,21 @@ details summary { cursor: pointer; color: var(--muted); }
   }
   $('pinst').onclick = () => { flip('pinst', !isOn('pinst')); flip('puntil', isOn('pinst')); $('puntil').disabled = !isOn('pinst'); };
   $('puntil').onclick = () => flip('puntil', !isOn('puntil'));
-  $('pgift').onclick = () => { flip('pgift', !isOn('pgift')); $('pitems').hidden = !isOn('pgift'); };
+  $('pgift').onclick = () => { flip('pgift', !isOn('pgift')); $('pitems').hidden = !isOn('pgift'); defaultPlanTexts(); };
+  for (const id of ['pat', 'pmin', 'pitems']) $(id).onchange = () => defaultPlanTexts();
   $('pgo').onclick = async () => {
-    const at = new Date($('pat').value).getTime(), gift = isOn('pgift') ? parseItems($('pitems').value) : [];
+    const { at, minutes, gift } = planInput();
     if (!at) return toast('Pick a date and time');
     if (isOn('pgift') && !gift.length) return toast('The gift has no items');
-    if (!isOn('puntil') && !Number($('pmin').value) && !confirm('No length: the server stays closed until you end the maintenance by hand. Schedule it?')) return;
-    const r = await api('POST', '/api/plan', { at, minutes: Number($('pmin').value) || 0, install: isOn('pinst'), untilInstalled: isOn('puntil'), gift, note: $('pnote').value });
-    toast(r.error || 'Scheduled; the news entry is up'); loadPlan();
+    if (!isOn('puntil') && !minutes && !confirm('No length: the server stays closed until you end the maintenance by hand. Schedule it?')) return;
+    await defaultPlanTexts();
+    const texts = readTexts();
+    if (!confirm(`Players see this now:\n\n${texts.planned.title || '(no news entry)'}\n${texts.planned.title ? texts.planned.content : ''}\n\nBanner: ${texts.banner || '(none)'}\n\nSchedule it?`)) return;
+    const r = await api('POST', '/api/plan', { at, minutes, install: isOn('pinst'), untilInstalled: isOn('puntil'), gift, texts });
+    toast(r.error || 'Scheduled; the announcement is up'); loadPlan();
   };
-  $('pcancel').onclick = async () => { if (confirm('Cancel the planned maintenance? Its news entry disappears.')) { await api('POST', '/api/plan/cancel', {}); toast('Cancelled'); loadPlan(); } };
+  $('ptsave').onclick = async () => { const r = await api('POST', '/api/plan/texts', { texts: readTexts() }); if (!r.error) ptTouched.clear(); toast(r.error || 'Saved; players see it at once'); loadPlan(); };
+  $('pcancel').onclick = async () => { if (confirm('Cancel the planned maintenance? Its announcement disappears.')) { await api('POST', '/api/plan/cancel', {}); toast('Cancelled'); loadPlan(); } };
   $('mon').onclick = () => setM(true); $('moff').onclick = () => setM(false);
 
   // ---- players: every save, filtered as you type
@@ -565,11 +597,6 @@ details summary { cursor: pointer; color: var(--muted); }
   $('ban').onclick = async () => { if (!current) return; await api('POST', '/api/ban', { userId: current, hours: Number($('banh').value) || 0, reason: $('banr').value }); toast('Banned ' + current); openPlayer(current); loadBans(); search(); };
   $('unban').onclick = async () => { if (!current) return; await api('POST', '/api/unban', { userId: current }); toast('Unbanned ' + current); openPlayer(current); loadBans(); search(); };
   $('kick').onclick = async () => { if (!current) return; await api('POST', '/api/kick', { userId: current }); toast('Kicked ' + current); };
-  $('unlockall').onclick = async () => {
-    if (!current || !confirm(`Give save ${current} every released hero, gear card and battle item? The player is kicked to reload.`)) return;
-    const r = await api('POST', '/api/player/unlock-all', { userId: current });
-    toast(r.error ? r.error : `Unlocked ${r.granted} cards for ${current}`);
-  };
   $('badgeset').onclick = async () => {
     if (!current) return;
     const r = await api('POST', '/api/player/badge', { userId: current, badge: $('badge').value });
@@ -654,12 +681,14 @@ details summary { cursor: pointer; color: var(--muted); }
   const shownNow = (x) => { const t = Date.now() / 1000; return Number(x.startDate || 0) <= t && (!Number(x.endDate) || Number(x.endDate) > t); };
   async function loadNews() {
     const r = await api('GET', '/api/notices'); news = r.notices;
-    $('nstate').textContent = r.custom ? 'Edited here' : 'From notices.json'; $('nstate').className = 'pill' + (r.custom ? ' warn' : '');
-    $('news').innerHTML = table(['', 'Title', 'Text', 'From', 'Until', ''], news.map((x, i) => `<tr><td>${shownNow(x) ? '<span class="pill ok">shown</span>' : '<span class="pill">hidden</span>'}</td>`
+    // the running maintenance's own entry: above the list, edited with its other texts
+    const auto = r.maintenance.map((x) => `<tr><td><span class="pill ok">shown</span></td><td><b>${esc(x.title)}</b><br><span class="hint">planned maintenance</span></td><td class="hint" style="max-width:420px">${esc(x.content)}</td>`
+      + '<td></td><td>it is over</td><td><button class="b wood small" data-nplan="1">Edit</button></td></tr>');
+    $('news').innerHTML = table(['', 'Title', 'Text', 'From', 'Until', ''], auto.concat(news.map((x, i) => `<tr><td>${shownNow(x) ? '<span class="pill ok">shown</span>' : '<span class="pill">hidden</span>'}</td>`
       + `<td><b>${esc(x.title)}</b></td><td class="hint" style="max-width:420px">${esc(String(x.content).slice(0, 160))}${String(x.content).length > 160 ? '…' : ''}</td>`
       + `<td>${Number(x.startDate) ? when(Number(x.startDate) * 1000) : 'always'}</td><td>${Number(x.endDate) && Number(x.endDate) < 4102444800 ? when(Number(x.endDate) * 1000) : 'never'}</td>`
       + `<td style="white-space:nowrap"><button class="b wood small" data-nup="${i}" ${i ? '' : 'disabled'}>↑</button> <button class="b wood small" data-ndown="${i}" ${i < news.length - 1 ? '' : 'disabled'}>↓</button> `
-      + `<button class="b wood small" data-nedit="${i}">Edit</button> <button class="b red small" data-ndel="${i}">Delete</button></td></tr>`), 'No news. The board stays empty.');
+      + `<button class="b wood small" data-nedit="${i}">Edit</button> <button class="b red small" data-ndel="${i}">Delete</button></td></tr>`)), 'No news. The board stays empty.');
   }
   const saveNews = async (msg) => { await api('POST', '/api/notices', { notices: news }); toast(msg); newsForm(-1); loadNews(); };
   function newsForm(i) {
@@ -680,13 +709,13 @@ details summary { cursor: pointer; color: var(--muted); }
   $('ncancel').onclick = () => newsForm(-1);
   $('news').onclick = async (e) => {
     const d = e.target.dataset;
+    if (d.nplan) { show('overview'); await loadPlan(); $('ptexts').scrollIntoView({ block: 'start' }); }
     if (d.nedit) { newsForm(Number(d.nedit)); $('ntitle').focus(); }
     if (d.ndel && confirm(`Delete "${news[Number(d.ndel)].title}"?`)) { news.splice(Number(d.ndel), 1); await saveNews('News deleted'); }
     const swap = (a, b) => { [news[a], news[b]] = [news[b], news[a]]; return saveNews('Order saved'); };
     if (d.nup) await swap(Number(d.nup), Number(d.nup) - 1);
     if (d.ndown) await swap(Number(d.ndown), Number(d.ndown) + 1);
   };
-  $('nreset').onclick = async () => { if (confirm('Drop the news edited here and show content/notices.json again?')) { await api('POST', '/api/notices', {}); toast('Back to notices.json'); newsForm(-1); loadNews(); } };
 
   // ---- statistics
   async function loadStats() {
@@ -729,6 +758,23 @@ details summary { cursor: pointer; color: var(--muted); }
     if (d.tdel) { await api('POST', '/api/circle/delete', { tweetId: d.tdel }); toast('Post removed'); loadCircle(); }
     if (d.rdel) { const [tweetId, replyId] = d.rdel.split(':'); await api('POST', '/api/circle/reply-delete', { tweetId, replyId }); toast('Comment removed'); loadCircle(); }
   };
+  let guilds = [], guild = 0;
+  async function loadGuilds() {
+    guilds = (await api('GET', '/api/guilds')).sort((a, b) => b.month - a.month);
+    $('gdcount').textContent = guilds.length;
+    $('guilds').innerHTML = table(['Guild', 'Description', 'Leader', 'Members', 'Cheese this week', 'This month'], guilds.map((g) => `<tr class="click${g.id === guild ? ' sel' : ''}" data-id="${g.id}"><td><b>${esc(g.name)}</b> (${g.id})</td><td class="hint">${esc(g.desc)}</td><td>${esc(g.leader)}</td><td>${g.members}</td><td>${g.week}</td><td>${g.month}</td></tr>`), 'No guilds.');
+  }
+  const openGuild = (id) => {
+    const g = guilds.find((x) => x.id === id); guild = g ? id : 0; $('gd').hidden = !g;
+    document.querySelectorAll('#guilds tr[data-id]').forEach((tr) => tr.classList.toggle('sel', Number(tr.dataset.id) === guild));
+    if (g) { $('gdtitle').textContent = `${g.name} · ${g.id}`; $('gdname').value = g.name; $('gddesc').value = g.desc; $('gdcheese').value = ''; $('gd').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  };
+  const guildDo = async (path, body, msg) => { await api('POST', '/api/guilds/' + path, { id: guild, ...body }); toast(msg); const id = guild; await loadGuilds(); openGuild(id); };
+  $('guilds').onclick = (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) openGuild(Number(tr.dataset.id)); };
+  $('gdclose').onclick = () => openGuild(0);
+  $('gdsave').onclick = () => guildDo('edit', { name: $('gdname').value, desc: $('gddesc').value }, 'Saved');
+  $('gdgive').onclick = () => { const amount = Math.floor(Number($('gdcheese').value)); if (!(amount > 0)) return toast('How much?'); return guildDo('cheese', { amount }, `Gave ${amount} guild cheese`); };
+  $('gddel').onclick = () => { const g = guilds.find((x) => x.id === guild); const typed = prompt(`Disband "${g.name}" with ${g.members} members? This cannot be undone. Type the guild's name to confirm.`); if (typed === null) return; if (typed.trim() !== g.name) return toast('The name did not match, nothing was changed.'); return guildDo('disband', {}, 'Guild disbanded'); };
   async function loadStaff() {
     const list = await api('GET', '/api/staff');
     $('staff').innerHTML = table(['Penumbra id', 'Name', 'Role', 'Added by', ''], list.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td><span class="pill ${x.role === 'moderator' ? '' : 'warn'}">${esc(x.role)}</span></td><td>${esc(x.by)}</td><td>${x.role === 'owner' ? '' : `<button class="b wood small" data-srm="${esc(x.id)}">Remove</button>`}</td></tr>`), 'No staff yet. Penumbra admins always have full access.');

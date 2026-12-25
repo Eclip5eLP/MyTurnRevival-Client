@@ -12,7 +12,7 @@
 import { on, sessionOf, type Session } from './game.ts';
 import { loadPlayer, type PlayerRecord } from './players.ts';
 import { globalStr } from './cfg.ts';
-import { startBattle, battleTypeOf, FRIENDLY_TYPES } from './battle.ts';
+import { startBattle, battleTypeOf, battleIdOf, leaveQueue, FRIENDLY_TYPES } from './battle.ts';
 import { friendMsg, mutual } from './social.ts';
 import { log } from './log.ts';
 import { event } from './admin.ts';
@@ -24,7 +24,10 @@ const INVITE_SECS = 60;
 const DECK_SECS = 90;
 
 interface Invite { from: number; to: number; type: number; at: number; timer: ReturnType<typeof setTimeout> }
-interface Match { a: number; b: number; type: number; decks: Map<number, number>; timer: ReturnType<typeof setTimeout> }
+/** How a match between two players who agreed on it went on: 'started' (its battle id), or it came to nothing because of `by` (backed out, no
+ * deck chosen in time, gone, in another battle). */
+export type MatchEnd = (started: string | null, by: number[]) => void;
+interface Match { a: number; b: number; type: number; decks: Map<number, number>; timer: ReturnType<typeof setTimeout>; end?: MatchEnd; starting?: boolean }
 const invites = new Map<number, Invite>(); // by inviter
 const matches = new Map<number, Match>(); // by both players
 
@@ -55,26 +58,43 @@ function invite(from: number, to: number, type: number): number {
 }
 
 /** Both players agreed: each chooses a deck (1913 status 7), then the battle starts. */
-function beginMatch(a: number, b: number, type: number) {
+function beginMatch(a: number, b: number, type: number, end?: MatchEnd) {
   const timer = setTimeout(() => {
-    const m = matches.get(a);
-    if (!m || m !== matches.get(b)) return;
-    matches.delete(a);
-    matches.delete(b);
+    if (matches.get(a) !== m) return;
     for (const [x, y] of [[a, b], [b, a]]) push1913(x, y, 2, type);
+    endMatch(m, null, [a, b].filter((x) => !m.decks.has(x)));
   }, DECK_SECS * 1000);
-  const m: Match = { a, b, type, decks: new Map(), timer };
+  const m: Match = { a, b, type, decks: new Map(), timer, end };
+  for (const x of [a, b]) leaveQueue(x);
   matches.set(a, m);
   matches.set(b, m);
   push1913(a, b, 7, type);
   push1913(b, a, 7, type);
 }
 
+function endMatch(m: Match, started: string | null, by: number[] = []) {
+  clearTimeout(m.timer);
+  matches.delete(m.a);
+  matches.delete(m.b);
+  m.end?.(started, by);
+}
+
+/** The player backs out of the deck choice; the other one is told (status 2 cancelled / 4 refused). */
+export function leaveMatch(uid: number, status = 2) {
+  const m = matches.get(uid);
+  if (!m || m.starting) return;
+  push1913(m.a === uid ? m.b : m.a, uid, status, m.type);
+  endMatch(m, null, [uid]);
+}
+
+/** Why a player cannot start a match now ('' = can): offline, or in a battle / another match. */
+export const cannotPlay = (uid: number) => (!sessionOf(uid) ? 'offline' : busy(uid) ? 'busy' : '');
+
 /** Circle challenge accepted (circle.ts 1951): same flow as an accepted invite, no follow needed. */
-export function matchFromDuel(publisher: number, accepter: number, type: number): boolean {
+export function matchFromDuel(publisher: number, accepter: number, type: number, end?: MatchEnd): boolean {
   if (!FRIENDLY_TYPES.has(type) || busy(publisher) || busy(accepter) || !sessionOf(publisher) || !sessionOf(accepter)) return false;
   sessionOf(publisher)?.send(1952, { friend: friendMsg(publisher, accepter), status: 3, tweetId: '', battleType: type });
-  beginMatch(publisher, accepter, type);
+  beginMatch(publisher, accepter, type, end);
   return true;
 }
 
@@ -96,24 +116,32 @@ function prepFor(m: Match) {
 
 function deckChosen(s: Session, lupIdx: number) {
   const m = matches.get(s.userId);
-  if (!m) return;
+  if (!m || m.starting) return;
   m.decks.set(s.userId, lupIdx);
-  push1913(s.userId, s.userId, 8, m.type); // my wait dialog ("friend" = me)
+  // my wait dialog: the client opens it when the friend's id is mine, and names the one it waits for with the friend's name
+  const foe = m.a === s.userId ? m.b : m.a;
+  s.send(1913, { friend: { ...friendMsg(s.userId, s.userId), name: friendMsg(s.userId, foe).name }, status: 8, battleType: m.type });
   if (m.decks.size < 2) return;
   clearTimeout(m.timer);
-  matches.delete(m.a);
-  matches.delete(m.b);
-  const sa = sessionOf(m.a);
-  const sb = sessionOf(m.b);
-  if (!sa || !sb) {
-    for (const x of [sa, sb]) x?.send(1913, { friend: friendMsg(x.userId, x.userId === m.a ? m.b : m.a), status: 2, battleType: m.type });
-    return;
-  }
+  // gone, or in a battle that began while the deck choice was open
+  const failed = () => {
+    const by = [m.a, m.b].filter((x) => !sessionOf(x) || battleTypeOf(x));
+    if (!by.length) return false;
+    for (const [x, y] of [[m.a, m.b], [m.b, m.a]]) push1913(x, y, 2, m.type);
+    endMatch(m, null, by);
+    return true;
+  };
+  if (failed()) return;
+  m.starting = true;
   push1913(m.a, m.b, 9, m.type);
   push1913(m.b, m.a, 9, m.type);
   log.game(`friendly match ${m.a} vs ${m.b} type ${m.type}`);
   event('friendly-match', m.a, { opponent: m.b, battleType: m.type });
-  setTimeout(() => startBattle([sa, sb], m.type, undefined, { prep: prepFor(m) }), 600);
+  setTimeout(() => {
+    if (failed()) return;
+    startBattle([sessionOf(m.a)!, sessionOf(m.b)!], m.type, undefined, { prep: prepFor(m) });
+    endMatch(m, battleIdOf(m.a));
+  }, 600);
 }
 
 // passcode match: pwd -> waiting player
@@ -133,13 +161,7 @@ export function registerFriendBattle() {
     if (n(r.status) === 2) {
       const inv = dropInvite(s.userId);
       if (inv) push1913(inv.to, s.userId, 2, inv.type);
-      const m = matches.get(s.userId); // cancel while waiting for decks
-      if (m) {
-        clearTimeout(m.timer);
-        matches.delete(m.a);
-        matches.delete(m.b);
-        push1913(m.a === s.userId ? m.b : m.a, s.userId, 2, m.type);
-      }
+      leaveMatch(s.userId); // cancel while waiting for decks
       return;
     }
     if (!FRIENDLY_TYPES.has(type) || to === s.userId || !loadPlayer(to)) return push1913(s.userId, to, 6, type);
@@ -160,13 +182,7 @@ export function registerFriendBattle() {
         dropInvite(from);
         push1913(from, s.userId, 4, inv.type);
       }
-      const m = matches.get(s.userId);
-      if (m) {
-        clearTimeout(m.timer);
-        matches.delete(m.a);
-        matches.delete(m.b);
-        push1913(m.a === s.userId ? m.b : m.a, s.userId, 4, m.type);
-      }
+      leaveMatch(s.userId, 4);
       return;
     }
     if (!inv || inv.to !== s.userId) return push1913(s.userId, from, 2, n((req as { batteType?: number }).batteType));

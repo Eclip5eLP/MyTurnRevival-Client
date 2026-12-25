@@ -7,7 +7,7 @@
 import { on, sessionOf } from './game.ts';
 import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, type PlayerRecord } from './players.ts';
-import { resolveAward, grant, type ItemGrant } from './awards.ts';
+import { resolveAward, grant, mustPick, shapeDust, type ItemGrant } from './awards.ts';
 import { economy } from './economy.ts';
 import { n } from './util.ts';
 
@@ -39,8 +39,14 @@ function mailsOf(p: PlayerRecord): MailRecord[] {
   return r.mails;
 }
 
-/** Put a mail into a player's box (caller saves). */
+/** Put a mail into a player's box (caller saves). A mail takes one pick when it is claimed: every further choice box (or Madust) in it goes
+ *  into a mail of its own. */
 export function sendMail(p: PlayerRecord, title: string, content: string, attachment: ItemGrant[] = [], ttl = 30 * DAY) {
+  const boxes = attachment.filter(mustPick).flatMap((g) => (isBox(g) ? Array.from({ length: Math.min(g.num, 20) }, () => ({ ...g, num: 1 })) : [g]));
+  if (boxes.length > 1) {
+    for (const b of boxes.slice(1).reverse()) sendMail(p, title, content, [b], ttl);
+    attachment = [...attachment.filter((g) => !mustPick(g)), boxes[0]];
+  }
   const r = p as PlayerRecord & { mails?: MailRecord[] };
   r.mails ??= [];
   const now = Math.floor(Date.now() / 1000);
@@ -55,6 +61,8 @@ export function sendMail(p: PlayerRecord, title: string, content: string, attach
 const mailMsg = (m: MailRecord) => ({ mailID: m.mailID, title: m.title, content: m.content, status: m.status,
   attachment: m.attachment.map((a) => ({ itemid: a.itemId, itemnum: a.num })), attachmentStatus: m.attachmentStatus,
   createDate: m.createDate, endDate: m.endDate * 1000 }); // endDate is int64 milliseconds (seconds showed "Expired")
+
+const isBox = (g: ItemGrant) => n(table('Cfg_Item_Json')[g.itemId]?.itemType) === 24;
 
 /** Player.mails */
 export function mailsMsg(p: PlayerRecord) {
@@ -71,13 +79,16 @@ export function registerMail() {
     s.send(1801, { mail: mailMsg(m) }, { uid: hdr.uid });
   });
   on(1802, (s, req, hdr) => {
-    const r = req as { mailID?: string; animType?: number };
+    const r = req as { mailID?: string; selectId?: number; animType?: number };
     const p = loadPlayer(s.userId);
     const m = p && mailsOf(p).find((x) => x.mailID === r.mailID);
     if (!p || !m || m.attachmentStatus !== 1) return s.send(1802, { awards: [], magicDustAwards: [], animType: n(r.animType) }, { uid: hdr.uid, errcode: 1 });
+    // a choice box or Madust gives what the player picked (selectId); without a valid pick the mail stays as it is
+    const got = shapeDust(p, m.attachment, n(r.selectId));
+    if (!got || got.items.some(mustPick)) return s.send(1802, { awards: [], magicDustAwards: [], animType: n(r.animType) }, { uid: hdr.uid, errcode: 1 });
     m.status = 2;
     m.attachmentStatus = 2;
-    const awards = grant(p, m.attachment);
+    const awards = grant(p, got.items);
     savePlayer(p);
     s.send(1802, { mail: mailMsg(m), awards, magicDustAwards: [], animType: n(r.animType) }, { uid: hdr.uid });
   });

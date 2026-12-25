@@ -21,6 +21,7 @@ import { registerCollects } from './collects.ts';
 import { registerSocial } from './social.ts';
 import { registerCircle, settleSwapsAtLogin } from './circle.ts';
 import { registerFriendBattle } from './friendbattle.ts';
+import { registerLobbies, sendLobbyState } from './lobbies.ts';
 import { registerSignIn, activitiesMsg, repairSignInBoxes } from './signin.ts';
 import { checkSession, revokeReplaced, wasReplaced } from './accounts.ts';
 import { startBackups } from './backup.ts';
@@ -31,7 +32,7 @@ import { registerPeak } from './peak.ts';
 import { registerRankedMode } from './rankedmode.ts';
 import { registerLinkWindow } from './linkwindow.ts';
 import { registerDevLua } from './devlua.ts';
-import { registerGuilds } from './guild.ts';
+import { registerGuilds, pushGuildDots } from './guild.ts';
 import { registerTutorial } from './tutorial.ts';
 import { registerProfile } from './profile.ts';
 import { registerComeback } from './comeback.ts';
@@ -134,6 +135,8 @@ on(1002, (s, req, hdr) => {
   savePlayer(p); // building the Player message can create data (welcome mail, season rollover, task rolls)
   // Function switches (PlayerModel.GetFunctionState: task panel, sign-in, redeem codes, modes): a push, the client never asks.
   pushSwitches(p, s, true);
+  pushGuildDots(p, true, s);
+  sendLobbyState(userId); // also after a reconnect: the lobby may have gone on without this player
   s.send(2506, activitiesMsg(p)); // lobby activity banner (sign-in, Glowspar); the client only asks when the dialog opens
   savePlayer(p); // activitiesMsg can grant Glowspar days
   if (activeBattle(userId)) resumeBattle(s);
@@ -160,6 +163,7 @@ registerRankedMode();
 registerLinkWindow();
 registerDevLua();
 registerGuilds();
+registerLobbies();
 registerTutorial();
 registerProfile();
 registerComeback();

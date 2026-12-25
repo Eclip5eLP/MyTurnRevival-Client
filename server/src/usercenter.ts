@@ -6,7 +6,7 @@ import { accountApi } from './account.ts';
 
 const WEB_API = new Set(['webConfig', 'globalStats', 'account', 'linkCode', 'linkConfirm', 'linkResolve', 'downloadState']);
 import { maintenanceNotice, maintenanceText } from './maintenance.ts';
-import { noticesOverride, banOf, blockedByMaintenance, maintenance, handleAdmin, oldAppMustUpdate } from './admin.ts';
+import { noticesOverride, banOf, blockedByMaintenance, maintenance, handleAdmin, isOldApp } from './admin.ts';
 import { handleDownload } from './download.ts';
 import { payWithCrystals } from './pay.ts';
 import { deviceAccount, deviceUserOf, newSession, logoutDevice } from './accounts.ts';
@@ -121,9 +121,9 @@ const handlers: Record<string, (req: Json, http: { ip: string }) => unknown> = {
         : maintenanceText() || maintenance().message || 'The server is under maintenance. Please try again later.';
       return { code: 20, desct: ban ? 'Account suspended' : 'Maintenance', descc: text, maintainUrl: config.maintainUrl, maintainImgUrl: '' };
     }
-    // the old APK while "Require the new app" is on (admin.ts): the client's forced-update dialog, Confirm opens the download page
-    const update = oldAppMustUpdate(String(req.resVersion ?? ''));
-    if (update) return { code: 30, desct: 'Update required', descc: update, maintainUrl: `${config.appUrl.replace(/\/?$/, '/')}download.html`, maintainImgUrl: '' };
+    if (isOldApp(String(req.resVersion ?? ''))) return { code: 30, desct: 'Update required', // Confirm opens the download page
+      descc: 'A new version of My Turn is out! Tap Confirm to open the download page, then install the new app over this one: your account and progress stay.',
+      maintainUrl: `${config.appUrl.replace(/\/?$/, '/')}download.html`, maintainImgUrl: '' };
     return {
       code: config.serverStatus,
       desct: '',

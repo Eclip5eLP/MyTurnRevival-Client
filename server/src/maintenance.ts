@@ -1,5 +1,6 @@
 // Planned maintenance (admin page): at a set time the server closes, optionally a prepared release is installed, a gift is mailed, and
-// it opens again. The news entry (usercenter getNewNotify: game and website) and the in-game banner follow from the plan's state.
+// it opens again. The news entry (usercenter getNewNotify: game and website) and the in-game banner follow from the plan's state; every
+// text is part of the plan and editable on the admin page (`Texts`).
 //   planned -> deploying (with "install the release") -> closed -> done
 // The plan is in <dataDir>/admin/plan.json, so a restart (the deploy itself) carries on where it was. The server cannot replace its own
 // container: it leaves deploy/request.json, and deploy/release.sh on the host (cron, every minute) installs the release and writes
@@ -13,7 +14,7 @@ import { allPlayers, savePlayer, type PlayerRecord } from './players.ts';
 import { sendMail } from './mail.ts';
 import type { ItemGrant } from './awards.ts';
 import { pauseBattles, resumeBattles } from './battle.ts';
-import { setMaintenance, maintenance } from './admin.ts';
+import { setMaintenance, maintenance, addNotice } from './admin.ts';
 
 const MIN = 60_000;
 /** No new matches in the last minutes before the start, so that most battles are over by then (the rest is paused). */
@@ -31,8 +32,10 @@ export interface Plan {
   install: boolean;
   untilInstalled: boolean;
   gift: ItemGrant[];
-  /** What is new, for the "Maintenance complete" entry. */
-  note: string;
+  /** Missing: a plan from before 2026-12-23. */
+  texts?: Texts;
+  /** The "complete" entry is in the news list. */
+  posted?: boolean;
   state: 'planned' | 'deploying' | 'closed' | 'done' | 'cancelled';
   doneAt?: number;
   installed?: { ok: boolean; text: string };
@@ -73,40 +76,64 @@ export const preparedRelease = () => read<{ commit: string; at: string; client?:
 
 // ------------------------------------------------------------------------------------------------ what players see
 const day = (t: number) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const clock = (t: number, timeZone: string) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone });
-const when = (t: number) => `${day(t)} at ${clock(t, 'UTC')} UTC (${clock(t, 'Europe/Berlin')} in Germany)`;
+const clock = (t: number) => `${new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })} UTC`;
 const about = (min: number) => (min % 60 ? `${min} minutes` : min === 60 ? 'an hour' : `${min / 60} hours`);
 
-/** The maintenance's own news entry, always one: announced, running, complete. Not part of the list edited on the News page. */
-export function maintenanceNotice(now = Date.now()): Record<string, string>[] {
+/** Everything players read about a maintenance. Filled in by `defaultTexts`, shown and editable on the admin page before and while it is
+ * planned. An empty title (or banner) = not shown. */
+export interface Texts {
+  planned: Entry;
+  running: Entry;
+  /** Goes into the ordinary news list when the server opens (admin.ts addNotice). */
+  done: Entry;
+  /** The gift's mail. */
+  mail: Entry;
+  banner: string;
+}
+interface Entry { title: string; content: string }
+const DONE_TITLE = 'Maintenance complete';
+
+export function defaultTexts(p: Pick<Plan, 'at' | 'minutes' | 'gift'>): Texts {
+  const text = (...lines: (string | false | 0)[]) => lines.filter(Boolean).join('\n\n');
+  return {
+    planned: { title: `Maintenance on ${day(p.at)}`, content: text(
+      `The server goes down for maintenance on ${day(p.at)} at ${clock(p.at)}${p.minutes ? `, for about ${about(p.minutes)}` : ''}.`,
+      `New matches stop ${NO_MATCHES / MIN} minutes before. Battles still running then are paused and go on afterwards.`,
+      p.gift.length && 'Everyone gets a small gift by mail afterwards.') },
+    running: { title: 'Maintenance in progress', content: text(
+      `The server is down for maintenance${p.minutes ? ` until about ${clock(p.at + p.minutes * MIN)}` : ''}.`,
+      'Running battles are paused and go on afterwards.', p.gift.length && 'Everyone gets a small gift by mail afterwards.') },
+    done: { title: DONE_TITLE, content: text('The server is back online. Thank you for your patience!', p.gift.length && 'A small gift is waiting in your mailbox.') },
+    mail: { title: 'Thank you for your patience', content: 'The maintenance is complete. Here is a small gift for the wait. Have fun!' },
+    banner: `Maintenance at ${clock(p.at)}. New matches stop ${NO_MATCHES / MIN} minutes before.`,
+  };
+}
+const textsOf = (p: Plan) => p.texts ?? defaultTexts(p);
+
+/** The announcement / "in progress" entry, above the news list. What comes afterwards is an ordinary entry of that list. */
+export function maintenanceNotice(): Record<string, string>[] {
   const p = currentPlan();
-  if (!p || p.state === 'cancelled') return [];
-  let title: string, content: string, end = 4102444800;
-  if (p.state === 'done') {
-    if (now > (p.doneAt ?? 0) + SHOWN_AFTER) return [];
-    end = Math.floor(((p.doneAt ?? 0) + SHOWN_AFTER) / 1000);
-    title = 'Maintenance complete';
-    content = ['The server is back online. Thank you for your patience!', p.note && p.installed?.ok !== false ? p.note : '',
-      p.gift.length ? 'A small gift is waiting in your mailbox.' : ''].filter(Boolean).join('\n\n');
-  } else {
-    title = p.state === 'planned' ? `Maintenance on ${day(p.at)}, ${clock(p.at, 'UTC')} UTC` : 'Maintenance in progress';
-    content = [p.state === 'planned' ? `The server goes down for maintenance on ${when(p.at)}${p.minutes ? `, for about ${about(p.minutes)}` : ''}.`
-      : `The server is down for maintenance${p.minutes ? ` until about ${clock(p.at + p.minutes * MIN, 'UTC')} UTC (${clock(p.at + p.minutes * MIN, 'Europe/Berlin')} in Germany)` : ''}.`,
-      p.state === 'planned' ? `New matches stop ${NO_MATCHES / MIN} minutes before. Battles still running then are paused and go on afterwards.` : 'Running battles are paused and go on afterwards.',
-      p.gift.length ? 'Everyone gets a small gift by mail afterwards.' : ''].filter(Boolean).join('\n\n');
-  }
-  return [{ ty: '1', title, content, startDate: '0', endDate: String(end), image: '' }];
+  if (!active(p)) return [];
+  const x = textsOf(p!)[p!.state === 'planned' ? 'planned' : 'running'];
+  return x.title ? [{ ty: '1', ...x, startDate: '0', endDate: '4102444800', image: '' }] : [];
+}
+/** The server is open again: the "complete" entry joins the news list. As it came it goes after three days; one of your own stays. A release
+ * that was not installed must not be announced, so then only the default text. */
+function postDone(p: Plan) {
+  const x = p.installed?.ok === false ? defaultTexts(p).done : textsOf(p).done;
+  if (x.title) addNotice({ ...x, endDate: x.title === DONE_TITLE ? String(Math.floor(((p.doneAt ?? Date.now()) + SHOWN_AFTER) / 1000)) : '' });
+  p.posted = true;
+  save();
 }
 
 /** The login dialog's text while a planned maintenance runs ('' = none runs). */
-export const maintenanceText = () => (currentPlan()?.state === 'deploying' || currentPlan()?.state === 'closed' ? maintenanceNotice()[0].content.split('\n')[0] : '');
+export const maintenanceText = () => (currentPlan()?.state === 'deploying' || currentPlan()?.state === 'closed' ? textsOf(currentPlan()!).running.content.split('\n')[0] : '');
 
 /** The scrolling banner in the game (response1002 marquees / push 2401): the client shows it by itself in its time window. */
 export function marquees() {
   const p = currentPlan();
-  if (p?.state !== 'planned') return [];
-  return [{ mId: p.id, st: Math.floor((p.at - BANNER) / 1000), et: Math.floor(p.at / 1000), interval: 90, priority: 1, repeat: 0,
-    msg: `Maintenance at ${clock(p.at, 'UTC')} UTC (${clock(p.at, 'Europe/Berlin')} in Germany). New matches stop ${NO_MATCHES / MIN} minutes before.` }];
+  if (p?.state !== 'planned' || !textsOf(p).banner) return [];
+  return [{ mId: p.id, st: Math.floor((p.at - BANNER) / 1000), et: Math.floor(p.at / 1000), interval: 90, priority: 1, repeat: 0, msg: textsOf(p).banner }];
 }
 const toAll = (cmd: number, body: Record<string, unknown>) => { for (const s of sessions) if (s.userId) s.send(cmd, body); };
 
@@ -114,7 +141,7 @@ const toAll = (cmd: number, body: Record<string, unknown>) => { for (const s of 
 export const matchesStopped = (now = Date.now()) => currentPlan()?.state === 'planned' && now > currentPlan()!.at - NO_MATCHES;
 
 // ------------------------------------------------------------------------------------------------ admin page
-export function planMaintenance(by: string, x: Pick<Plan, 'at' | 'minutes' | 'install' | 'untilInstalled' | 'gift' | 'note'>): Plan | { error: string } {
+export function planMaintenance(by: string, x: Pick<Plan, 'at' | 'minutes' | 'install' | 'untilInstalled' | 'gift' | 'texts'>): Plan | { error: string } {
   if (active() && currentPlan()!.state !== 'planned') return { error: 'a maintenance is running' };
   if (!(x.at > Date.now())) return { error: 'the time is in the past' };
   if (x.untilInstalled && !x.install) return { error: '"only as long as needed" needs a release to install' };
@@ -128,8 +155,20 @@ export function planMaintenance(by: string, x: Pick<Plan, 'at' | 'minutes' | 'in
   cancelPlan();
   plan = next;
   save();
-  toAll(2401, { marquee: marquees()[0] });
+  showBanner();
   return plan;
+}
+const showBanner = () => { for (const marquee of marquees()) toAll(2401, { marquee }); };
+/** New wording for a maintenance that is planned or running. */
+export function editTexts(texts: Texts): boolean {
+  if (!active()) return false;
+  plan!.texts = texts;
+  save();
+  if (plan!.state === 'planned') {
+    toAll(2402, { mId: plan!.id });
+    showBanner();
+  }
+  return true;
 }
 export function cancelPlan(): boolean {
   if (currentPlan()?.state !== 'planned') return false;
@@ -160,10 +199,11 @@ function finish(p: Plan) {
   // Everyone once, also when the server stops half-way: each save remembers the last maintenance it got the gift of.
   if (p.gift.length) {
     let count = 0;
+    const mail = textsOf(p).mail;
     for (const q of allPlayers() as (PlayerRecord & { maintGift?: string })[]) {
       if (q.maintGift === p.id) continue;
       q.maintGift = p.id;
-      sendMail(q, 'Thank you for your patience', 'The maintenance is complete. Here is a small gift for the wait. Have fun!', p.gift);
+      sendMail(q, mail.title, mail.content, p.gift);
       savePlayer(q);
       count++;
     }
@@ -172,6 +212,7 @@ function finish(p: Plan) {
   p.state = 'done';
   p.doneAt = Date.now();
   save();
+  postDone(p);
   open();
   log.info(`maintenance ${p.id} done${p.installed ? `, release: ${p.installed.ok ? 'installed' : `NOT installed (${p.installed.text})`}` : ''}, gifts: ${p.mailed ?? 0}`);
 }
@@ -215,6 +256,8 @@ export function tick(now = Date.now()) {
 }
 
 export function startMaintenancePlans() {
+  const p = currentPlan();
+  if (p?.state === 'done' && !p.posted) postDone(p);
   setInterval(() => {
     try {
       tick();

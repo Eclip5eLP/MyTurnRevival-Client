@@ -213,6 +213,42 @@ G.registerGuilds();
   assert.equal(ga.tasks.day.list[1].step, 1, 'a Draft win counts, a tutorial win or a lost battle does not');
 }
 
+// red dots (push 9134): finished tasks, a full chest and applications reach the players online at once, each change once
+{
+  const { sessions } = await import('../src/game.ts');
+  const boss = player(), mate = player(), guest = player();
+  const dg = G.createGuild(boss, settings('Dot Den', { joinMode: 0 })).guild!;
+  savePlayer(boss);
+  G.joinGuild(mate, dg.id);
+  savePlayer(mate);
+  const sent: { uid: number; tasks: number; chests: number; requests: number }[] = [];
+  for (const p of [boss, mate]) sessions.add({ userId: p.userId, socket: { destroyed: false }, send: (id: number, b: any) => { if (id === 9134) sent.push({ uid: p.userId, ...b }); } } as any);
+  const last = (p: { userId: number }) => sent.filter((x) => x.uid === p.userId).at(-1);
+  savePlayer(boss);
+  assert.equal(sent.length, 0, 'nothing before the login push');
+  const tasks = (p: any, step: number) => { p.guild.tasks = { day: { key: G.dayKey(), guild: dg.id, list: [{ id: 2, step, claimed: false }] }, week: { key: G.weekKey(), guild: dg.id, list: [] } }; };
+  tasks(boss, 0); tasks(mate, 0);
+  savePlayer(boss); savePlayer(mate);
+  G.pushGuildDots(boss, true); G.pushGuildDots(mate, true);
+  assert.deepEqual(last(boss), { uid: boss.userId, tasks: 0, chests: 0, requests: 0 });
+  tasks(boss, 99); savePlayer(boss); savePlayer(boss);
+  assert.equal(last(boss)!.tasks, 1, 'a finished task');
+  assert.equal(sent.length, 3, 'an unchanged state is not sent again');
+  assert.equal(G.claimTask(boss, 2).err, ''); savePlayer(boss);
+  assert.equal(last(boss)!.tasks, 0, 'claimed');
+  dg.joinMode = 1;
+  assert.equal(G.joinGuild(guest, dg.id).result, 2);
+  assert.equal(last(boss)!.requests, 1, 'the leader sees the application');
+  assert.equal(last(mate)!.requests, 0, 'a member does not');
+  assert.equal(G.decideApp(boss, guest.userId, true).err, '');
+  assert.equal(last(boss)!.requests, 0, 'decided');
+  G.addCheese(dg, boss.userId, 1);
+  G.addCheese(dg, mate.userId, 1_000_000);
+  assert.equal(last(boss)!.chests, 2, 'a chest filled by another member');
+  assert.equal(last(mate)!.chests, 2);
+  sessions.clear();
+}
+
 // the last one out disbands
 const solo = player();
 const sg = G.createGuild(solo, settings('Solo Den')).guild!;

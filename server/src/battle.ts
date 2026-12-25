@@ -610,8 +610,12 @@ function trialChanges(q: PlayerRecord, lineup: PlayerRecord['lineups'][number] |
 export const FRIENDLY_TYPES = new Set([3, 10, 11, 12, 13, 14, 16, 17]);
 /** Summary of a finished battle for social.ts / circle.ts (opponents list, battle shares, Circle duels). */
 /** winnerId: the winning player (0 = the AI won, or nobody: the round cap); winnerTeam: the winning team's teamid ('' = nobody). */
-export interface BattleEndInfo { battleId: string; battleType: number; winnerId: number; winnerTeam: string; teams: { userId: number; team: BTeam; avatar: string }[] }
+export interface BattleEndInfo { battleId: string; battleType: number; ranked: boolean; winnerId: number; winnerTeam: string; teams: { userId: number; team: BTeam; avatar: string }[] }
 export const battleEndHooks: ((info: BattleEndInfo) => void)[] = [];
+/** A player goes somewhere else to play: they look for a match, a battle of theirs starts, or they watch one. Their waiting battle post and
+ * their seat at a lobby table end with it (circle.ts, lobbies.ts). */
+export const playHooks: ((userId: number) => void)[] = [];
+const playing = (userId: number) => { for (const h of playHooks) h(userId); };
 /** The type of the battle a user is in (presence status), or 0. */
 export function battleTypeOf(userId: number): number {
   const b = battles.get(userId);
@@ -668,6 +672,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   }
   const b: Battle = { battleId, battleType, engine, sessions, ready: new Set(), started: false, meta, rec, ...(trial ? { trial } : {}) };
   for (const s of players) battles.set(s.userId, b);
+  for (const s of players) playing(s.userId);
   engine.start(); // battle-start scripts (decks); their events go out after StartFight
   b.startEvents = engine.takeEvents();
   if (mulligan) {
@@ -859,7 +864,7 @@ function afterAction(b: Battle) {
   }
   if (isAuto(t)) {
     clearTimeout(b.aiTimer);
-    b.aiTimer = setTimeout(() => aiStep(b, 0), aiWait(b, AI_TURN_START_MAX));
+    b.aiTimer = setTimeout(() => aiStep(b), aiWait(b, AI_TURN_START_MAX));
     return;
   }
   // Human turn: end it automatically when the round time (TurnEvent.roundtime, + first-round extra) runs out.
@@ -922,21 +927,21 @@ const AI_STEP_MAX = 1800;
 const resultDelay = (b: Battle) => (process.env.MT_FAST ? 50 : b.surrendered ? 300 : Math.min(2000, untilClientIdle(b, 0)) + 900);
 const aiWait = (b: Battle, max: number) => (process.env.MT_FAST ? 50 : Math.min(max, untilClientIdle(b, 250)));
 
-function aiStep(b: Battle, n: number) {
+function aiStep(b: Battle) {
   const e = b.engine;
   const t = e.turnTeam;
   if (e.over || !isAuto(t)) return;
-  if (b.rec.boss && t.isNPC) return bossStep(b, n);
+  if (b.rec.boss && t.isNPC) return bossStep(b, 0);
   if (e.pendingChoice?.team === t) {
     act(b, { op: 'choose', t: ti(b, t), uids: [] });
     flush(b);
   }
-  const pick = n < 10 ? e.aiPick(t) : null;
-  if (pick) {
-    act(b, { op: 'useCard', t: ti(b, t), uid: pick.card.uid, target: pick.target?.cellid ?? '' });
+  // No limit on cards: like a player's, the turn ends when its time is up (which also stops cards that keep bringing new ones).
+  const pick = Date.now() < (b.turnEndsAt ?? Infinity) ? e.aiPick(t) : null;
+  if (pick && !act(b, { op: 'useCard', t: ti(b, t), uid: pick.card.uid, target: pick.target?.cellid ?? '' })) {
     flush(b);
     if (e.over) return finish(b);
-    b.aiTimer = setTimeout(() => aiStep(b, n + 1), aiWait(b, AI_STEP_MAX));
+    b.aiTimer = setTimeout(() => aiStep(b), aiWait(b, AI_STEP_MAX));
     return;
   }
   act(b, { op: 'endTurn', t: ti(b, t) });
@@ -977,7 +982,7 @@ function finish(b: Battle) {
   }
   saveRec(b);
   keepForTv(b);
-  const info: BattleEndInfo = { battleId: b.battleId, battleType: b.battleType, winnerId: b.meta.get(e.over!)?.userId ?? 0,
+  const info: BattleEndInfo = { battleId: b.battleId, battleType: b.battleType, ranked: !!b.rec.ranked, winnerId: b.meta.get(e.over!)?.userId ?? 0,
     winnerTeam: e.over === NO_WINNER ? '' : String(e.over!.teamid),
     teams: e.teams.map((t) => ({ userId: b.meta.get(t)?.userId ?? 0, team: t, avatar: b.meta.get(t)?.avatar ?? '' })) };
   for (const h of battleEndHooks) {
@@ -1243,10 +1248,12 @@ const tutorialOpts = (level: number | undefined, _teams: BTeam[]) => (level ? { 
  *  1010007: once 3+ heroes have fallen everyone is revived and fully healed), everything else "Normal". */
 const modeOpts = (battleType: number) => ({ btlModel: battleType === TRIAL ? 'Trial' : 'Normal' });
 /** AI strength: the 2.1 AI's "ease off below N% enemy HP" (engine evalFor) is off: it made the AI stop playing cards when the
- *  player got low and never finish anyone (players' complaint 2026-12-07; Ranked already had it halved). The tutorial keeps it. */
-const aiOpts = (tutorial: number | undefined) => (tutorial ? {} : { aiEase: 0 });
+ *  player got low and never finish anyone (players' complaint 2026-12-07; Ranked already had it halved). So is keeping its last 4
+ *  cards (2026-12-23: players won 94% of their battles against it). The tutorial keeps both. */
+const aiOpts = (tutorial: number | undefined) => (tutorial ? {} : { aiEase: 0, aiPlaysAll: true });
 
 /** A battle in progress for this user (used by login to offer the battle reconnect). */
+export const battleIdOf = (userId: number) => battles.get(userId)?.battleId ?? '';
 export function activeBattle(userId: number): boolean {
   const b = battles.get(userId);
   return !!b && !b.engine.over;
@@ -1490,7 +1497,7 @@ export function tvReplay(battleId: string) {
     { teamid: t.teamid, cellid: '', ...t.itemStats, lv: 0, equipLv: 0 },
   ]);
   const win = e.over && e.over !== NO_WINNER ? Number(e.over.teamid) || 0 : 0;
-  return { rsp1111, srvevents: packEvents(watchedChoices(evs)), showlogs, winTeamid: win, winStars: 0, failStars: 0 };
+  return { rsp1111, srvevents: packEvents(watchedChoices(evs)), showlogs, winTeamid: win, winStars: 0, failStars: 0, ranked: rec.ranked ? 1 : 0 };
 }
 
 /** Maintenance: battles stop where they are (only the clocks and the AI act by themselves) and go on afterwards as after a restart. */
@@ -1561,6 +1568,7 @@ export function registerBattle() {
     const battleType = r.battleType ?? 5;
     // shortly before a maintenance: new matches have to wait (the banner in the game has the time)
     if (itype === 1 && matchesStopped()) return s.send(1443, { itype, matchTime: 0, battleType, haveBattle: false }, { uid: hdr.uid, errcode: 160520 });
+    if (itype === 1) playing(s.userId);
     const hook = matchHooks.get(battleType);
     if (hook) {
       if (itype === 1) leaveQueue(s.userId);
@@ -1614,6 +1622,7 @@ export function registerBattle() {
     if (ty !== 1 || !b || b.engine.over || b.battleType === 4 || battles.has(s.userId) || look === s.userId)
       return s.send(1130, body, { uid: hdr.uid, errcode: 1 });
     const side = b.engine.teams.find((t) => b.meta.get(t)?.userId === look) ?? b.engine.teams[0];
+    playing(s.userId);
     (b.watchers ??= new Map()).set(s.userId, { s, name: body.name, team: side.teamid });
     watching.set(s.userId, b);
     if (me) { // Profile > Career: friendly / password matches spectated
@@ -1645,6 +1654,8 @@ export function registerBattle() {
     const id = String((req as { battleId?: string }).battleId ?? '').split('_').slice(2).join('_');
     const tv = id ? tvReplay(id) : null;
     if (!tv) return s.send(1140, {}, { uid: hdr.uid, errcode: 1 });
+    playing(s.userId);
+    s.send(9104, { ranked: tv.ranked, battleId: id }); // the title at the end names the replayed battle, not the last one played
     s.send(1140, tv, { uid: hdr.uid });
   });
 

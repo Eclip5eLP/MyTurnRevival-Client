@@ -39,7 +39,7 @@ const note = (kind: string, what: string) => { (problems[kind] ??= []).length < 
 let stalls = 0, done = 0, actions = 0;
 for (let b = 0; b < N; b++) {
   const A = team('A'), B = team('B');
-  const e = new Engine(`soak${b}`, [A, B], { seed: 1000 + b, aiEase: 0 }); // the AI as live (battle.ts aiOpts)
+  const e = new Engine(`soak${b}`, [A, B], { seed: 1000 + b, aiEase: 0, aiPlaysAll: true }); // the AI as live (battle.ts aiOpts)
   const lineup = (t: BTeam) => `${t.cells.map((c) => c.heroId).join('/')} gear ${t.cells.map((c) => c.initItems[0] ?? 0).join('/')} items ${t.initItems}`;
   const where = () => `battle ${b} (A ${lineup(A)} vs B ${lineup(B)}) round ${e.roundIdx}`;
   const handBefore = new Map<BTeam, [number, number]>();
@@ -74,7 +74,7 @@ for (let b = 0; b < N; b++) {
     for (let turns = 0; !e.over && turns < 60; turns++) {
       const t = e.turnTeam;
       const ti = e.teams.indexOf(t);
-      for (let i = 0; i < 15 && !e.over; i++) {
+      for (let i = 0; i < 100 && !e.over; i++) {
         if (e.pendingChoice?.team === t) act({ op: 'choose', t: ti, uids: [] });
         const p = e.aiPick(t);
         if (!p) break;

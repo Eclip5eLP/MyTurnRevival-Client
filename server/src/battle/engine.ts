@@ -237,6 +237,8 @@ export class Engine {
   }
 
   constructor(public battleId: string, teams: BTeam[], public opts: { levelId?: number; btlModel?: string; isGuide?: boolean; seed?: number; roundTime?: number; protect?: string; aiEase?: number;
+    /** The AI plays cards however few it has left (evalFor). */
+    aiPlaysAll?: boolean;
     /** Boss battle (boss.ts): the boss's team, the player's turns, states it can't get, its growing Attack. */
     boss?: { team: string; turns: number; immune: number[]; rageTurn: number; rageStep: number };
     /** Replays of battles from before 2026-12-17: the scripts' "DEF" stages counted as EX / derived-skill bonuses (stageSet). */
@@ -608,6 +610,8 @@ export class Engine {
     // 75%, battle items 75%). opts.aiEase scales every threshold (1 = as shipped; 0 = never eases off: every battle but the tutorial, battle.ts).
     const ease = this.opts.aiEase;
     if (ease !== undefined && ease !== 1) src = src.replace(/totalHpRate(\s*)<(\s*)(\d+)/g, (_m, a, b, v) => `totalHpRate${a}<${b}${Math.floor(Number(v) * ease)}`);
+    // 274 cards also weigh 0 while the hand is at most aiCardNumLeft (4) cards: the AI ended most turns with cards it could pay for.
+    if (this.opts.aiPlaysAll) src = src.replace(/getGlobalConfig\(\s*aiCardNumLeft\s*\)/g, '0');
     const scope = new Scope(this.builtins);
     return this.withCtx({ atkTeam: card.team, atkCell: card.ownerCell, nowSkill: card, nowState: null, effRow: 0 }, () => {
       try {
@@ -1171,14 +1175,20 @@ export class Engine {
   }
 
   /** A pending "choose a card" (selectCard) for a human team. */
-  pendingChoice: { team: BTeam; num: number; ctx: Ctx; after: number; show?: Record<string, unknown> } | null = null;
+  pendingChoice: { team: BTeam; num: number; ctx: Ctx; after: number; show?: Record<string, unknown>; ex?: BCard; cost?: number } | null = null;
+  /**
+   * A card that asks first: its animation and effect (afterChooseEffect) come with the answer (choose); its inst_effect only offers the
+   * options. An EX with a choice (Sue's Ambush on All Sides) and cards with `askFirst` in the config (Kylin's Spirit Beast Qi).
+   */
+  private askingEx: BCard | null = null;
+  private askingCost = 0;
 
   requestChoice(ty: number, n: number, kind = 1) {
     const t = this.ctx.atkTeam;
     const after = num(this.ctx.nowSkill?.cfg.afterChooseEffect);
     const offer = t.selectLib1.filter((c) => this.cfg.table('Cfg_SkillDefine_Json')[c.skillId]);
     if (!offer.length) return;
-    const pending = { team: t, num: Math.min(n, offer.length), ctx: { ...this.ctx }, after };
+    const pending = { team: t, num: Math.min(n, offer.length), ctx: { ...this.ctx }, after, ...(this.askingEx ? { ex: this.askingEx, cost: this.askingCost } : {}) };
     if (t.isNPC) {
       this.pendingChoice = pending;
       this.choose(t, []); // AI: random pick
@@ -1227,7 +1237,8 @@ export class Engine {
     // (the AI's choices are never shown, so they need no answer either). toChooser: the server picked for the player (the turn
     // ended with the choice open), so their own client still shows it and needs this too (the handler resolves any team's).
     if (!t.isNPC) this.emit('ShowChooseOneEvent', { teamid: t.teamid, cards: picked.map((c) => this.bCard(c, 0)), ...(uids.length ? {} : { toChooser: true }) });
-    if (p.after) this.withCtx(p.ctx, () => this.runEffect(p.after));
+    if (p.ex) this.withCtx(p.ctx, () => this.perform(p.ex!, p.cost ?? 0, p.after, null));
+    else if (p.after) this.withCtx(p.ctx, () => this.runEffect(p.after));
     this.checkEnd();
   }
 
@@ -1449,25 +1460,41 @@ export class Engine {
         cell.anger = 0;
         this.emitAttr(3, cell, 0, -cell.angerMax);
       } else this.setHand(t, t.cardsNow.filter((c) => c !== card));
-      // a skill that "also counts as an Attack card" fires the attack triggers too (Crystal Pickaxe 109988 trigAfterSkillType:1
-      // with Divine Verdict, live report 2026-12-01)
-      this.fire('trigUseSkillType', [t], { deep: true, skillType: cardTypes(card!.cfg), by: card!.ownerCell });
-      this.emit('NormalStartFragment', {});
-      this.emit('SkillStartFragment', { skcfgid: card!.skillId, skuid: card!.uid, atkcell: card!.ownerCell?.cellid ?? '' });
-      this.inSkillPerform = true;
-      try {
-        if (cost) this.emitTeamMp(t, -cost); // the cost, for the opponent's mana display
-        this.runEffect(num(card!.cfg.inst_effect), { effRow: 0 }, { target: target ?? undefined });
-      } finally {
-        this.inSkillPerform = false;
+      if ((isEx || num(card!.cfg.askFirst)) && num(card!.cfg.afterChooseEffect)) {
+        this.askingEx = card!;
+        this.askingCost = cost;
+        try {
+          this.runEffect(num(card!.cfg.inst_effect)); // offers the options (selectCard), nothing else
+        } finally {
+          this.askingEx = null;
+        }
+        return;
       }
-      this.emit('SkillEndFragment', { skcfgid: card!.skillId, skuid: card!.uid, atkcell: card!.ownerCell?.cellid ?? '' });
-      this.emit('NormalEndFragment', {});
-      t.usedCards[t.usedCards.length - 1].push(card!);
-      if (!this.over) this.fire('trigAfterSkillType', [t], { deep: true, skillType: cardTypes(card!.cfg), by: card!.ownerCell });
+      this.perform(card!, cost, num(card!.cfg.inst_effect), target);
     });
     this.checkEnd();
     return 0;
+  }
+
+  /** The card is played: its triggers, the fragments its animation runs in, its effect. */
+  private perform(card: BCard, cost: number, effect: number, target: BCell | null) {
+    const t = card.team;
+    // a skill that "also counts as an Attack card" fires the attack triggers too (Crystal Pickaxe 109988 trigAfterSkillType:1
+    // with Divine Verdict, live report 2026-12-01)
+    this.fire('trigUseSkillType', [t], { deep: true, skillType: cardTypes(card.cfg), by: card.ownerCell });
+    this.emit('NormalStartFragment', {});
+    this.emit('SkillStartFragment', { skcfgid: card.skillId, skuid: card.uid, atkcell: card.ownerCell?.cellid ?? '' });
+    this.inSkillPerform = true;
+    try {
+      if (cost) this.emitTeamMp(t, -cost); // the cost, for the opponent's mana display
+      this.runEffect(effect, { effRow: 0 }, { target: target ?? undefined });
+    } finally {
+      this.inSkillPerform = false;
+    }
+    this.emit('SkillEndFragment', { skcfgid: card.skillId, skuid: card.uid, atkcell: card.ownerCell?.cellid ?? '' });
+    this.emit('NormalEndFragment', {});
+    t.usedCards[t.usedCards.length - 1].push(card);
+    if (!this.over) this.fire('trigAfterSkillType', [t], { deep: true, skillType: cardTypes(card.cfg), by: card.ownerCell });
   }
 
   checkEnd() {

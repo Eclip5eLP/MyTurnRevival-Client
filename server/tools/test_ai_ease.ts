@@ -28,5 +28,20 @@ checks.push([`ease off, enemy at 5%: weight ${off5} (want > 0)`, off5 > 0]);
 const eased = Object.entries(table('Cfg_SkillDefine_Json')).filter(([, r]) => /totalHpRate\s*</.test(String(r.AIWeight))).map(([k]) => Number(k));
 const lost = eased.filter((id) => setup(0, 1, id) > 0 && setup(0, 0.05, id) <= 0);
 checks.push([`${eased.length} cards with the rule, ${lost.length} still lose their weight on a weak enemy${lost.length ? ': ' + lost.slice(0, 8) : ''}`, eased.length > 300 && lost.length === 0]);
+// aiCardNumLeft: as shipped a basic Attack is kept while the hand is small; aiPlaysAll plays it
+const held = (aiPlaysAll?: boolean) => {
+  const mk = (id: string) => {
+    const t = new BTeam(id, true, id);
+    [110013, 110001].forEach((h, i) => t.cells.push(new BCell(t, `${id}_${i + 1}`, i + 1, h, 1, 100, 100, 10, 0, 100, h * 10, `${id}_${h}`, [], 0)));
+    return t;
+  };
+  const A = mk('A'), e = new Engine('hold', [A, mk('B')], { seed: 1, aiEase: 0, aiPlaysAll });
+  e.start();
+  A.manaNow = 10;
+  A.cardsNow = [new BCard('attack', 101310, A, A.cells[0])];
+  return e.aiPick(A)?.card.skillId ?? 0;
+};
+checks.push(['as shipped (tutorial): the last card is kept', held() === 0]);
+checks.push(['aiPlaysAll: the last card is played', held(true) === 101310]);
 for (const [x, ok] of checks) console.log(ok ? 'ok  ' : 'FAIL', x);
 process.exit(checks.every((c) => c[1]) ? 0 : 1);

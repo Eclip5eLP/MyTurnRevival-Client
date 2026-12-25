@@ -9,7 +9,7 @@ process.env.MT_DATA_DIR = tmp; process.env.MT_FAST = '1';
 const M = await import('../src/maintenance.ts');
 const { handlerForTest, sessions } = await import('../src/game.ts');
 const { registerBattle, startBattle, activeBattle, resumeBattle, listBattles } = await import('../src/battle.ts');
-const { blockedByMaintenance } = await import('../src/admin.ts');
+const { blockedByMaintenance, noticesOverride } = await import('../src/admin.ts');
 const { loadPlayer } = await import('../src/players.ts');
 registerBattle();
 let ok = true;
@@ -23,8 +23,9 @@ const match = () => { handlerForTest(1443)!(s, { itype: 1, battleType: 5 }, { cm
 const host = (n: string) => path.join(tmp, 'admin/deploy', `${n}.json`);
 const put = (n: string, v: object) => { fs.mkdirSync(path.dirname(host(n)), { recursive: true }); fs.writeFileSync(host(n), JSON.stringify(v)); };
 const title = () => M.maintenanceNotice()[0]?.title ?? '';
+const posted = () => (noticesOverride() ?? []) as any[];
 const gifts = () => uids.map((f) => ((loadPlayer(Number(f.slice(0, 7))) as any).mails ?? []).filter((m: any) => m.title === 'Thank you for your patience').length).join('');
-const plan = (x: object = {}) => M.planMaintenance('test', { at: Date.now() + 30 * MIN, minutes: 20, install: false, untilInstalled: false, gift: [{ itemId: 120600, num: 500 }], note: 'New map.', ...x }) as any;
+const plan = (x: object = {}) => M.planMaintenance('test', { at: Date.now() + 30 * MIN, minutes: 20, install: false, untilInstalled: false, gift: [{ itemId: 120600, num: 500 }], texts: undefined, ...x }) as any;
 
 check('refused: past time, "as long as needed" without a release, no prepared release', plan({ at: Date.now() - 1 }).error && plan({ untilInstalled: true }).error && plan({ install: true }).error && !title());
 // ---- without a release: a fixed length
@@ -44,14 +45,19 @@ check(`the login dialog says until when ("${M.maintenanceText()}")`, / until abo
 M.tick(p.at + 19 * MIN);
 check('closed for the whole time, no gift yet', blockedByMaintenance(uid) && /^0+$/.test(gifts()));
 M.tick(p.at + 20 * MIN);
-check(`then open: news "${title()}" with what is new, one gift each (${gifts()})`, !blockedByMaintenance(uid) && title() === 'Maintenance complete' && M.maintenanceNotice()[0].content.includes('New map.') && /^1+$/.test(gifts()));
+check(`then open: "${posted()[0]?.title}" is in the news list for three days, one gift each (${gifts()})`, !blockedByMaintenance(uid) && !title() && posted()[0]?.title === 'Maintenance complete' && Math.abs(Number(posted()[0].endDate) * 1000 - Date.now() - 3 * 24 * 60 * MIN) < MIN && /^1+$/.test(gifts()));
 check('the battle is there again', activeBattle(uid) && listBattles()[0].battleId === id);
 M.tick(p.at + 40 * MIN);
 check('no second gift', /^1+$/.test(gifts()));
-check('the news entry goes after three days', !M.maintenanceNotice(Date.now() + 3 * 24 * 60 * MIN + 1000).length);
+check('posted once', posted().filter((x) => x.title === 'Maintenance complete').length === 1);
 // ---- with a release, as long as it takes
 put('ready', { commit: 'abc', at: 'now' });
-p = plan({ install: true, untilInstalled: true, minutes: 10 });
+const own = (p0: any) => ({ planned: { title: 'Soon', content: 'A' }, running: { title: 'Now', content: 'B\nC' }, done: { title: 'Update 23 December', content: 'New map.' }, mail: { title: 'Gift', content: 'Hi' }, banner: 'Bye', ...p0 });
+p = plan({ install: true, untilInstalled: true, minutes: 10, texts: own({}) });
+M.cancelPlan(); s = session(); p = plan({ install: true, untilInstalled: true, minutes: 10, texts: own({}) });
+check('own texts: announcement and banner', title() === 'Soon' && M.marquees()[0].msg === 'Bye' && last(2401)!.body.marquee.msg === 'Bye');
+M.editTexts(own({ planned: { title: 'Later', content: 'A' }, banner: '' }));
+check('edited while planned; an empty banner is none', title() === 'Later' && !M.marquees().length && last(2402)!.body.mId === p.id);
 M.tick(p.at + 5);
 const asked = JSON.parse(fs.readFileSync(host('request'), 'utf8')).id;
 check('the installer is asked; closed until it is done', asked === p.id && M.currentPlan()!.state === 'deploying' && M.endMaintenance() !== '');
@@ -60,14 +66,15 @@ M.tick(p.at + MIN);
 check('an old answer does not count', M.currentPlan()!.state === 'deploying');
 fs.rmSync(host('request'));
 M.tick(p.at + 5 * MIN);
-check('it may take its time once it started', M.currentPlan()!.state === 'deploying');
+check('it may take its time once it started', M.currentPlan()!.state === 'deploying' && title() === 'Now' && M.maintenanceText() === 'B');
 put('result', { id: p.id, ok: true, text: '' });
 M.tick(p.at + 6 * MIN);
-check(`installed: open at once, second gift (${gifts()})`, !blockedByMaintenance(uid) && title() === 'Maintenance complete' && /^2+$/.test(gifts()));
+check(`installed: open at once, own entry stays in the news`, !blockedByMaintenance(uid) && !title() && posted()[0].title === 'Update 23 December' && posted()[0].content === 'New map.' && posted()[0].endDate === '4102444800');
+check('second gift, own mail text', uids.every((f) => (loadPlayer(Number(f.slice(0, 7))) as any).mails.some((m: any) => m.title === 'Gift' && m.content === 'Hi')));
 // ---- failures
-p = plan({ install: true, untilInstalled: true });
+p = plan({ install: true, untilInstalled: true, texts: own({ done: { title: 'Update 24 December', content: 'Not installed.' } }) });
 M.tick(p.at + 5); fs.rmSync(host('request')); put('result', { id: p.id, ok: false, text: 'the new server did not answer' }); M.tick(p.at + MIN);
-check('failed install: open again, no news about what is new, the reason is kept', !blockedByMaintenance(uid) && !M.maintenanceNotice()[0].content.includes('New map.') && M.currentPlan()!.installed!.text.includes('did not answer'));
+check('failed install: open again, no news about what is new, the reason is kept', !blockedByMaintenance(uid) && posted()[0].title === 'Maintenance complete' && !posted().some((x) => x.title === 'Update 24 December') && M.currentPlan()!.installed!.text.includes('did not answer'));
 p = plan({ install: true, untilInstalled: true });
 M.tick(p.at + 5); M.tick(p.at + 2 * MIN);
 const waiting = blockedByMaintenance(uid);

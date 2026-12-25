@@ -5,7 +5,7 @@
 // A name a player picks never keeps these characters (cleanName), so the mark can only come from here.
 //
 // Which badge (badgeOf): PlayerRecord.badge set on the admin page ('none' hides it), else the game staff role of the linked
-// Penumbra account (owner/admin -> developer, moderator -> moderator), else a tester save (admin "Unlock all cards") -> tester.
+// Penumbra account (owner/admin -> developer, moderator -> moderator).
 import { loadPlayer, type PlayerRecord } from './players.ts';
 
 export const BADGES = ['developer', 'moderator', 'tester', 'official'] as const;
@@ -31,11 +31,11 @@ export function badgeOf(userId: number, rec?: PlayerRecord | null): Badge | null
   const c = cache.get(userId);
   if (c && c.until > Date.now()) return c.b;
   const p = rec ?? loadPlayer(userId);
-  const own = (p as (PlayerRecord & { badge?: string; tester?: boolean }) | null);
+  const own = (p as (PlayerRecord & { badge?: string }) | null);
   let b: Badge | null = null;
   if (own?.badge === 'none') b = null;
   else if (own?.badge && (BADGES as readonly string[]).includes(own.badge)) b = own.badge as Badge;
-  else b = staffBadge(userId) ?? (own?.tester ? 'tester' : null);
+  else b = staffBadge(userId);
   cache.set(userId, { b, until: Date.now() + 30_000 });
   return b;
 }

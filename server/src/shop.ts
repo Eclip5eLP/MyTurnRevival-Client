@@ -49,6 +49,8 @@ export interface ShopRecord {
   poolDraws: Record<string, number>;
   /** Per cardPoolType: draws since the last gold (pity, Cfg_CardPoolType.ensureGoldDrawNum). */
   pity: Record<string, number>;
+  /** Per cardPoolType: the last gold hero of a featured summon was not the featured one, so the next gold hero is. */
+  upNext?: Record<string, boolean>;
   records: DrawRecord[];
 }
 
@@ -146,6 +148,8 @@ function pull(drawId: number, minRatio = 0) {
 
 /** Rarity of a pulled item: Cfg_Award.rare of the row's award (2 silver, 3 gold), used for the silver guarantee and pity. */
 const goldRow = (r?: Record<string, unknown>) => n(r?.guarantyRatioType) >= 1;
+/** The row of a featured summon that always gives the featured gold hero (guarantyRatioType 2). */
+const upRow = (drawId: number) => Object.values(table('Cfg_Draw_Json')).find((r) => n(r.drawId) === drawId && n(r.guarantyRatioType) === 2 && awardGives(n(r.award)));
 
 /** One summon (request1713). Exported for tools/test_summon.ts. */
 export function draw(p: PlayerRecord, shopId: number, type: number) {
@@ -199,8 +203,13 @@ export function draw(p: PlayerRecord, shopId: number, type: number) {
   careerEvent(p, 12, count);
 
   const owned = new Set(p.roles.map((r) => r.rolecfgid));
+  // Featured summons: a gold hero that is not the featured one makes the next gold hero the featured one, also in a later banner.
+  const upGold = poolType === 4 ? ((pool.upGoldList as number[] | undefined) ?? []) : [];
   const awards = rows.map((r) => {
+    const gold = upGold.length > 0 && goldRow(r);
+    if (gold && s.upNext?.[poolType]) r = upRow(n(pool.singDraw)) ?? r;
     const items = resolveAward(n(r.award));
+    if (gold) (s.upNext ??= {})[poolType] = !items.some((it) => upGold.includes(it.itemId));
     const msgs = grant(p, items);
     for (const it of items) {
       const heroId = n(table('Cfg_Item_Json')[it.itemId]?.para1);
@@ -399,7 +408,8 @@ export function buyGeneral(p: PlayerRecord, shopId: number, pickId = 0) {
 
 // ------------------------------------------------------------------------------------------------ gift packs (Cfg_Discount)
 /**
- * Gift packs offered: the free Mystery Gift (id 1, refreshes daily) and the next step of the two evergreen key-pack chains
+ * Gift packs offered: the next step of the two evergreen key-pack chains. The free daily "Mystery Gift" (id 1) is not: the original
+ * left it unfinished (its award is placeholder content: a skin and minus 1 gold), removed 2026-12-21.
  * (Silver 411-415, Gold 421-425: each step needs the previous one bought, needBoughtDiscountId). The paid steps were real money
  * (buyType 1 = Cfg_Recharge id); the revival sells them for crystals through the patched SDK (pay.ts). buyType 2/3 rows are
  * crystals / gold (price buyParam) and go through request1712.
@@ -479,8 +489,6 @@ function discountOffers(p: PlayerRecord): Record<string, unknown>[] {
   const bought = discountsBought(p);
   const rows = table('Cfg_Discount_Json');
   const out: Record<string, unknown>[] = [];
-  const daily = (p as PlayerRecord & { mysteryDay?: string }).mysteryDay === new Date().toISOString().slice(0, 10);
-  if (rows[1] && !daily) out.push(rows[1]);
   for (const chain of CHAINS) {
     const next = chain.find((id) => !bought[id]);
     if (next && rows[next]) out.push(rows[next]);
@@ -488,7 +496,7 @@ function discountOffers(p: PlayerRecord): Record<string, unknown>[] {
   return out;
 }
 function discountMsgs(p: PlayerRecord) {
-  return discountOffers(p).map((r) => ({ shopId: n(r.id), buyCount: discountsBought(p)[String(r.id)] ?? 0, endTime: n(r.id) === 1 ? nextMidnight() : nextMonthStart() }));
+  return discountOffers(p).map((r) => ({ shopId: n(r.id), buyCount: discountsBought(p)[String(r.id)] ?? 0, endTime: nextMonthStart() }));
 }
 /** May this gift pack be bought now (offered, not sold out)? Used by pay.ts for the crystal-priced former money packs. */
 export function discountOffered(p: PlayerRecord, id: number): boolean {
@@ -507,7 +515,6 @@ function buyDiscount(p: PlayerRecord, id: number) {
   if (price && priceItem === ITEM_CRYSTAL) event('crystals', p.userId, { delta: -price, reason: `gift pack ${id}` });
   const bought = discountsBought(p);
   bought[id] = (bought[id] ?? 0) + 1;
-  if (id === 1) (p as PlayerRecord & { mysteryDay?: string }).mysteryDay = new Date().toISOString().slice(0, 10);
   const items = String(row.award ?? '').split(';').map(Number).filter(Boolean).flatMap((a) => resolveAward(a));
   purchase(p.userId, `gift pack ${id}`, { [priceItem]: price }, items);
   return { shopData: { shopId: id, buyCount: bought[id], endTime: 0 }, awards: grant(p, items).map((award) => ({ awardId: 0, award })), cost };
