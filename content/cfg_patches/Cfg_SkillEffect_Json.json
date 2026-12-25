@@ -2777,5 +2777,18 @@
   "hitAudio": [],
   "hitAnim": "",
   "showInterval": 0.0
+ },
+ "2001010": {
+  "id": 2001010,
+  "effect_id": 100010,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//判断应该用哪种受击表现\nhitFx=0;\nskillId=getCardAttr(getNowSkill(),skillId);\nDmgSword=[100110,100610,100810,101310,101410,102210,103010,103610,104410,108410,108810,108910,109110];//hitFx=1\nDmgLight=[100210,104010,104210,108310];//hitFx=2\nDmgArrow=[100310,108210];//hitFx=3\nDmgArcane=[100410,102710,103510,103910,104310,108110];//hitFx=4\nDmgBash=[100510,100910,101110,101910,102110,103810,108510,105110];//hitFx=5\nDmgDagger=[100710,102410,102610,104610];//hitFx=6\nDmgNature=[101010,108710];//hitFx=7\nDmgEarth=[101210,108610];//hitFx=8\nDmgBullet=[101510,103110,103210];//hitFx=9\nDmgIce=[101610];//hitFx=10\nDmgFire=[101710,109510];//hitFx=11\nDmgCannon=[101810,102910,103310];//hitFx=12\nDmgThunder=[102010];//hitFx=13\nDmgBlack=[102510];//hitFx=14\nDmgClaw=[103410,105010];//hitFx=15\nDmgWhite=[103710];//hitFx=16\nDmgDie=[104110];//hitFx=17\nDmgBlood=[104510,104710,104810];//hitFx=18\nDmgBlackSword=[104910];//hitFx=19\nfor(s:DmgSword){\n    if(skillId==s){\n        hitFx=1;\n    }\n}\nfor(s:DmgLight){\n    if(skillId==s){\n        hitFx=2;\n    }\n}\nfor(s:DmgArrow){\n    if(skillId==s){\n        hitFx=3;\n    }\n}\nfor(s:DmgArcane){\n    if(skillId==s){\n        hitFx=4;\n    }\n}\nfor(s:DmgBash){\n    if(skillId==s){\n        hitFx=5;\n    }\n}\nfor(s:DmgDagger){\n    if(skillId==s){\n        hitFx=6;\n    }\n}\nfor(s:DmgNature){\n    if(skillId==s){\n        hitFx=7;\n    }\n}\nfor(s:DmgEarth){\n    if(skillId==s){\n        hitFx=8;\n    }\n}\nfor(s:DmgBullet){\n    if(skillId==s){\n        hitFx=9;\n    }\n}\nfor(s:DmgIce){\n    if(skillId==s){\n        hitFx=10;\n    }\n}\nfor(s:DmgFire){\n    if(skillId==s){\n        hitFx=11;\n    }\n}\nfor(s:DmgCannon){\n    if(skillId==s){\n        hitFx=12;\n    }\n}\nfor(s:DmgThunder){\n    if(skillId==s){\n        hitFx=13;\n    }\n}\nfor(s:DmgBlack){\n    if(skillId==s){\n        hitFx=14;\n    }\n}\nfor(s:DmgClaw){\n    if(skillId==s){\n        hitFx=15;\n    }\n}\nfor(s:DmgWhite){\n    if(skillId==s){\n        hitFx=16;\n    }\n}\nfor(s:DmgDie){\n    if(skillId==s){\n        hitFx=17;\n    }\n}\nfor(s:DmgBlood){\n    if(skillId==s){\n        hitFx=18;\n    }\n}\nfor(s:DmgBlackSword){\n    if(skillId==s){\n        hitFx=19;\n    }\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
  }
 }
