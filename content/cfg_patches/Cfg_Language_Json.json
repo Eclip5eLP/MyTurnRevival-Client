@@ -8901,5 +8901,13 @@
   "en": "-",
   "ja": "-",
   "de": "-"
+ },
+ "skillState_desc_105121": {
+  "id": "skillState_desc_105121",
+  "zh": "自身下回合结束时受到{0}伤害",
+  "zht": "自身下回合結束時受到{0}傷害",
+  "en": "Take {0} damage at the end of your next turn.",
+  "ja": "次の自分のターン終了時、{0} ダメージを受ける。",
+  "de": "Erleidet am Ende deines nächsten Zuges {0} Schaden."
  }
 }
