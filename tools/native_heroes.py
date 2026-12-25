@@ -10,7 +10,8 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
                "glow": [r, g, b]}                   the attack effect flashes the figure's outline in this colour (0-1): made from its attack pose.
                                                    A copied effect flashes the hero it was copied from.
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
-               "attack": {"size": 0.6, "time": 0.55, "at": [x, y]}, optional: what flies off in an attack: size and duration as factors, its place
+               "attack": {"scale": [x, y], "life": seconds, "at": [x, y]}, optional: what flies off in an attack. Fixed values, never factors:
+               a skin 0 is made from its own last build, factors would add up with every build
   attack.png  1024 x 1024, optional: what flies off in an attack, 6 x 6 frames, Sue's 6 x 5 (the main repo's tools/effect_art.py)
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
   SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
@@ -297,11 +298,10 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
             for frame in t.get('ActorPosActionFrames') or t.get('ActorFrame') or ():
                 for k, (x, y) in anchors.items():
                     frame[f'{k.capitalize()}BipPos'].update(x=x, y=y)
-        elif what == 'ParticleSystem' and o.path_id in flying and 'time' in spec.get('attack', {}):
-            life = t['InitialModule']['startLifetime']
-            life['scalar'], life['minScalar'] = life['scalar'] * spec['attack']['time'], life['minScalar'] * spec['attack']['time']
+        elif what == 'ParticleSystem' and o.path_id in flying and 'life' in spec.get('attack', {}):
+            t['InitialModule']['startLifetime'].update(scalar=spec['attack']['life'], minScalar=spec['attack']['life'])
         elif what == 'Transform' and o.path_id in flying:
-            t['m_LocalScale'].update({k: t['m_LocalScale'][k] * spec['attack'].get('size', 1) for k in 'xy'})
+            t['m_LocalScale'].update(zip('xy', spec['attack'].get('scale', [t['m_LocalScale'][k] for k in 'xy'])))
             t['m_LocalPosition'].update(zip('xy', spec['attack'].get('at', [t['m_LocalPosition'][k] for k in 'xy'])))
         elif what == 'Transform' and o.path_id in moved:
             (x, y), (sx, sy) = moved[o.path_id]
