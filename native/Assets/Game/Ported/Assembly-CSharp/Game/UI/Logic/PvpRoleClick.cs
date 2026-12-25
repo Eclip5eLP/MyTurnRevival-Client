@@ -499,6 +499,7 @@ namespace Game.UI.Logic
 
 		private void ShowSelectTarget(Role role)
 		{
+			if (Revival.Game.ExChoice.Ask(role)) return;   // REVIVAL
 			PvpSuperSkillModel.SetSelectSkill(role.SuperSkillData);
 			ShowSuperSkillDialog(role);
 			List<Role> list = Singleton<PvpSceneController>.Ref().ShowSuerSkillTargetAction(role.SuperSkillData.SuperSkillCardType, role, true);

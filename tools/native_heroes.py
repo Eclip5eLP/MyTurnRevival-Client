@@ -4,10 +4,13 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
   hero.json   {"units": <picture pixels per game unit in battle: 96 = as the originals, more = smaller on the board>,
                "head": [x, y], "middle": [x, y]    where head effects / hits land, in units from the spot on the ground,
                "poses": {"Idle": [x, y], ...},     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
-               "windows": [[x, y, w, h], ...]}     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
+               "windows": [[x, y, w, h], ...],     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
   charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285 from the top left)
   charm.png   256 x 256: portrait (head about 125 px high, hair top to chin, face at 131, 108)
+               "glow": [r, g, b]}                   the attack effect flashes the figure's outline in this colour (0-1): made from its attack pose.
+                                                   A copied effect flashes the hero it was copied from.
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
+  attack.png  1024 x 1024, optional: what flies off in an attack, 6 x 6 frames, Sue's 6 x 5 (the main repo's tools/effect_art.py)
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
   SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
 A folder of an original skin changes its three bundles (char, sglpic_charl, sglpic_charm). Any other folder makes a new skin with bundles
@@ -38,6 +41,8 @@ TEMPLATES = {'illustration': 'assets/hotres/sglpic/sglpic_illustration/sglpic_il
 WINDOWS = {'charl': [(0, 304, 1024, 720), (341, 421, 366, 430), (0, 573, 1024, 256), (258, 572, 766, 256), (439, 361, 153, 546), (261, 572, 537, 256), (0, 0, 1024, 1024)],
            'charm': [(0, 0, 256, 256), (0, 53, 256, 160), (53, 64, 160, 160), (35, 0, 200, 256), (30, 95, 192, 96)],
            'illustration': [(0, 0, 600, 780), (115, 225, 366, 430)], 'card': [(102, 24, 307, 208)]}
+# the attack effect: its outline's object and texture, the texture of what flies off
+ATTACK = {'H038': ('juese_guang1', 'Texture001', 'Texture000'), 'H051': ('juese_guang1', 'Texture001', 'Texture000'), 'H048': ('fanguang', 'Texture024', None)}
 SIZES = {'charl': (1024, 1024), 'charm': (256, 256), 'illustration': (600, 780), 'card': (512, 256)}
 
 
@@ -75,7 +80,8 @@ def source_hash(kind: str, src: Path) -> str:
     h = hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.name}'.encode())  # a change of this tool makes them anew
     if kind != 'charm':
         h.update(json.dumps({k: v for k, v in spec.items() if (k == 'windows') == (kind == 'charl')}, sort_keys=True).encode())
-    for f in ([f'{p}.png' for p in spec.get('poses', {})] if kind == 'char' else [f'{kind}.png']):
+    files = [f'{p}.png' for p in spec.get('poses', {})] + (['attack.png'] if (src / 'attack.png').exists() else []) if kind == 'char' else [f'{kind}.png']
+    for f in files:
         h.update((src / f).read_bytes())
     return h.hexdigest()
 
@@ -153,6 +159,51 @@ def renamed(v, old: str, new: str):
     return v
 
 
+def outline(pose: Image.Image, colour) -> Image.Image:
+    """The lit parts of a pose in one colour, 256 x 256 (the effect stretches it back to the pose's shape)."""
+    from PIL import ImageChops, ImageFilter
+    a = pose.getchannel('A')
+    light = pose.convert('L').filter(ImageFilter.GaussianBlur(1.5))
+    lit = light.point(lambda v: 60 if v < 70 else 140 if v < 140 else 255)                    # three steps, as the originals' brush look
+    rim = ImageChops.subtract(a, a.filter(ImageFilter.GaussianBlur(5))).point(lambda v: min(255, v * 4))
+    v = ImageChops.multiply(ImageChops.lighter(lit, rim), a)
+    out = Image.merge('RGBA', (*[v.point(lambda q, c=c: min(255, round(q * c + max(0, q - 200) * (1 - c)))) for c in colour], v))
+    return out.resize((256, 256), Image.LANCZOS)
+
+
+def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
+    """({path_id: new picture}, {path_id: (position, scale)}) of the attack effect: the outline lies exactly over the attack pose."""
+    obj, glow, sheet = ATTACK[src.name.split('_')[0]]
+    objects = {o.path_id: o for o in env.objects}
+    atk = [o for o in env.objects if o.type.name == 'Sprite' and o.read().m_Name.endswith('_Atk')]
+    atk = next((o for o in atk if o.read_typetree()['m_RD']['settingsRaw'] & 1), atk[0])   # the packed one: cut out without its neighbours
+    t, moved = atk.read_typetree(), {}
+    if poses:
+        pose, (ax, ay) = Image.open(src / 'Atk.png').convert('RGBA'), poses['Atk']
+    else:
+        pose = atk.read().image.convert('RGBA')
+        ax, ay = t['m_Pivot']['x'] * pose.width, t['m_Pivot']['y'] * pose.height
+    u = spec_of(src).get('units') or t['m_PixelsToUnits']
+    w, h, cx, cy = pose.width / u, pose.height / u, (pose.width / 2 - ax) / u, (pose.height / 2 - ay) / u   # the effect's origin is the sprite's anchor
+    for o in env.objects:
+        if o.type.name != 'GameObject' or o.read_typetree()['m_Name'] != obj:
+            continue
+        parts = {objects[c['component']['m_PathID']].type.name: objects[c['component']['m_PathID']] for c in o.read_typetree()['m_Component']}
+        size = parts['ParticleSystem'].read_typetree()['InitialModule']['startSize']['scalar']
+        tr = parts['Transform'].read_typetree()
+        up, x, y, sx, sy = tr['m_Father']['m_PathID'], 0.0, 0.0, 1.0, 1.0
+        while up:                                                                                # where its parents put it
+            p = objects[up].read_typetree()
+            x, y = p['m_LocalPosition']['x'] + x * p['m_LocalScale']['x'], p['m_LocalPosition']['y'] + y * p['m_LocalScale']['y']
+            sx, sy, up = sx * p['m_LocalScale']['x'], sy * p['m_LocalScale']['y'], p['m_Father']['m_PathID']
+        moved[parts['Transform'].path_id] = ((cx - x) / sx, (cy - y) / sy), (w / size / sx, h / size / sy)
+    tex = {o.read().m_Name.rsplit('_', 1)[1]: o.path_id for o in env.objects if o.type.name == 'Texture2D' and 'Atlas' not in o.read().m_Name and '_' in o.read().m_Name}
+    out = {tex[glow]: outline(pose, colour)}
+    if sheet and (src / 'attack.png').exists():
+        out[tex[sheet]] = Image.open(src / 'attack.png').convert('RGBA')
+    return out, moved
+
+
 def picture(content: Path, kind: str, png: Path) -> bytes:
     """An illustration or a card in a bundle of its own: another hero's one with the texture, the names and the windows replaced."""
     import UnityPy
@@ -212,15 +263,17 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
         art, place = pack(src, poses)
         target = next(o.read_typetree()['m_RD']['texture']['m_PathID'] for o in sprites if pose(o) == 'Idle')
     anchors = {k: spec[k] for k in ('head', 'middle') if k in spec} if kind == 'char' else {}
+    effects, moved = attack_glow(env, src, poses, spec['glow']) if kind == 'char' and 'glow' in spec else ({}, {})
 
     for o in env.objects:
         what = o.type.name
         if what == 'Shader':
             continue
         t = o.read_typetree()
-        if what == 'Texture2D' and o.path_id == target:
-            data, fmt = image_to_texture2d(art, TextureFormat.BC7 if windows else TextureFormat.ETC2_RGBA8)
-            t.update({'m_Width': art.width, 'm_Height': art.height, 'm_TextureFormat': int(fmt), 'm_CompleteImageSize': len(data), 'm_MipCount': 1,
+        if what == 'Texture2D' and (o.path_id == target or o.path_id in effects):
+            art_ = effects.get(o.path_id, art)
+            data, fmt = image_to_texture2d(art_, TextureFormat.BC7 if windows else TextureFormat.ETC2_RGBA8)
+            t.update({'m_Width': art_.width, 'm_Height': art_.height, 'm_TextureFormat': int(fmt), 'm_CompleteImageSize': len(data), 'm_MipCount': 1,
                       'image data': data, 'm_StreamData': {'offset': 0, 'size': 0, 'path': ''}})
         elif what == 'Texture2D' and t['m_StreamData']['path']:  # into the file itself: the skin's bundle and its base's may both be loaded
             s = t['m_StreamData']
@@ -233,12 +286,16 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
                 quad(t, w, w[2] / 2, w[3] / 2, 120.0, art.size)
             elif n in poses:
                 quad(t, place[n], *poses[n], spec['units'], art.size)
-            elif n in POSES:
+            elif n in POSES and 'units' in spec:
                 resize(t, spec['units'])
         elif what == 'MonoBehaviour' and anchors:  # the prefab's frames and the _Bip_Asset, which replaces them in battle
             for frame in t.get('ActorPosActionFrames') or t.get('ActorFrame') or ():
                 for k, (x, y) in anchors.items():
                     frame[f'{k.capitalize()}BipPos'].update(x=x, y=y)
+        elif what == 'Transform' and o.path_id in moved:
+            (x, y), (sx, sy) = moved[o.path_id]
+            t['m_LocalPosition'].update(x=x, y=y)
+            t['m_LocalScale'].update(x=sx, y=sy)
         elif what == 'Transform' and anchors:
             k = o.read().m_GameObject.read().m_Name.removesuffix('BipObj').lower()
             if k in anchors:

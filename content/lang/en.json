@@ -10447,7 +10447,6 @@
  "skillDesc_H050SPC1": "Deal {0} <color=#fbc535>Frost</color> and <color=#fbc535>Burn</color> damage\r\nand the same amount of <color=#fbc535>Delayed</color> damage\r\nSpend all Energy: each point\r\nadds 1% damage. If 100 Energy is spent,\r\ngain <color=#fbc535>Pierce</color>",
  "skillDesc_H050SPC3": "This hero and an ally\r\ngain <color=#fbc535>Delay</color>: 50 Energy",
  "skillDesc_H050SPEX": "This hero gains 2 Attack.\r\nDiscard your other heroes' cards.\r\nPut that many plus 3 random\r\n<color=#fbc536>Cosmic cards</color> into your hand\r\nGain <color=#fbc536>Delay</color>: Draw 3 cards",
- "skillDesc_H051C1": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color> <color=#fbc535>White Tiger</color>\r\n<color=#fbc535>Vermilion Bird</color> <color=#fbc535>Black Tortoise</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
  "skillDesc_H051C2": "Deal {0} damage\r\n to all enemies and gain <color=#fbc535>Charge</color>\r\n<color=#fbc535>Chant</color> Usable {1} times",
  "skillDesc_H051C3": "All allies\r\ngain {0} Energy\r\nThis hero's Skill cards\r\ncost 1 less <color=#fbc535>Chant</color>",
  "skillDesc_H051EX": "Deal {0} damage\r\n<color=#fbc535>Delay</color>: {1} damage",

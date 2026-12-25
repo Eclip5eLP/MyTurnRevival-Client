@@ -27,6 +27,8 @@ holds (compared by look, see looks_different) is left alone.
 New pictures (any size): content/native/pictures/<folder>/<Name>.png becomes Assets/HotRes/SglPic/<folder>/<Name>.png in a bundle of
 its own (tools/native_pictures.py), listed in the bundle index and the file lists. A changed one is made anew.
 
+Battle effects of our own: content/native/effects/<Name>/ (tools/native_effects.py): an original effect with other pictures and colours.
+
 Battle maps of our own: content/native/maps/<Name>/ (tools/native_maps.py): an original map repainted, with props hidden or moved,
 or one with a scene of its own (content/native/boards/<Name>, built by tools/native_board.py).
 
@@ -63,6 +65,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'cdn'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import native_effects  # noqa: E402
 import native_heroes  # noqa: E402
 import native_maps  # noqa: E402
 import native_pictures  # noqa: E402
@@ -306,6 +309,9 @@ def update_platform(folder: str, version: str, dry: bool, dll=None, take=None) -
     maps = {b: src for b, src in native_maps.maps().items() if native_maps.outdated(ab, b, src)}
     for b, src in maps.items():
         print(f'  {folder}: {b} <- maps/{src.name} ({"changed" if (ab / b).exists() else "new"})')
+    fx = {b: src for b, src in native_effects.effects().items() if native_effects.outdated(ab, b, src)}
+    for b, src in fx.items():
+        print(f'  {folder}: {b} <- effects/{src.name} ({"changed" if (ab / b).exists() else "new"})')
     skins = {b: h for b, h in native_heroes.heroes().items() if native_heroes.outdated(ab, b, *h)}
     for b, (_, src) in skins.items():
         print(f'  {folder}: {b} <- heroes/{src.name} ({"changed" if (ab / b).exists() else "new"})')
@@ -322,61 +328,67 @@ def update_platform(folder: str, version: str, dry: bool, dll=None, take=None) -
         print(f'  {folder}: Game.dll {old} -> {new} ({len(dll)} B)')
         if old == new:
             sys.exit(f'Entry.GameCodeVersion is still {new}: raise it, so the log tells the two apart')
-    if not plan and not images and not own and not maps and not skins and not taken and dll is None:
+    if not plan and not images and not own and not maps and not fx and not skins and not taken and dll is None:
         print(f'  {folder}: nothing changed')
         return []
     if dry:
-        return list(plan) + list(images) + list(own) + list(maps) + list(skins) + list(taken) + (['Game.dll.bytes'] if dll is not None else [])
+        return list(plan) + list(images) + list(own) + list(maps) + list(fx) + list(skins) + list(taken) + (['Game.dll.bytes'] if dll is not None else [])
     uf = (ab / 'updateFiles').read_text(encoding='utf-8').split('\n')
     snap = (root / 'snapshot.txt').read_text(encoding='utf-8').split('\n')
-    for bundle, (env, ch) in plan.items():
-        data = patch_bundle(env, ch)
-        (ab / bundle).write_bytes(data)
-        set_line(uf, bundle, data)
-        if any(l.startswith(bundle + '|') for l in snap):
-            set_line(snap, bundle, data)
-        changed.append(f'Assetbundles/Android/{bundle}')
-        for path, text in ch.items():  # the Unity project gets the same text (next full build)
-            hot_file(path).write_text(text, encoding='utf-8', newline='\n')
-    for bundle, (env, tex, png) in images.items():
-        data = patch_image(env, tex)
-        (ab / bundle).write_bytes(data)
-        set_line(uf, bundle, data)
-        if any(l.startswith(bundle + '|') for l in snap):
-            set_line(snap, bundle, data)
-        changed.append(f'Assetbundles/Android/{bundle}')
-        hot = hot_picture(png)  # the Unity project gets the same picture (next full build)
-        if hot and hot.read_bytes() != png.read_bytes():
-            hot.write_bytes(png.read_bytes())
-    for b, data in taken.items():
-        (ab / b).write_bytes(data)
-        set_line(uf, b, data)
-        if any(l.startswith(b + '|') for l in snap):
-            set_line(snap, b, data)
-        changed.append(f'Assetbundles/Android/{b}')
-    if own or maps or skins:
-        files = {b: native_pictures.bundle(ab, b, png, folder.startswith('Standalone')) for b, png in own.items()}
-        files.update({b: native_maps.bundle(ab, src) for b, src in maps.items()})
-        files.update({b: native_heroes.bundle(ab, *h) for b, h in skins.items()})
-        files.update(native_pictures.add_to_index(ab, list(files), {b: native_maps.assets(files[b]) for b in (*maps, *skins)},
-                                                  {**{b: o for src in maps.values() for b, o in native_maps.like(src).items()},
-                                                   **{b: native_heroes.like(*h) for b, h in skins.items()}}))
-        for name, data in files.items():
-            (ab / name).parent.mkdir(parents=True, exist_ok=True)
-            (ab / name).write_bytes(data)
-            add_line(uf, name, data)
-            if any(l.startswith(name + '|') for l in snap):
-                set_line(snap, name, data)
-            changed.append(f'Assetbundles/Android/{name}')
-        bm = json.loads(native_pictures.BUNDLE_MAP.read_text(encoding='utf-8'))  # and the Unity project (next full build)
-        native_pictures.install(bm)
-        native_pictures.BUNDLE_MAP.write_text(json.dumps(bm, indent=1), encoding='utf-8')
-    if dll is not None:
-        (ab / 'Game.dll.bytes').write_bytes(dll)
-        set_line(uf, 'Game.dll.bytes', dll)
-        if any(l.startswith('Game.dll.bytes|') for l in snap):
-            set_line(snap, 'Game.dll.bytes', dll)
-        changed.append('Assetbundles/Android/Game.dll.bytes')
+    try:
+        for bundle, (env, ch) in plan.items():
+            data = patch_bundle(env, ch)
+            (ab / bundle).write_bytes(data)
+            set_line(uf, bundle, data)
+            if any(l.startswith(bundle + '|') for l in snap):
+                set_line(snap, bundle, data)
+            changed.append(f'Assetbundles/Android/{bundle}')
+            for path, text in ch.items():  # the Unity project gets the same text (next full build)
+                hot_file(path).write_text(text, encoding='utf-8', newline='\n')
+        for bundle, (env, tex, png) in images.items():
+            data = patch_image(env, tex)
+            (ab / bundle).write_bytes(data)
+            set_line(uf, bundle, data)
+            if any(l.startswith(bundle + '|') for l in snap):
+                set_line(snap, bundle, data)
+            changed.append(f'Assetbundles/Android/{bundle}')
+            hot = hot_picture(png)  # the Unity project gets the same picture (next full build)
+            if hot and hot.read_bytes() != png.read_bytes():
+                hot.write_bytes(png.read_bytes())
+        for b, data in taken.items():
+            (ab / b).write_bytes(data)
+            set_line(uf, b, data)
+            if any(l.startswith(b + '|') for l in snap):
+                set_line(snap, b, data)
+            changed.append(f'Assetbundles/Android/{b}')
+        if own or maps or fx or skins:
+            files = {b: native_pictures.bundle(ab, b, png, folder.startswith('Standalone')) for b, png in own.items()}
+            files.update({b: native_maps.bundle(ab, src) for b, src in maps.items()})
+            files.update({b: native_effects.bundle(ab, src) for b, src in fx.items()})
+            files.update({b: native_heroes.bundle(ab, *h) for b, h in skins.items()})
+            files.update(native_pictures.add_to_index(ab, list(files), {b: native_maps.assets(files[b]) for b in (*maps, *fx, *skins)},
+                                                      {**{b: o for src in maps.values() for b, o in native_maps.like(src).items()}, **{b: o for src in fx.values() for b, o in native_effects.like(src).items()},
+                                                       **{b: native_heroes.like(*h) for b, h in skins.items()}}))
+            for name, data in files.items():
+                (ab / name).parent.mkdir(parents=True, exist_ok=True)
+                (ab / name).write_bytes(data)
+                add_line(uf, name, data)
+                if any(l.startswith(name + '|') for l in snap):
+                    set_line(snap, name, data)
+                changed.append(f'Assetbundles/Android/{name}')
+            bm = json.loads(native_pictures.BUNDLE_MAP.read_text(encoding='utf-8'))  # and the Unity project (next full build)
+            native_pictures.install(bm)
+            native_pictures.BUNDLE_MAP.write_text(json.dumps(bm, indent=1), encoding='utf-8')
+        if dll is not None:
+            (ab / 'Game.dll.bytes').write_bytes(dll)
+            set_line(uf, 'Game.dll.bytes', dll)
+            if any(l.startswith('Game.dll.bytes|') for l in snap):
+                set_line(snap, 'Game.dll.bytes', dll)
+            changed.append('Assetbundles/Android/Game.dll.bytes')
+    except BaseException:  # stopped half way (a picture that does not fit ...): the lists must still match the files already written
+        (ab / 'updateFiles').write_text('\n'.join(uf), encoding='utf-8', newline='\n')
+        (root / 'snapshot.txt').write_text('\n'.join(snap), encoding='utf-8', newline='\n')
+        raise
     man = re.sub(r'"version": "[^"]*"', f'"version": "{version}"', (root / 'manifest.json').read_text(encoding='utf-8'))
     (root / 'manifest.json').write_text(man, encoding='utf-8', newline='\n')
     (ab / 'manifest.json').write_text(man, encoding='utf-8', newline='\n')

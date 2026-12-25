@@ -1,0 +1,33 @@
+{
+ "base": "Hero_Com_Hit_DmgClaw",
+ "textures": {
+  "Hero_Com_Hit_Sequence_016_png": "claw_edge.png",
+  "Hero_Com_Hit_Sequence_109_png": "claw_sparks.png"
+ },
+ "tint": [
+  0.45,
+  0.75,
+  1.0
+ ],
+ "systems": {
+  "zhua_a": {
+   "size": 1.25,
+   "tint": [
+    1,
+    1,
+    1
+   ]
+  },
+  "zhua_aa": {
+   "size": 1.25,
+   "tint": null
+  },
+  "xueye": {
+   "tint": [
+    1.0,
+    0.85,
+    0.45
+   ]
+  }
+ }
+}

@@ -2234,7 +2234,7 @@
   "para2": "a=1.5;",
   "para3": "value0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\ndamageCal(0,target,value0,AF,all);",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+   "Assets/HotRes/Hero/Hero_H051_Hit_EX/Hero_H051_Hit_EX.prefab"
   ],
   "colorAnim": "red",
   "hitAudio": [
@@ -2307,7 +2307,7 @@
   "para2": "a=30;",
   "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addCellAnger(t,a);\n}\nshowPkgEnd(showId);",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+   "Assets/HotRes/Hero/Hero_H051_Seal/Hero_H051_Seal.prefab"
   ],
   "colorAnim": "",
   "hitAudio": [
@@ -2367,7 +2367,7 @@
   "para2": "a=30;",
   "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    addCellAnger(t,a);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  addCellAnger(target,a);\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Energy/Hero_H038_Hit_Energy.prefab"
   ],
   "colorAnim": "",
   "hitAudio": [
@@ -2384,7 +2384,7 @@
   "para2": "a=1.6;",
   "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveDefCells()){\n    damageCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a),AF,all);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  damageCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a),AF,all);\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Damage/Hero_H038_Hit_Damage.prefab"
   ],
   "colorAnim": "red",
   "hitAudio": [
@@ -2401,7 +2401,7 @@
   "para2": "a=2.5;",
   "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    healCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  healCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_HealWhite/Hero_Com_Hit_HealWhite.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Heal/Hero_H038_Hit_Heal.prefab"
   ],
   "colorAnim": "green",
   "hitAudio": [
@@ -2418,7 +2418,7 @@
   "para2": "a=30;\nb=30;",
   "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    addCellAnger(t,a);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  addCellAnger(target,a);\n  if(target!=theAtkCell()){\n    addCellAnger(theAtkCell(),b);\n  }\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Energy/Hero_H038_Hit_Energy.prefab"
   ],
   "colorAnim": "",
   "hitAudio": [
@@ -2435,7 +2435,7 @@
   "para2": "a=1.6;",
   "para3": "dead0=0;\nfor(t:allDefCells()){\n  if(getCellAttr(t,hpNow)<=0){\n    dead0=dead0+1;\n  }\n}\nstates1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveDefCells()){\n    value9=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    if(getCellAttr(t,hpNow)*2<getCellAttr(t,hpMax)){\n      value9=value9*2;\n    }\n    damageCal(1,t,value9,AF,all);\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  value9=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n  if(getCellAttr(target,hpNow)*2<getCellAttr(target,hpMax)){\n    value9=value9*2;\n  }\n  damageCal(0,target,value9,AF,all);\n}\nkills=0;\nfor(t:allDefCells()){\n  if(getCellAttr(t,hpNow)<=0){\n    kills=kills+1;\n  }\n}\nif(kills>dead0 && getCellAttr(theAtkCell(),hpNow)>0){\n  addState(theAtkCell(),105021,1);\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_DmgWhite/Hero_Com_Hit_DmgWhite.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Damage/Hero_H038_Hit_Damage.prefab"
   ],
   "colorAnim": "red",
   "hitAudio": [
@@ -2452,7 +2452,7 @@
   "para2": "a=2.5;\nb=2.5;",
   "para3": "states1=getCellAttr(theAtkCell(),states);\nstates2=stateFilter(states1,stateId,EQ,105021);\nwide=size(states2);\nif(wide>0){\n  setCellAttr(theAtkCell(),states,diff(states1,states2));\n}\nif(wide>0){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(t:liveAtkCells()){\n    healCal(1,t,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  }\n  showPkgEnd(showId);\n}elseif(TRUE){\n  healCal(0,target,toCeil(getCellAttr(theAtkCell(),atkNow)*a));\n  if(target!=theAtkCell()){\n    healCal(0,theAtkCell(),toCeil(getCellAttr(theAtkCell(),atkNow)*b));\n  }\n}",
   "hitFx": [
-   "Assets/HotRes/Hero/Hero_Com_Hit_HealWhite/Hero_Com_Hit_HealWhite.prefab"
+   "Assets/HotRes/Hero/Hero_H038_Hit_Heal/Hero_H038_Hit_Heal.prefab"
   ],
   "colorAnim": "green",
   "hitAudio": [
@@ -2467,7 +2467,7 @@
   "needShow": 0,
   "para1": "target=theAtkTeam();",
   "para2": "",
-  "para3": "addState(theAtkCell(),105021,1);\ncard1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
+  "para3": "card1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
   "hitFx": [
    "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
   ],
@@ -2587,7 +2587,7 @@
   "needShow": 0,
   "para1": "target=theAtkTeam();",
   "para2": "",
-  "para3": "skills=cardFilter(getCellAttr(theAtkCell(),roleSkills),skillType,EQ,2);\nif(size(skills)>0){\n  cards3=getTeamAttr(theAtkTeam(),cardsNow);\n  new1=head(shuffle(skills));\n  addState(new1,23,1);\n  addState(new1,101,1);\n  setTeamAttr(theAtkTeam(),cardsNow,rightAppend(cards3,new1));\n}\naddState(theAtkCell(),105021,1);\ncard1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
+  "para3": "card1=createCard(theAtkCell(),105022);\ncard2=createCard(theAtkCell(),105023);\naddState(card1,104,1);\naddState(card2,104,1);\ncards1=rightAppend(emptySeq(),card1);\ncards2=rightAppend(cards1,card2);\nsetTeamAttr(target,selectLib1,cards2);\nselectCard(1,2);",
   "hitFx": [
    "Assets/HotRes/Hero/Hero_Com_Hit_SpDispellDebuff/Hero_Com_Hit_SpDispellDebuff.prefab"
   ],
@@ -2604,7 +2604,7 @@
   "needShow": 0,
   "para1": "target=theAtkTeam();",
   "para2": "",
-  "para3": "cards3=getTeamAttr(target,selectLib2);\nfor(t:cards3){\n  useCard(target,t);\n}",
+  "para3": "addState(theAtkCell(),105021,1);\ncards3=getTeamAttr(target,selectLib2);\nfor(t:cards3){\n  useCard(target,t);\n}",
   "hitFx": [],
   "colorAnim": "",
   "hitAudio": [],
@@ -2634,8 +2634,10 @@
   "needShow": 0,
   "para1": "target=liveAtkCells();",
   "para2": "",
-  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,48,1);\n}\nshowPkgEnd(showId);",
-  "hitFx": [],
+  "para3": "showHitFx(theAtkCell());\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,48,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_H038_EX/Hero_H038_EX.prefab"
+  ],
   "colorAnim": "",
   "hitAudio": [],
   "hitAnim": "",
@@ -2664,11 +2666,77 @@
   "needShow": 0,
   "para1": "target=liveDefCells();",
   "para2": "",
-  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,50,1);\n}\nshowPkgEnd(showId);",
-  "hitFx": [],
+  "para3": "showHitFx(theAtkCell());\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addState(t,50,1);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_H038_EX/Hero_H038_EX.prefab"
+  ],
   "colorAnim": "",
   "hitAudio": [],
   "hitAnim": "",
   "showInterval": 0.25
+ },
+ "2512001": {
+  "id": 2512001,
+  "effect_id": 105120,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "value0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\ndamageCal(0,target,value0,AF,all);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_H051_Hit_EX/Hero_H051_Hit_EX.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgWhite_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "2514001": {
+  "id": 2514001,
+  "effect_id": 105140,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "a=0.5;",
+  "para3": "value0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  damageCal(1,t,value0,AF,all);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_H051_Hit_Claw/Hero_H051_Hit_Claw.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgWhite_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "2515001": {
+  "id": 2515001,
+  "effect_id": 105150,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=30;",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  addCellAnger(t,a);\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_H051_Seal/Hero_H051_Seal.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3502101": {
+  "id": 3502101,
+  "effect_id": 205021,
+  "needShow": 0,
+  "para1": "target=theAtkTeam();",
+  "para2": "",
+  "para3": "addState(theAtkCell(),105021,1);\nskills=cardFilter(getCellAttr(theAtkCell(),roleSkills),skillType,EQ,2);\nif(size(skills)>0){\n  cards3=getTeamAttr(theAtkTeam(),cardsNow);\n  new1=head(shuffle(skills));\n  addState(new1,23,1);\n  addState(new1,101,1);\n  setTeamAttr(theAtkTeam(),cardsNow,rightAppend(cards3,new1));\n}\ncards3=getTeamAttr(target,selectLib2);\nfor(t:cards3){\n  useCard(target,t);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.0
  }
 }

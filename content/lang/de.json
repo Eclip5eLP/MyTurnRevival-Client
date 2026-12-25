@@ -8521,7 +8521,6 @@
  "skillDesc_H049C3": "<color=#fbc535>Halten</color>: Wird zur letzten\r\nSkillkarte deines Gegenspielers und kostet 1 weniger",
  "skillDesc_H049SPC3": "<color=#fbc535>Halten</color>: Wird zur letzten\r\nSkillkarte deines Gegenspielers und kostet 2 weniger",
  "skillDesc_H051EX": "Verursache {0} Schaden\r\n<color=#fbc535>Verzögert</color>: {1} Schaden",
- "skillDesc_H051C1": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color>, <color=#fbc535>Weißer Tiger</color>,\r\n<color=#fbc535>Zinnobervogel</color>, <color=#fbc535>Schwarze Schildkröte</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar",
  "skillDesc_H051C2": "Füge allen Gegnern {0} Schaden zu und erhalte <color=#fbc535>Aufladung</color>\r\n<color=#fbc535>Ritual</color> {1}-mal einsetzbar",
  "skillDesc_H051C3": "Verleihe allen Verbündeten\r\n{0} Energie. Skillkarten dieses\r\nHelden kosten 1 weniger\r\n<color=#fbc535>Ritual</color>",
  "skillDesc_H066EX": "Verursache {0} Schaden\r\n<color=#fbc535>Verzögert</color>: {1} Schaden",

@@ -6069,7 +6069,7 @@
   "AITargetHard": "",
   "AIWeightHard": "result=0;\nif(getTeamAttr(theAtkTeam(),manaNow)>=1){\n  result=115;\n}\nresult;",
   "inst_effect": 105021,
-  "afterChooseEffect": 205020,
+  "afterChooseEffect": 205021,
   "keyWords": [],
   "extraSkillID": "",
   "A": "",

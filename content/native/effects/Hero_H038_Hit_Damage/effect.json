@@ -1,0 +1,32 @@
+{
+ "base": "Hero_Com_Hit_DmgArcane",
+ "textures": {
+  "Hero_Com_Hit_Object_039_png": "sue_note.png",
+  "Hero_Com_Hit_Sequence_095_png": "notes.png"
+ },
+ "tint": [
+  0.35,
+  1.0,
+  0.8
+ ],
+ "systems": {
+  "baoshi": {
+   "tint": [
+    1.0,
+    0.82,
+    0.4
+   ],
+   "size": 2.2
+  },
+  "light": {
+   "tint": [
+    0.85,
+    1.0,
+    0.95
+   ]
+  },
+  "fazhen": {
+   "still": true
+  }
+ }
+}

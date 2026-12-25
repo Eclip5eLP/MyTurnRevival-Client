@@ -19,7 +19,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon2.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon2.png",
   "skill": "105110;105121;105130;105140;105150",
-  "derivedSkill": "",
+  "derivedSkill": "105131;105132;105133;105134",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0
@@ -43,7 +43,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon7.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon7.png",
   "skill": "105110;105120;105135;105140;105150",
-  "derivedSkill": "",
+  "derivedSkill": "105131;105132;105133;105134",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0
@@ -67,7 +67,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon10.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon10.png",
   "skill": "105110;105120;105130;105140;105151",
-  "derivedSkill": "",
+  "derivedSkill": "105131;105132;105133;105134",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0
@@ -91,7 +91,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon9.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon9.png",
   "skill": "105010;105021;105030;105040;105050",
-  "derivedSkill": "",
+  "derivedSkill": "105022;105023",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0
@@ -115,7 +115,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon4.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon4.png",
   "skill": "105010;105020;105030;105041;105050",
-  "derivedSkill": "",
+  "derivedSkill": "105022;105023",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0
@@ -139,7 +139,7 @@
   "icon": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_Icon11.png",
   "icon_small": "Assets/HotRes/UI/UI_Common/UI_Common_Talent/UI_Common_Talent_SmallIcon11.png",
   "skill": "105010;105020;105031;105040;105051",
-  "derivedSkill": "",
+  "derivedSkill": "105022;105023",
   "effectId": 0,
   "talentForgetStart": 0,
   "talentForgetEnd": 0

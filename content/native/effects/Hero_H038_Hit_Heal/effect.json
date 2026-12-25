@@ -1,0 +1,22 @@
+{
+ "base": "Hero_Com_Hit_HealWhite",
+ "textures": {
+  "Hero_Com_Hit_Object_087_png": "sue_note.png"
+ },
+ "tint": [
+  0.5,
+  1.0,
+  0.7
+ ],
+ "systems": {
+  "fuwen": {
+   "tint": [
+    0.9,
+    1.0,
+    0.92
+   ],
+   "size": 0.8,
+   "still": true
+  }
+ }
+}

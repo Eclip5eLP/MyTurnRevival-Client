@@ -141,6 +141,7 @@ namespace Game.UI.Logic
 			string voice = string.Empty;
 			string msg = string.Empty;
 			GetVoiceInfo(voiceType, out voice, out msg);
+			if (BarTarget != null && string.IsNullOrWhiteSpace(msg)) BarTarget.gameObject.SetActive(false);   // REVIVAL: no empty bubble (heroes without lines)
 			CalculateMsgLayout(msg);
 			if (base.gameObject != null && base.gameObject.activeSelf && base.gameObject.activeInHierarchy)
 			{

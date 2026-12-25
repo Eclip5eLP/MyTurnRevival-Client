@@ -1,0 +1,19 @@
+{
+ "base": "Hero_Com_State_Rotten",
+ "tint": [
+  0.3,
+  0.62,
+  1.0
+ ],
+ "systems": {
+  "ci": {
+   "hide": true
+  },
+  "pen": {
+   "hide": true
+  },
+  "xueruo": {
+   "hide": true
+  }
+ }
+}

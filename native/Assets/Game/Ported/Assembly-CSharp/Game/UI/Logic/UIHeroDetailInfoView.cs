@@ -512,6 +512,7 @@ namespace Game.UI.Logic
 			{
 				return;
 			}
+			UIDerivativeCards = Revival.Game.ExtraCards.Places(UIDerivativeCards, extCards != null ? extCards.Count : 0, DerivativeCardPanel);   // REVIVAL: more than three
 			for (int i = 0; i < UIDerivativeCards.Length; i++)
 			{
 				bool active = extCards != null && extCards.Count > i;

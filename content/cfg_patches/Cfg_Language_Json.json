@@ -2016,11 +2016,11 @@
  },
  "skillDesc_H051C1_T2": {
   "id": "skillDesc_H051C1_T2",
-  "zh": "切换以下一种真气：\r\n<color=#fbc535>青龙</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n换成新真气时获得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>咏唱</color> 可用 {0} 次",
-  "zht": "切換以下一種真氣：\r\n<color=#fbc535>青龍</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n換成新真氣時獲得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>詠唱</color> 可用 {0} 次",
-  "en": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color> <color=#fbc535>White Tiger</color>\r\n<color=#fbc535>Vermilion Bird</color> <color=#fbc535>Black Tortoise</color>\r\nNew Qi: gain <color=#fbc535>Charge</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
-  "ja": "気を1つ選んで切り替える\r\n<color=#fbc535>青龍</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n新しい気なら<color=#fbc535>力溜め</color>を得る\r\n<color=#fbc535>詠唱</color> 、{0} 回使用可能",
-  "de": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color> <color=#fbc535>Weißer Tiger</color>\r\n<color=#fbc535>Zinnobervogel</color> <color=#fbc535>Schwarze Schildkröte</color>\r\nNeues Qi: Erhalte <color=#fbc535>Aufladung</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar"
+  "zh": "切换以下一种真气：\r\n<color=#fbc535>青龙</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n换成新真气时获得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>咏唱</color> 可用 {0} 次",
+  "zht": "切換以下一種真氣：\r\n<color=#fbc535>青龍</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n換成新真氣時獲得<color=#fbc535>蓄力</color>\r\n<color=#fbc535>詠唱</color> 可用 {0} 次",
+  "en": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color>, <color=#fbc535>White Tiger</color>,\r\n<color=#fbc535>Vermilion Bird</color>,\r\n<color=#fbc535>Black Tortoise</color>\r\nNew Qi: gain <color=#fbc535>Charge</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
+  "ja": "気を1つ選んで切り替える\r\n<color=#fbc535>青龍</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n新しい気なら<color=#fbc535>力溜め</color>を得る\r\n<color=#fbc535>詠唱</color> 、{0} 回使用可能",
+  "de": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color>, <color=#fbc535>Weißer Tiger</color>,\r\n<color=#fbc535>Zinnobervogel</color>,\r\n<color=#fbc535>Schwarze Schildkröte</color>\r\nNeues Qi: Erhalte <color=#fbc535>Aufladung</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar"
  },
  "skillDesc_H051C3_T3": {
   "id": "skillDesc_H051C3_T3",
@@ -8677,5 +8677,13 @@
   "en": "Where she lands, the snow turns red.\r\nWhere she has been, it never thaws.\r\n\"Spring is a promise. I keep mine differently.\"",
   "ja": "舞い降りた場所の雪は赤く染まる。\r\n去った場所の雪は二度と溶けない。\r\n「春とは約束。私の守り方は、少し違う」",
   "de": "Wo sie landet, färbt sich der Schnee rot.\r\nWo sie war, taut er nie mehr.\r\n\"Der Frühling ist ein Versprechen. Ich halte meine anders.\""
+ },
+ "skillDesc_H051C1": {
+  "id": "skillDesc_H051C1",
+  "zh": "切换以下一种真气：\r\n<color=#fbc535>青龙</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n<color=#fbc535>咏唱</color> 可用 {0} 次",
+  "zht": "切換以下一種真氣：\r\n<color=#fbc535>青龍</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n<color=#fbc535>詠唱</color> 可用 {0} 次",
+  "en": "Switch to one of these Qi:\r\n<color=#fbc535>Azure Dragon</color>, <color=#fbc535>White Tiger</color>,\r\n<color=#fbc535>Vermilion Bird</color>,\r\n<color=#fbc535>Black Tortoise</color>\r\n<color=#fbc535>Chant</color> Usable {0} times",
+  "ja": "以下のいずれかの気に切り替える\r\n<color=#fbc535>青龍</color>、<color=#fbc535>白虎</color>、\r\n<color=#fbc535>朱雀</color>、<color=#fbc535>玄武</color>\r\n<color=#fbc535>詠唱</color> {0} 回使用可能",
+  "de": "Wechsle zu einem dieser Qi:\r\n<color=#fbc535>Azurdrache</color>, <color=#fbc535>Weißer Tiger</color>,\r\n<color=#fbc535>Zinnobervogel</color>,\r\n<color=#fbc535>Schwarze Schildkröte</color>\r\n<color=#fbc535>Ritual</color> {0}-mal einsetzbar"
  }
 }

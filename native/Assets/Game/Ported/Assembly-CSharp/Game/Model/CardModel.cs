@@ -1415,6 +1415,7 @@ namespace Game.Model
 				cardDetail.ty = CardDetailType.SuperCard;
 				break;
 			case 4:
+			case 7:   // REVIVAL: the options of a Choose card
 				cardDetail.ty = CardDetailType.ExtCard;
 				break;
 			}
@@ -1547,7 +1548,7 @@ namespace Game.Model
 				cardDetail.mp = item.cfgSkill.mp;
 				cardDetail.cfgHeroLvUp = heroCard.cfgLvUp;
 				cardDetail.cfgHero = heroCard.cfg;
-				if (item.cfgSkill.skill_type == 4)
+				if (item.cfgSkill.skill_type == 4 || item.cfgSkill.skill_type == 7)   // REVIVAL: 7, the options of a Choose card
 				{
 					cardDetail.ty = CardDetailType.ExtCard;
 				}

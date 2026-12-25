@@ -1,0 +1,53 @@
+{
+ "base": "Hero_Com_Hit_DmgLight",
+ "textures": {
+  "Hero_Com_Hit_Object_020_tga": "kylin_head.png"
+ },
+ "tint": [
+  0.45,
+  0.75,
+  1.0
+ ],
+ "systems": {
+  "fuwen": {
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "size": 1.6,
+   "life": 1.9,
+   "still": true,
+   "once": true
+  },
+  "qiu": {
+   "hide": true
+  },
+  "light": {
+   "hide": true
+  },
+  "glow": {
+   "hide": true
+  },
+  "guangshu 2": {
+   "hide": true
+  },
+  "diguang": {
+   "hide": true
+  },
+  "xx": {
+   "tint": [
+    1.0,
+    0.85,
+    0.45
+   ]
+  },
+  "xx 2": {
+   "tint": [
+    1.0,
+    0.85,
+    0.45
+   ]
+  }
+ }
+}

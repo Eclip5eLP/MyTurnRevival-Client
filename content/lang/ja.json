@@ -8373,7 +8373,6 @@
  "skillDesc_H049C3": "<color=#fbc535>所持</color>：相手が最後に使用した\r\nスキルカードに変化し\r\nコスト -1",
  "skillDesc_H049SPC3": "<color=#fbc535>所持</color>：相手が最後に使用した\r\nスキルカードに変化し\r\nコスト -2",
  "skillDesc_H051EX": "{0} ダメージを与える\r\n<color=#fbc535>遅延</color>：{1} ダメージを与える",
- "skillDesc_H051C1": "以下のいずれかの気に切り替える\r\n<color=#fbc535>青龍</color> <color=#fbc535>白虎</color>\r\n<color=#fbc535>朱雀</color> <color=#fbc535>玄武</color>\r\n<color=#fbc535>詠唱</color> {0} 回使用可能",
  "skillDesc_H051C2": "敵全体に\r\n{0} ダメージを与える\r\n自身に<color=#fbc535>力溜め</color>を付与\r\n<color=#fbc535>詠唱</color> {1} 回使用可能",
  "skillDesc_H051C3": "味方全体に\r\n{0} エネルギーを付与\r\n自身のスキルカードの\r\nコスト -1 <color=#fbc535>詠唱</color>",
  "skillDesc_H066EX": "{0} ダメージを与える\r\n<color=#fbc535>遅延</color>：{1} ダメージを与える",

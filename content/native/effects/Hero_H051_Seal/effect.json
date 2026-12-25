@@ -1,0 +1,23 @@
+{
+ "base": "Hero_Com_Hit_HealWhite",
+ "textures": {
+  "Hero_Com_Hit_Object_087_png": "kylin_seal.png"
+ },
+ "tint": [
+  1.0,
+  0.78,
+  0.3
+ ],
+ "systems": {
+  "fuwen": {
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "size": 1.25,
+   "still": true,
+   "once": true
+  }
+ }
+}
