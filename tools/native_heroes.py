@@ -1,0 +1,184 @@
+"""Hero art of our own (battle poses, character art, portrait) in the hero's bundles, without Unity.
+
+content/native/heroes/<H###_S#>/ holds
+  hero.json   {"units": <picture pixels per game unit in battle: 96 = as the originals, more = smaller on the board>,
+               "head": [x, y], "middle": [x, y]    where head effects / hits land, in units from the spot on the ground,
+               "poses": {"Idle": [x, y], ...}}     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
+  charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285)
+  charm.png   256 x 256: portrait (head about 150 px high, face at 133, 112)
+  Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
+A folder of an original skin changes its three bundles (char, sglpic_charl, sglpic_charm). Any other folder makes a new skin with bundles
+of its own, from the hero's S0 ones; the config rows (Cfg_HeroSkin ...) are the main repo's tools/content_moon_skin.py.
+
+The game stands every pose on the lower edge of its picture (GameActor.SetAction), so nothing may be left below the soles. The head and
+middle anchors do not follow the picture (official heroes: about 2.2 and 1.4 high).
+
+tools/native_fast_update.py calls this for new and changed heroes. Every value written is absolute, so it can run on its own result.
+A full content build brings the originals back; the fast update after it puts these in again.
+"""
+import hashlib
+import json
+import struct
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'content' / 'native' / 'heroes'
+POSES = ('Idle', 'Atk', 'Cast', 'Hit')
+KINDS = {'char': 'assets/hotres/char/char_{}.bundle', 'charl': 'assets/hotres/sglpic/sglpic_charl/sglpic_charl_multiple_{}_x0.bundle',
+         'charm': 'assets/hotres/sglpic/sglpic_charm/sglpic_charm_multiple_{}_x0.bundle'}
+# the windows the game cuts out of the pictures (x, y from the lower left, width, height); index = sprite number
+WINDOWS = {'charl': [(0, 304, 1024, 720), (341, 421, 366, 430), (0, 573, 1024, 256), (258, 572, 766, 256), (439, 361, 153, 546), (261, 572, 537, 256), (0, 0, 1024, 1024)],
+           'charm': [(0, 0, 256, 256), (0, 53, 256, 160), (53, 64, 160, 160), (35, 0, 200, 256), (30, 95, 192, 96)]}
+
+
+def base_of(name: str) -> str:
+    return name.split('_')[0] + '_S0'
+
+
+def heroes() -> dict:
+    """{bundle: (kind, source folder)}"""
+    return {path.format(p.parent.name.lower()): (kind, p.parent) for p in sorted(SRC.glob('*/hero.json')) for kind, path in KINDS.items()}
+
+
+def like(kind: str, src: Path) -> str:
+    """The bundle it is made from."""
+    return KINDS[kind].format(base_of(src.name).lower())
+
+
+def source_hash(kind: str, src: Path) -> str:
+    spec = json.loads((src / 'hero.json').read_text(encoding='utf-8'))
+    h = hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.name}'.encode())  # a change of this tool makes them anew
+    if kind == 'char':
+        h.update(json.dumps(spec, sort_keys=True).encode())
+    for f in ([f'{p}.png' for p in spec.get('poses', {})] if kind == 'char' else [f'{kind}.png']):
+        h.update((src / f).read_bytes())
+    return h.hexdigest()
+
+
+def outdated(content: Path, bundle: str, kind: str, src: Path) -> bool:
+    import UnityPy
+    path = content / bundle
+    if not path.exists():
+        return True
+    return next(k for k in UnityPy.load(str(path)).file.files if '.' not in k) != 'CAB-' + source_hash(kind, src)
+
+
+def quad(t: dict, rect, ax: float, ay: float, units: float, size) -> None:
+    """The sprite typetree t as a plain rectangle `rect` of its texture, anchored at ax, ay (pixels from its lower left)."""
+    x, y, w, h = map(float, rect)
+    corners = ((0, 0), (0, 1), (1, 1), (1, 0))
+    pos = b''.join(struct.pack('<3f', (i * w - ax) / units, (j * h - ay) / units, 0) for i, j in corners)   # 48 bytes: the second stream starts at a multiple of 16
+    uv = b''.join(struct.pack('<2f', (x + i * w) / size[0], (y + j * h) / size[1]) for i, j in corners)
+    r = {'x': x, 'y': y, 'width': w, 'height': h}
+    t.update(m_Rect=r, m_Pivot={'x': ax / w, 'y': ay / h}, m_Offset={'x': 0.0, 'y': 0.0}, m_PixelsToUnits=units, m_PhysicsShape=[])
+    rd = t['m_RD']
+    rd['m_VertexData'].update(m_VertexCount=4, m_DataSize=pos + uv)
+    index = struct.pack('<6H', 0, 1, 2, 0, 2, 3)
+    rd['m_IndexBuffer'] = index if isinstance(rd['m_IndexBuffer'], (bytes, bytearray)) else list(index)
+    rd['m_SubMeshes'] = [{**rd['m_SubMeshes'][0], 'firstByte': 0, 'indexCount': 6, 'firstVertex': 0, 'baseVertex': 0, 'vertexCount': 4}]
+    rd.update(textureRect=dict(r), textureRectOffset={'x': 0.0, 'y': 0.0}, uvTransform={'x': units, 'y': x + ax, 'z': units, 'w': y + ay})
+
+
+def resize(t: dict, units: float) -> None:
+    """The sprite as it is, at another size on the board."""
+    k = t['m_PixelsToUnits'] / units
+    v = t['m_RD']['m_VertexData']
+    data = bytearray(v['m_DataSize'])
+    for i in range(v['m_VertexCount'] * 3):
+        struct.pack_into('<f', data, i * 4, struct.unpack_from('<f', data, i * 4)[0] * k)
+    v['m_DataSize'] = bytes(data)
+    t['m_PixelsToUnits'] = units
+    t['m_RD']['uvTransform'].update(x=units, z=units)
+
+
+def pack(src: Path, poses: dict):
+    """(atlas, {pose: rectangle})"""
+    size, place, x, y, row = 1024, {}, 2, 2, 0
+    atlas = Image.new('RGBA', (size, size))
+    pics = {n: Image.open(src / f'{n}.png').convert('RGBA') for n in poses}
+    for n in sorted(pics, key=lambda q: -pics[q].height):
+        w, h = pics[n].size
+        if x + w + 2 > size:
+            x, y, row = 2, y + row + 4, 0
+        if y + h + 2 > size:
+            raise SystemExit(f'{src.name}: the poses do not fit into {size} x {size}')
+        atlas.paste(pics[n], (x, y))
+        place[n] = (x, size - y - h, w, h)
+        x, row = x + w + 4, max(row, h)
+    return atlas, place
+
+
+def renamed(v, old: str, new: str):
+    """v with the skin's name replaced in every string."""
+    if isinstance(v, str):
+        return v.replace(old, new).replace(old.lower(), new.lower())
+    if isinstance(v, dict):
+        return {k: renamed(x, old, new) for k, x in v.items()}
+    if isinstance(v, list):
+        return [renamed(x, old, new) for x in v]
+    if isinstance(v, tuple):
+        return tuple(renamed(x, old, new) for x in v)
+    return v
+
+
+def bundle(content: Path, kind: str, src: Path) -> bytes:
+    import UnityPy
+    from UnityPy.enums import TextureFormat
+    from UnityPy.export.Texture2DConverter import image_to_texture2d
+    from UnityPy.helpers.ResourceReader import get_resource_data
+    spec = json.loads((src / 'hero.json').read_text(encoding='utf-8'))
+    windows = content.parent.parent.name.startswith('Standalone')  # content = <platform>/Assetbundles/Android
+    base, name = base_of(src.name), src.name
+    env = UnityPy.load(str(content / like(kind, src)))
+    sprites = [o for o in env.objects if o.type.name == 'Sprite']
+    pose = lambda o: o.read().m_Name.rsplit('_', 1)[1]
+    poses = spec.get('poses', {}) if kind == 'char' else {}
+    art, place, target = None, {}, None
+    if kind != 'char':
+        art = Image.open(src / f'{kind}.png').convert('RGBA')
+        full = WINDOWS[kind][6 if kind == 'charl' else 0][2:]
+        if art.size != full:
+            raise SystemExit(f'{name}/{kind}.png: {art.size}, not {full}')
+        target = next(o.path_id for o in env.objects if o.type.name == 'Texture2D')
+    elif poses:
+        art, place = pack(src, poses)
+        target = next(o.read_typetree()['m_RD']['texture']['m_PathID'] for o in sprites if pose(o) == 'Idle')
+    anchors = {k: spec[k] for k in ('head', 'middle') if k in spec} if kind == 'char' else {}
+
+    for o in env.objects:
+        what = o.type.name
+        if what == 'Shader':
+            continue
+        t = o.read_typetree()
+        if what == 'Texture2D' and o.path_id == target:
+            data, fmt = image_to_texture2d(art, TextureFormat.BC7 if windows else TextureFormat.ETC2_RGBA8)
+            t.update({'m_Width': art.width, 'm_Height': art.height, 'm_TextureFormat': int(fmt), 'm_CompleteImageSize': len(data), 'm_MipCount': 1,
+                      'image data': data, 'm_StreamData': {'offset': 0, 'size': 0, 'path': ''}})
+        elif what == 'Texture2D' and t['m_StreamData']['path']:  # into the file itself: the skin's bundle and its base's may both be loaded
+            s = t['m_StreamData']
+            t['image data'] = get_resource_data(s['path'], o.assets_file, s['offset'], s['size'])
+            t['m_StreamData'] = {'offset': 0, 'size': 0, 'path': ''}
+        elif what == 'Sprite':
+            n = pose(o)
+            if kind != 'char':
+                w = WINDOWS[kind][int(n)]
+                quad(t, w, w[2] / 2, w[3] / 2, 120.0, art.size)
+            elif n in poses:
+                quad(t, place[n], *poses[n], spec['units'], art.size)
+            elif n in POSES:
+                resize(t, spec['units'])
+        elif what == 'MonoBehaviour' and anchors:  # the prefab's frames and the _Bip_Asset, which replaces them in battle
+            for frame in t.get('ActorPosActionFrames') or t.get('ActorFrame') or ():
+                for k, (x, y) in anchors.items():
+                    frame[f'{k.capitalize()}BipPos'].update(x=x, y=y)
+        elif what == 'Transform' and anchors:
+            k = o.read().m_GameObject.read().m_Name.removesuffix('BipObj').lower()
+            if k in anchors:
+                t['m_LocalPosition'].update(zip('xy', anchors[k]))
+        o.save_typetree(renamed(t, base, name) if name != base else t)
+    (_, inner), = [(k, v) for k, v in env.file.files.items() if '.' not in k]
+    env.file.files.clear()
+    env.file.files['CAB-' + source_hash(kind, src)] = inner  # a file name of its own, and what it was made from
+    return env.file.save(packer='lz4')

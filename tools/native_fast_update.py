@@ -30,6 +30,9 @@ its own (tools/native_pictures.py), listed in the bundle index and the file list
 Battle maps of our own: content/native/maps/<Name>/ (tools/native_maps.py): an original map repainted, with props hidden or moved,
 or one with a scene of its own (content/native/boards/<Name>, built by tools/native_board.py).
 
+Hero art of our own: content/native/heroes/<H###_S#>/ (tools/native_heroes.py): a hero's battle poses, their size, hero page and portrait
+pictures, for an original skin or a new one.
+
 Not for: replacing an original picture by one of another size, new 3D models, other prefabs, a new Lua file in a new slot (Module.lua's list changes
 are fine: Module.lua is a content/lua script), the global 2.1 Lua. Those need tools/native_build.py.
 
@@ -60,6 +63,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'cdn'))
 sys.path.insert(0, str(ROOT / 'tools'))
+import native_heroes  # noqa: E402
 import native_maps  # noqa: E402
 import native_pictures  # noqa: E402
 import build as cdn_build  # noqa: E402  (LUA_SLOTS, cfg_sources, patch_cfg_table)
@@ -302,6 +306,9 @@ def update_platform(folder: str, version: str, dry: bool, dll=None, take=None) -
     maps = {b: src for b, src in native_maps.maps().items() if native_maps.outdated(ab, b, src)}
     for b, src in maps.items():
         print(f'  {folder}: {b} <- maps/{src.name} ({"changed" if (ab / b).exists() else "new"})')
+    skins = {b: h for b, h in native_heroes.heroes().items() if native_heroes.outdated(ab, b, *h)}
+    for b, (_, src) in skins.items():
+        print(f'  {folder}: {b} <- heroes/{src.name} ({"changed" if (ab / b).exists() else "new"})')
     taken = {}
     if take:
         src, names = take
@@ -315,11 +322,11 @@ def update_platform(folder: str, version: str, dry: bool, dll=None, take=None) -
         print(f'  {folder}: Game.dll {old} -> {new} ({len(dll)} B)')
         if old == new:
             sys.exit(f'Entry.GameCodeVersion is still {new}: raise it, so the log tells the two apart')
-    if not plan and not images and not own and not maps and not taken and dll is None:
+    if not plan and not images and not own and not maps and not skins and not taken and dll is None:
         print(f'  {folder}: nothing changed')
         return []
     if dry:
-        return list(plan) + list(images) + list(own) + list(maps) + list(taken) + (['Game.dll.bytes'] if dll is not None else [])
+        return list(plan) + list(images) + list(own) + list(maps) + list(skins) + list(taken) + (['Game.dll.bytes'] if dll is not None else [])
     uf = (ab / 'updateFiles').read_text(encoding='utf-8').split('\n')
     snap = (root / 'snapshot.txt').read_text(encoding='utf-8').split('\n')
     for bundle, (env, ch) in plan.items():
@@ -347,11 +354,13 @@ def update_platform(folder: str, version: str, dry: bool, dll=None, take=None) -
         if any(l.startswith(b + '|') for l in snap):
             set_line(snap, b, data)
         changed.append(f'Assetbundles/Android/{b}')
-    if own or maps:
+    if own or maps or skins:
         files = {b: native_pictures.bundle(ab, b, png, folder.startswith('Standalone')) for b, png in own.items()}
         files.update({b: native_maps.bundle(ab, src) for b, src in maps.items()})
-        files.update(native_pictures.add_to_index(ab, list(files), {b: native_maps.assets(files[b]) for b in maps},
-                                                  {b: o for src in maps.values() for b, o in native_maps.like(src).items()}))
+        files.update({b: native_heroes.bundle(ab, *h) for b, h in skins.items()})
+        files.update(native_pictures.add_to_index(ab, list(files), {b: native_maps.assets(files[b]) for b in (*maps, *skins)},
+                                                  {**{b: o for src in maps.values() for b, o in native_maps.like(src).items()},
+                                                   **{b: native_heroes.like(*h) for b, h in skins.items()}}))
         for name, data in files.items():
             (ab / name).parent.mkdir(parents=True, exist_ok=True)
             (ab / name).write_bytes(data)

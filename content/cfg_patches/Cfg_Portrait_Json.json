@@ -1,5 +1,5 @@
 {
- "_comment": "Portraits of skins: the original rows show a placeholder (SglPic_Portrait_001); these show the portrait item's own picture.",
+ "_comment": "Portraits of skins: the original rows show a placeholder (SglPic_Portrait_001); these show the portrait item's own picture. Kylin's skin Moon Rabbit: tools/content_moon_skin.py.",
  "554": {
   "id": 554,
   "order": 189,
@@ -3785,7 +3785,7 @@
   "order": 461,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H051_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H051_S1_X0.png|2",
   "activeItem": 126826,
   "resourceType": 120607,
   "consume": 500,

@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moon Rabbit: tools/content_moon_skin.py.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8381,5 +8381,45 @@
   "en": "A portrait from the skin \"Nebula Singer\".",
   "ja": "スキン「ネビュラシンガー」のアイコン。",
   "de": "Ein Porträt aus dem Skin \"Nebula-Sängerin\"."
+ },
+ "itemName_H051_S1_X0": {
+  "id": "itemName_H051_S1_X0",
+  "zh": "月宫玉兔",
+  "zht": "月宮玉兔",
+  "en": "Moon Rabbit",
+  "ja": "月の兎",
+  "de": "Mondhase"
+ },
+ "itemDesc_H051_S1_X0": {
+  "id": "itemDesc_H051_S1_X0",
+  "zh": "麒麟皮肤月宫玉兔",
+  "zht": "麒麟皮膚月宮玉兔",
+  "en": "Kylin skin: Moon Rabbit",
+  "ja": "麒麟スキン：月の兎",
+  "de": "Kylin-Skin: Mondhase"
+ },
+ "itemName_portrait_H051_S1_X0": {
+  "id": "itemName_portrait_H051_S1_X0",
+  "zh": "月宫玉兔头像",
+  "zht": "月宮玉兔頭像",
+  "en": "Moon Rabbit Portrait",
+  "ja": "月の兎",
+  "de": "Porträt: Mondhase"
+ },
+ "itemDesc_portrait_H051_S1_X0": {
+  "id": "itemDesc_portrait_H051_S1_X0",
+  "zh": "皮肤“月宫玉兔”的头像。",
+  "zht": "皮膚“月宮玉兔”的頭像。",
+  "en": "A portrait from the skin \"Moon Rabbit\".",
+  "ja": "スキン「月の兎」のアイコン。",
+  "de": "Ein Porträt aus dem Skin \"Mondhase\"."
+ },
+ "skinTips_H051_S1_X0": {
+  "id": "skinTips_H051_S1_X0",
+  "zh": "每年一次，月圆之夜，麒麟谷的王座总是空着\r\n清茶，月饼，没有一份奏折\r\n“若有人问起，就说本座在月亮上”",
+  "zht": "每年一次，月圓之夜，麒麟谷的王座總是空著\r\n清茶，月餅，沒有一份奏摺\r\n“若有人問起，就說本座在月亮上”",
+  "en": "Once a year, when the moon is full, the throne in the Kylin Valley stays empty.\r\nTea, mooncakes and not a single petition.\r\n\"If anyone asks, tell them We are on the moon.\"",
+  "ja": "年に一度、月の満ちる夜、麒麟の谷の玉座は空になる。\r\nお茶に月餅、そして嘆願書は一通もなし。\r\n「誰かに聞かれたら、月にいると伝えよ」",
+  "de": "Einmal im Jahr, wenn der Mond voll ist, bleibt der Thron im Kylin-Tal leer.\r\nTee, Mondkuchen und keine einzige Bittschrift.\r\n\"Falls jemand fragt: Wir sind auf dem Mond.\""
  }
 }

@@ -1,5 +1,5 @@
 {
- "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server/src/awards.ts turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "_comment": "Item 129901 = Glowspar Extraction as a reward (Season Pass level 20). server/src/awards.ts turns it into Glowspar days instead of a bag item. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Kylin's skin Moon Rabbit: tools/content_moon_skin.py.",
  "129901": {
   "itemId": 129901,
   "itemName_language": "itemName_glowspar",
@@ -2047,5 +2047,49 @@
   "dropWeightPara2": 0,
   "peakRandom": 0,
   "beginDate": 0
+ },
+ "125195": {
+  "itemId": 125195,
+  "itemName_language": "itemName_H051_S1_X0",
+  "itemName_gm": "Kylin: Moon Rabbit",
+  "itemDesc_language": "itemDesc_H051_S1_X0",
+  "itemUnlock_language": "",
+  "itemType_gm": 6,
+  "icon": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H051_S1_X0.png|2",
+  "icon2": "",
+  "avatarIcon": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H051_S1_X0.png|2",
+  "itemType": 8,
+  "para1": 1100511,
+  "para2": 0,
+  "para3": 0,
+  "overflowLimit": 1,
+  "overflowChangeItem": 120600,
+  "overflowChangeItemNum": 1250.0,
+  "dropWeightPara": 100,
+  "dropWeightPara2": 0,
+  "peakRandom": 0,
+  "beginDate": 1924963200
+ },
+ "126826": {
+  "itemId": 126826,
+  "itemName_language": "itemName_portrait_H051_S1_X0",
+  "itemName_gm": "Kylin: Moon Rabbit (portrait)",
+  "itemDesc_language": "itemDesc_portrait_H051_S1_X0",
+  "itemUnlock_language": "itemUnlock_portrait_H051_Skin1",
+  "itemType_gm": 15,
+  "icon": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H051_S1_X0.png|2",
+  "icon2": "",
+  "avatarIcon": "",
+  "itemType": 17,
+  "para1": 826,
+  "para2": 0,
+  "para3": 0,
+  "overflowLimit": 1,
+  "overflowChangeItem": 120600,
+  "overflowChangeItemNum": 125.0,
+  "dropWeightPara": 0,
+  "dropWeightPara2": 0,
+  "peakRandom": 0,
+  "beginDate": 1924963200
  }
 }
