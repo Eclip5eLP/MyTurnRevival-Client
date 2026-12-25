@@ -17,7 +17,7 @@ const SUE = 120250, KYLIN = 120251, EVENT = 22;
 
 // ---- released
 check([110050, 110051].every((h) => Number(table('Cfg_Hero_Json')[h].beginDate) === 0) && [SUE, KYLIN, 125196, 125197].every((i) => isReleased(i)), 'Kylin, Sue, Sugar Melody and Endless Winter are released');
-check(![125195].some((i) => isReleased(i)), 'Moonlit Hare is not');
+check(isReleased(125195) && isReleased(126826), 'Moonlit Hare and its portrait are released (no source yet)');
 const pool = (d: number, item: number) => Object.values(table('Cfg_Drop_Json')).find((r) => Number(r.dropId) === d && Number(r.itemId) === item) as { itemNum: number } | undefined;
 check([106, 107, 108, 109, 110, 111].every((d) => pool(d, SUE)?.itemNum === pool(d, 120244)?.itemNum), 'Sue is in every Silver pool with the copies of a Silver hero');
 check([108, 109, 110, 111].every((d) => pool(d, KYLIN)?.itemNum === pool(d, 120248)?.itemNum), 'Kylin is in every pool of a Gold hero');
