@@ -223,6 +223,8 @@ namespace Game.UI.Logic
 			CollectingModel.ParseAvatar(avatar2, ref avatarID2, ref avatarFrameID2);
 			TeamBPlayerAvatar = UxShareManager.CreateShareUI<PlayerAvatar>("Avatar", TeamBHead);
 			TeamBPlayerAvatar.Init(avatarID2, avatarFrameID2);
+			Revival.Game.ProfileTap.Attach(TeamAPlayerAvatar.transform as RectTransform, num, APlayerNameRoot.parent.parent);   // REVIVAL: a tap opens the profile
+			Revival.Game.ProfileTap.Attach(TeamBPlayerAvatar.transform as RectTransform, num2, BPlayerNameRoot.parent.parent);
 			CreatePlayerName(text, num, text2, num2, "#D5C09E");
 		}
 
@@ -409,6 +411,8 @@ namespace Game.UI.Logic
 		{
 			PlayerNameFactory.OnCreatePlayerName(ref _aPlayerNameBase, APlayerNameRoot, name, userId, 22, fontColor);
 			PlayerNameFactory.OnCreatePlayerName(ref _bPlayerNameBase, BPlayerNameRoot, ohterName, otherUserId, 22, fontColor);
+			Revival.Game.ProfileTap.Attach(_aPlayerNameBase, userId, APlayerNameRoot.parent.parent);   // REVIVAL: a tap opens the profile
+			Revival.Game.ProfileTap.Attach(_bPlayerNameBase, otherUserId, BPlayerNameRoot.parent.parent);
 		}
 
 		private void OnReleasePlayerName()

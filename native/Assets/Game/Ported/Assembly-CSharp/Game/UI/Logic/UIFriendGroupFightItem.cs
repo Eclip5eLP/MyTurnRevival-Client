@@ -490,8 +490,10 @@ namespace Game.UI.Logic
 				if (FightPlayerNameRoot != null)
 				{
 					PlayerNameFactory.OnCreatePlayerName(ref _playerNameBase, FightPlayerNameRoot, fight.NickName, fight.PublisherId, 18, "#421B0A");
+					Revival.Game.ProfileTap.Attach(_playerNameBase, fight.PublisherId, base.transform);
 				}
 				PlayerNameFactory.OnCreatePlayerName(ref _otherPlayerNameBase, FightOhterPlayerNameRoot, fight.ReviewerNickName, fight.ReviewerId, 18, "#421B0A");
+				Revival.Game.ProfileTap.Attach(_otherPlayerNameBase, fight.ReviewerId, base.transform);   // REVIVAL: a tap opens the profile
 			}
 		}
 

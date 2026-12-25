@@ -158,6 +158,7 @@ function M:Row(list, row, me)
 	t.resizeTextMinSize = 14
 	t.resizeTextMaxSize = 26
 	Guild:Label(it, num(row.score), 225, 0, 170, 46, 28, INK, RIGHT)
+	UI.ProfileArea(it, 0, 0, 640, 58, row.userId, function() M:Close() end)
 end
 
 function M:Rewards(body)

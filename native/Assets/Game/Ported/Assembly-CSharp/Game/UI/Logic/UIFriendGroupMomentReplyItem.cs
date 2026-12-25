@@ -167,6 +167,7 @@ namespace Game.UI.Logic
 		private void CreatePlayerName(ref PlayerNameBase playerNameBase, Transform root, string name, int userId)
 		{
 			PlayerNameFactory.OnCreatePlayerName(ref playerNameBase, root, name, userId, 18, "#421B0A");
+			Revival.Game.ProfileTap.Attach(playerNameBase, userId, base.transform);   // REVIVAL: a tap opens the profile (the rest of the row still answers the reply)
 			if (playerNameBase != null && playerNameBase.PlayName != null)
 			{
 				playerNameBase.PlayName.Official = Cfg_OfficialCircle_JsonReader.IsOfficial(userId);

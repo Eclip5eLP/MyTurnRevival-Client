@@ -274,6 +274,7 @@ namespace Game.UI.Logic
 			if (opponent != null)
 			{
 				PlayerNameFactory.OnCreatePlayerName(ref _playerNameBase, PlayerNameRoot, opponent.NickName, opponent.UserId, 16, "#7C421F");
+				Revival.Game.ProfileTap.Attach(_playerNameBase, opponent.UserId, base.transform);   // REVIVAL: a tap opens the profile
 			}
 		}
 

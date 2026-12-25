@@ -693,6 +693,11 @@ function M:ShowTab(key)
 end
 
 -- ---------------------------------------------------------------------------------------------------- overview
+local function leaderId(g)
+	for _, m in ipairs(g.members or {}) do if m.role == 2 then return m.userId end end
+	return 0
+end
+
 -- the profile's overview page, its parts holding the guild: emblem in the avatar disc, name + ID, description; members /
 -- your points / season wins in the three social boxes; the two chests under "Guild chests"; the emblem on the hero pedestal
 -- with leader, joining and minimum level in the three hero boxes. Leader and officers edit through the pencils.
@@ -766,6 +771,7 @@ function M:RenderOverview(g)
 		fit(l.transform, 13)
 		local v = self:Label(hero, r[2], 65, y, 180, 34, 22, INK, UnityEngine.TextAnchor.MiddleRight)
 		fit(v.transform, 13)
+		if k == 1 then UI.ProfileArea(hero, 0, y, 320, 50, leaderId(g), function() M:Close() end) end
 		if k < #rows then UI.Rect(hero, 'Line', 0, y - 28, 300, 2, Color.New(0.55, 0.36, 0.2, 0.3)) end
 		y = y - 56
 	end
@@ -849,6 +855,7 @@ function M:MemberRow(parent, m, w)
 		t.text = shown
 		self:Points(st, m.weekCheese, -stw / 2 + col + 110, 0, 52, MUTED) -- the status text is drawn at half scale
 	end
+	UI.ProfileArea(UI.Path(r, 'Avatar'), 0, 0, 100, 100, m.userId, function() M:Close() end)
 	return r
 end
 
@@ -888,12 +895,17 @@ function M:MemberActions(g, m)
 	if me == 2 and m.role == 1 then acts[#acts + 1] = { 'mkMember', 2 } end
 	if me == 2 and m.role < 2 then acts[#acts + 1] = { 'mkLeader', 4 } end
 	if (me == 2 and m.role < 2) or (me == 1 and m.role == 0) then acts[#acts + 1] = { 'remove', 3 } end
-	if #acts == 0 then return end
+	if #acts == 0 then return UI.Profile(m.userId, function() M:Close() end) end
+	table.insert(acts, 1, { 'profile' })
 	local frame = self:Dialog(plainName(m.name), 620, 140 + #acts * 84)
 	local y = (#acts - 1) * 42 - 20
 	for _, a in ipairs(acts) do
 		local b
-		b = self:Button(frame, T(a[1]), 0, y, 360, 70, function()
+		b = self:Button(frame, a[2] and T(a[1]) or UI.Text('profile_1') or 'Profile', 0, y, 360, 70, function()
+			if a[2] == nil then
+				M:CloseDialog()
+				return UI.Profile(m.userId, function() M:Close() end)
+			end
 			if self.armed ~= b then self.armed = b; UI.SetText(b, '(txt)Text', T('sure')) return end
 			self.armed = nil
 			M:CloseDialog()
@@ -977,6 +989,7 @@ function M:RenderRequests(tb)
 		show(UI.Path(r, 'Stars'), false)
 		show(UI.Path(r, 'Apply'), true)
 		setTxt(UI.Path(r, 'Apply/(txt)Text'), T('applies'))
+		UI.OnClick(UI.Path(r, 'Background'), function() UI.Profile(m.userId, function() M:Close() end) end)
 		self:Button(it, T('accept'), 225, 0, 150, 60, function() UI.Send(9129, 'Protocol.request9129', { userId = m.userId, accept = 1 }) end, true)
 		self:Button(it, T('decline'), 375, 0, 140, 60, function() UI.Send(9129, 'Protocol.request9129', { userId = m.userId, accept = 0 }) end)
 	end
@@ -1176,6 +1189,7 @@ function M.OnPublic(retCode, tb)
 	M:Avatar(av, 160, nil, nil, b.icon)
 	M:Label(frame, (b.desc or '') ~= '' and b.desc or T('noDesc'), 110, 110, 520, 110, 24, INK)
 	M:Label(frame, T('leader') .. ': ' .. b.leader, 110, 20, 520, 36, 22, MUTED)
+	UI.ProfileArea(frame, 110, 20, 520, 44, leaderId(tb.guild), function() M:CloseDialog(); M:Close() end)
 	M:Label(frame, b.members .. '/' .. b.max .. ' ' .. T('members') .. '   ·   ' .. (b.joinMode == 1 and T('byApp') or T('anyone')) ..
 		'   ·   ' .. T('lv') .. ' ' .. b.minLevel .. '+', 110, -25, 600, 36, 20, MUTED)
 	local inGuild = M.mine ~= nil and (M.mine.inGuild or 0) == 1

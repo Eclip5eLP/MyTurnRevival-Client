@@ -114,6 +114,7 @@ namespace Game.UI.Logic
 			{
 				string nickNameById = UIFriendGroupMomentItemBase.GetNickNameById(_exchangeRecord.FriendId, _exchangeRecord.NickName);
 				PlayerNameFactory.OnCreatePlayerName(ref _playerNameBase, PlayerNameRoot, nickNameById, _exchangeRecord.FriendId, 18, "#D5A681");
+				Revival.Game.ProfileTap.Attach(_playerNameBase, _exchangeRecord.FriendId, base.transform);   // REVIVAL: a tap opens the profile
 			}
 		}
 

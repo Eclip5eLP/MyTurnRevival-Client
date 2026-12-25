@@ -182,6 +182,25 @@ function M.Toast(s)
 	end)
 end
 
+-- a player's profile (C# Revival.Game.ProfileTap; the server's user id). It opens above our screens; closeFn closes ours when a profile
+-- is open below them already (the guild opened from a profile): the new one takes the old one's place, under our screen
+function M.Profile(userId, closeFn)
+	if (userId or 0) < 10000 then return end
+	if closeFn ~= nil and M.Find({ 'UI_Lobby_MainProfileLayer_Prefab', 'UI_Lobby_MainProfileLayer_Prefab(Clone)' }) ~= nil then closeFn() end
+	local ok, err = pcall(function() Revival.Game.ProfileTap.Open(userId) end)
+	if not ok then log('profile: ' .. tostring(err)) end
+end
+-- an invisible button of w x h at x, y in parent that opens it
+function M.ProfileArea(parent, x, y, w, h, userId, closeFn)
+	if (userId or 0) < 10000 then return end
+	local b, im = M.Rect(parent, 'ProfileTap', x, y, w, h, Color.New(1, 1, 1, 0))
+	im.raycastTarget = true
+	local btn = b.gameObject:AddComponent(typeof(UnityEngine.UI.Button))
+	btn.transition = UnityEngine.UI.Selectable.Transition.None
+	M.OnClick(btn, function() M.Profile(userId, closeFn) end)
+	return b
+end
+
 function M.OpenURL(url)
 	pcall(UnityEngine.Application.OpenURL, url)
 end

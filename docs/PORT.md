@@ -232,3 +232,8 @@ Run these without `-I` (they import each other).
   warnings mean a type without a Lua binding was pushed and are harmless.
 - `BinaryFormatter` files written by the Unity 2018 APK cannot be read by the port (other assembly); see
   `NoticeController.LoadNoticeEntity`.
+
+## Tap a player to open the profile
+
+`Revival/ProfileTap.cs`: `Attach(label or picture, userId, row)` lays an invisible area over it, as the last child of `row`; `Open(userId)` from C# and Lua
+(`RevivalUI.Profile`, `RevivalUI.ProfileArea`). New views that show a player should use it. Ids below 10000 (computer opponents) never open.

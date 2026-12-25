@@ -220,7 +220,7 @@ namespace Game.Controller
 			response1608 response = response1608.Parser.ParseFrom(stream);
 			PlayerModel.Profile profile = Singleton<PlayerModel>.Ref().ParseProfile(response);
 			Singleton<PlayerModel>.Ref().ProfileData = profile;
-			if (LayerManager.OnExitLayerName(new Intent(LayerType.ProfileMainLayer)))
+			if (LayerManager.OnExitLayerName(new Intent(LayerType.ProfileMainLayer)) && !Revival.Game.ProfileTap.Replaces(profile.userId))   // REVIVAL: (original: no Replaces)
 			{
 				UITools.DispatchMessage("PlayerController.RefreshProfileInfo", Array.Empty<object>());
 			}
