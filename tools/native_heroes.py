@@ -6,7 +6,7 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
                "poses": {"Idle": [x, y], ...},     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
                "windows": [[x, y, w, h], ...]}     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
   charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285 from the top left)
-  charm.png   256 x 256: portrait (head about 150 px high, face at 133, 112)
+  charm.png   256 x 256: portrait (head about 125 px high, hair top to chin, face at 131, 108)
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
   SglPic_Card_*.png  512 x 256, optional: skill cards the game does not have; the art fills x 102-409, y 24-232 from the top
