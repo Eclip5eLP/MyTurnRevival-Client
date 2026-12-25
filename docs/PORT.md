@@ -174,6 +174,8 @@ login screen, UI in Lua).
 ### Assets
 - Battle maps of our own: `content/native/maps/<Name>/` (an original map's four textures repainted + `map.json` for its props; see
   `tools/native_maps.py`), a `Cfg_BattleScene` row and a map item. Also made by `tools/native_fast_update.py`, without Unity.
+- Hero art of our own: `content/native/heroes/<H###_S#>/` (battle poses, their size and hit points, hero page, portrait) for an original
+  skin or a new one, see `tools/native_heroes.py`. Also made by the fast update, and put in again by it after a full content build.
 - Prefabs fixed in the project: one Unity content build kept aside, then `native_fast_update.py --take <its folder> <bundles>` ships only those.
 - New pictures: `content/native/pictures/<folder>/<Name>.png` (any size), then config rows can name
   `Assets/HotRes/SglPic/<folder>/<Name>.png`. `tools/native_fast_update.py` makes their bundles in seconds, without Unity.
