@@ -52,7 +52,8 @@ namespace Game.UI.Logic
 		{
 			NewCardActivatingModel.SkinItem skinItem = _cardItem as NewCardActivatingModel.SkinItem;
 			string heroName = (skinItem != null) ? skinItem.HeroName : string.Empty;
-			return heroName + LanguageMgr.LanguageUI("UI_Skin_Activating_Prefab_1");
+			string skin = LanguageMgr.LanguageUI("UI_Skin_Activating_Prefab_1");
+			return heroName + ((skin.Length > 0 && skin[0] < 128) ? " " : "") + skin; // REVIVAL: "Musician Skin", not "MusicianSkin"
 		}
 
 		public override void OnClose()

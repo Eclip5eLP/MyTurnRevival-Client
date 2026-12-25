@@ -1,5 +1,5 @@
 {
- "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts.",
+ "_comment": "Gear/items release (tools/content_gear.py): 6 gear + 3 battle items + their flash cards released, Goddess Tear / Blizzard Heart triggers, Maiming Mace curse and Barbwire Lockdown in the Attack-card scripts. Released heroes and skins: tools/content_release.py.",
  "109961": {
   "ItemId": 109961,
   "itemName_gm": "未完成-噬灵魂匣",
@@ -43,6 +43,16 @@
  "109999": {
   "ItemId": 109999,
   "itemName_gm": "未完成-光辉女神之泪",
+  "beginDate": 0
+ },
+ "110050": {
+  "ItemId": 110050,
+  "itemName_gm": "未完成-琴师",
+  "beginDate": 0
+ },
+ "110051": {
+  "ItemId": 110051,
+  "itemName_gm": "未完成-麒麟",
   "beginDate": 0
  }
 }

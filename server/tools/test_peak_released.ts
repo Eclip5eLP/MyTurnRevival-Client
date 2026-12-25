@@ -1,4 +1,4 @@
-// Draft (Peak) pools leave out unreleased cards (Cfg_Item.beginDate in the future): Kylin 110051 (card 120251), Bard, Shinobi,
+// Draft (Peak) pools leave out unreleased cards (Cfg_Item.beginDate in the future): Kylin 110051, Bard, Shinobi,
 // Onimusha, their gear and three battle items kept peakRandom > 0 and showed up in "Today's card pool". 2000 random pools.
 import { table } from '../src/cfg.ts';
 import { isReleased } from '../src/awards.ts';
@@ -14,7 +14,7 @@ for (let k = 0; k < 2000; k++) {
   sizes.add(p.length);
   for (const c of p) { seen.add(c); if (unreleased.has(c)) bad++; }
 }
-console.log(`Kylin 110051 unreleased: ${unreleased.has(110051)}; pool sizes ${[...sizes]}; ${seen.size} different cards seen, ${bad} unreleased picks`);
-const ok = bad === 0 && unreleased.has(110051) && sizes.size === 1 && sizes.has(26);
+console.log(`Shinobi 110066 unreleased: ${unreleased.has(110066)}; pool sizes ${[...sizes]}; ${seen.size} different cards seen, ${bad} unreleased picks`);
+const ok = bad === 0 && unreleased.has(110066) && sizes.size === 1 && sizes.has(26);
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);

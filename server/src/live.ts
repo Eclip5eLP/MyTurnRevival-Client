@@ -16,7 +16,7 @@ import path from 'node:path';
 import { config } from './config.ts';
 import { setOverride, table } from './cfg.ts';
 import { log } from './log.ts';
-import { schedule, EPOCH } from './schedule.ts';
+import { schedule, EPOCH, setLaunchStarts } from './schedule.ts';
 import { readUnityFS, writeUnityFS } from './unityfs.ts';
 
 const CFG = 'assets/hotres/cfg.bundle';
@@ -25,6 +25,28 @@ const builtVersion = config.resVersion;
 let applied = '';
 
 interface Slots { version: string; tables: Record<string, { length: number; prefix: string }> }
+
+/** When each launch event began: the first time this server ran with it (schedule.ts LAUNCHES). */
+const launchFile = path.join(config.dataDir, 'launches.json');
+let launches: Record<string, number> | null = null;
+setLaunchStarts((event) => {
+  if (!launches) {
+    try {
+      launches = JSON.parse(fs.readFileSync(launchFile, 'utf8')) as Record<string, number>;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err; // unreadable: never start an event anew
+      launches = {};
+    }
+  }
+  if (!launches[event]) {
+    launches[event] = Math.floor(Date.now() / 1000);
+    fs.mkdirSync(config.dataDir, { recursive: true });
+    fs.writeFileSync(`${launchFile}.tmp`, JSON.stringify(launches));
+    fs.renameSync(`${launchFile}.tmp`, launchFile);
+    log.info(`launch event ${event} begins`);
+  }
+  return launches[event];
+});
 
 /** Bring the schedule up to date; returns the content version clients should have. */
 export function refreshLive(now = Math.floor(Date.now() / 1000) + Number(process.env.MT_LIVE_OFFSET ?? 0)): string {

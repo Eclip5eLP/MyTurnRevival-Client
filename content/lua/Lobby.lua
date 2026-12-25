@@ -442,7 +442,7 @@ function M:TableCard(parent, i, t, x, y)
 			local a = G:Avatar(UI.Box(box, 'Avatar', 0, 14, 10, 10), 70, nil, nil, nil)
 			show(UI.Path(a, 'Background/AvatarIcon'), false)
 			a.gameObject:AddComponent(typeof(UnityEngine.CanvasGroup)).alpha = 0.45
-			G:Label(box, '+', 0, 15, 60, 60, 44, CREAM)
+			for _, bar in ipairs({ { 24, 6 }, { 6, 24 } }) do UI.Rect(box, 'Plus', 0, 14, bar[1], bar[2], CREAM) end -- drawn: the font's + hangs too low
 			fit(G:Label(box, T('free'), 0, -48, 110, 28, 18, SAND), 11)
 		end
 		-- over everything else: the portrait is a button of its own and took the taps

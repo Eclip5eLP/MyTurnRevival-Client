@@ -27,6 +27,22 @@ export const FESTIVE = [
       titleImage_language: 'Event_21_Title', floorImage_language: 'Event_21_Floor', addIcon_language: 'Event_21_AddIcon', part1_language: 'Event_21_Part1', part2_language: '' } },
 ];
 
+/**
+ * Launch events of new heroes: once, for `days` (then to the next midnight UTC) from the first start of the server that has them (live.ts keeps
+ * the moment in <data>/launches.json), so an event begins with the release that brings it, whenever that is. Off everywhere else (start 0).
+ * Own rows, look of event `like`. The event screen makes a tab of every four tasks.
+ */
+export const LAUNCHES = [
+  // Sue the Musician (tools/content_sue_event.py)
+  { event: 22, like: 14, days: 14,
+    row: { sort: 1, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, triggerVoice: 0, name_language: 'UI_Event_Name22',
+      taskID: [82000001, 82000002, 82000003, 82000004, 82000005, 82000006, 82000007, 82000008],
+      titleImage_language: 'Event_22_Title', roleImage_language: 'Event_22_Role', addIcon_language: 'Event_22_AddIcon',
+      part1_language: 'Event_22_Part1', part2_language: 'Event_22_Part2', part3_language: '', part4_language: '', part5_language: '' } },
+];
+let launchStart: (event: number) => number = () => 0;
+export function setLaunchStarts(f: typeof launchStart) { launchStart = f; }
+
 /** The running or next window of a festive season. */
 export function festiveWindow(f: { from: number[]; to: number[] }, now: number): [number, number] {
   for (let y = new Date(now * 1000).getUTCFullYear() - 1; ; y++) {
@@ -101,6 +117,12 @@ export function schedule(now = Math.floor(Date.now() / 1000)): Schedule {
     const [s, e] = festiveWindow(f, now);
     events[f.event] = { ...evBase[f.like], ...f.row, eventId: f.event, startDate: s, endDate: e, bufferDate: e };
     if (s <= now) starts.push(s);
+  }
+  for (const l of LAUNCHES) {
+    const s = launchStart(l.event);
+    const e = s ? Math.ceil((s + l.days * 86400) / 86400) * 86400 : 0;
+    events[l.event] = { ...evBase[l.like], ...l.row, eventId: l.event, startDate: s, endDate: e, bufferDate: e };
+    if (s) starts.push(s);
   }
   const seBase: Record<string, Row> = {};
   for (const r of Object.values(baseTable('Cfg_ActiveSeason_Json'))) seBase[String(r.season)] = r;

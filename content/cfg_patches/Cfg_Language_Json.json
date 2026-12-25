@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py. Delayed debuffs (skillState_desc_42, 45, 102021, 103151, 103941, 104151, 104152, 109942-109944): they land at the end of the carrier's next turn, not of \"this turn\"; Decay (42) may land in the same turn (Voodoo Doll).",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Skins of our own: tools/content_own_skins.py. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Skin selector: tools/content_skin_selector.py. Delayed debuffs (skillState_desc_42, 45, 102021, 103151, 103941, 104151, 104152, 109942-109944): they land at the end of the carrier's next turn, not of \"this turn\"; Decay (42) may land in the same turn (Voodoo Doll). Sue's launch event: tools/content_sue_event.py.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -9035,5 +9035,117 @@
   "zht": "自身回合結束時受到{0}傷害",
   "en": "Take {0} damage at the end of your turn. ",
   "ja": "このターンの終了時、{0} ダメージを受ける。"
+ },
+ "UI_Event_Name22": {
+  "id": "UI_Event_Name22",
+  "zh": "月下琴音",
+  "zht": "月下琴音",
+  "en": "Moonlight Serenade",
+  "ja": "月下のセレナーデ",
+  "de": "Mondscheinserenade"
+ },
+ "Event_22_Part1": {
+  "id": "Event_22_Part1",
+  "zh": "<color=#A7D3F4>旅店来了一位新客人：流浪琴师苏！月光下，她拨动了琴弦。完成这里的全部任务，就能邀请她加入，并获得足够的卡牌升到3级！</color>",
+  "zht": "<color=#A7D3F4>旅店來了一位新客人：流浪琴師蘇！月光下，她撥動了琴弦。完成這裡的全部任務，就能邀請她加入，並獲得足夠的卡牌升到3級！</color>",
+  "en": "<color=#A7D3F4>The tavern has a new guest: Sue, a wandering musician! Finish every task here and she joins you, with enough copies to reach collection level 3.</color>",
+  "ja": "<color=#A7D3F4>旅の琴奏者スーが酒場にやってきた！ここの任務をすべて達成すると彼女が仲間になり、コレクションLv.3まで上げられる枚数のカードがもらえるよ。</color>",
+  "de": "<color=#A7D3F4>Die Taverne hat einen neuen Gast: Sue, eine reisende Musikerin! Erfülle alle Aufgaben hier und sie schließt sich dir an, mit genug Karten für Sammlungsstufe 3.</color>"
+ },
+ "Event_22_Part2": {
+  "id": "Event_22_Part2",
+  "zh": "<color=#A7D3F4>苏准备了一场压轴演出！完成本页全部任务，即可获得她的皮肤“蜜糖旋律”。</color>",
+  "zht": "<color=#A7D3F4>蘇準備了一場壓軸演出！完成本頁全部任務，即可獲得她的皮膚「蜜糖旋律」。</color>",
+  "en": "<color=#A7D3F4>Now for the grand finale! Finish every task on this page to receive her skin Sugar Melody.</color>",
+  "ja": "<color=#A7D3F4>いよいよフィナーレ！このページの任務をすべて達成すると、スキン「砂糖のメロディ」がもらえるよ。</color>",
+  "de": "<color=#A7D3F4>Jetzt kommt das große Finale! Erfülle alle Aufgaben auf dieser Seite und erhalte ihren Skin Zuckermelodie.</color>"
+ },
+ "Event_22_Title": {
+  "id": "Event_22_Title",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0022_zh.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0022_zh.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0022_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0022_ja.png",
+  "de": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Title0022_de.png"
+ },
+ "Event_22_AddIcon": {
+  "id": "Event_22_AddIcon",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0022_zh.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0022_zh.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0022_en.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0022_ja.png",
+  "de": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_MainAD0022_de.png"
+ },
+ "Event_22_Role": {
+  "id": "Event_22_Role",
+  "zh": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Role_0022.png",
+  "zht": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Role_0022.png",
+  "en": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Role_0022.png",
+  "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Role_0022.png",
+  "de": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Role_0022.png"
+ },
+ "EventTask_82000001": {
+  "id": "EventTask_82000001",
+  "zh": "<color=#DAF1FF>参与<color=#76DCF2> 3 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>參與<color=#76DCF2> 3 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 3 </color> matches</color>",
+  "ja": "<color=#DAF1FF>バトルを<color=#76DCF2> 3 </color>回プレイ</color>",
+  "de": "<color=#DAF1FF>Bestreite <color=#76DCF2> 3 </color> Spiele</color>"
+ },
+ "EventTask_82000002": {
+  "id": "EventTask_82000002",
+  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 30 </color>次</color>",
+  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 30 </color>次</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 30 </color> Skill cards</color>",
+  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 30 </color>回使用</color>",
+  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 30 </color> Skillkarten</color>"
+ },
+ "EventTask_82000003": {
+  "id": "EventTask_82000003",
+  "zh": "<color=#DAF1FF>赢得<color=#76DCF2> 3 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>贏得<color=#76DCF2> 3 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Win <color=#76DCF2> 3 </color> matches</color>",
+  "ja": "<color=#DAF1FF><color=#76DCF2> 3 </color>回勝利する</color>",
+  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 3 </color> Spiele</color>"
+ },
+ "EventTask_82000004": {
+  "id": "EventTask_82000004",
+  "zh": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>个任务</color>",
+  "zht": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>個任務</color>",
+  "en": "<color=#DAF1FF>Complete the <color=#76DCF2> 3 </color> tasks above</color>",
+  "ja": "<color=#DAF1FF>上の任務を<color=#76DCF2> 3 </color>つすべて達成</color>",
+  "de": "<color=#DAF1FF>Erfülle die <color=#76DCF2> 3 </color> Aufgaben oben</color>"
+ },
+ "EventTask_82000005": {
+  "id": "EventTask_82000005",
+  "zh": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 250 </color>次</color>",
+  "zht": "<color=#DAF1FF>使用技能卡<color=#76DCF2> 250 </color>次</color>",
+  "en": "<color=#DAF1FF>Play <color=#76DCF2> 250 </color> Skill cards</color>",
+  "ja": "<color=#DAF1FF>スキルカードを<color=#76DCF2> 250 </color>回使用</color>",
+  "de": "<color=#DAF1FF>Spiele <color=#76DCF2> 250 </color> Skillkarten</color>"
+ },
+ "EventTask_82000006": {
+  "id": "EventTask_82000006",
+  "zh": "<color=#DAF1FF>累计治疗<color=#76DCF2> 5000 </color>点生命</color>",
+  "zht": "<color=#DAF1FF>累計治療<color=#76DCF2> 5000 </color>點生命</color>",
+  "en": "<color=#DAF1FF>Heal <color=#76DCF2> 5000 </color> HP</color>",
+  "ja": "<color=#DAF1FF>HPを合計<color=#76DCF2> 5000 </color>回復</color>",
+  "de": "<color=#DAF1FF>Heile <color=#76DCF2> 5000 </color> HP</color>"
+ },
+ "EventTask_82000007": {
+  "id": "EventTask_82000007",
+  "zh": "<color=#DAF1FF>使用琴师赢得<color=#76DCF2> 15 </color>场对战</color>",
+  "zht": "<color=#DAF1FF>使用琴師贏得<color=#76DCF2> 15 </color>場對戰</color>",
+  "en": "<color=#DAF1FF>Win <color=#76DCF2> 15 </color> matches with Musician</color>",
+  "ja": "<color=#DAF1FF>琴奏者を編成して<color=#76DCF2> 15 </color>回勝利</color>",
+  "de": "<color=#DAF1FF>Gewinne <color=#76DCF2> 15 </color> Spiele mit der Musikerin</color>"
+ },
+ "EventTask_82000008": {
+  "id": "EventTask_82000008",
+  "zh": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>个任务</color>",
+  "zht": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>個任務</color>",
+  "en": "<color=#DAF1FF>Complete the <color=#76DCF2> 3 </color> tasks above</color>",
+  "ja": "<color=#DAF1FF>上の任務を<color=#76DCF2> 3 </color>つすべて達成</color>",
+  "de": "<color=#DAF1FF>Erfülle die <color=#76DCF2> 3 </color> Aufgaben oben</color>"
  }
 }

@@ -1,5 +1,5 @@
 {
- "_comment": "Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents.",
+ "_comment": "Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Sue (tools/content_sue.py): Silver, one-target melodies, EX with a choice, three talents. Released heroes and skins: tools/content_release.py.",
  "110051": {
   "hero_id": 110051,
   "hero_name_language": "itemName_H051",
@@ -33,7 +33,7 @@
   "initLevel": 1,
   "peakRandom": 100,
   "active": 1,
-  "beginDate": 1924963200,
+  "beginDate": 0,
   "specialState": [],
   "talentStoneConsume": 127251,
   "graduationAward": 0
@@ -71,7 +71,7 @@
   "initLevel": 1,
   "peakRandom": 100,
   "active": 1,
-  "beginDate": 1924963200,
+  "beginDate": 0,
   "specialState": [],
   "talentStoneConsume": 127250,
   "graduationAward": 0

@@ -1,5 +1,5 @@
 {
- "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts.",
+ "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Released heroes and skins: tools/content_release.py.",
  "122004": {
   "id": 122004,
   "dropId": 122,
@@ -1936,6 +1936,66 @@
   "itemNum": 1,
   "ownFilter": 1,
   "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "108051": {
+  "id": 108051,
+  "dropId": 108,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 3,
+  "ownFilter": 2,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "109051": {
+  "id": 109051,
+  "dropId": 109,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 6,
+  "ownFilter": 2,
+  "levelFilter": 10,
+  "needOwnItem": 0
+ },
+ "110051": {
+  "id": 110051,
+  "dropId": 110,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 9,
+  "ownFilter": 2,
+  "levelFilter": 10,
+  "needOwnItem": 0
+ },
+ "111051": {
+  "id": 111051,
+  "dropId": 111,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 18,
+  "ownFilter": 2,
+  "levelFilter": 10,
+  "needOwnItem": 0
+ },
+ "106850": {
+  "id": 106850,
+  "dropId": 106,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 2,
+  "levelFilter": 10,
+  "needOwnItem": 0
+ },
+ "107850": {
+  "id": 107850,
+  "dropId": 107,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 2,
+  "ownFilter": 2,
+  "levelFilter": 10,
   "needOwnItem": 0
  }
 }

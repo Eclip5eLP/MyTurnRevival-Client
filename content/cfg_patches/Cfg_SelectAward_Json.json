@@ -1,5 +1,5 @@
 {
- "_comment": "Chosen Summon: Gold (selectId 104): the original list ended in September 2021; the later released gold cards, and the Soul Prism of each hero for players who own it. Skin selector: tools/content_skin_selector.py.",
+ "_comment": "Chosen Summon: Gold (selectId 104): the original list ended in September 2021; the later released gold cards, and the Soul Prism of each hero for players who own it. Skin selector: tools/content_skin_selector.py. Released heroes and skins: tools/content_release.py.",
  "104048": {
   "id": 104048,
   "selectId": 104,
@@ -107,6 +107,96 @@
   "ownFilter": 0,
   "selectIcon": "",
   "needOwnItem": 120249
+ },
+ "101501": {
+  "id": 101501,
+  "selectId": 101,
+  "itemId": 120250,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "101502": {
+  "id": 101502,
+  "selectId": 101,
+  "itemId": 127250,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120250
+ },
+ "103501": {
+  "id": 103501,
+  "selectId": 103,
+  "itemId": 120250,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "103502": {
+  "id": 103502,
+  "selectId": 103,
+  "itemId": 127250,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120250
+ },
+ "113017": {
+  "id": 113017,
+  "selectId": 113,
+  "itemId": 120250,
+  "itemNum": 3,
+  "ownFilter": 2,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "117003": {
+  "id": 117003,
+  "selectId": 117,
+  "itemId": 120250,
+  "itemNum": 3,
+  "ownFilter": 2,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "102511": {
+  "id": 102511,
+  "selectId": 102,
+  "itemId": 120251,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "102512": {
+  "id": 102512,
+  "selectId": 102,
+  "itemId": 127251,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120251
+ },
+ "104511": {
+  "id": 104511,
+  "selectId": 104,
+  "itemId": 120251,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 0
+ },
+ "104512": {
+  "id": 104512,
+  "selectId": 104,
+  "itemId": 127251,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "selectIcon": "",
+  "needOwnItem": 120251
  },
  "119001": {
   "id": 119001,
@@ -1398,16 +1488,16 @@
  "119144": {
   "id": 119144,
   "selectId": 119,
-  "itemId": 120325,
+  "itemId": 125196,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120207
+  "needOwnItem": 120250
  },
  "119145": {
   "id": 119145,
   "selectId": 119,
-  "itemId": 120361,
+  "itemId": 120325,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1416,16 +1506,16 @@
  "119146": {
   "id": 119146,
   "selectId": 119,
-  "itemId": 120378,
+  "itemId": 120361,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120211
+  "needOwnItem": 120207
  },
  "119147": {
   "id": 119147,
   "selectId": 119,
-  "itemId": 120379,
+  "itemId": 120378,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1434,7 +1524,7 @@
  "119148": {
   "id": 119148,
   "selectId": 119,
-  "itemId": 120380,
+  "itemId": 120379,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1443,16 +1533,16 @@
  "119149": {
   "id": 119149,
   "selectId": 119,
-  "itemId": 120328,
+  "itemId": 120380,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120218
+  "needOwnItem": 120211
  },
  "119150": {
   "id": 119150,
   "selectId": 119,
-  "itemId": 125014,
+  "itemId": 120328,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1461,7 +1551,7 @@
  "119151": {
   "id": 119151,
   "selectId": 119,
-  "itemId": 125015,
+  "itemId": 125014,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1470,16 +1560,16 @@
  "119152": {
   "id": 119152,
   "selectId": 119,
-  "itemId": 125044,
+  "itemId": 125015,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120223
+  "needOwnItem": 120218
  },
  "119153": {
   "id": 119153,
   "selectId": 119,
-  "itemId": 125045,
+  "itemId": 125044,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1488,16 +1578,16 @@
  "119154": {
   "id": 119154,
   "selectId": 119,
-  "itemId": 120332,
+  "itemId": 125045,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120225
+  "needOwnItem": 120223
  },
  "119155": {
   "id": 119155,
   "selectId": 119,
-  "itemId": 125053,
+  "itemId": 120332,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1506,7 +1596,7 @@
  "119156": {
   "id": 119156,
   "selectId": 119,
-  "itemId": 125054,
+  "itemId": 125053,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1515,16 +1605,16 @@
  "119157": {
   "id": 119157,
   "selectId": 119,
-  "itemId": 120311,
+  "itemId": 125054,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120227
+  "needOwnItem": 120225
  },
  "119158": {
   "id": 119158,
   "selectId": 119,
-  "itemId": 125061,
+  "itemId": 120311,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1533,7 +1623,7 @@
  "119159": {
   "id": 119159,
   "selectId": 119,
-  "itemId": 125062,
+  "itemId": 125061,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1542,7 +1632,7 @@
  "119160": {
   "id": 119160,
   "selectId": 119,
-  "itemId": 125063,
+  "itemId": 125062,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1551,7 +1641,7 @@
  "119161": {
   "id": 119161,
   "selectId": 119,
-  "itemId": 125064,
+  "itemId": 125063,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1560,16 +1650,16 @@
  "119162": {
   "id": 119162,
   "selectId": 119,
-  "itemId": 120312,
+  "itemId": 125064,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120229
+  "needOwnItem": 120227
  },
  "119163": {
   "id": 119163,
   "selectId": 119,
-  "itemId": 125070,
+  "itemId": 120312,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1578,7 +1668,7 @@
  "119164": {
   "id": 119164,
   "selectId": 119,
-  "itemId": 125071,
+  "itemId": 125070,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1587,7 +1677,7 @@
  "119165": {
   "id": 119165,
   "selectId": 119,
-  "itemId": 125072,
+  "itemId": 125071,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1596,7 +1686,7 @@
  "119166": {
   "id": 119166,
   "selectId": 119,
-  "itemId": 125073,
+  "itemId": 125072,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1605,7 +1695,7 @@
  "119167": {
   "id": 119167,
   "selectId": 119,
-  "itemId": 125194,
+  "itemId": 125073,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1614,16 +1704,16 @@
  "119168": {
   "id": 119168,
   "selectId": 119,
-  "itemId": 120333,
+  "itemId": 125194,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120231
+  "needOwnItem": 120229
  },
  "119169": {
   "id": 119169,
   "selectId": 119,
-  "itemId": 125079,
+  "itemId": 120333,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1632,7 +1722,7 @@
  "119170": {
   "id": 119170,
   "selectId": 119,
-  "itemId": 125080,
+  "itemId": 125079,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1641,7 +1731,7 @@
  "119171": {
   "id": 119171,
   "selectId": 119,
-  "itemId": 125081,
+  "itemId": 125080,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1650,7 +1740,7 @@
  "119172": {
   "id": 119172,
   "selectId": 119,
-  "itemId": 125082,
+  "itemId": 125081,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1659,16 +1749,16 @@
  "119173": {
   "id": 119173,
   "selectId": 119,
-  "itemId": 120301,
+  "itemId": 125082,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120237
+  "needOwnItem": 120231
  },
  "119174": {
   "id": 119174,
   "selectId": 119,
-  "itemId": 125112,
+  "itemId": 120301,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1677,7 +1767,7 @@
  "119175": {
   "id": 119175,
   "selectId": 119,
-  "itemId": 125113,
+  "itemId": 125112,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1686,7 +1776,7 @@
  "119176": {
   "id": 119176,
   "selectId": 119,
-  "itemId": 125114,
+  "itemId": 125113,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1695,16 +1785,16 @@
  "119177": {
   "id": 119177,
   "selectId": 119,
-  "itemId": 120302,
+  "itemId": 125114,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120243
+  "needOwnItem": 120237
  },
  "119178": {
   "id": 119178,
   "selectId": 119,
-  "itemId": 125140,
+  "itemId": 120302,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1713,7 +1803,7 @@
  "119179": {
   "id": 119179,
   "selectId": 119,
-  "itemId": 125141,
+  "itemId": 125140,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1722,7 +1812,7 @@
  "119180": {
   "id": 119180,
   "selectId": 119,
-  "itemId": 125142,
+  "itemId": 125141,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1731,7 +1821,7 @@
  "119181": {
   "id": 119181,
   "selectId": 119,
-  "itemId": 125143,
+  "itemId": 125142,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1740,16 +1830,16 @@
  "119182": {
   "id": 119182,
   "selectId": 119,
-  "itemId": 125156,
+  "itemId": 125143,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
-  "needOwnItem": 120247
+  "needOwnItem": 120243
  },
  "119183": {
   "id": 119183,
   "selectId": 119,
-  "itemId": 125157,
+  "itemId": 125156,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1758,7 +1848,7 @@
  "119184": {
   "id": 119184,
   "selectId": 119,
-  "itemId": 125158,
+  "itemId": 125157,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1767,7 +1857,7 @@
  "119185": {
   "id": 119185,
   "selectId": 119,
-  "itemId": 125159,
+  "itemId": 125158,
   "itemNum": 1,
   "ownFilter": 1,
   "selectIcon": "",
@@ -1775,6 +1865,15 @@
  },
  "119186": {
   "id": 119186,
+  "selectId": 119,
+  "itemId": 125159,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "selectIcon": "",
+  "needOwnItem": 120247
+ },
+ "119187": {
+  "id": 119187,
   "selectId": 119,
   "itemId": 125160,
   "itemNum": 1,
