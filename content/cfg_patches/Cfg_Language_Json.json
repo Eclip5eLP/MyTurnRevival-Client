@@ -8436,7 +8436,7 @@
   "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或 全體敵方正面狀態\r\n本回合下一張樂曲\r\n對整個一方生效",
   "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or all enemies' buffs.\r\nThe next melody this turn\r\naffects the whole side",
   "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\nこのターンの次の曲は\r\n片方の陣営全体に効果を与える",
-  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs aller Gegner.\r\nDie nächste Melodie in diesem\r\nZug trifft die ganze Seite"
+  "de": "<color=#fbc535>Wähle</color>: Banne Debuffs aller\r\nVerbündeten oder Buffs aller\r\nGegner. Die nächste Melodie\r\ndiesen Zug trifft die ganze Seite"
  },
  "skillDesc_extra_H038EX": {
   "id": "skillDesc_extra_H038EX",
@@ -8500,15 +8500,15 @@
   "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或 全體敵方正面狀態\r\n獲得隨機樂曲，費用 -1，本回合\r\n下一張樂曲對整個一方生效",
   "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or all enemies' buffs.\r\nGet a melody, cost -1. The next\r\nthis turn affects the whole side",
   "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\nランダムな曲（コスト -1）を得る\r\nこのターンの次の曲は陣営全体に効果",
-  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs aller Gegner.\r\nErhalte eine Melodie, Kosten -1. Die\r\nnächste trifft die ganze Seite"
+  "de": "<color=#fbc535>Wähle</color>: Banne Debuffs aller Verbündeten\r\noder Buffs aller Gegner.\r\nErhalte eine Melodie, Kosten -1. Die\r\nnächste diesen Zug trifft die ganze Seite"
  },
  "skillDesc_H038C2_T2": {
   "id": "skillDesc_H038C2_T2",
   "zh": "对一名敌方造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合下一张\r\n乐曲对整个一方生效",
   "zht": "對一名敵方造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合下一張\r\n樂曲對整個一方生效",
-  "en": "Deal {0} damage to an enemy\r\n(double below half HP).\r\nIf it kills, the next melody\r\nthis turn affects the whole side",
+  "en": "Deal {0} damage to an enemy\r\n(double below half HP). Kill:\r\nthe next melody this turn\r\naffects the whole side",
   "ja": "敵1体に {0} ダメージを与える\r\n（HPが半分未満なら2倍）\r\n倒した場合、このターンの次の曲は\r\n陣営全体に効果を与える",
-  "de": "Füge einem Gegner {0} Schaden zu\r\n(doppelt unter halben HP).\r\nStirbt er, trifft die nächste Melodie\r\nin diesem Zug die ganze Seite"
+  "de": "{0} Schaden (doppelt unter\r\nhalben HP). Stirbt das Ziel,\r\ntrifft die nächste Melodie\r\ndiesen Zug die ganze Seite"
  },
  "skillDesc_H038C1_T3": {
   "id": "skillDesc_H038C1_T3",
@@ -8516,7 +8516,7 @@
   "zht": "給予一名友方 {0} 能量\r\n若為其他友方\r\n自身也獲得 {0} 能量",
   "en": "Give an ally {0} Energy.\r\nIf it is another hero,\r\nthis hero gains {0} too",
   "ja": "味方1体に {0} エネルギーを付与\r\n他の味方の場合\r\n自身も {0} 得る",
-  "de": "Verleihe einem Verbündeten\r\n{0} Energie. Ist es ein anderer\r\nHeld, erhält dieser Held auch {0}"
+  "de": "Verleihe einem Verbündeten\r\n{0} Energie. Ist es ein\r\nanderer Held, erhält\r\ndieser Held auch {0}"
  },
  "skillDesc_H038C3_T3": {
   "id": "skillDesc_H038C3_T3",
@@ -8524,7 +8524,7 @@
   "zht": "回復一名友方 {0} 生命\r\n若為其他友方\r\n自身也回復 {0} 生命",
   "en": "Heal an ally for {0} HP.\r\nIf it is another hero,\r\nheal this hero for {0} too",
   "ja": "味方1体のHPを {0} 回復\r\n他の味方の場合\r\n自身も {0} 回復",
-  "de": "Heile einen Verbündeten um\r\n{0} HP. Ist es ein anderer Held,\r\nheile auch diesen Helden um {0}"
+  "de": "Heile einen Verbündeten um\r\n{0} HP. Ist es ein anderer\r\nHeld, heile auch\r\ndiesen Helden um {0}"
  },
  "HeroTalent_name_110050001": {
   "id": "HeroTalent_name_110050001",
