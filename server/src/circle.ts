@@ -766,7 +766,8 @@ export function registerCircle() {
   on(1950, (s, req, hdr) => {
     const r = req as { status?: number; tweetId?: string; batteType?: number; content?: string };
     const p = loadPlayer(s.userId);
-    const fail = () => s.send(1950, { status: n(r.status), time: 0, tweetId: '' }, { uid: hdr.uid, errcode: 1 });
+    // errcode = the Cfg_Language text of the notice
+    const fail = (errcode = 1) => s.send(1950, { status: n(r.status), time: 0, tweetId: '' }, { uid: hdr.uid, errcode });
     if (!p) return fail();
     if (n(r.status) === 2) {
       dropPost(s.userId);
@@ -774,8 +775,10 @@ export function registerCircle() {
     }
     const bt = n(r.batteType) || 3;
     expire();
-    if (matchesStopped()) return s.send(1950, { status: 1, time: 0, tweetId: '' }, { uid: hdr.uid, errcode: 160520 });
-    if (!POST_TYPES.has(bt) || activeBattle(s.userId) || duelsMsg(s.userId).length || today(s.userId).duels >= DAILY_DUELS() || tooSoon(s.userId, 'duel', 5000)) return fail();
+    if (matchesStopped()) return fail(160520);
+    if (!POST_TYPES.has(bt) || activeBattle(s.userId)) return fail();
+    if (today(s.userId).duels >= DAILY_DUELS()) return fail(160523);
+    if (duelsMsg(s.userId).length || tooSoon(s.userId, 'duel', 5000)) return fail(160524);
     today(s.userId).duels++;
     const lineup = p.lineups.find((l) => l.used === 1 && l.itype === 1) ?? p.lineups[0];
     const side: Side = { uid: s.userId, items: lineup?.itemsid ?? [], lineup: (lineup?.members ?? []).map((m) => {
@@ -796,7 +799,7 @@ export function registerCircle() {
     const tw = findTweet(id);
     const f = tw?.fight;
     if (!tw || tw.type !== DUEL || tw.lobby || !f || f.status !== 1 || tw.uid === s.userId || !sessionOf(tw.uid)) {
-      return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 1 });
+      return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 160521 });
     }
     if (matchesStopped()) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 160520 });
     const publisher = tw.uid;
@@ -814,7 +817,7 @@ export function registerCircle() {
       expire();
       for (const h of postHooks) h(publisher);
     });
-    if (!ok) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 2 });
+    if (!ok) return s.send(1951, { tweetId: id }, { uid: hdr.uid, errcode: 160522 });
     pairing.add(id);
     dropPost(s.userId); // the accepter's own waiting post
     f.status = 2;

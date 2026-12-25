@@ -64,6 +64,9 @@ namespace Revival.Game
                 if (canvas == null || !layer.gameObject.activeInHierarchy || canvas.sortingOrder < order) continue;
                 if (layer.GetComponentInChildren<UIMainUITopBars>() == null) continue;
                 order = canvas.sortingOrder;
+                // the screen's own inner canvases (the home screen's buttons) lie above it, below the next window (10 further)
+                foreach (Canvas inner in layer.GetComponentsInChildren<Canvas>())
+                    if (inner.overrideSorting && inner.sortingOrder < canvas.sortingOrder + 9) order = Mathf.Max(order, inner.sortingOrder);
                 _home = layer.name.StartsWith("UI_Lobby_Main_Prefab");
             }
             return order < 0 ? -1 : order + 1;

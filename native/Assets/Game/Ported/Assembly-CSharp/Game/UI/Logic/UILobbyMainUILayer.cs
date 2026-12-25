@@ -995,7 +995,7 @@ namespace Game.UI.Logic
 			_triggeredScore = true;
 		}
 
-		[EventMethod("FriendController.RefreshMomentListEvent")]
+		[EventMethod("FriendController.RefreshMomentListEvent", "FriendController.RemoveMomentEvent")] // REVIVAL: also when a post is deleted
 		private void OnRefreshMomentListEvent(params object[] param)
 		{
 			if (param != null && param.Length != 0 && (MomentModel.CircleType)param[0] == MomentModel.CircleType.WorldChannel)

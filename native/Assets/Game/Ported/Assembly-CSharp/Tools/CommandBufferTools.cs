@@ -20,9 +20,12 @@ namespace Tools
 			int halfHeight = height >> 1;
 			RenderTexture blur1 = RenderTexture.GetTemporary(halfWidth, halfHeight, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
 			RenderTexture blur2 = RenderTexture.GetTemporary(halfWidth, halfHeight, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
-			// REVIVAL 2026-12-09: on APIs whose textures start at the top (Vulkan, D3D11, Metal) the blurred background came out upside
-			// down behind blur popups (Season Pass rewards; the original ran on GLES only). The copy is flipped back here.
-			if (SystemInfo.graphicsUVStartsAtTop)
+			// REVIVAL: the blurred background came out upside down behind blur popups on Vulkan (2026-12-09; the original ran on GLES
+			// only): the copy is flipped back here. Not on Direct3D: there it is the right way up, and this flip turned it over (2026-12-25).
+			// Test on Windows needs a real window: -batchmode draws into a texture and shows it differently.
+			GraphicsDeviceType api = SystemInfo.graphicsDeviceType;
+			bool direct3D = api == GraphicsDeviceType.Direct3D11 || api == GraphicsDeviceType.Direct3D12;
+			if (SystemInfo.graphicsUVStartsAtTop && !direct3D)
 			{
 				commandBuffer.Blit(screen, blur1, new Vector2(1f, -1f), new Vector2(0f, 1f));
 			}

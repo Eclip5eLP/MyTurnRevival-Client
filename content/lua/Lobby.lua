@@ -445,9 +445,10 @@ function M:TableCard(parent, i, t, x, y)
 			G:Label(box, '+', 0, 15, 60, 60, 44, CREAM)
 			fit(G:Label(box, T('free'), 0, -48, 110, 28, 18, SAND), 11)
 		end
-		local hit = box.gameObject:AddComponent(typeof(UnityEngine.UI.Image))
-		hit.color = Color.New(1, 1, 1, 0.004)
-		UI.OnClick(box.gameObject:AddComponent(typeof(UnityEngine.UI.Button)), function()
+		-- over everything else: the portrait is a button of its own and took the taps
+		local hit = UI.Rect(box, 'Tap', 0, 0, 104, 146, Color.New(1, 1, 1, 0.004))
+		img(hit).raycastTarget = true
+		UI.OnClick(hit.gameObject:AddComponent(typeof(UnityEngine.UI.Button)), function()
 			if t.state ~= 0 or ((uid or 0) > 0 and uid ~= myId()) then return UI.Profile(uid, nil) end
 			UI.Send(9164, 'Protocol.request9164', { table = i, seat = seat })
 		end)
@@ -550,7 +551,7 @@ function M:BarRow(k, tag, w)
 	return row, t
 end
 -- at the right end of the other screens' top bar: an icon and a few characters
-function M:SmallRow(y, path, fn)
+function M:SmallRow(y, path, fn, cross)
 	local row = UI.Box(self.bar.transform, 'Small', 0, 0, 104, 30)
 	local rt = UI.RT(row)
 	rt.anchorMin, rt.anchorMax, rt.pivot = Vector2.New(1, 1), Vector2.New(1, 1), Vector2.New(1, 1)
@@ -558,8 +559,14 @@ function M:SmallRow(y, path, fn)
 	icon(row, path, -36, 0, 24)
 	local t = fit(Guild:Label(row, '', 16, 0, 72, 28, 19, SAND, LEFT), 12)
 	t.raycastTarget = false
-	img(UI.Rect(row, 'Tap', 0, 0, 104, 30, Color.New(1, 1, 1, 0.004))).raycastTarget = true
-	UI.OnClick(UI.Path(row, 'Tap').gameObject:AddComponent(typeof(UnityEngine.UI.Button)), fn)
+	-- cross: only it takes the tap
+	if cross then
+		UI.Place(t.transform, 0, 0, 40, 28)
+		Guild:Label(row, '×', 38, 1, 28, 28, 26, CREAM).raycastTarget = false
+	end
+	local tap = UI.Rect(row, 'Tap', cross and 36 or 0, 0, cross and 40 or 104, 30, Color.New(1, 1, 1, 0.004))
+	img(tap).raycastTarget = true
+	UI.OnClick(tap.gameObject:AddComponent(typeof(UnityEngine.UI.Button)), fn)
 	return t
 end
 function M:PaintBar()
@@ -588,7 +595,7 @@ function M:PaintBar()
 		clear(self.bar.transform)
 		self.postText, self.lobbyText = nil, nil
 		if Guild:Parts() == nil then return end
-		local menu, open = function() M:Menu() end, function() M:Open() end
+		local cancel, open = function() Revival.Game.BattleRooms.CancelPost() end, function() M:Open() end
 		if home then
 			local y = -76
 			if waiting then
@@ -599,8 +606,8 @@ function M:PaintBar()
 				Guild:Label(row, '×', 98, 1, 40, 36, 30, CREAM).raycastTarget = false
 				local hit = UI.Rect(row, 'Cancel', 98, 0, 44, 38, Color.New(1, 1, 1, 0.004))
 				img(hit).raycastTarget = true
-				UI.OnClick(hit.gameObject:AddComponent(typeof(UnityEngine.UI.Button)), function() Revival.Game.BattleRooms.CancelPost() end)
-				UI.OnClick(row, menu)
+				UI.OnClick(hit.gameObject:AddComponent(typeof(UnityEngine.UI.Button)), cancel)
+				UI.OnClick(row, function() end) -- only the cross does something
 				y = y - 40
 			end
 			if self.lobby ~= nil then
@@ -611,7 +618,7 @@ function M:PaintBar()
 			end
 		else
 			local two = waiting and self.lobby ~= nil
-			if waiting then self.postText = self:SmallRow(two and -1 or -14, SPR.swords, menu) end
+			if waiting then self.postText = self:SmallRow(two and -1 or -14, SPR.swords, cancel, true) end
 			if self.lobby ~= nil then self.lobbyText = self:SmallRow(two and -29 or -14, SPR.people, open) end
 		end
 	end

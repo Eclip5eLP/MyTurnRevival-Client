@@ -105,6 +105,38 @@
   "en": "Ranked Mode",
   "ja": "ランクマッチ"
  },
+ "160521": {
+  "id": "160521",
+  "zh": "这个对战帖已失效。",
+  "zht": "這則對戰貼文已失效。",
+  "en": "This battle post is no longer available.",
+  "ja": "この対戦募集はすでに終了しています。",
+  "de": "Diesen Kampf-Post gibt es nicht mehr."
+ },
+ "160522": {
+  "id": "160522",
+  "zh": "对方正在忙，请稍后再试。",
+  "zht": "對方正在忙，請稍後再試。",
+  "en": "This player is busy right now. Try again later.",
+  "ja": "相手は今対戦できません。後でもう一度お試しください。",
+  "de": "Dieser Spieler ist gerade beschäftigt. Versuch es später noch einmal."
+ },
+ "160523": {
+  "id": "160523",
+  "zh": "今天的对战帖次数已用完。",
+  "zht": "今天的對戰貼文次數已用完。",
+  "en": "You've used all your battle posts for today.",
+  "ja": "今日の対戦募集の回数を使い切りました。",
+  "de": "Du hast alle Kampf-Posts für heute verbraucht."
+ },
+ "160524": {
+  "id": "160524",
+  "zh": "请稍等再发布对战帖。",
+  "zht": "請稍候再發布對戰貼文。",
+  "en": "Please wait a moment before posting again.",
+  "ja": "少し待ってからもう一度募集してください。",
+  "de": "Bitte warte kurz, bevor du wieder postest."
+ },
  "160520": {
   "id": "160520",
   "zh": "维护即将开始，结束前无法进行新的对战。",

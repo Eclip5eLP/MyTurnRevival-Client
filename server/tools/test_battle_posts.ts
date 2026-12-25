@@ -41,7 +41,7 @@ await A.login();
 p = await post(A);
 B.send(1951, { tweetId: p.id }); C.send(1951, { tweetId: p.id });
 const [b, c] = await Promise.all([B.wait(1951), C.wait(1951)]);
-check((b.err === 0) !== (c.err === 0), 'two accept at once: one gets it');
+check((b.err === 0) !== (c.err === 0) && Math.max(b.err, c.err) === 160521, 'two accept at once: one gets it, the other one is told that the post is gone');
 const W = b.err === 0 ? B : C;
 await Promise.all([A, W].map((x) => x.wait(1913, (f) => f.body.status === 7)));
 check((await inFeed(p.id))?.battleMsgs?.status === 2, 'the post says getting ready');

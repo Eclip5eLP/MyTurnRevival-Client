@@ -379,6 +379,7 @@ namespace Game.UI.Logic
 		{
 			if (AcceptButton != null)
 			{
+				AcceptButton.interactable = enabled; // REVIVAL: 2.1 only painted it grey; one's own post answered a tap with an error
 				AcceptButton.image.sprite = enabled ? AcceptButton.spriteState.highlightedSprite : AcceptButton.spriteState.disabledSprite;
 			}
 			if (AcceptButtonTxt != null)
