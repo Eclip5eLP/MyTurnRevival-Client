@@ -21,9 +21,19 @@ check(![125195].some((i) => isReleased(i)), 'Moonlit Hare is not');
 const pool = (d: number, item: number) => Object.values(table('Cfg_Drop_Json')).find((r) => Number(r.dropId) === d && Number(r.itemId) === item) as { itemNum: number } | undefined;
 check([106, 107, 108, 109, 110, 111].every((d) => pool(d, SUE)?.itemNum === pool(d, 120244)?.itemNum), 'Sue is in every Silver pool with the copies of a Silver hero');
 check([108, 109, 110, 111].every((d) => pool(d, KYLIN)?.itemNum === pool(d, 120248)?.itemNum), 'Kylin is in every pool of a Gold hero');
-const seen = new Set<number>();
-for (let i = 0; i < 6000; i++) for (const g of resolveAward(i % 2 ? 106 : 108)) seen.add(g.itemId);
-check(seen.has(SUE) && seen.has(KYLIN), 'both really come out of the summons');
+// the real Cosmic Summon: ten at a time until both came
+const { draw } = await import('../src/shop.ts');
+const { addItem } = await import('../src/players.ts');
+const s = getOrCreatePlayer(990002, { uuid: 'y', deviceUuid: 'y', nickname: 'y' });
+let tens = 0;
+const got = (i: number) => s.items.some((x) => x.itemid === i && x.itemnum > 0);
+while (!(got(SUE) && got(KYLIN)) && tens < 3000) { addItem(s, 120608, 10); draw(s, 27, 2); tens++; }
+check(got(SUE) && got(KYLIN), `both came out of the Cosmic Summon (${tens} x 10 summons)`);
+// every released hero is in the Star or the Cosmic Summon
+const inSummons = new Set(Object.values(table('Cfg_Drop_Json')).filter((r) => [10021, 10023, 10271, 10273].includes(Number(r.dropId))).map((r) => Number(r.itemId)));
+const missing = Object.values(table('Cfg_Item_Json')).filter((i) => Number(i.itemType) === 3 && isReleased(Number(i.itemId)) && [2, 3].includes(Number(table('Cfg_Hero_Json')[Number(i.para1)]?.rare))
+  && Number(table('Cfg_Hero_Json')[Number(i.para1)]?.active) === 1 && !inSummons.has(Number(i.itemId))).map((i) => i.itemId);
+check(!missing.length, `no released Silver or Gold hero is missing from the summons ${missing}`);
 check(pool(125, 125197)?.itemNum === 1, 'Endless Winter is among the random skins of the shop');
 const box = (id: number, item: number) => Object.values(table('Cfg_SelectAward_Json')).filter((r) => Number(r.selectId) === id && (Number(r.itemId) === item || Number(r.needOwnItem) === item)).length;
 check([101, 103].every((b) => box(b, SUE) === 2 && !box(b, KYLIN)) && [102, 104].every((b) => box(b, KYLIN) === 2 && !box(b, SUE)), 'Silver boxes offer Sue, Gold boxes Kylin (card or Soul Prism)');

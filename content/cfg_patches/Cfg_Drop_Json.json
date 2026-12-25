@@ -2007,5 +2007,25 @@
   "ownFilter": 1,
   "levelFilter": 0,
   "needOwnItem": 120248
+ },
+ "10273850": {
+  "id": 10273850,
+  "dropId": 10273,
+  "itemId": 120250,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10271851": {
+  "id": 10271851,
+  "dropId": 10271,
+  "itemId": 120251,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
  }
 }
