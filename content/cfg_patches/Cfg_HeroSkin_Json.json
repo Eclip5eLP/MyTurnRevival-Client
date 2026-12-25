@@ -1,5 +1,5 @@
 {
- "_comment": "Heroes 111001-111011 (H1001-H1011) exist in the 2.1 Cfg_Hero but have no skins in any recovered cfg; CardModel.HeroCard.InitSkin crashes on them at login. Hidden placeholder skins (isActive 0) copied from H001 S0. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Kylin's skin Moon Rabbit: tools/content_moon_skin.py.",
+ "_comment": "Heroes 111001-111011 (H1001-H1011) exist in the 2.1 Cfg_Hero but have no skins in any recovered cfg; CardModel.HeroCard.InitSkin crashes on them at login. Hidden placeholder skins (isActive 0) copied from H001 S0. Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Kylin's skin Moonlit Hare: tools/content_moon_skin.py.",
  "1110010": {
   "id": 1110010,
   "order": 1,

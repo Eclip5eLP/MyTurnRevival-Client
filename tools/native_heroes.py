@@ -1,10 +1,11 @@
 """Hero art of our own (battle poses, character art, portrait) in the hero's bundles, without Unity.
 
-content/native/heroes/<H###_S#>/ holds
+content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, charl.png and charm.png at least)
   hero.json   {"units": <picture pixels per game unit in battle: 96 = as the originals, more = smaller on the board>,
                "head": [x, y], "middle": [x, y]    where head effects / hits land, in units from the spot on the ground,
-               "poses": {"Idle": [x, y], ...}}     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
-  charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285)
+               "poses": {"Idle": [x, y], ...},     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
+               "windows": [[x, y, w, h], ...]}     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
+  charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285 from the top left)
   charm.png   256 x 256: portrait (head about 150 px high, face at 133, 112)
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
   illustration.png   600 x 780, optional: a hero that has none (face and chest inside the window x 115-481, y 125-555 from the top)
@@ -47,11 +48,11 @@ def base_of(name: str) -> str:
 def heroes() -> dict:
     """{bundle: (kind, source folder or picture)}"""
     out = {}
-    for p in sorted(SRC.glob('*/hero.json')):
-        out.update({path.format(p.parent.name.lower()): (kind, p.parent) for kind, path in KINDS.items()})
-        if (p.parent / 'illustration.png').exists():
-            out[OTHERS['illustration'].format(p.parent.name.lower())] = ('illustration', p.parent / 'illustration.png')
-        out.update({OTHERS['card'].format(c.stem.lower()): ('card', c) for c in sorted(p.parent.glob('SglPic_Card_*.png'))})
+    for d in sorted(p for p in SRC.iterdir() if p.is_dir()):
+        out.update({path.format(d.name.lower()): (kind, d) for kind, path in KINDS.items() if (d / ('hero.json' if kind == 'char' else f'{kind}.png')).exists()})
+        if (d / 'illustration.png').exists():
+            out[OTHERS['illustration'].format(d.name.lower())] = ('illustration', d / 'illustration.png')
+        out.update({OTHERS['card'].format(c.stem.lower()): ('card', c) for c in sorted(d.glob('SglPic_Card_*.png'))})
     return out
 
 
@@ -62,13 +63,18 @@ def like(kind: str, src: Path) -> str:
     return KINDS[kind].format(base_of(src.name).lower())
 
 
+def spec_of(src: Path) -> dict:
+    f = src / 'hero.json'
+    return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+
+
 def source_hash(kind: str, src: Path) -> str:
     if kind in TEMPLATES:
         return hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.parent.name}:{src.name}'.encode() + src.read_bytes()).hexdigest()
-    spec = json.loads((src / 'hero.json').read_text(encoding='utf-8'))
+    spec = spec_of(src)
     h = hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.name}'.encode())  # a change of this tool makes them anew
-    if kind == 'char':
-        h.update(json.dumps(spec, sort_keys=True).encode())
+    if kind != 'charm':
+        h.update(json.dumps({k: v for k, v in spec.items() if (k == 'windows') == (kind == 'charl')}, sort_keys=True).encode())
     for f in ([f'{p}.png' for p in spec.get('poses', {})] if kind == 'char' else [f'{kind}.png']):
         h.update((src / f).read_bytes())
     return h.hexdigest()
@@ -182,7 +188,7 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
     from UnityPy.enums import TextureFormat
     from UnityPy.export.Texture2DConverter import image_to_texture2d
     from UnityPy.helpers.ResourceReader import get_resource_data
-    spec = json.loads((src / 'hero.json').read_text(encoding='utf-8'))
+    spec = spec_of(src)
     windows = content.parent.parent.name.startswith('Standalone')  # content = <platform>/Assetbundles/Android
     base, name = base_of(src.name), src.name
     env = UnityPy.load(str(content / like(kind, src)))
@@ -216,7 +222,7 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
         elif what == 'Sprite':
             n = pose(o)
             if kind != 'char':
-                w = WINDOWS[kind][int(n)]
+                w = ((spec.get('windows') if kind == 'charl' else None) or WINDOWS[kind])[int(n)]
                 quad(t, w, w[2] / 2, w[3] / 2, 120.0, art.size)
             elif n in poses:
                 quad(t, place[n], *poses[n], spec['units'], art.size)

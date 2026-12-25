@@ -1,5 +1,5 @@
 {
- "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moon Rabbit: tools/content_moon_skin.py.",
+ "_comment": "English fixes for Cfg_Language (official 2.1 strings that were left as pinyin or are wrong). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Images that exist in no build: Event_8_UnfinishedTask uses event 7's (the other task images of event 8 do; a white panel otherwise), and Traditional Chinese uses the Simplified image where its own is missing (event and summon titles, 2026-12-07). Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Kylin (tools/content_kylin.py): EX delay, Rule the World discount, Qi options and icons repaired; three talents. Flavor texts and portrait lines: tools/content_flavor.py. Kylin's skin Moonlit Hare: tools/content_moon_skin.py.",
  "UI_Lobby_MainLayer_Prefab_15": {
   "id": "UI_Lobby_MainLayer_Prefab_15",
   "zh": "纪 闻",
@@ -8384,35 +8384,35 @@
  },
  "itemName_H051_S1_X0": {
   "id": "itemName_H051_S1_X0",
-  "zh": "月宫玉兔",
-  "zht": "月宮玉兔",
-  "en": "Moon Rabbit",
-  "ja": "月の兎",
-  "de": "Mondhase"
+  "zh": "月下玉兔",
+  "zht": "月下玉兔",
+  "en": "Moonlit Hare",
+  "ja": "月夜の兎",
+  "de": "Mondscheinhase"
  },
  "itemDesc_H051_S1_X0": {
   "id": "itemDesc_H051_S1_X0",
-  "zh": "麒麟皮肤月宫玉兔",
-  "zht": "麒麟皮膚月宮玉兔",
-  "en": "Kylin skin: Moon Rabbit",
-  "ja": "麒麟スキン：月の兎",
-  "de": "Kylin-Skin: Mondhase"
+  "zh": "麒麟皮肤月下玉兔",
+  "zht": "麒麟皮膚月下玉兔",
+  "en": "Kylin skin: Moonlit Hare",
+  "ja": "麒麟スキン：月夜の兎",
+  "de": "Kylin-Skin: Mondscheinhase"
  },
  "itemName_portrait_H051_S1_X0": {
   "id": "itemName_portrait_H051_S1_X0",
-  "zh": "月宫玉兔头像",
-  "zht": "月宮玉兔頭像",
-  "en": "Moon Rabbit Portrait",
-  "ja": "月の兎",
-  "de": "Porträt: Mondhase"
+  "zh": "月下玉兔头像",
+  "zht": "月下玉兔頭像",
+  "en": "Moonlit Hare Portrait",
+  "ja": "月夜の兎",
+  "de": "Porträt: Mondscheinhase"
  },
  "itemDesc_portrait_H051_S1_X0": {
   "id": "itemDesc_portrait_H051_S1_X0",
-  "zh": "皮肤“月宫玉兔”的头像。",
-  "zht": "皮膚“月宮玉兔”的頭像。",
-  "en": "A portrait from the skin \"Moon Rabbit\".",
-  "ja": "スキン「月の兎」のアイコン。",
-  "de": "Ein Porträt aus dem Skin \"Mondhase\"."
+  "zh": "皮肤“月下玉兔”的头像。",
+  "zht": "皮膚“月下玉兔”的頭像。",
+  "en": "A portrait from the skin \"Moonlit Hare\".",
+  "ja": "スキン「月夜の兎」のアイコン。",
+  "de": "Ein Porträt aus dem Skin \"Mondscheinhase\"."
  },
  "skinTips_H051_S1_X0": {
   "id": "skinTips_H051_S1_X0",
