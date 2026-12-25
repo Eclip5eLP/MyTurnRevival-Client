@@ -16,14 +16,15 @@ const check = (ok: boolean, what: string) => { console.log(`${ok ? 'ok  ' : 'FAI
 const SUE = 120250, KYLIN = 120251, EVENT = 22;
 
 // ---- released
-check([110050, 110051].every((h) => Number(table('Cfg_Hero_Json')[h].beginDate) === 0) && [SUE, KYLIN, 125196].every((i) => isReleased(i)), 'Kylin, Sue and Sugar Melody are released');
-check(![125195, 125197].some((i) => isReleased(i)), 'Moonlit Hare and Endless Winter are not');
+check([110050, 110051].every((h) => Number(table('Cfg_Hero_Json')[h].beginDate) === 0) && [SUE, KYLIN, 125196, 125197].every((i) => isReleased(i)), 'Kylin, Sue, Sugar Melody and Endless Winter are released');
+check(![125195].some((i) => isReleased(i)), 'Moonlit Hare is not');
 const pool = (d: number, item: number) => Object.values(table('Cfg_Drop_Json')).find((r) => Number(r.dropId) === d && Number(r.itemId) === item) as { itemNum: number } | undefined;
 check([106, 107, 108, 109, 110, 111].every((d) => pool(d, SUE)?.itemNum === pool(d, 120244)?.itemNum), 'Sue is in every Silver pool with the copies of a Silver hero');
 check([108, 109, 110, 111].every((d) => pool(d, KYLIN)?.itemNum === pool(d, 120248)?.itemNum), 'Kylin is in every pool of a Gold hero');
 const seen = new Set<number>();
 for (let i = 0; i < 6000; i++) for (const g of resolveAward(i % 2 ? 106 : 108)) seen.add(g.itemId);
 check(seen.has(SUE) && seen.has(KYLIN), 'both really come out of the summons');
+check(pool(125, 125197)?.itemNum === 1, 'Endless Winter is among the random skins of the shop');
 const box = (id: number, item: number) => Object.values(table('Cfg_SelectAward_Json')).filter((r) => Number(r.selectId) === id && (Number(r.itemId) === item || Number(r.needOwnItem) === item)).length;
 check([101, 103].every((b) => box(b, SUE) === 2 && !box(b, KYLIN)) && [102, 104].every((b) => box(b, KYLIN) === 2 && !box(b, SUE)), 'Silver boxes offer Sue, Gold boxes Kylin (card or Soul Prism)');
 

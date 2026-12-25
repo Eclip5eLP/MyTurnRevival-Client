@@ -8936,11 +8936,11 @@
  },
  "itemDesc_selectOneSkin": {
   "id": "itemDesc_selectOneSkin",
-  "zh": "从已拥有英雄的未拥有皮肤中任选一个获得。若已全部拥有，则改为获得350个绮梦之羽",
-  "zht": "從已擁有英雄的未擁有皮膚中任選一個獲得。若已全部擁有，則改為獲得350個綺夢之羽",
-  "en": "Choose any skin you don't have yet, for a hero you own. If you already have them all, you receive 350 Fantasy Plumes instead.",
-  "ja": "所持しているヒーローの、まだ持っていないスキンを1つ選んで獲得。すべて所持している場合は、代わりに夢幻の羽を350枚獲得。",
-  "de": "Wähle einen beliebigen Skin, den du noch nicht hast, für einen Helden, den du besitzt. Hast du schon alle, erhältst du stattdessen 350 Traumfedern."
+  "zh": "从已拥有英雄的未拥有皮肤中任选一个获得。若已全部拥有，则改为获得1500个绮梦之羽",
+  "zht": "從已擁有英雄的未擁有皮膚中任選一個獲得。若已全部擁有，則改為獲得1500個綺夢之羽",
+  "en": "Choose any skin you don't have yet, for a hero you own. If you already have them all, you receive 1500 Fantasy Plumes instead.",
+  "ja": "所持しているヒーローの、まだ持っていないスキンを1つ選んで獲得。すべて所持している場合は、代わりに夢幻の羽を1500枚獲得。",
+  "de": "Wähle einen beliebigen Skin, den du noch nicht hast, für einen Helden, den du besitzt. Hast du schon alle, erhältst du stattdessen 1500 Traumfedern."
  },
  "cv_ja_H038": {
   "id": "cv_ja_H038",

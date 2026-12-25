@@ -36,7 +36,7 @@ p.items = p.items.filter((i) => i.itemid !== n(falcon.itemId));
 check('also when only the hero knows it', selectOption(SELECT, n(falcon.id), p) === null);
 for (const r of rows) if (n(r.needOwnItem) === n(falcon.needOwnItem)) p.roles[0].skins.push(n(items[n(r.itemId)].para1));
 const left = shapeDust(p, box, n(plumes.id));
-check(`everything owned: ${left?.items[0].num} Plumes`, left?.items[0].itemId === 120607 && left.items[0].num === 350);
+check(`everything owned: ${left?.items[0].num} Plumes`, left?.items[0].itemId === 120607 && left.items[0].num === 1500);
 check('the Silver hero box as before (an owned hero may be picked)', selectOption(101, 101001, mk([110001])) && selectOption(101, 101001, mk([n(items[120209].para1)])));
 
 const q = mk([110001]), mails = () => (q as unknown as { mails: { attachment: { itemId: number; num: number }[] }[] }).mails;

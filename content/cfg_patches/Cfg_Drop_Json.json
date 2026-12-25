@@ -1997,5 +1997,15 @@
   "ownFilter": 2,
   "levelFilter": 10,
   "needOwnItem": 0
+ },
+ "125901": {
+  "id": 125901,
+  "dropId": 125,
+  "itemId": 125197,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "levelFilter": 0,
+  "needOwnItem": 120248
  }
 }
