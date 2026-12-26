@@ -7,7 +7,7 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
                "windows": [[x, y, w, h], ...],     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
   charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285 from the top left)
   charm.png   256 x 256: portrait (head about 125 px high, hair top to chin, face at 131, 108)
-               "glow": [r, g, b]}                   the attack effect flashes the figure's outline in this colour (0-1): made from its attack pose.
+               "glow": [r, g, b]}                   the attack (and Hlokk's cast) effect flashes the figure's outline in this colour (0-1): made from that pose.
                                                    A copied effect flashes the hero it was copied from.
   Idle.png Atk.png Cast.png Hit.png   the figure's four battle poses, optional
                "attack": {"scale": [x, y], "life": seconds, "at": [x, y]}, optional: what flies off in an attack. Fixed values, never factors:
@@ -43,8 +43,9 @@ TEMPLATES = {'illustration': 'assets/hotres/sglpic/sglpic_illustration/sglpic_il
 WINDOWS = {'charl': [(0, 304, 1024, 720), (341, 421, 366, 430), (0, 573, 1024, 256), (258, 572, 766, 256), (439, 361, 153, 546), (261, 572, 537, 256), (0, 0, 1024, 1024)],
            'charm': [(0, 0, 256, 256), (0, 53, 256, 160), (53, 64, 160, 160), (35, 0, 200, 256), (30, 95, 192, 96)],
            'illustration': [(0, 0, 600, 780), (115, 225, 366, 430)], 'card': [(102, 24, 307, 208)]}
-# the attack effect: its outline's object and texture, the texture of what flies off
-ATTACK = {'H038': ('juese_guang1', 'Texture001', 'Texture000'), 'H051': ('juese_guang1', 'Texture001', 'Texture000'), 'H048': ('fanguang', 'Texture024', None)}
+# the effects that flash the figure's outline: the outline's object, its texture and pose for each effect; the texture of what flies off in an attack
+ATTACK = {'H038': ('juese_guang1', {'Texture001': 'Atk'}, 'Texture000'), 'H051': ('juese_guang1', {'Texture001': 'Atk'}, 'Texture000'),
+          'H048': ('fanguang', {'Texture024': 'Atk', 'Texture011': 'Cast'}, None)}
 SIZES = {'charl': (1024, 1024), 'charm': (256, 256), 'illustration': (600, 780), 'card': (512, 256)}
 
 
@@ -174,24 +175,33 @@ def outline(pose: Image.Image, colour) -> Image.Image:
 
 
 def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
-    """({path_id: new picture}, {path_id: (position, scale)}) of the attack effect: the outline lies exactly over the attack pose."""
-    obj, glow, sheet = ATTACK[src.name.split('_')[0]]
+    """({path_id: new picture}, {path_id: (position, scale)}) of the attack and cast effects: the outline lies exactly over its pose."""
+    obj, glows, sheet = ATTACK[src.name.split('_')[0]]
     objects = {o.path_id: o for o in env.objects}
-    atk = [o for o in env.objects if o.type.name == 'Sprite' and o.read().m_Name.endswith('_Atk')]
-    atk = next((o for o in atk if o.read_typetree()['m_RD']['settingsRaw'] & 1), atk[0])   # the packed one: cut out without its neighbours
-    t, moved = atk.read_typetree(), {}
-    if poses:
-        pose, (ax, ay) = Image.open(src / 'Atk.png').convert('RGBA'), poses['Atk']
-        ay += (Image.open(src / 'Idle.png').height - pose.height) / 2   # effects start at the middle of the standing pose, every pose stands on the ground
-    else:
-        pose = atk.read().image.convert('RGBA')
-        ax, ay = t['m_Pivot']['x'] * pose.width, t['m_Pivot']['y'] * pose.height
-    u = spec_of(src).get('units') or t['m_PixelsToUnits']
-    w, h, cx, cy = pose.width / u, pose.height / u, (pose.width / 2 - ax) / u, (pose.height / 2 - ay) / u   # the effect's origin is the sprite's anchor
+    tex = {o.read().m_Name.rsplit('_', 1)[1]: o.path_id for o in env.objects if o.type.name == 'Texture2D' and 'Atlas' not in o.read().m_Name and '_' in o.read().m_Name}
+    out, box, moved = {}, {}, {}
+    for glow, name in glows.items():
+        packed = [o for o in env.objects if o.type.name == 'Sprite' and o.read().m_Name.endswith(f'_{name}')]
+        packed = next((o for o in packed if o.read_typetree()['m_RD']['settingsRaw'] & 1), packed[0])   # the packed one: cut out without its neighbours
+        t = packed.read_typetree()
+        if poses:
+            pose, (ax, ay) = Image.open(src / f'{name}.png').convert('RGBA'), poses[name]
+            ay += (Image.open(src / 'Idle.png').height - pose.height) / 2   # effects start at the middle of the standing pose, every pose stands on the ground
+        else:
+            pose = packed.read().image.convert('RGBA')
+            ax, ay = t['m_Pivot']['x'] * pose.width, t['m_Pivot']['y'] * pose.height
+        u = spec_of(src).get('units') or t['m_PixelsToUnits']
+        box[tex[glow]] = pose.width / u, pose.height / u, (pose.width / 2 - ax) / u, (pose.height / 2 - ay) / u   # the effect's origin is the sprite's anchor
+        out[tex[glow]] = outline(pose, colour)
     for o in env.objects:
         if o.type.name != 'GameObject' or o.read_typetree()['m_Name'] != obj:
             continue
         parts = {objects[c['component']['m_PathID']].type.name: objects[c['component']['m_PathID']] for c in o.read_typetree()['m_Component']}
+        look = objects[parts['ParticleSystemRenderer'].read_typetree()['m_Materials'][0]['m_PathID']].read_typetree()['m_SavedProperties']['m_TexEnvs']
+        shown = dict(look)['_MainTex']['m_Texture']['m_PathID']
+        if shown not in box:
+            raise SystemExit(f'{src.name}: the outline {obj} shows a picture ATTACK does not name')
+        w, h, cx, cy = box[shown]
         size = parts['ParticleSystem'].read_typetree()['InitialModule']['startSize']['scalar']
         tr = parts['Transform'].read_typetree()
         up, x, y, sx, sy = tr['m_Father']['m_PathID'], 0.0, 0.0, 1.0, 1.0
@@ -200,8 +210,6 @@ def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
             x, y = p['m_LocalPosition']['x'] + x * p['m_LocalScale']['x'], p['m_LocalPosition']['y'] + y * p['m_LocalScale']['y']
             sx, sy, up = sx * p['m_LocalScale']['x'], sy * p['m_LocalScale']['y'], p['m_Father']['m_PathID']
         moved[parts['Transform'].path_id] = ((cx - x) / sx, (cy - y) / sy), (w / size / sx, h / size / sy)
-    tex = {o.read().m_Name.rsplit('_', 1)[1]: o.path_id for o in env.objects if o.type.name == 'Texture2D' and 'Atlas' not in o.read().m_Name and '_' in o.read().m_Name}
-    out = {tex[glow]: outline(pose, colour)}
     if sheet and (src / 'attack.png').exists():
         out[tex[sheet]] = Image.open(src / 'attack.png').convert('RGBA')
     return out, moved

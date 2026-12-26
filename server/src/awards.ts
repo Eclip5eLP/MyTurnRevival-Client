@@ -9,6 +9,7 @@ import { grantGlowspar, GLOWSPAR_ITEM } from './glowspar.ts';
 import { table, globalStr } from './cfg.ts';
 import { addItem, rolesOf, equipsOf, type PlayerRecord } from './players.ts';
 import { missingPortraits } from './portraits.ts';
+import { sessionOf } from './game.ts';
 import { log } from './log.ts';
 import { n } from './util.ts';
 
@@ -251,7 +252,12 @@ export function grant(p: PlayerRecord, items: ItemGrant[], depth = 0, keepGear =
     if ((type === 20 || type === 24) && depth === 0) log.warn(`user ${p.userId}: ${num} x ${itemId} (itemType ${type}) given without a pick`);
     const total = addItem(p, itemId, num);
     // a new hero or skin brings its portrait (portraits.ts); kept out of the reward list so a summon still shows its 1 / 10 cards
-    if (type === 3 || type === 8) for (const it of missingPortraits(p)) addItem(p, it, 1);
+    // and told to the client on its own: response1609's award goes into the bag without a popup (else the portrait shows only after the next login)
+    if (type === 3 || type === 8) for (const it of missingPortraits(p)) {
+      const bagitem = { itemid: it, itemnum: addItem(p, it, 1), flashCard: 0 };
+      sessionOf(p.userId)?.send(1609, { cheese: { award: { originAward: { bagitem: { ...bagitem, itemnum: 0 } }, realAward: { bagitem } },
+        cheeseUpdateTime: String(Math.floor(Date.now() / 1000)) } });
+    }
     // The client learns of a new (or changed) hero / gear only from AwardMsg.role / .equip (ItemModel.ParseAward(AwardMsg)): with
     // the bag count alone a summoned hero or gear stayed missing from the Collection until the next login. Skins update the hero.
     const heroId = type === 3 ? para : type === 8 ? n(table('Cfg_HeroSkin_Json')[para]?.heroId) : 0;

@@ -2,6 +2,7 @@
 // option (the client's picker sends the option row id); the picked hero card is given, never the box, and a claim without a
 // valid pick is refused (the day stays claimable). A box given before the fix is taken back once and the day reopens.
 import { getOrCreatePlayer } from '../src/players.ts';
+import { table } from '../src/cfg.ts';
 import { claim, repairSignInBoxes } from '../src/signin.ts';
 const BOX = 120628, ROW = 101002, CARD = 120213; // option row 101002 = Silver hero card 120213
 const yesterday = new Date(Date.now() - 86400_000).toISOString().slice(0, 10);
@@ -31,6 +32,16 @@ check(`repair takes the box back and reopens day 2 (box ${have(b, BOX)}, signIn 
 check('reclaiming day 2 with a pick works', !!claim(b, 0, ROW) && have(b, CARD) >= 1);
 repairSignInBoxes(b);
 check('repair runs once', (b as any).signIn.day === 2);
+
+// the Star Pick boxes (101 Silver, 102 Gold) offer every released hero of their rarity, and the Soul Prism of an owned one
+const items = table('Cfg_Item_Json'), now = Date.now() / 1000;
+for (const [box, rare] of [[101, 2], [102, 3], [103, 2], [104, 3]]) {
+  const rows = Object.values(table('Cfg_SelectAward_Json')).filter((r) => Number(r.selectId) === box);
+  const want = Object.values(table('Cfg_Hero_Json')).filter((h) => Number(h.rare) === rare && Number(h.beginDate) <= now)
+    .map((h) => Object.values(items).find((i) => Number(i.itemType) === 3 && Number(i.para1) === Number(h.hero_id) && Number(i.beginDate) <= now)).filter((i) => i);
+  const missing = want.filter((c) => rows.filter((r) => r.itemId === c!.itemId).length !== 1 || rows.filter((r) => r.needOwnItem === c!.itemId).length !== 1);
+  check(`box ${box} has all ${want.length} released heroes once${missing.length ? ': not ' + missing.map((c) => c!.itemId) : ''}`, want.length > 0 && !missing.length);
+}
 
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);
