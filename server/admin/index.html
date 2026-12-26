@@ -180,8 +180,8 @@ details summary { cursor: pointer; color: var(--muted); }
       <header><h2>Planned maintenance</h2><span id="pstate" class="pill"></span></header>
       <div id="pinfo" style="display:grid;gap:6px"></div>
       <div id="pform" style="display:grid;gap:12px">
-        <div class="row">
-          <label style="display:grid;gap:4px">Date and time (yours)<input id="pat" type="datetime-local"></label>
+        <div class="row" style="align-items:start">
+          <label style="display:grid;gap:4px"><span>Date and time (<span id="pzone"></span>)</span><input id="pat" type="datetime-local"><span class="hint" id="putc"></span></label>
           <label style="display:grid;gap:4px">Length in minutes (optional)<input id="pmin" type="number" min="0" max="1440" placeholder="open end" style="width:150px"></label>
         </div>
         <div class="switch"><button id="pinst" role="switch" aria-checked="false" aria-label="Install the prepared release"></button><span>Install the prepared release <span class="hint" id="prel"></span></span></div>
@@ -367,7 +367,7 @@ details summary { cursor: pointer; color: var(--muted); }
       <header><h2 id="nformtitle">New entry</h2></header>
       <input id="ntitle" placeholder="Title (the tab on the left of the board)" maxlength="120">
       <textarea id="ncontent" placeholder="Text" style="min-height:160px" maxlength="6000"></textarea>
-      <div class="row"><label>From <input id="nstart" type="datetime-local"></label><label>Until <input id="nend" type="datetime-local"></label><span class="hint">empty = always / never ends</span></div>
+      <div class="row"><label>From <input id="nstart" type="datetime-local"></label><label>Until <input id="nend" type="datetime-local"></label><span class="hint">time zone: <span id="nzone"></span>; empty = always / never ends</span></div>
       <div class="row"><input id="nimg" placeholder="Picture URL (optional, https)" style="flex:1"><input id="nlink" placeholder="Link when the picture is tapped (optional)" style="flex:1"></div>
       <div class="row"><button class="b gold" id="nsave">Add entry</button><button class="b wood" id="ncancel" hidden>Cancel editing</button></div>
     </section>
@@ -425,6 +425,9 @@ details summary { cursor: pointer; color: var(--muted); }
   const table = (head, rows, empty) => `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.join('') : `<tr><td colspan="${head.length}" class="empty">${empty}</td></tr>`}</tbody>`;
   const tile = (n, l) => `<div class="tile"><b>${esc(n)}</b><span>${esc(l)}</span></div>`;
   const when = (t) => (t ? new Date(t).toLocaleString() : '');
+  // the zone the date fields are in (the browser's), with its offset on that day
+  const zone = (d = new Date()) => { const m = -d.getTimezoneOffset(), a = Math.abs(m); return `${Intl.DateTimeFormat().resolvedOptions().timeZone}, UTC${m < 0 ? '-' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''}`; };
+  const utc = (t) => new Date(t).toLocaleString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' UTC';
 
   async function api(method, path, body) {
     const r = await fetch(base + path, { method, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -541,7 +544,7 @@ details summary { cursor: pointer; color: var(--muted); }
     if (ptFor !== (live ? plan.id : '')) { ptFor = live ? plan.id : ''; ptTouched.clear(); if (!live) defaultPlanTexts(); }
     if (live) { ptSeq++; $('ptexts').hidden = false; $('ptexts').style.display = 'grid'; showMail(plan.gift.length); fillTexts(plan.texts); }
     const inst = plan?.installed ? (plan.installed.ok ? 'Release installed' : `<b style="color:#ff9c86">Release NOT installed: ${esc(plan.installed.text)}. The old version is running.</b>`) : plan?.install ? 'Installs the prepared release' : '';
-    $('pinfo').innerHTML = !plan || plan.state === 'cancelled' ? '' : `<div><b>${when(plan.at)}</b>${plan.minutes ? `, ${plan.untilInstalled ? 'about ' : ''}${plan.minutes} minutes` : ''}${plan.untilInstalled ? ', only as long as needed' : plan.minutes ? '' : ', until ended by hand'}</div>`
+    $('pinfo').innerHTML = !plan || plan.state === 'cancelled' ? '' : `<div><b>${when(plan.at)}</b> (${zone(new Date(plan.at))}; ${utc(plan.at)})${plan.minutes ? `, ${plan.untilInstalled ? 'about ' : ''}${plan.minutes} minutes` : ''}${plan.untilInstalled ? ', only as long as needed' : plan.minutes ? '' : ', until ended by hand'}</div>`
       + [inst, plan.gift.length ? `Gift: ${plan.gift.map((g) => `${g.itemId} x ${g.num}`).join(', ')}${plan.mailed ? ` (sent to ${plan.mailed} players)` : ''}` : '', plan.doneAt ? `Open again since ${when(plan.doneAt)}` : ''].filter(Boolean).map((t) => `<div>${t}</div>`).join('');
     $('prel').textContent = release ? `ready: ${release.commit}, prepared ${release.at}${release.client ? `, game update ${release.client}` : ''}${release.website ? `, ${release.website} website files` : ''}` : 'none is prepared';
     $('pinst').disabled = !release; if (!release) { flip('pinst', false); flip('puntil', false); }
@@ -553,6 +556,8 @@ details summary { cursor: pointer; color: var(--muted); }
   $('puntil').onclick = () => flip('puntil', !isOn('puntil'));
   $('pgift').onclick = () => { flip('pgift', !isOn('pgift')); $('pitems').hidden = !isOn('pgift'); defaultPlanTexts(); };
   for (const id of ['pat', 'pmin', 'pitems']) $(id).onchange = () => defaultPlanTexts();
+  const showZone = () => { const t = new Date($('pat').value), ok = !isNaN(t); $('pzone').textContent = zone(ok ? t : undefined); $('putc').textContent = ok ? `= ${utc(t)}` : ''; };
+  $('pat').addEventListener('input', showZone); showZone(); $('nzone').textContent = zone();
   $('pgo').onclick = async () => {
     const { at, minutes, gift } = planInput();
     if (!at) return toast('Pick a date and time');
