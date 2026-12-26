@@ -9155,5 +9155,13 @@
   "en": "<color=#fbc535>Choose</color>: Dispel all allies' debuffs or dispel all enemies' buffs. Gain a random <color=#fbc536>Skill card</color> of this hero that costs 1 less. This hero's next <color=#fbc536>Skill card</color> this turn targets all allies or all enemies.",
   "ja": "<color=#fbc535>選択</color>：味方全体のデバフを解除、または敵全体のバフを解除する。このヒーローのランダムな<color=#fbc536>スキルカード</color>を1枚得る（コスト -1）。このターン、このヒーローの次の<color=#fbc536>スキルカード</color>は味方全体または敵全体を対象にする。",
   "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller Verbündeten oder die Buffs aller Gegner. Erhalte eine zufällige <color=#fbc536>Skillkarte</color> dieses Helden, die 1 weniger kostet. Die nächste <color=#fbc536>Skillkarte</color> dieses Helden in diesem Zug zielt auf alle Verbündeten oder alle Gegner."
+ },
+ "skillState_desc_105131": {
+  "id": "skillState_desc_105131",
+  "zh": "攻击卡或技能卡使自身获得 10 能量",
+  "zht": "攻擊卡或技能卡使自身獲得 10 能量",
+  "en": "Attack cards and Skill cards give you 10 Energy.",
+  "ja": "攻撃カードとスキルカードの使用時、10エネルギーを得る。",
+  "de": "Angriffskarten und Skillkarten verleihen 10 Energie."
  }
 }

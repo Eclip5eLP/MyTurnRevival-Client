@@ -3874,5 +3874,22 @@
   ],
   "hitAnim": "",
   "showInterval": 0.25
+ },
+ "3513101": {
+  "id": 3513101,
+  "effect_id": 205131,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "a=10;",
+  "para3": "addCellAnger(target,a);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
  }
 }

@@ -82,7 +82,7 @@ for (const [id, cost, shield] of [[105150, 5, 0], [105151, 4, ATK]] as const) {
     x.play(105110, 'B_1');
     const dmg = h0 - x.foes[0].hpNow, en = x.k.anger - a0, sh = x.shield(x.k) - s0;
     check(`Qi ${q}: Attack ${dmg}, Energy ${en}, Shield ${sh}, Wave costs ${mp}`,
-      dmg === (q === 105133 ? 2 * ATK : ATK) && en === (q === 105131 ? 40 : 20) && sh === (q === 105134 ? 2 * ATK : 0) && mp === (q === 105132 ? 2 : 3));
+      dmg === (q === 105133 ? 2 * ATK : ATK) && en === (q === 105131 ? 30 : 20) && sh === (q === 105134 ? 2 * ATK : 0) && mp === (q === 105132 ? 2 : 3));
   }
 }
 {
