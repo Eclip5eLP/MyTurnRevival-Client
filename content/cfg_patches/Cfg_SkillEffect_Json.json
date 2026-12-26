@@ -2790,5 +2790,40 @@
   "hitAudio": [],
   "hitAnim": "",
   "showInterval": 0.0
+ },
+ "2201117": {
+  "id": 2201117,
+  "effect_id": 102011,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//落雷结算\nshowId=showPkgId();\nshowPkgStart(showId);\ntarget=[target1];\nif(count>0){\ntarget=[target1,target2];\n}\nfor(t:target){\n//结算目标落雷\n    states1=getCellAttr(t,states);\n    states2=stateFilter(states1,stateId,EQ,102021);\n    n=size(states2);\n    if(n>0){\n    states3=diff(states1,states2);\n    state1=head(states2);\n    value1=head(getStateAttr(state1,seqValue));\n    setCellAttr(t,states,states3);\n    delayDamage(t,value1,state1);\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgThunder/Hero_Com_Hit_DmgThunder.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgThunder_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2392101": {
+  "id": 2392101,
+  "effect_id": 103921,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "showId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n//结算唤星师技能2延时伤害\n    states1=getCellAttr(t,states);\n    states2=stateFilter(states1,stateId,EQ,103941);\n    n=size(states2);\n    if(n>0){\n    states3=diff(states1,states2);\n    state1=head(states2);\n    value1=head(getStateAttr(state1,seqValue));\n    setCellAttr(t,states,states3);\n    delayDamage(t,value1,state1);\n    }\n}\nshowPkgEnd(showId);",
+  "hitFx": [
+   "Assets/HotRes/Char/Char_H015_S0/Char_H015_S0_X0_C4_b_HitVFX.prefab",
+   ""
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Bomb_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
  }
 }

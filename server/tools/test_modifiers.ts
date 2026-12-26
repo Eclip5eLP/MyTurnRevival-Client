@@ -77,6 +77,26 @@ for (const [name, hero, skill] of [['Meteor Shower', 110039, 103940], ['Curse of
   check(`${name} with Vulnerable both times ${d(14, true, true)} (+25% once)`, d(14, true, true) === Math.ceil(full * 1.25));
 }
 
+// Delay damage set off early counts Bolster / Vulnerable like a normal landing: Astral Blast with talent 1 (103921) and the Stormbringer's talent
+// Attack (102011) had scripts of their own, which ignored them since the change above (live report 2026-12-26).
+function setOff(hero: number, delay: number, trigger: number, state: number, stored: boolean) {
+  const { e, A, B } = setup(`so${trigger}${state}${stored}`, hero);
+  const c = B.cells[0];
+  if (stored) play(e, A, delay, c.cellid);
+  if (state) e.addState(c, state, 1, []);
+  A.manaNow = 3; // Astral Blast's own damage grows with it
+  const hp0 = c.hpNow, dam0 = A.cells[0].stats.dam;
+  play(e, A, trigger, c.cellid);
+  return { lost: hp0 - c.hpNow, credited: A.cells[0].stats.dam - dam0, left: c.states.some((s) => [103941, 102021].includes(s.cfgId)) };
+}
+for (const [name, hero, delay, trigger] of [['Astral Blast on Meteor Shower', 110039, 103940, 103921], ['Stormbringer Attack on Summon Thor', 110020, 102020, 102011]] as [string, number, number, number][]) {
+  const d = (state: number) => setOff(hero, delay, trigger, state, true).lost - setOff(hero, delay, trigger, state, false).lost;
+  const [full, bolster, vulnerable] = [d(0), d(13), d(14)];
+  check(`${name}: ${full}, with Bolster ${bolster}, with Vulnerable ${vulnerable}`, full > 0 && bolster === Math.floor(full / 2) && vulnerable === Math.ceil(full * 1.25));
+  const r = setOff(hero, delay, trigger, 0, true);
+  check(`${name}: used up and counted for the hero (${r.credited})`, !r.left && r.credited >= r.lost);
+}
+
 // Lightning Storm (Thunder God 110020): its script did stages A and C, then damageCal(..., BCDEFG) applied C again
 function storm(b: number) {
   const { e, A, B } = setup('ls' + b, 110020);
