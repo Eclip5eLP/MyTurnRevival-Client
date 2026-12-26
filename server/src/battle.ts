@@ -25,6 +25,7 @@ import { isReleased } from './awards.ts';
 import { applyResult, newArenaMsg, rankingMsg, rankedUnlocked, arenaOf, STANDARD, RANKED, PEAK } from './arena.ts';
 import { isRankedMode, RANKED_QUEUE } from './rankedmode.ts';
 import { shownName } from './names.ts';
+import { isRemovedHero } from './removed.ts';
 import { matchesStopped } from './maintenance.ts';
 
 interface TeamMeta {
@@ -660,7 +661,7 @@ export function startBattle(players: Session[], battleType: number, trial?: Tria
   // has no cards, and the client's exchange dialog waits for both sides' opening hands (live report 2026-12-06: stuck in it)
   const mulligan = MULLIGAN && !opts.tutorial && !trial;
   const rec: BattleRec = { battleId, battleType, seed: engine.rngState, teams: teams.map((t) => specs.get(t)!), mulligan, drawInit,
-    actions: [], cfg: battleCfgVersion(), flatDef: true, ...(opts.tutorial ? {} : { map: trial?.map ?? battleMap(recs) }), ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}), ...(opts.boss ? { boss: opts.boss } : {}) };
+    actions: [], cfg: battleCfgVersion(), flatDef: true, ...(opts.tutorial ? {} : { map: trial?.map ?? (opts.boss ? BOSSES[opts.boss].map : undefined) ?? battleMap(recs) }), ...(opts.ranked ? { ranked: true } : {}), ...(opts.tutorial ? { tutorial: opts.tutorial } : {}), ...(trial ? { trial } : {}), ...(opts.boss ? { boss: opts.boss } : {}) };
   const sessions = new Map<BTeam, Session>();
   for (const s of players) {
     const t = teams.find((x) => meta.get(x)?.userId === s.userId);
@@ -1450,11 +1451,20 @@ export function tvLooks(battleId: string) {
   return out;
 }
 
+/** A kept battle in which a hero fights that is no longer in the game cannot be shown. */
+const playsRemoved = (rec: BattleRec) => rec.teams.some((t) => {
+  if (t.deck) return t.deck.heroes.some((h) => isRemovedHero(h.heroId));
+  if (!('human' in t)) return false;
+  const deck = t.human.lineups.find((l) => l.used === 1 && l.itype === 1) ?? t.human.lineups[0];
+  return !!deck?.members.some((m) => isRemovedHero(t.human.roles.find((r) => r.roleuid === m.roleuid)?.rolecfgid ?? 0));
+});
+
 /** Battle TV: replay a finished battle's record into its opening response1111 and the whole (unmasked) event stream. */
 export function tvReplay(battleId: string) {
   const file = path.join(tvDir, `${path.basename(battleId)}.json`);
   if (!/^[\w-]+$/.test(battleId) || !fs.existsSync(file)) return null;
   const rec = JSON.parse(fs.readFileSync(file, 'utf-8')) as BattleRec;
+  if (playsRemoved(rec)) return null;
   const b = rebuild(rec);
   const e = b.engine;
   const first = e.teams[0];
@@ -1521,6 +1531,10 @@ function restoreBattles(which: (file: string) => boolean = () => true) {
   for (const f of fs.readdirSync(battleDir).filter((x) => x.endsWith('.json') && which(x))) {
     try {
       const rec = JSON.parse(fs.readFileSync(path.join(battleDir, f), 'utf-8')) as BattleRec;
+      if (playsRemoved(rec)) {
+        fs.rmSync(path.join(battleDir, f), { force: true });
+        continue;
+      }
       const b = rebuild(rec);
       const { engine, meta } = b;
       const teams = engine.teams;

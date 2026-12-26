@@ -28,6 +28,7 @@ import { arenaOf } from './arena.ts';
 import { grant, frameOf } from './awards.ts';
 import { careerEvent } from './career.ts';
 import { pstatsOf } from './pstats.ts';
+import { isRemovedHero } from './removed.ts';
 import { taskProgress } from './tasks.ts';
 import { event } from './admin.ts';
 import { battleEndHooks, FRIENDLY_TYPES, activeBattle, type BattleEndInfo } from './battle.ts';
@@ -132,7 +133,7 @@ const replyMsg = (r: ReplyRec) => {
   return { replyId: r.id, time: r.t, reviewerId: r.uid, reviewerContent: r.text, avatar: w.avatar, avatarStars: w.avatarStars,
     nickName: w.nickName, atId: r.atId, atNickName: r.atName };
 };
-const lineupMsg = (s?: Side) => (s?.lineup ?? []).map((m) => ({ ...m }));
+const lineupMsg = (s?: Side) => (s?.lineup ?? []).filter((m) => !isRemovedHero(m.rolecfgid)).map((m) => ({ ...m }));
 
 function fightMsg(tw: Pick<TweetRec, 'id' | 't' | 'uid' | 'text' | 'likes' | 'replys' | 'type'>, f: FightRec) {
   const a = who(f.pub.uid);

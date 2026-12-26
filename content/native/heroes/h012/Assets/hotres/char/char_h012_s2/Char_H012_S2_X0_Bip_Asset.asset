@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edd823e593b7cfdf5c086b5b63c6d933, type: 3}
+  m_Name: Char_H012_S2_X0_Bip_Asset
+  m_EditorClassIdentifier:
+  ActorPosActionFrames:
+  - ActionSprite: {fileID: 0}
+    HeadBipPos: {x: 0.34065282, y: 1.5713396, z: 0}
+    MiddleBipPos: {x: 0.25851572, y: 0.9700582, z: 0}
+    TargetPos: {x: 0, y: 0, z: 0}
+  - ActionSprite: {fileID: 0}
+    HeadBipPos: {x: 0.3406528, y: 1.57134, z: 0}
+    MiddleBipPos: {x: 0.2585157, y: 0.9700582, z: 0}
+    TargetPos: {x: 0, y: 0, z: 0}
+  - ActionSprite: {fileID: 0}
+    HeadBipPos: {x: 0.3406528, y: 1.57134, z: 0}
+    MiddleBipPos: {x: 0.2585157, y: 0.9700582, z: 0}
+    TargetPos: {x: 0, y: 0, z: 0}
+  - ActionSprite: {fileID: 0}
+    HeadBipPos: {x: 0.3406528, y: 1.57134, z: 0}
+    MiddleBipPos: {x: 0.2585157, y: 0.9700582, z: 0}
+    TargetPos: {x: 0, y: 0, z: 0}

@@ -1,5 +1,7 @@
 # A native Windows version
 
+> Historical plan (2026-11). Since then the Lua/tolua layer was replaced by C# (`native/Assets/Game/Revival/`, [MODULES.md](MODULES.md)) and both platforms build from the one `native/` project into `build/native/`. References to Lua/tolua below describe the original game.
+
 ## Why it is a rebuild, not a recompile
 The only builds of the game that survive are Android IL2CPP builds for **arm64**: the game's C# is native ARM code
 (`libil2cpp.so`), as are Unity itself (`libunity.so`), tolua and FMOD (unused, see below). Tools like Il2CppDumper / Cpp2IL recover the classes,
@@ -28,12 +30,12 @@ retires.
 ## What there is to work with
 | Part | Where | State |
 |---|---|---|
-| Asset bundles (UI prefabs, card art, characters, Spine, effects, audio) | `dist/res` after `cdn/build.py`; `raw/apk_*_unpacked` | Complete for 2.1 except bundles reported missing by the build |
-| Scenes, Unity-side data | `raw/apk_2.1_unpacked/assets/bin/Data/` (`data.unity3d`, level files) | Original |
-| Lua game logic | `extracted/2.1/lua/TextAsset/*.lua` + revival changes in `content/lua/` | Readable source, runs through tolua |
-| Config tables | `extracted/2.1/cfg/TextAsset/Cfg_*_Json` + `content/cfg_patches/` | Readable JSON |
-| C# classes (names, fields, offsets, signatures) | `work/il2cpp_2.1/dump.cs`, `DummyDll/` (Il2CppDumper) | Signatures only |
-| C# method bodies | `libil2cpp.so` | arm64 code only: `tools/il2cpp_disasm.py` disassembles any method with names resolved |
+| Asset bundles (UI prefabs, card art, characters, Spine, effects, audio) | `build/native/cdn` after `tools/native_build.ps1`; `build/raw/apk_*_unpacked` | Complete for 2.1 except bundles reported missing by the build |
+| Scenes, Unity-side data | `build/raw/apk_2.1_unpacked/assets/bin/Data/` (`data.unity3d`, level files) | Original |
+| Lua game logic | `build/extracted/2.1/lua/TextAsset/*.lua` + revival changes in `content/lua/` | Readable source, runs through tolua |
+| Config tables | `build/extracted/2.1/cfg/TextAsset/Cfg_*_Json` + `content/cfg_patches/` | Readable JSON |
+| C# classes (names, fields, offsets, signatures) | `build/work/il2cpp_2.1/dump.cs`, `DummyDll/` (Il2CppDumper) | Signatures only |
+| C# method bodies | `libil2cpp.so` | arm64 code only: (the disassembly tool used for the port has been removed) |
 | Network messages | `server/proto_cs/Protocol.proto` | Exact (generated from the client) |
 | Every revival behaviour change | `docs/CLIENT_PATCHES.md` | Each native patch is described as the C# change it stands for |
 
@@ -74,7 +76,7 @@ Each step ends with something that runs.
    VFX with rewritten shaders, TMP text). **Hot update verified on both**: content-only rebuilds changed the game code
    (`code p0-1 -> p0-2 -> p0-3`, shown on screen) and a shader, with the exe byte-identical and the APK not reinstalled; the
    shell downloaded only the changed files. Screenshots: `docs/img/native_*`.
-   Findings on the way: AssetRipper's stub DLLs lack the PE "DLL" flag (fixed in `native_import.py`); the game's custom shaders
+   Findings on the way: AssetRipper's stub DLLs lack the PE "DLL" flag (fixed in the import); the game's custom shaders
    are rewritten in `native/ShaderOverrides/`; tolua's `DelegateFactory` is filled by the game at runtime; the game's
    `libtolua.so` has a newer lua-protobuf (`pb.buffer/slice/conv/io`) than upstream tolua's (only `pb`): check when the protocol
    code is ported, and build matching native libs if needed.

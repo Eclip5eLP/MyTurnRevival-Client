@@ -4,24 +4,8 @@ The rip gives every class of the original 2.1 client as a **stub**: names, field
 (`Assets/Game/Generated/`, not in git). Porting a class means writing its method bodies from the original arm64 code.
 
 ## Workflow
-1. `python -I tools/native_port.py <Class>.cs ...` moves the stub (and its `.meta`) to `Assets/Game/Ported/<same path>`.
-   The `.meta` GUID must stay: prefabs reference MonoBehaviours by it. `tools/native_import.py` leaves ported classes out
-   of `Generated/` from then on.
-2. Read the original code: `work/disasm/<Namespace.Class>.txt` (all methods of the class, incl. nested/compiler-generated
-   classes), or make it:
-   ```
-   <venv python> -I -X utf8 tools/il2cpp_disasm.py <libil2cpp.so> <il2cppdumper dir> "Game.Manager.PBNetMgr" 4000 --all
-   ```
-   (main repo: `.venv/Scripts/python.exe`, `raw/apk_2.1_unpacked/lib/arm64-v8a/libil2cpp.so`, `work/il2cpp_2.1`).
-   It prints each method whole (to the next method's start). Until 2026-12-03 it stopped after 400 instructions
-   unless a limit was given, silently: ports made before then may miss the tail of a long method. A limit still works
-   (`... "<Class>$$<Method>" 400`) and then prints a `# CUT SHORT` line.
-   A name matches by substring and without --all prints only the first match: for an overloaded method (or one whose
-   name is a prefix of another, e.g. DrawPoint/DrawPointAndLine) use --all or the method's address (`0x<RVA>`).
-   Audited 2026-12-03: all 137 ported methods longer than 400 instructions from before that date are complete.
-   Field offsets (`[x0, #0x18]`) are in `work/il2cpp_2.1/dump.cs` of the main repo (`// 0x18` after each field), as are
-   static fields (offsets into the class's static data) and method RVAs. `tools/il2cpp_callgraph.py` lists what a method
-   reaches; `tools/il2cpp_xref.py` finds who uses a string or method.
+1. Move the stub (and its `.meta`) from `Assets/Game/Generated/` to `Assets/Game/Ported/<same path>` by hand. The `.meta` GUID must stay: prefabs reference MonoBehaviours by it. The import (`Revival.Pipeline.Import`) leaves ported classes out of `Generated/` from then on.
+2. Read the original code in the 2.1 arm64 binary (`libil2cpp.so`) with a disassembler of your choice; Il2CppDumper's `dump.cs` (`build/work/il2cpp_2.1/`) has field offsets, static fields and method RVAs. The Python disassembly helpers used for the first ports have been removed.
 3. Write the bodies in the ported file.
 
 ## Rules
@@ -48,7 +32,7 @@ The rip gives every class of the original 2.1 client as a **stub**: names, field
     `Revival.Game.RevivalConfig.Server`; the game-server IP from the usercenter goes through
     `Revival.Game.RevivalConfig.MapGameHost(ip)`.
   - SDKs (Feiyu `FYSDK*`, AppsFlyer, Adjust, Bugly, Tracking): `SysPlatform.IsUsingSDK` is false; skip SDK-only paths.
-  - FMOD: FMOD for Unity 2.00.09, the version the original shipped (`tools/native_fmod.py` installs it from the
+  - FMOD: FMOD for Unity 2.00.09, the version the original shipped (`tools\pipeline.ps1 fmod` installs it from the
     package into Assets/Plugins/FMOD, in the shell). Music and sound effects are FMOD Studio events in banks
     (Cfg_Audio "<bank .bytes>@event:/..."; master bank via Cfg_ResourceCode Fmod_Master*); voices are AudioClips.
   - The old in-app hot update (`CheckDownloadMgr`, `UpgradeScene` downloads, OBB) is replaced by the shell: those

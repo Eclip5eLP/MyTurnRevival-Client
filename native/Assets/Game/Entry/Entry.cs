@@ -1,7 +1,7 @@
 // Entry point of the hot-update assembly. The shell (Revival.Shell.Boot) calls Entry.Start with the newest installed
 // Game.dll (the app's snapshot, or what the original in-app updater downloaded into the update folder).
 // Starts the original game: loads our scene bundle and opens Scene_Main, whose MainScene (ported) does the original boot:
-// managers, main manifest + base bundles, configs, Lua, server list, then Scene_Login.
+// managers, main manifest + base bundles, configs, revival modules, server list, then Scene_Login.
 // Test hooks: -autoLogin <s> presses the login button after <s> seconds (guest login, as a player would);
 // -autoClick <Method> then calls that button handler on the lobby's UI (e.g. OnClickEnterShop, OnClickSetting);
 // -shot <png> [-shotDelay <s>] [-quitAfterShot] [-dumpUI] saves a screenshot (and logs the canvases and layers).
@@ -63,11 +63,11 @@ namespace Revival.Game
         }
 
         /// <summary>Files whose update needs a new start of the app: the code is loaded once (HybridCLR cannot unload it),
-        /// the scenes bundle stays loaded for the session, and the Lua scripts and config tables are read once at start
+        /// the scenes bundle stays loaded for the session, and the config tables are read once at start
         /// (REVIVAL: an update of only those used to apply at the player's next start, so an in-game update changed nothing).</summary>
         public static bool NeedsAppRestart(string updatedFile) =>
             updatedFile == "Game.dll.bytes" || updatedFile.StartsWith("aot/") || updatedFile == SceneBundle
-            || updatedFile == "assets/hotres/lua.bundle" || updatedFile == "assets/hotres/cfg.bundle";
+            || updatedFile == "assets/hotres/cfg.bundle";
 
         /// <summary>Start the app again (after the original updater downloaded new code): Windows starts the exe again
         /// with the same arguments, Android restarts the activity in a fresh process.</summary>

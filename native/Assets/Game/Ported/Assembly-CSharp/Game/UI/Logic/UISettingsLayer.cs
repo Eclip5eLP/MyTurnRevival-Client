@@ -165,11 +165,10 @@ namespace Game.UI.Logic
 		private void SetAccountLinkBtnStatue()
 		{
 			// REVIVAL: the original always hid it (Feiyu account binding, gone). It opens the revival's Link Account window
-			// (content/lua/LinkAccount.lua) outside battles; the label is that module's text in the client language
-			// (LinkAccount.ButtonText), and the button's own language text component, which would write the old label back,
-			// is removed.
-			LuaInterface.LuaFunction label = IsFight ? null : LuaManager.Instance.GetFunction("LinkAccount.ButtonText");
-			bool show = label != null;
+			// (Revival.Game.LinkAccount; while the Lua state still runs: content/lua/LinkAccount.lua) outside battles; the label is
+			// that module's text in the client language (LinkAccount.ButtonText), and the button's own language text component,
+			// which would write the old label back, is removed.
+			bool show = !IsFight;
 			BtnAccountLink.gameObject.SetActive(show);
 			if (!show)
 			{
@@ -180,8 +179,7 @@ namespace Game.UI.Logic
 				Destroy(lang);
 			}
 			Text text = BtnAccountLink.GetComponentInChildren<Text>(true);
-			string str = label.Invoke<string>();
-			label.Dispose();
+			string str = Revival.Game.LinkAccount.ButtonText();
 			if (text != null && !string.IsNullOrEmpty(str))
 			{
 				text.text = str;
@@ -343,13 +341,8 @@ namespace Game.UI.Logic
 
 		public void OnClickAccountLink()
 		{
-			// REVIVAL: empty in the original; opens the Link Account window (content/lua/LinkAccount.lua) over Settings
-			LuaInterface.LuaFunction open = LuaManager.Instance.GetFunction("LinkAccount.OpenWindow");
-			if (open != null)
-			{
-				open.Call();
-				open.Dispose();
-			}
+			// REVIVAL: empty in the original; opens the Link Account window (Revival.Game.LinkAccount) over Settings
+			Revival.Game.LinkAccount.OpenWindow();
 		}
 
 		public void OnClickCustomer()

@@ -4,12 +4,12 @@
 // device key loginWeb uses (uuid, else phoneUuid):
 //   preLink {uuid, phoneUuid} -> {code, token, url}   url = the website's account page with a one-time token
 //   preLinkState {token}      -> {result, username}   0 while waiting, -1 unknown/expired, else a link result (160490...)
-// The window itself is Lua (content/lua/LinkAccount.lua): OpenLogin(url) shows it, LoginOpen() says whether it is still open,
-// OnLoginResult(result, username) shows the outcome. While it is open the state is asked every 3 s (the player confirms on the
+// The window itself is Revival.Game.LinkAccount (while the Lua state still runs, its content/lua/LinkAccount.lua): OpenLogin(url)
+// shows it, LoginOpen() says whether it is still open, OnLoginResult(result, username) shows the outcome. While it is open the state is asked every 3 s (the player confirms on the
 // website, usually with the game in the background). The server decides what the link means: the phone's next login plays the
 // linked save, or a new save that is linked from the start; no guest save is made by any of this.
 //
-// Logout (the Link Account window's "Log out", Lua -> Revival.Game.PreLink.Logout, LuaWrap): asks the server to make this
+// Logout (the Link Account window's "Log out", Revival.Game.LinkAccount -> PreLink.Logout): asks the server to make this
 // device forget its Penumbra-linked save (usercenter logout {uuid, phoneUuid, userId, token}: the same device key as loginWeb and
 // this login's session), then goes back to the login screen. There, Link Account signs in again (any Penumbra account); a
 // start without it begins a new save, as on a new phone. The server refuses a save that is not linked (it would be lost).
@@ -19,7 +19,6 @@ using Game.Controller;
 using Game.Manager;
 using Game.Model;
 using Tools;
-using LuaInterface;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -48,7 +47,7 @@ namespace Revival.Game
         /// <summary>The login screen's button: opens the window and follows the link until the window is closed.</summary>
         public static void Open(MonoBehaviour host, string uuid, string phoneUuid)
         {
-            if (host == null || !LuaManager.HasLua)
+            if (host == null)
             {
                 return;
             }
@@ -75,7 +74,7 @@ namespace Revival.Game
         private static Runner _runner;
         private static bool _loggingOut;
 
-        /// <summary>The Link Account window's Log out (Lua). Ignored while one is running.</summary>
+        /// <summary>The Link Account window's Log out . Ignored while one is running.</summary>
         public static void Logout()
         {
             if (_loggingOut)
@@ -103,25 +102,11 @@ namespace Revival.Game
             int code = reply != null ? reply.code : -2;
             if (code != 0)
             {
-                try
-                {
-                    Lua("LinkAccount.OnLogoutResult")?.Call(code);
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogWarning("[PreLink] OnLogoutResult: " + e.Message);
-                }
+                LinkAccount.OnLogoutResult(code);
                 yield break;
             }
             Debug.Log("[PreLink] logged out");
-            try
-            {
-                Lua("LinkAccount.CloseAll")?.Call();
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogWarning("[PreLink] CloseAll: " + e.Message);
-            }
+            LinkAccount.CloseAll();
             login.loginToken = "";
             Singleton<LoginController>.Ref().ReturnToLoginScene();
         }
@@ -195,49 +180,17 @@ namespace Revival.Game
 
         private static bool LoginOpen()
         {
-            LuaFunction f = Lua("LinkAccount.LoginOpen");
-            if (f == null)
-            {
-                return false;
-            }
-            try
-            {
-                return f.Invoke<bool>();
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogWarning("[PreLink] LoginOpen: " + e.Message);
-                return false;
-            }
-        }
-
-        private static LuaFunction Lua(string fn)
-        {
-            return LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet(fn) : null;
+            return LinkAccount.LoginOpen();
         }
 
         private static void OpenWindow(string url)
         {
-            try
-            {
-                Lua("LinkAccount.OpenLogin")?.Call(url);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogWarning("[PreLink] OpenLogin: " + e.Message);
-            }
+            LinkAccount.OpenLogin(url);
         }
 
         private static void Result(int result, string username)
         {
-            try
-            {
-                Lua("LinkAccount.OnLoginResult")?.Call(result, username);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogWarning("[PreLink] OnLoginResult: " + e.Message);
-            }
+            LinkAccount.OnLoginResult(result, username);
         }
 
         private static string Escape(string s)

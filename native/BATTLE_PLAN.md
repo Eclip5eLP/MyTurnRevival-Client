@@ -1,6 +1,6 @@
 # Battle (P3): what is left to port
 
-Measured 2026-12-03 with `tools/native_todo.py` on the battle prefabs (main layer, card, hero bar, results, choose
+Measured 2026-12-03 with a (removed) porting helper on the battle prefabs (main layer, card, hero bar, results, choose
 card, card library), call depth 3: **83 stub classes, ~292 KB arm64 (~73,000 instructions)**. For scale: the Friends
 screen was ~3,400 instructions.
 

@@ -1,4 +1,5 @@
-// Boss battles: the mode around the fight (boss.ts). One boss per week (Monday 00:00 UTC, an endless rotation that needs no deploy),
+// Boss battles: the mode around the fight (boss.ts). One boss per week (Monday 00:00 UTC, an endless rotation that needs no deploy; the
+// Dread Evergreen takes over in the weeks of Christmas and New Year),
 // BOSS_TRIES fights a day with the player's current deck; the best single fight of the week is ranked. When the week is over its
 // rewards go out by mail, SETTLE_DELAY later so that fights still running at the reset count.
 //
@@ -45,6 +46,8 @@ export const BOSS_TRIES = Number(process.env.MT_BOSS_TRIES) || 3;
 /** Order of the weekly bosses (boss.ts). */
 const ROTATION = process.env.MT_BOSS ? [process.env.MT_BOSS] // (env: local testing)
   : ['bloodwitch', 'warlord', 'soulreaper', 'ironlion', 'fallenwings', 'darkmoon'];
+/** The boss of the weeks with one of these days (month, day) in them, in UTC. The rotation goes on behind it. */
+const FESTIVE_BOSS = { boss: 'evergreen', days: [[12, 25], [1, 1]] };
 const STAR_KEY = 120637, COSMIC_KEY = 120608;
 /** Weekly rewards: up to this rank (user's table 2026-12-07; the last one is everybody else who fought). */
 export const REWARDS: { upTo: number; crystals: number; star: number; cosmic: number }[] = [
@@ -58,7 +61,13 @@ interface Week { boss: string; scores: Record<string, { score: number; at: numbe
 const store = jsonStore<{ weeks: Record<string, Week>; tries: Record<string, { day: string; n: number }> }>('boss', () => ({ weeks: {}, tries: {} }));
 
 export const weekOf = (t = nowSec()) => Math.floor((t - EPOCH) / WEEK);
-export const bossOfWeek = (w: number) => ROTATION[((w % ROTATION.length) + ROTATION.length) % ROTATION.length];
+export function festiveWeek(w: number): boolean {
+  return Array.from({ length: 7 }, (_, i) => new Date((EPOCH + w * WEEK + i * 86400) * 1000))
+    .some((d) => FESTIVE_BOSS.days.some(([m, day]) => d.getUTCMonth() + 1 === m && d.getUTCDate() === day));
+}
+/** A week that has scores keeps the boss they were made against (an update may change the plan in the middle of a week). */
+export const bossOfWeek = (w: number): string => store.get().weeks[w]?.boss
+  ?? (festiveWeek(w) && !process.env.MT_BOSS ? FESTIVE_BOSS.boss : ROTATION[((w % ROTATION.length) + ROTATION.length) % ROTATION.length]);
 function week(w: number): Week {
   return (store.get().weeks[w] ??= { boss: bossOfWeek(w), scores: {}, paid: {} });
 }
@@ -83,14 +92,15 @@ const look = (id: string) => {
   return { nameKey: String(table('Cfg_ArenaNPC_Json')[b.npc]?.name_language ?? ''), role: b.role, floor: b.floor };
 };
 
-/** A fight is over: keep it if it is the player's best of the week. Returns what the result screen shows. */
-export function recordScore(userId: number, boss: string, score: number, now = nowSec()) {
-  let w = weekOf(now);
+/** The week each running fight began in. Lost in a restart: then the boss tells the week (recordScore). */
+const begun = new Map<number, number>();
+
+/** A fight is over: keep it if it is the player's best of the week. Returns what the result screen shows. `from`: the week it began in. */
+export function recordScore(userId: number, boss: string, score: number, now = nowSec(), from?: number) {
+  let w = from ?? weekOf(now);
   // a fight from before the reset: last week's, as long as its rewards are not out (later it counts for nothing)
-  if (bossOfWeek(w) !== boss) {
-    w -= 1;
-    if (bossOfWeek(w) !== boss || store.get().weeks[w]?.done) return { score, best: 0, record: 0, rank: 0, tries: triesLeft(userId) };
-  }
+  if (from === undefined && bossOfWeek(w) !== boss) w -= 1;
+  if (bossOfWeek(w) !== boss || store.get().weeks[w]?.done) return { score, best: 0, record: 0, rank: 0, tries: triesLeft(userId) };
   const scores = week(w).scores;
   const best = scores[userId]?.score ?? 0;
   const record = score > best;
@@ -153,6 +163,7 @@ export function registerBossMode() {
     if (err) return;
     leaveQueue(s.userId);
     useTry(s.userId);
+    begun.set(s.userId, weekOf());
     startBattle([s], ACTIVITY_BATTLE, undefined, { boss: bossOfWeek(weekOf()) });
   });
   on(9143, (s, _req, hdr) => {
@@ -166,7 +177,8 @@ export function registerBossMode() {
     const player = info.teams.find((t) => t.userId);
     if (!id || !player || !boss) return;
     const score = boss.team.cells.reduce((n, c) => n + c.taken, 0);
-    const res = recordScore(player.userId, id, score);
+    const res = recordScore(player.userId, id, score, undefined, begun.get(player.userId));
+    begun.delete(player.userId);
     log.game(`boss ${id}: ${player.userId} ${score} damage, best ${res.best}, rank ${res.rank}`);
     sessionOf(player.userId)?.send(9142, res);
   });

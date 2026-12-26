@@ -1,5 +1,5 @@
 // Ported from the 2.1 arm64 build (Game.Controller.NoticeController incl. <>c and <>c__DisplayClass0/1/2/12/13_0).
-// All methods ported. Revival: none.
+// All methods ported. Revival: ShowNoticeLayer opens the C# notice board (Revival.Game.Notice) instead of the Lua NoticeUIMgr.
 using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -7,7 +7,6 @@ using Game.Manager;
 using Game.Manager.Net;
 using Game.Model;
 using Game.UI.UIMgr;
-using LuaInterface;
 using Tools;
 using UnityEngine;
 
@@ -26,26 +25,6 @@ namespace Game.Controller
 				ParseLocalNoticeEntity();
 				Debug.LogWarning("GetNotice");
 				callback?.Invoke();
-			}, true, false, false);
-		}
-
-		public void LuaGetNotice(GameObject obj, LuaFunction callback)
-		{
-			LuaBaseDialogLayer layer = obj.GetComponent<LuaBaseDialogLayer>();
-			if (layer == null)
-			{
-				return;
-			}
-			NoticeModel noticeModel = Singleton<NoticeModel>.Ref();
-			Singleton<HttpMgr>.Ref().HttpPost(layer, Constant.DEFAULT_GETNOTICE_URL, noticeModel.CreateGetNoticeReq(), delegate(string data)
-			{
-				noticeModel.ParseNotice(data);
-				Debug.LogWarning("LuaGetNotice");
-				ParseLocalNoticeEntity();
-				if (callback != null)
-				{
-					callback.Call();
-				}
 			}, true, false, false);
 		}
 
@@ -96,10 +75,11 @@ namespace Game.Controller
 		public void ShowNoticeLayer(Action closeLayerCallback = null)
 		{
 			_closeLayerCallback = closeLayerCallback;
-			LuaManager.Instance.GetFunction("NoticeUIMgr.OpenNoticePanel").Call();
+			// REVIVAL: the notice board is C# now (Revival.Game.Notice.NoticeBoard, was Lua NoticeUIMgr.OpenNoticePanel)
+			Revival.Game.Notice.NoticeBoard.OpenNoticePanel();
 		}
 
-		public void LuaToDoCloseLayerCallback()
+		public void ToDoCloseLayerCallback()
 		{
 			_closeLayerCallback?.Invoke();
 		}

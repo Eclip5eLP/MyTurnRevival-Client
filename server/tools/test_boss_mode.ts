@@ -49,11 +49,21 @@ B.settle(end + 2 * 3600);
 B.settle(end + 3 * 3600);
 check('one mail each', users.map((u) => mails(u).length), users.map(() => 1));
 check('rewards by rank', [0, 1, 2, 3, 9, 10].map((i) => mails(order[i])[0].attachment.map((a: any) => a.num)), [[60, 3, 2], [45, 3, 1], [45, 3, 1], [30, 2], [30, 2], [15, 1]]);
-check('a fight that ends after the rewards counts for nothing', B.recordScore(users[1], boss, 99999, end + 3 * 3600).record, 0);
-check('next week starts empty, with another boss', [B.ranking(w + 1).length, B.bossOfWeek(w + 1) !== boss], [0, true]);
+check('a fight that ends after the rewards counts for nothing', B.recordScore(users[1], boss, 99999, end + 3 * 3600, w).record, 0);
+check('next week starts empty, with another boss (or both are festive)', [B.ranking(w + 1).length, B.bossOfWeek(w + 1) !== boss || (B.festiveWeek(w) && B.festiveWeek(w + 1))], [0, true]);
 const next = B.bossOfWeek(w + 1), end2 = end + 7 * 86400;
 B.recordScore(users[2], next, 700, end2 - 60);
-check('a fight that ends just after the reset counts for last week', [B.recordScore(users[1], next, 800, end2 + 600).rank, B.ranking(w + 1).length, B.ranking(w + 2).length], [1, 2, 0]);
+check('a fight that ends just after the reset counts for last week', [B.recordScore(users[1], next, 800, end2 + 600, w + 1).rank, B.ranking(w + 1).length, B.ranking(w + 2).length], [1, 2, 0]);
+// Christmas: the festive boss in the weeks of 25 Dec and 1 Jan of every year, the rotation around them; the same boss twice in a row
+const day = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d) / 1000;
+for (const y of [2027, 2028, 2032]) {
+  const [xmas, ny] = [B.weekOf(day(y, 12, 25)), B.weekOf(day(y + 1, 1, 1))];
+  check(`Christmas ${y}`, [xmas - 1, xmas, ny, ny + 1].map((k) => B.bossOfWeek(k) === 'evergreen'), [false, true, true, false]);
+}
+const x = B.weekOf(day(2027, 12, 25)), xEnd = EPOCH + (x + 1) * 7 * 86400;
+B.recordScore(users[0], 'evergreen', 300, xEnd - 60, x);
+check('the same boss two weeks in a row: a fight counts for the week it began in', [B.recordScore(users[1], 'evergreen', 500, xEnd + 600, x).rank, B.ranking(x).length, B.ranking(x + 1).length], [1, 2, 0]);
+check('and one of the new week for the new week', [B.recordScore(users[1], 'evergreen', 200, xEnd + 900, x + 1).best, B.ranking(x + 1).length], [200, 1]);
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);

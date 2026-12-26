@@ -7,6 +7,7 @@ using Game.Manager;
 using Game.Model;
 using Game.Model.PVP;
 using Game.UI.UIMgr;
+using Revival.Game.Battle;
 using Tools;
 using UnityEngine;
 
@@ -193,20 +194,16 @@ namespace Game.UI.Logic
 
 		public void InitBattleBg()
 		{
-			// REVIVAL: the battle's own map (BattleMaps) instead of always the table's active row
-			Cfg_BattleScene_JsonData scene = Revival.Game.BattleMaps.Scene();
-			if (scene == null)
+			foreach (KeyValuePair<int, Cfg_BattleScene_JsonData> item in (Singleton<CfgMgr>.Ref().GetFile("Cfg_BattleScene_Json.json") as Cfg_BattleScene_JsonReader).DataInFile)
 			{
-				return;
+				if (item.Value.isActive == 1)
+				{
+					_audioIDs = item.Value.audio_id;
+					break;
+				}
 			}
-			string scene_path = scene.scene_path;
-			_audioIDs = scene.audio_id;
-			string abName = scene_path.Substring(0, scene_path.LastIndexOf('/')) + AssetBundleModel.AssetBundleSuffix;
-			AssetBundleManager.Instance.LoadAssetBundle(abName);
-			GameObject gameObject = AssetBundleManager.Instance.LoadPrefabNotPool<GameObject>(scene_path);
-			gameObject.transform.SetParent(sceneObjRoot.transform, false);
-			Transform transform = gameObject.transform.Find("Location");
-			AssetBundleManager.Instance.LoadPrefabNotPool<GameObject>(scene.sceneCurtain_path).transform.SetParent(transform.transform, false);
+			// REVIVAL: the board is the player's own choice (team screen), not the table's; the Christmas boss has its own
+			BattleMaps.Spawn(BattleMaps.For(Singleton<PvpSceneModel>.Ref().GetOtherTeam()?.TeamId), sceneObjRoot.transform);
 		}
 
 		public void InitMusic()

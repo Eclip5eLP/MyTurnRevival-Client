@@ -14,6 +14,8 @@ export interface BossDef {
   plan: (turn: number, ex: boolean, e: Engine, t: BTeam) => number[];
   /** Attack instead of the hero's own (difficulty). */
   attack?: number;
+  /** The fight takes place on this battle map (Cfg_Item, maps.ts), whatever map the player has equipped. */
+  map?: number;
 }
 
 export const BOSS_HP = 9999;
@@ -86,6 +88,15 @@ export const BOSSES: Record<string, BossDef> = {
       const [attack, genesis, cannon, ray] = [103310, 103320, 103340, 103350];
       const cards = ex ? [genesis, attack, ray] : turn % 2 ? [attack, attack, ray] : [attack, attack, cannon];
       return rage(turn) ? [...cards, cannon] : cards;
+    },
+  },
+  // Christmas (bossmode.ts festiveWeek): Entangles the team one turn, whips the Entangled (twice as hard) the next, on the Christmas Stage.
+  evergreen: {
+    npc: 990005, attack: 8, role: '10000025', floor: '10000025', color: '#9BE8A0', map: 128004,
+    plan: (turn, ex) => {
+      const [attack, garden, barrier, coil, vine] = [100510, 100520, 100530, 100540, 100550];
+      const cards = ex ? [garden, vine, vine, attack] : turn % 2 ? [coil, coil, vine, attack] : [barrier, vine, vine, attack];
+      return rage(turn) ? [...cards, vine] : cards;
     },
   },
 };

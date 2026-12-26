@@ -13,14 +13,16 @@ namespace Game.UI.UIMgr
 			base.OnEnter(intent);
 			BlockBackGroundColor();
 			BlockTouchAction();
-			LuaManager.Instance.GetFunction("CSharpToEnterWindow").Call(base.transform.gameObject);
+			// REVIVAL: was the Lua CSharpToEnterWindow (functions.lua); the notice dialog is C# now (Revival.Game.Notice)
+			Revival.Game.Notice.NoticeWindows.EnterWindow(base.transform.gameObject);
 		}
 
 		public override void OnExit()
 		{
 			Debug.Log("LuaBaseDialogLayer OnExit");
 			base.OnExit();
-			LuaManager.Instance.GetFunction("CSharpToCloseWindow").Call(base.transform.name);
+			// REVIVAL: was the Lua CSharpToCloseWindow (functions.lua)
+			Revival.Game.Notice.NoticeWindows.ExitLayer(base.transform.name);
 		}
 	}
 }

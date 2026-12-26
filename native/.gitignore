@@ -31,6 +31,6 @@ BundleMap.json
 Assets/Game/LuaWrap/
 Assets/Game/LuaWrap.meta
 
-# FMOD for Unity 2.00.09: installed from the package by tools/native_fmod.py (EULA: not republished here)
+# FMOD for Unity (2.02): installed from the package by tools\pipeline.ps1 fmod (EULA: not republished here)
 /Assets/Plugins/FMOD/
 /Assets/Plugins/FMOD.meta

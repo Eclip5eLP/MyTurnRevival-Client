@@ -141,7 +141,7 @@ namespace Game.UI.UIMgr
 		protected virtual void OnDestroy()
 		{
 			Debug.LogFormat("BaseLayer OnDestroy:{0}", _curLayerName);
-			Revival.Game.LuaHooks.Layer("Destroy", this);   // REVIVAL: Lua mod hook
+			Revival.Game.LayerEvents.Layer("Destroy", this);   // REVIVAL: screen event for the revival modules
 			MessageCenter.RemoveMsgListener(GetType());
 			if (_blurTexture != null)
 			{

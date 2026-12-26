@@ -176,22 +176,11 @@ namespace Game.UI.Logic
 		private void ShowAccountLoginIcon()
 		{
 			// REVIVAL: the original hides this button (the global client's Google sign-in). It is the Penumbra link before
-			// login now (Revival.Game.PreLink): labelled by Lua (LinkAccount.LoginButtonText) and shown only when that
-			// exists, with the User center's icon instead of the Google one.
+			// login now (Revival.Game.PreLink): labelled by Revival.Game.LinkAccount.LoginButtonText (while the Lua state still
+			// runs: by Lua's LinkAccount.LoginButtonText, shown only when that exists), with the User center's icon instead of
+			// the Google one.
 			GameObject button = ImageAccountBg.transform.parent.gameObject;
-			LuaInterface.LuaFunction label = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("LinkAccount.LoginButtonText") : null;
-			string text = null;
-			if (label != null)
-			{
-				try
-				{
-					text = label.Invoke<string>();
-				}
-				catch (Exception e)
-				{
-					Debug.LogWarning("LinkAccount.LoginButtonText: " + e.Message);
-				}
-			}
+			string text = Revival.Game.LinkAccount.LoginButtonText();
 			if (string.IsNullOrEmpty(text))
 			{
 				button.SetActive(false);

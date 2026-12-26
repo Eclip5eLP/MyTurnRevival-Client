@@ -2,7 +2,6 @@
 using System;
 using Game.Manager.Net;
 using Google.Protobuf;
-using LuaInterface;
 using Protocol;
 using Tool;
 using Game.UI.UIMgr;
@@ -64,7 +63,6 @@ namespace Game.Manager
 			return false;
 		}
 
-		[NoToLua]
 		public void SendMessage<T>(int messageID, T proto, Action<AddField> action = null, bool showLoading = true, EnumLoadingStyle loadingStyle = EnumLoadingStyle.CommonLoading) where T : IMessage
 		{
 			if (showLoading)
@@ -74,13 +72,13 @@ namespace Game.Manager
 			_clientSocket.SendMessage(_protoDispatcher.BuildMessage(messageID, proto, action));
 		}
 
-		public void LuaSendMessage(int messageID, byte[] buffer, Action<AddField> action = null, bool showLoading = true, EnumLoadingStyle loadingStyle = EnumLoadingStyle.CommonLoading)
+		public void SendRawMessage(int messageID, byte[] buffer, Action<AddField> action = null, bool showLoading = true, EnumLoadingStyle loadingStyle = EnumLoadingStyle.CommonLoading)
 		{
 			if (showLoading)
 			{
 				DoOnMainThread.ShowNetWorkLoading(messageID, loadingStyle);
 			}
-			_clientSocket.SendMessage(_protoDispatcher.LuaBuildMessage(messageID, buffer, action));
+			_clientSocket.SendMessage(_protoDispatcher.BuildRawMessage(messageID, buffer, action));
 		}
 
 		public void RegMessage(int messageID, ProtoDispatcher.OnMessage onMessage)

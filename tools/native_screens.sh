@@ -7,7 +7,7 @@
 set -u
 cd "$(dirname "$0")/.."
 OUT=${1:?out dir}; shift
-EXE=native/Build/shell/StandaloneWindows64/MyTurnRevival.exe
+EXE=build/native/shell/StandaloneWindows64/MyTurnRevival.exe
 LOG="$USERPROFILE/AppData/LocalLow/Eclip5e/My Turn Revival/Player.log"
 declare -A STEPS=(
   [lobby]=""

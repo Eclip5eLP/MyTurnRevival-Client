@@ -5,10 +5,10 @@
   `lib/arm64-v8a/libil2cpp.so`; `assets/bin/Data/Managed/Metadata/global-metadata.dat` holds type names, method names and string
   literals. Il2CppDumper turns the two into a readable class list (`dump.cs`): names, fields, offsets, method addresses, but no
   method bodies.
-- **Lua** (tolua / LuaJIT) runs a large part of the game logic and UI flow. The scripts are plain text in `lua.bundle`.
+- **Lua** (tolua / LuaJIT) ran a large part of the original game logic and UI flow (scripts in `lua.bundle`). The revival has no Lua: that logic is C# (`native/Assets/Game/Revival/`, [MODULES.md](MODULES.md)).
 - **Configs**: about 200 tables as JSON text assets (`Cfg_Hero_Json`, `Cfg_SkillDefine_Json`, `Cfg_Language_Json`, ...) in
   `cfg.bundle`. Cards, heroes, gear, shop, events, texts are all data.
-- **Protobuf** for the network: message classes exist in C# (`Protocol.*`) and as `.pb` descriptors in the Lua bundle.
+- **Protobuf** for the network: message classes exist in C# (`Protocol.*`) and as `.pb` descriptors in the original Lua bundle.
 - **FMOD** for audio, **Spine** for character animation, **TextMeshPro** and UGUI for UI, **DOTween** for tweens.
 
 ## Asset bundles
@@ -22,14 +22,13 @@ version, same code, same protocol) shipped almost all of them inside its APK. Th
 global one is the client, the Chinese one supplies the bundles. Its UI prefabs carry Chinese text baked in, which the content
 build translates.
 
-UnityPy (Python) reads and writes these bundles; `tools/dump_unity_assets.py` dumps them, `tools/ui_fill_fields.py` edits UI
-prefabs.
+AssetsTools.NET (C#, `native/Assets/Plugins/Editor/AssetsTools`) reads and writes these bundles in the editor pipeline (`BundleKit`); `DumpAssets` dumps them.
 
 ## Start-up and login
 1. **Server list**: HTTP POST `http://<loginUrl>:10819/usercenter/getSvrList` (one form field `data` = JSON).
    `loginUrl` is a string literal in `global-metadata.dat` (`mtlogin.feiyuapi.com` originally).
 2. **Hot update**: the client fetches `resUrl/.../updateFiles` (list of bundle name, MD5, size) and `resversion`, downloads
-   whatever differs, then loads `cfg.bundle` and `lua.bundle`.
+   whatever differs, then loads `cfg.bundle`.
 3. **Login**: `usercenter/loginWeb` returns the game server's `ip`/`port`, a user id and token.
 4. **Game connection**: one TCP connection, framed messages (below). Everything after login (lobby, shop, battles) goes over it.
 
@@ -43,7 +42,7 @@ message AddField { int64 uid = 1; int32 pyrid = 2; int32 errcode = 3; int32 secr
 `cmdid` = message number; `lv2Msg` = `Protocol.requestNNNN` (client → server) or `Protocol.responseNNNN` (server → client,
 replies echo the request's `uid`; pushes use their own). `iszip` = LZ4-compressed `lv2Msg`, `secretkey` = its unpacked length.
 All message schemas: `server/proto_cs/Protocol.proto` (generated from the client's own C# protobuf classes, so it matches exactly). The
-id → name map is `PBMap.lua` in the Lua bundle (`extracted/2.1/lua/TextAsset/PBMap.lua` after `tools/rebuild.py`).
+id → name map is in the C# `Protocol` classes (`server/src/proto.ts`).
 
 Examples: `request1001`/`response1001` handshake, `request1002`/`response1002` player login (returns the whole player record),
 `request1112`/`response1112` battle events. Battles are run by the server: the client sends its actions (play a card, end turn,
@@ -52,9 +51,7 @@ choose) as events and receives the resulting event stream (damage, states, new c
 ## What the revival changes
 - **Server**: a new server replaces Feiyu's login, game and CDN servers. A local copy for development is in `server/`
   (`docs/TEST_SERVER.md`).
-- **Client** (`client/build.py`): login host and port rewritten in the metadata; a relay inside the app carries the game
-  connection over `wss://` (so it passes HTTPS-only hosting); payments, user-center and support links redirected; dead SDKs
-  removed; a few behaviour fixes as arm64 byte patches. Each change and its reason: `docs/CLIENT_PATCHES.md`.
-- **Content** (`content/`, applied by `cdn/build.py`): English translation of the whole game (`lang/`), config changes
-  (`cfg_patches/`: economy, events, seasons, new items), Lua changes and additions (`lua/`), English versions of Chinese-only
+- **Client** (`native/`): a Unity 6 port of the 2.1 client, one project for Android and Windows. The revival's behaviour changes are made in source with `// REVIVAL:` comments (`native/PORTING.md`). The old patched-APK client has been removed.
+- **Content** (`content/`, applied by `Revival.Pipeline.Import` (native/Assets/Editor/Pipeline)): English translation of the whole game (`lang/`), config changes
+  (`cfg_patches/`: economy, events, seasons, new items), English versions of Chinese-only
   images (`images_en/`), translated UI texts (`ui_text.json`).

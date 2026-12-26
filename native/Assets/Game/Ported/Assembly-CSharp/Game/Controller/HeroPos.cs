@@ -300,6 +300,7 @@ namespace Game.Controller
 			case 110033: return 1.28f;   // Iron Lion
 			case 110041: return 1.42f;   // Soul Reaper
 			case 110048: return 1.22f;   // Fallen Wings
+			case 110005: return 1.18f;   // Forestwarden (the Christmas tree on it is taller still)
 			default: return 1.5f;
 			}
 		}

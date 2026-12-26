@@ -96,7 +96,7 @@ namespace Game.UI.Logic
 
 		private void InitUI()
 		{
-			Revival.Game.BattleMaps.AddTab(this); // REVIVAL
+			// REVIVAL: no AddTab here: the maps tab is BattleMapPicker's (BattleMaps.AddTab, ServerMaps.cs, is upstream's)
 			UITools.InitListView(LoopListView, TotalItemCount(_collectingType), OnGetItemByIndex);
 			UIEmojiPanel.Init(TotalItemCount(CollectingType.Emoji), OnGetItemByIndex);
 			// PORT?: the arm64 passes no array here (the handler ignores param); null vs an empty array is unobservable.

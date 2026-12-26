@@ -22,6 +22,7 @@ import { swapsMsg, coolsMsg, duelsMsg } from './circle.ts';
 import { renameCool } from './profile.ts';
 import { checkComeback, comebackTime } from './comeback.ts';
 import { missingPortraits } from './portraits.ts';
+import { dropRemoved, namesRemoved } from './removed.ts';
 
 const dir = path.join(config.dataDir, 'players');
 fs.mkdirSync(dir, { recursive: true });
@@ -218,6 +219,8 @@ function rememberText(userId: number, f: string, text: string) {
   if (texts.size > TEXT_CACHE_MAX) texts.delete(texts.keys().next().value!);
 }
 
+const parsed = (text: string): PlayerRecord => (namesRemoved(text) ? dropRemoved(JSON.parse(text)) : JSON.parse(text));
+
 export function loadPlayer(userId: number): PlayerRecord | null {
   if (!Number.isInteger(userId) || userId <= 0) return null;
   const f = file(userId);
@@ -228,11 +231,11 @@ export function loadPlayer(userId: number): PlayerRecord | null {
     return null; // no save yet
   }
   try {
-    return loaded(JSON.parse(text));
+    return loaded(parsed(text));
   } catch {
     texts.delete(userId);
     try {
-      return JSON.parse(fs.readFileSync(`${f}.bak`, 'utf8'));
+      return parsed(fs.readFileSync(`${f}.bak`, 'utf8'));
     } catch {
       throw new Error(`player ${userId}: save file damaged and no usable backup`);
     }

@@ -2,7 +2,6 @@
     "name": "Shell",
     "rootNamespace": "Revival.Shell",
     "references": [
-        "ToLua",
         "HybridCLR.Runtime"
     ],
     "includePlatforms": [],
