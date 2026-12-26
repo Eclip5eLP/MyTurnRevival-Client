@@ -9238,11 +9238,11 @@
  },
  "skinTips_H012_S2_X0": {
   "id": "skinTips_H012_S2_X0",
-  "zh": "今年的礼物由冬寒要塞护送。\n乖孩子有礼物，坏孩子……也有，只是飞得更快。",
-  "zht": "今年的禮物由冬寒要塞護送。\n乖孩子有禮物，壞孩子……也有，只是飛得更快。",
+  "zh": "今年的礼物由冬幕堡护送。\n乖孩子有礼物，坏孩子……也有，只是飞得更快。",
+  "zht": "今年的禮物由冬幕堡護送。\n乖孩子有禮物，壞孩子……也有，只是飛得更快。",
   "en": "This year Winterveil Fort is delivering the gifts.\nGood children get one. Bad ones get one too, only faster.",
-  "ja": "今年の贈り物はウィンターヴェイル砦がお届けする。\nいい子には一つ。悪い子にも一つ、ただし全力投球で。",
-  "de": "Dieses Jahr liefert die Festung Winterveil die Geschenke aus.\nBrave Kinder bekommen eins. Unartige auch, nur schneller."
+  "ja": "今年の贈り物は冬幕の砦がお届けする。\nいい子には一つ。悪い子にも一つ、ただし全力投球で。",
+  "de": "Dieses Jahr liefert die Feste Winterhauch die Geschenke aus.\nBrave Kinder bekommen eins. Unartige auch, nur schneller."
  },
  "itemName_H020_S1_X0": {
   "id": "itemName_H020_S1_X0",
@@ -9402,7 +9402,7 @@
   "zht": "有人把它拖進屋裡，掛上了彩球。\n它記住了每一張臉。",
   "en": "Someone dragged it indoors and hung baubles on it.\nIt remembers every face.",
   "ja": "誰かが家へ運びこみ、オーナメントを飾りつけた。\nその顔は、ひとつ残らず覚えている。",
-  "de": "Jemand hat ihn ins Haus gezerrt und mit Kugeln behängt.\nEr hat sich jedes Gesicht gemerkt."
+  "de": "Jemand hat sie ins Haus gezerrt und mit Kugeln behängt.\nSie hat sich jedes Gesicht gemerkt."
  },
  "drawShop_BG_XMAS": {
   "id": "drawShop_BG_XMAS",
@@ -9494,10 +9494,10 @@
  },
  "skillDesc_H051C1c": {
   "id": "skillDesc_H051C1c",
-  "zh": "攻击卡额外造成 {0} 伤害",
-  "zht": "攻擊卡額外造成 {0} 傷害",
+  "zh": "攻击卡\r\n额外造成 {0} 伤害",
+  "zht": "攻擊卡\r\n額外造成 {0} 傷害",
   "en": "Attack cards deal {0} additional damage.",
-  "ja": "攻撃カードは追加で {0} ダメージを与える。",
+  "ja": "攻撃カードは追加で\r\n{0} ダメージを与える。",
   "de": "Angriffskarten verursachen {0} zusätzlichen Schaden."
  },
  "skillState_desc_105133": {
@@ -9507,5 +9507,21 @@
   "en": "Attack cards deal {2} additional damage.",
   "ja": "攻撃カードは追加で {2} ダメージを与える。",
   "de": "Angriffskarten verursachen {2} zusätzlichen Schaden."
+ },
+ "skillDesc_H051C1a": {
+  "id": "skillDesc_H051C1a",
+  "zh": "攻击卡或技能卡\r\n使自身获得 10 能量",
+  "zht": "攻擊卡或技能卡\r\n使自身獲得 10 能量",
+  "en": "Attack cards and Skill cards give you 10 Energy.",
+  "ja": "攻撃カードと\r\nスキルカードの使用時、\r\n10エネルギーを得る。",
+  "de": "Angriffskarten und Skillkarten verleihen 10 Energie."
+ },
+ "skillDesc_H051C1d": {
+  "id": "skillDesc_H051C1d",
+  "zh": "造成直接伤害时\r\n获得双倍护盾",
+  "zht": "造成直接傷害時\r\n獲得雙倍護盾",
+  "en": "When dealing direct damage, gain Shield equal to double the damage dealt.",
+  "ja": "直接ダメージを与えた時、\r\n与えたダメージの2倍の\r\nシールドを得る。",
+  "de": "Erhält bei direktem Schaden doppelt so viel Schild, wie er Schaden verursacht."
  }
 }

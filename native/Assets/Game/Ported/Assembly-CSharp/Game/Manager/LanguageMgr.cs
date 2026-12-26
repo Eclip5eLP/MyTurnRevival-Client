@@ -398,17 +398,16 @@ namespace Game.Manager
 				}
 				else
 				{
-					// REVIVAL: Japanese and the languages 2.1 did not have: English where there is no text, and always for pictures
-					// (rows that hold an asset path).
+					// REVIVAL: Japanese and the languages 2.1 did not have: English where there is no text. Pictures (rows that hold an
+					// asset path) too, unless there is one made for the language (..._de.png): many rows name the Chinese picture.
 					result = value.en;
-					if (string.IsNullOrEmpty(result) || !result.StartsWith("Assets/", StringComparison.Ordinal))
+					string langShort = GetLanguageShort(_mSystemLanguage);
+					int column = Array.IndexOf(MoreColumns, langShort);
+					string text = SystemLanguage.Japanese.Equals(_mSystemLanguage) ? value.ja : (column >= 0 && value.more != null ? value.more[column] : null);
+					bool picture = !string.IsNullOrEmpty(result) && result.StartsWith("Assets/", StringComparison.Ordinal);
+					if (!string.IsNullOrEmpty(text) && (!picture || (text.EndsWith("_" + langShort + ".png", StringComparison.Ordinal) && AssetBundleManager.RevivalInContent(text))))
 					{
-						int column = Array.IndexOf(MoreColumns, GetLanguageShort(_mSystemLanguage));
-						string text = SystemLanguage.Japanese.Equals(_mSystemLanguage) ? value.ja : (column >= 0 && value.more != null ? value.more[column] : null);
-						if (!string.IsNullOrEmpty(text))
-						{
-							result = text;
-						}
+						result = text;
 					}
 				}
 			}

@@ -5667,7 +5667,7 @@
  "105131": {
   "skill_id": 105131,
   "name_language": "skillState_name_105131",
-  "skillDesc_language": "skillState_desc_105131",
+  "skillDesc_language": "skillDesc_H051C1a",
   "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H051C1a.png",
   "skillFx": [
    "Assets/HotRes/Char/Char_H051_S0/Char_H051_S0_X0_CastVFX.prefab",
@@ -5805,7 +5805,7 @@
  "105134": {
   "skill_id": 105134,
   "name_language": "skillState_name_105134",
-  "skillDesc_language": "skillState_desc_105134",
+  "skillDesc_language": "skillDesc_H051C1d",
   "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H051C1d.png",
   "skillFx": [
    "Assets/HotRes/Char/Char_H051_S0/Char_H051_S0_X0_CastVFX.prefab",
