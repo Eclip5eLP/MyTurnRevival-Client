@@ -8528,11 +8528,11 @@
  },
  "skillState_desc_105021": {
   "id": "skillState_desc_105021",
-  "zh": "本回合该英雄的下一张乐曲（技能卡）对整个一方生效，无需选择目标",
-  "zht": "本回合該英雄的下一張樂曲（技能卡）對整個一方生效，無需選擇目標",
-  "en": "This turn, this hero's next melody (Skill card) affects the whole side and needs no target.",
-  "ja": "このターン、このヒーローの次の曲（スキルカード）は片方の陣営全体に効果を与え、対象を選ぶ必要がない。",
-  "de": "In diesem Zug trifft die nächste Melodie (Skillkarte) dieses Helden die ganze Seite und braucht kein Ziel."
+  "zh": "本回合该英雄的下一张<color=#fbc536>技能卡</color>以全体友方或全体敌方为目标",
+  "zht": "本回合該英雄的下一張<color=#fbc536>技能卡</color>以全體友方或全體敵方為目標",
+  "en": "This hero's next <color=#fbc536>Skill card</color> this turn targets all allies or all enemies.",
+  "ja": "このターン、このヒーローの次の<color=#fbc536>スキルカード</color>は味方全体または敵全体を対象にする。",
+  "de": "Die nächste <color=#fbc536>Skillkarte</color> dieses Helden in diesem Zug zielt auf alle Verbündeten oder alle Gegner."
  },
  "skillName_H038EXa": {
   "id": "skillName_H038EXa",
@@ -8560,11 +8560,11 @@
  },
  "skillDesc_H038C2_T2": {
   "id": "skillDesc_H038C2_T2",
-  "zh": "对一名敌方造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合下一张\r\n乐曲对整个一方生效",
-  "zht": "對一名敵方造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合下一張\r\n樂曲對整個一方生效",
-  "en": "Deal {0} damage to an\r\nenemy (double below half\r\nHP). Kill: the next melody\r\naffects the whole side",
-  "ja": "敵1体に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の曲\r\nは陣営全体に効果",
-  "de": "{0} Schaden (doppelt unter\r\nhalben HP). Stirbt das Ziel:\r\nNächste Melodie diesen\r\nZug: ganze Seite"
+  "zh": "对一名敌方造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合该英雄的\r\n下一张<color=#fbc536>技能卡</color>以全体友方\r\n或全体敌方为目标",
+  "zht": "對一名敵方造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合該英雄的\r\n下一張<color=#fbc536>技能卡</color>以全體友方\r\n或全體敵方為目標",
+  "en": "Deal {0} damage to an enemy\r\n(double below half HP). Kill:\r\nthis hero's next <color=#fbc536>Skill card</color>\r\nthis turn targets all allies\r\nor all enemies",
+  "ja": "敵1体に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の\r\n<color=#fbc536>スキルカード</color>は味方全体\r\nまたは敵全体を対象にする",
+  "de": "{0} Schaden (doppelt unter halben HP).\r\nStirbt das Ziel: Die nächste\r\n<color=#fbc536>Skillkarte</color> dieses Helden in\r\ndiesem Zug zielt auf alle\r\nVerbündeten oder alle Gegner"
  },
  "skillDesc_H038C1_T3": {
   "id": "skillDesc_H038C1_T3",
@@ -8592,11 +8592,11 @@
  },
  "HeroTalent_desc_110050001": {
   "id": "HeroTalent_desc_110050001",
-  "zh": "EX十面埋伏额外获得一张自身的随机乐曲，其法力消耗-1",
-  "zht": "EX十面埋伏額外獲得一張自身的隨機樂曲，其法力消耗-1",
-  "en": "EX Ambush on All Sides also puts a random melody of hers into your hand. It costs 1 less Mana.",
-  "ja": "EX技「十面埋伏」で、さらに自身のランダムな曲を1枚手札に加える。その曲のコスト -1。",
-  "de": "EX \"Hinterhalt von allen Seiten\" gibt dir zusätzlich eine ihrer Melodien (zufällig) auf die Hand. Sie kostet 1 Mana weniger."
+  "zh": "EX十面埋伏额外获得一张自身的随机<color=#fbc536>技能卡</color>，其法力消耗-1",
+  "zht": "EX十面埋伏額外獲得一張自身的隨機<color=#fbc536>技能卡</color>，其法力消耗-1",
+  "en": "EX Ambush on All Sides also puts a random <color=#fbc536>Skill card</color> of this hero into your hand. It costs 1 less Mana.",
+  "ja": "EX技「十面埋伏」で、さらに自身のランダムな<color=#fbc536>スキルカード</color>を1枚手札に加える。そのカードのコスト -1。",
+  "de": "EX \"Hinterhalt von allen Seiten\" gibt dir zusätzlich eine zufällige <color=#fbc536>Skillkarte</color> dieses Helden auf die Hand. Sie kostet 1 Mana weniger."
  },
  "HeroTalent_story_110050001": {
   "id": "HeroTalent_story_110050001",
@@ -8616,11 +8616,11 @@
  },
  "HeroTalent_desc_110050002": {
   "id": "HeroTalent_desc_110050002",
-  "zh": "平沙落雁对生命低于一半的敌方造成双倍伤害，若击杀敌方，本回合自身下一张乐曲对整个一方生效",
-  "zht": "平沙落雁對生命低於一半的敵方造成雙倍傷害，若擊殺敵方，本回合自身下一張樂曲對整個一方生效",
-  "en": "Wild Geese on the Sands deals double damage to enemies below half HP. If it kills an enemy, her next melody this turn affects the whole side.",
-  "ja": "「平沙落雁」はHPが半分未満の敵に2倍のダメージを与える。敵を倒した場合、このターンの自身の次の曲は陣営全体に効果を与える。",
-  "de": "\"Wildgänse im Sand\" verursacht doppelten Schaden an Gegnern unter der Hälfte ihrer HP. Tötet es einen Gegner, trifft ihre nächste Melodie in diesem Zug die ganze Seite."
+  "zh": "平沙落雁对生命低于一半的敌方造成双倍伤害，若击杀敌方，本回合自身下一张<color=#fbc536>技能卡</color>以全体友方或全体敌方为目标",
+  "zht": "平沙落雁對生命低於一半的敵方造成雙倍傷害，若擊殺敵方，本回合自身下一張<color=#fbc536>技能卡</color>以全體友方或全體敵方為目標",
+  "en": "Wild Geese on the Sands deals double damage to enemies below half HP. If it kills an enemy, this hero's next <color=#fbc536>Skill card</color> this turn targets all allies or all enemies.",
+  "ja": "「平沙落雁」はHPが半分未満の敵に2倍のダメージを与える。敵を倒した場合、このターンの自身の次の<color=#fbc536>スキルカード</color>は味方全体または敵全体を対象にする。",
+  "de": "\"Wildgänse im Sand\" verursacht doppelten Schaden an Gegnern unter der Hälfte ihrer HP. Tötet es einen Gegner, zielt die nächste <color=#fbc536>Skillkarte</color> dieses Helden in diesem Zug auf alle Verbündeten oder alle Gegner."
  },
  "HeroTalent_story_110050002": {
   "id": "HeroTalent_story_110050002",
@@ -8640,11 +8640,11 @@
  },
  "HeroTalent_desc_110050003": {
   "id": "HeroTalent_desc_110050003",
-  "zh": "以单体乐曲为其他友方提供能量或治疗时，自身也获得等量效果",
-  "zht": "以單體樂曲為其他友方提供能量或治療時，自身也獲得等量效果",
-  "en": "When she gives another ally Energy or healing with a single-target melody, she receives the same amount.",
-  "ja": "単体への曲で他の味方にエネルギーや回復を与えると、自身も同じ量を得る。",
-  "de": "Gibt sie mit einer Melodie einem einzelnen anderen Verbündeten Energie oder Heilung, erhält sie selbst genauso viel."
+  "zh": "以单体<color=#fbc536>技能卡</color>为其他友方提供能量或治疗时，自身也获得等量效果",
+  "zht": "以單體<color=#fbc536>技能卡</color>為其他友方提供能量或治療時，自身也獲得等量效果",
+  "en": "When this hero gives another ally Energy or healing with a single-target <color=#fbc536>Skill card</color>, this hero receives the same amount.",
+  "ja": "単体への<color=#fbc536>スキルカード</color>で他の味方にエネルギーや回復を与えると、自身も同じ量を得る。",
+  "de": "Verleiht dieser Held mit einer <color=#fbc536>Skillkarte</color> einem einzelnen anderen Verbündeten Energie oder Heilung, erhält er selbst genauso viel."
  },
  "HeroTalent_story_110050003": {
   "id": "HeroTalent_story_110050003",
@@ -8784,11 +8784,11 @@
  },
  "skillDesc_H038C2_T2_105021": {
   "id": "skillDesc_H038C2_T2_105021",
-  "zh": "对<color=#63b336>全体敌方</color>造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合下一张\r\n乐曲对整个一方生效",
-  "zht": "對<color=#63b336>全體敵方</color>造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合下一張\r\n樂曲對整個一方生效",
-  "en": "Deal {0} damage to\r\n<color=#63b336>all enemies</color> (double\r\nbelow half HP). Kill: next\r\nmelody: the whole side",
-  "ja": "<color=#63b336>敵全体</color>に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の曲\r\nは陣営全体に効果",
-  "de": "{0} Schaden an <color=#63b336>allen Gegnern</color>\r\n(doppelt unter halben HP).\r\nStirbt eines: Nächste\r\nMelodie: ganze Seite"
+  "zh": "对<color=#63b336>全体敌方</color>造成 {0} 伤害\r\n（生命低于一半时翻倍）\r\n若击杀，本回合该英雄的\r\n下一张<color=#fbc536>技能卡</color>以全体友方\r\n或全体敌方为目标",
+  "zht": "對<color=#63b336>全體敵方</color>造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合該英雄的\r\n下一張<color=#fbc536>技能卡</color>以全體友方\r\n或全體敵方為目標",
+  "en": "Deal {0} damage to <color=#63b336>all enemies</color>\r\n(double below half HP). Kill:\r\nthis hero's next <color=#fbc536>Skill card</color>\r\nthis turn targets all allies\r\nor all enemies",
+  "ja": "<color=#63b336>敵全体</color>に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の\r\n<color=#fbc536>スキルカード</color>は味方全体\r\nまたは敵全体を対象にする",
+  "de": "{0} Schaden an <color=#63b336>allen Gegnern</color>\r\n(doppelt unter halben HP). Stirbt\r\neines: Die nächste <color=#fbc536>Skillkarte</color>\r\ndieses Helden in diesem Zug zielt\r\nauf alle Verbündeten oder Gegner"
  },
  "hero_H038_Unlock": {
   "id": "hero_H038_Unlock",
