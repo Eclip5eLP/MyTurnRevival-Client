@@ -106,10 +106,20 @@ namespace Revival.Game
             return true;
         }
 
-        public static void Open()
+        public static void Open() => Open(0);
+
+        /// <summary>The boss window: the weekly boss (0) or the boss of that event.</summary>
+        public static void Open(int eventId)
         {
             LuaInterface.LuaFunction open = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("Boss.OpenWindow") : null;
-            open?.Call();
+            open?.Call(eventId);
+        }
+
+        /// <summary>The event page's ranking, over the place of its task list.</summary>
+        public static void EventPage(RectTransform list, int eventId)
+        {
+            LuaInterface.LuaFunction page = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("Boss.EventPage") : null;
+            page?.Call(list, eventId);
         }
 
         /// <summary>The boss over its scene, filling `frame`. roleWidth: the hero's width as a part of the frame's; roleX: its middle (0..1).</summary>

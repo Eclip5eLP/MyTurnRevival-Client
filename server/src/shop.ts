@@ -76,7 +76,7 @@ const STANDARD_POOL = 27;
 /** `gifts`: after that many summons in the season the item comes by mail, each once a season. The rate text names them (tools/content_xmas.py).
  *  By CrauxZahard: Christmas "Winter Carol" with the skins Snowbunny, Reindeer Carol, Dread Evergreen. */
 export const FESTIVE_POOLS = [
-  { shopId: 61, from: [12, 15], to: [1, 6], name: 'Winter Carol', gifts: [{ at: 30, itemId: 125201 }, { at: 60, itemId: 125202 }, { at: 90, itemId: 125203 }] },
+  { shopId: 61, from: [12, 15], to: [1, 6], gifts: [{ at: 30, itemId: 125201 }, { at: 60, itemId: 125202 }, { at: 90, itemId: 125203 }] },
 ];
 const ROTATING_TYPES = new Set([4, 5]);
 const ROTATION_SECS = 7 * DAY;
@@ -173,11 +173,9 @@ function festiveGifts(p: PlayerRecord, shopId: number, count: number) {
   if (all[shopId]?.start !== start) all[shopId] = { start, draws: 0, gifts: 0 };
   const r = all[shopId];
   r.draws += count;
-  const name = (id: number) => String(table('Cfg_Language_Json')[String(table('Cfg_Item_Json')[id]?.itemName_language)]?.en ?? 'a skin');
   for (let g = f.gifts[r.gifts]; g && r.draws >= g.at; g = f.gifts[++r.gifts]) {
-    const next = f.gifts[r.gifts + 1];
-    sendMail(p, `${f.name}: a gift for you`, `Merry Christmas! For ${g.at} summons in ${f.name} you get the skin ${name(g.itemId)}.`
-      + (next ? `\nThe next gift is ${name(next.itemId)}, at ${next.at} summons.` : ''), [{ itemId: g.itemId, num: 1 }]);
+    const skin = String(table('Cfg_Language_Json')[String(table('Cfg_Item_Json')[g.itemId]?.itemName_language)]?.en ?? 'new');
+    sendMail(p, 'Christmas Summon Skin', `Merry Christmas! Please take the ${skin} skin for free.`, [{ itemId: g.itemId, num: 1 }]);
   }
 }
 

@@ -1,4 +1,5 @@
 -- revival: boss battles (server/src/bossmode.ts): the boss window (this week's boss, the ranking, Fight) and the score after a fight.
+-- An event's boss (event ~= 0) has the same window with a ranking of its own, and a short ranking on the event's page (EventPage).
 -- Opened by C# (Revival.Game.BossMode: the lobby banner and the mode panel's card) with Boss.OpenWindow. Built with RevivalUI and the
 -- Guild module's parts (avatars, buttons, the dialog frame). The score is the damage dealt.
 Boss = Boss or {}
@@ -9,12 +10,14 @@ local PROTO = [[
 syntax = "proto3";
 package Protocol;
 message BossRow { int32 rank = 1; int32 userId = 2; string name = 3; int32 score = 4; string avatarIcon = 5; string frameIcon = 6; }
-message request9140 { }
+message BossReward { int32 upTo = 1; int32 crystals = 2; int32 star = 3; int32 cosmic = 4; }
+message request9140 { int32 event = 1; }
 message response9140 { string boss = 1; string nameKey = 2; string role = 3; string floor = 4; int32 endTime = 5; int32 tries = 6; int32 maxTries = 7;
-  int32 best = 8; int32 rank = 9; int32 players = 10; repeated BossRow rows = 11; }
-message request9141 { }
+  int32 best = 8; int32 rank = 9; int32 players = 10; repeated BossRow rows = 11;
+  int32 event = 12; repeated BossReward rewards = 13; }
+message request9141 { int32 event = 1; }
 message response9141 { string err = 1; }
-message response9142 { int32 score = 1; int32 best = 2; int32 record = 3; int32 rank = 4; int32 tries = 5; }
+message response9142 { int32 score = 1; int32 best = 2; int32 record = 3; int32 rank = 4; int32 tries = 5; int32 event = 6; }
 ]]
 
 local TEXTS = {
@@ -23,29 +26,37 @@ local TEXTS = {
 		ranking = 'Ranking', err_tries = 'No tries left today. Come back tomorrow!', err_busy = 'You are in a battle already.',
 		err_deck = 'You need a full deck to fight.', dealt = 'Damage dealt', record = 'New best this week!', yourBest = 'Your best: %s', place = 'Rank %d',
 		rank = 'Rank', others = 'Everyone else', d = 'd', h = 'h', m = 'min',
-		info = "Fight with your current deck. The boss can't be defeated: deal as much damage as you can in 10 turns. From turn 6 it gets stronger every turn. Stun doesn't work on it. Your best fight of the week counts; rewards come by mail after Monday, 00:00 UTC." },
+		info = "Fight with your current deck. The boss can't be defeated: deal as much damage as you can in 10 turns. From turn 6 it gets stronger every turn. Stun doesn't work on it. Your best fight of the week counts; rewards come by mail after Monday, 00:00 UTC.",
+		eventEnds = 'Event ends in %s', eventRecord = 'New best!', err_over = 'This event is over.',
+		eventInfo = "Fight with your current deck. The boss can't be defeated: deal as much damage as you can in 10 turns. From turn 6 it gets stronger every turn. Stun doesn't work on it. Your best fight of the event counts; rewards come by mail after the event." },
 	de = { title = 'Bosskampf', fight = 'Kämpfen', tries = 'Versuche heute: %d/%d', ends = 'Neuer Boss in %s', best = 'Dein Bestwert: %s  (Platz %d)',
 		noBest = 'Du hast noch nicht gegen diesen Boss gekämpft', none = 'Noch niemand hat gegen diesen Boss gekämpft. Sei der Erste!', damage = 'Schaden',
 		rules = 'Belohnungen', ranking = 'Bestenliste', err_tries = 'Keine Versuche mehr heute. Komm morgen wieder!', err_busy = 'Du bist schon in einem Kampf.',
 		err_deck = 'Du brauchst ein vollständiges Deck.', dealt = 'Verursachter Schaden', record = 'Neuer Wochenbestwert!', yourBest = 'Dein Bestwert: %s',
 		place = 'Platz %d', rank = 'Platz', others = 'Alle anderen', d = ' T', h = ' Std', m = ' Min',
-		info = 'Kämpfe mit deinem aktuellen Deck. Der Boss ist unbesiegbar: Richte in 10 Zügen so viel Schaden an wie möglich. Ab Zug 6 wird er jeden Zug stärker. Betäubung wirkt nicht. Dein bester Kampf der Woche zählt; Belohnungen kommen nach Montag, 00:00 UTC per Post.' },
+		info = 'Kämpfe mit deinem aktuellen Deck. Der Boss ist unbesiegbar: Richte in 10 Zügen so viel Schaden an wie möglich. Ab Zug 6 wird er jeden Zug stärker. Betäubung wirkt nicht. Dein bester Kampf der Woche zählt; Belohnungen kommen nach Montag, 00:00 UTC per Post.',
+		eventEnds = 'Event endet in %s', eventRecord = 'Neuer Bestwert!', err_over = 'Dieses Event ist vorbei.',
+		eventInfo = 'Kämpfe mit deinem aktuellen Deck. Der Boss ist unbesiegbar: Richte in 10 Zügen so viel Schaden an wie möglich. Ab Zug 6 wird er jeden Zug stärker. Betäubung wirkt nicht. Dein bester Kampf im Event zählt; Belohnungen kommen nach dem Event per Post.' },
 	ja = { title = 'ボスバトル', fight = '挑戦', tries = '本日の残り回数：%d/%d', ends = '次のボスまで %s', best = '自己ベスト：%s（%d位）',
 		noBest = 'まだこのボスに挑戦していません', none = 'まだ誰も挑戦していません。一番乗りしよう！', damage = 'ダメージ', rules = '報酬', ranking = 'ランキング',
 		err_tries = '本日の挑戦回数を使い切りました。また明日！', err_busy = 'すでにバトル中です。', err_deck = '完成したデッキが必要です。', dealt = '与えたダメージ',
 		record = '今週の自己ベスト更新！', yourBest = '自己ベスト：%s', place = '%d位', rank = '順位', others = 'その他の参加者', d = '日', h = '時間', m = '分',
-		info = '現在のデッキで戦います。ボスは倒せません。10ターンでできるだけ多くのダメージを与えましょう。6ターン目から毎ターン強くなります。スタンは効きません。今週一番のバトルが記録され、報酬は月曜0:00（UTC）以降にメールで届きます。' },
+		info = '現在のデッキで戦います。ボスは倒せません。10ターンでできるだけ多くのダメージを与えましょう。6ターン目から毎ターン強くなります。スタンは効きません。今週一番のバトルが記録され、報酬は月曜0:00（UTC）以降にメールで届きます。',
+		eventEnds = 'イベント終了まで %s', eventRecord = '自己ベスト更新！', err_over = 'このイベントは終了しました。',
+		eventInfo = '現在のデッキで戦います。ボスは倒せません。10ターンでできるだけ多くのダメージを与えましょう。6ターン目から毎ターン強くなります。スタンは効きません。イベント中で一番のバトルが記録され、報酬はイベント終了後にメールで届きます。' },
 	zh = { title = '首领战', fight = '挑战', tries = '今日剩余次数：%d/%d', ends = '下个首领：%s', best = '最佳：%s（第%d名）', noBest = '你还没有挑战过这个首领',
 		none = '还没有人挑战过，来当第一个吧！', damage = '伤害', rules = '奖励', ranking = '排行', err_tries = '今日次数已用完，明天再来吧！', err_busy = '你已在战斗中。',
 		err_deck = '需要完整的卡组。', dealt = '造成伤害', record = '本周新纪录！', yourBest = '最佳：%s', place = '第%d名', rank = '排名', others = '其他参与者', d = '天', h = '小时', m = '分',
-		info = '使用当前卡组战斗。首领无法被击败：在10回合内尽可能造成伤害。第6回合起首领每回合变强。昏迷对其无效。取本周最佳成绩，奖励在周一00:00（UTC）后通过邮件发放。' },
+		info = '使用当前卡组战斗。首领无法被击败：在10回合内尽可能造成伤害。第6回合起首领每回合变强。昏迷对其无效。取本周最佳成绩，奖励在周一00:00（UTC）后通过邮件发放。',
+		eventEnds = '活动剩余：%s', eventRecord = '新纪录！', err_over = '活动已结束。',
+		eventInfo = '使用当前卡组战斗。首领无法被击败：在10回合内尽可能造成伤害。第6回合起首领每回合变强。昏迷对其无效。取活动期间最佳成绩，奖励在活动结束后通过邮件发放。' },
 	zht = { title = '首領戰', fight = '挑戰', tries = '今日剩餘次數：%d/%d', ends = '下個首領：%s', best = '最佳：%s（第%d名）', noBest = '你還沒有挑戰過這個首領',
 		none = '還沒有人挑戰過，來當第一個吧！', damage = '傷害', rules = '獎勵', ranking = '排行', err_tries = '今日次數已用完，明天再來吧！', err_busy = '你已在戰鬥中。',
 		err_deck = '需要完整的卡組。', dealt = '造成傷害', record = '本週新紀錄！', yourBest = '最佳：%s', place = '第%d名', rank = '排名', others = '其他參與者', d = '天', h = '小時', m = '分',
-		info = '使用目前卡組戰鬥。首領無法被擊敗：在10回合內盡可能造成傷害。第6回合起首領每回合變強。昏迷對其無效。取本週最佳成績，獎勵在週一00:00（UTC）後透過郵件發放。' },
+		info = '使用目前卡組戰鬥。首領無法被擊敗：在10回合內盡可能造成傷害。第6回合起首領每回合變強。昏迷對其無效。取本週最佳成績，獎勵在週一00:00（UTC）後透過郵件發放。',
+		eventEnds = '活動剩餘：%s', eventRecord = '新紀錄！', err_over = '活動已結束。',
+		eventInfo = '使用目前卡組戰鬥。首領無法被擊敗：在10回合內盡可能造成傷害。第6回合起首領每回合變強。昏迷對其無效。取活動期間最佳成績，獎勵在活動結束後透過郵件發放。' },
 }
--- as server/src/bossmode.ts REWARDS: ranks, crystals, Star Keys, Cosmic Keys
-local REWARDS = { { '1', 60, 3, 2 }, { '2-3', 45, 3, 1 }, { '4-10', 30, 2, 0 }, { nil, 15, 1, 0 } }
 local ICONS = { 'Assets/HotRes/UI/UI_Common/UI_Common_Icon/UI_Common_Icon_Diamond1.png', 120637, 120608 }
 
 local INK, MUTED = Color.New(0.36, 0.19, 0.09, 1), Color.New(0.52, 0.34, 0.2, 1)
@@ -95,10 +106,11 @@ local function image(parent, path, x, y, w, h)
 end
 
 -- ------------------------------------------------------------------------------------------------------------ window
-function M.OpenWindow()
+function M.OpenWindow(event)
 	try('open', function()
 		if Guild:Parts() == nil then return end
 		M:Close()
+		M.event = event or 0
 		M.page = 'ranking'
 		M.layer = UI.Layer('RevivalBossWindow', 0.6, function() M:Close() end)
 		local panel = UI.Clone(Guild.parts.frame, M.layer.transform, 'Panel')
@@ -113,7 +125,7 @@ function M.OpenWindow()
 		UI.SetText(frame, '(txt)TextTitle', T('title'))
 		UI.OnClick(UI.Path(frame, 'BtnClose'), function() M:Close() end)
 		M.frame = frame
-		UI.Send(9140, 'Protocol.request9140', {})
+		UI.Send(9140, 'Protocol.request9140', { event = M.event or 0 })
 	end)
 end
 
@@ -163,8 +175,12 @@ end
 
 function M:Rewards(body)
 	local L = Guild
-	L:Label(body, T('info'), 190, 112, 640, 140, 21, INK, LEFT)
-	for i, r in ipairs(REWARDS) do
+	L:Label(body, T((self.event or 0) ~= 0 and 'eventInfo' or 'info'), 190, 112, 640, 140, 21, INK, LEFT)
+	local first = 1
+	for i, w in ipairs(self.state.rewards or {}) do
+		local upTo = w.upTo or 0
+		local r = { upTo > 0 and (first == upTo and tostring(upTo) or first .. '-' .. upTo) or nil, w.crystals or 0, w.star or 0, w.cosmic or 0 }
+		first = upTo + 1
 		local y = -10 - (i - 1) * 50
 		UI.Rect(body, 'Bg', 190, y, 640, 46, Color.New(1, 0.95, 0.83, i % 2 == 1 and 0.55 or 0.3))
 		L:Label(body, r[1] and (T('rank') .. ' ' .. r[1]) or T('others'), 20, y, 270, 44, 24, INK, LEFT)
@@ -193,7 +209,7 @@ function M:Render()
 	self:Picture(b, st, -362, -28, 400, 526)
 	-- right: when the week ends, my best, then the ranking or the rewards, then Fight
 	local onRank = self.page == 'ranking'
-	L:Label(b, string.format(T('ends'), left((st.endTime or 0) - os.time())), 80, 215, 420, 36, 22, MUTED, LEFT)
+	L:Label(b, string.format(T((self.event or 0) ~= 0 and 'eventEnds' or 'ends'), left((st.endTime or 0) - os.time())), 80, 215, 420, 36, 22, MUTED, LEFT)
 	L:Button(b, onRank and T('rules') or T('ranking'), 425, 212, 170, 50, function()
 		M.page = onRank and 'rewards' or 'ranking'
 		M:Render()
@@ -219,6 +235,34 @@ function M:Render()
 	if not can then Guild:Disable(btn) end
 end
 
+-- ------------------------------------------------------------------------------------------------------ event page
+-- list: the (hidden) task list of the event page, 474 wide; the ranking goes in its place, the button below
+function M.EventPage(list, event)
+	try('event page', function()
+		if Guild:Parts() == nil then return end
+		M.pageList, M.pageEvent = list, event
+		UI.Send(9140, 'Protocol.request9140', { event = event })
+	end)
+end
+
+function M:RenderPage(st)
+	if not alive(self.pageList) then return end
+	local parent = self.pageList.parent
+	local old = parent:Find('RevivalBossPage')
+	if old ~= nil then UnityEngine.Object.Destroy(old.gameObject) old.name = 'gone' end
+	local rt = UI.RT(self.pageList)
+	local box = UI.Box(parent, 'RevivalBossPage', 0, 0, 640, 384)
+	local b = UI.RT(box)
+	b.anchorMin, b.anchorMax, b.pivot, b.anchoredPosition = rt.anchorMin, rt.anchorMax, rt.pivot, rt.anchoredPosition
+	box.localScale = Vector3.New(0.74, 0.74, 1)
+	local mine = (st.rank or 0) > 0
+	UI.Rect(box, 'Bg', 0, 0, 660, 384, Color.New(1, 0.93, 0.8, 0.9))
+	Guild:Label(box, mine and string.format(T('best'), num(st.best), st.rank) or T('noBest'), 0, 164, 620, 44, 27, mine and GOOD or INK)
+	local list = UI.ScrollList(box, 0, -24, 640, 330, 4)
+	for _, row in ipairs(st.rows or {}) do self:Row(list, row, row.rank == st.rank) end
+	if #(st.rows or {}) == 0 then Guild:Label(box, T('none'), 0, -10, 600, 80, 26, MUTED) end
+end
+
 -- ------------------------------------------------------------------------------------------------------ result screen
 -- the stats screen after a boss fight: the enemy's side has one card, the score goes next to it
 function M.OnResultLayer(name, go)
@@ -230,7 +274,7 @@ function M.OnResultLayer(name, go)
 		local L = Guild
 		L:Label(box, T('dealt'), 0, 90, 330, 40, 26, Color.New(1, 0.85, 0.7, 1))
 		L:Label(box, num(r.score), 0, 30, 330, 80, 64, Color.New(1, 0.93, 0.6, 1))
-		L:Label(box, r.record == 1 and T('record') or string.format(T('yourBest'), num(r.best)), 0, -35, 330, 40, 24,
+		L:Label(box, r.record == 1 and T((r.event or 0) ~= 0 and 'eventRecord' or 'record') or string.format(T('yourBest'), num(r.best)), 0, -35, 330, 40, 24,
 			r.record == 1 and Color.New(0.6, 1, 0.5, 1) or Color.New(1, 0.85, 0.7, 1))
 		if (r.rank or 0) > 0 then L:Label(box, string.format(T('place'), r.rank), 0, -75, 330, 40, 26, Color.New(1, 0.85, 0.7, 1)) end
 	end)
@@ -238,18 +282,23 @@ end
 
 -- ------------------------------------------------------------------------------------------------------------ server
 function M.OnState(retCode, tb)
-	if retCode ~= 0 or tb == nil then return end
+	if retCode ~= 0 or tb == nil then
+		if alive(M.layer) and (M.event or 0) ~= 0 then UI.Toast(T('err_over')) M:Close() end
+		return
+	end
+	if (tb.event or 0) ~= 0 and M.pageEvent == tb.event then try('page', function() M:RenderPage(tb) end) end
+	if (tb.event or 0) ~= (M.event or 0) then return end
 	M.state = tb
 	try('render', function() M:Render() end)
 end
 function M.StartFight()
-	UI.Send(9141, 'Protocol.request9141', {})
+	UI.Send(9141, 'Protocol.request9141', { event = M.event or 0 })
 end
 function M.OnFight(retCode, tb)
 	if retCode ~= 0 or tb == nil then return end
 	if (tb.err or '') ~= '' then
 		UI.Toast(T('err_' .. tb.err))
-		UI.Send(9140, 'Protocol.request9140', {})
+		UI.Send(9140, 'Protocol.request9140', { event = M.event or 0 })
 		return
 	end
 	M.result = nil

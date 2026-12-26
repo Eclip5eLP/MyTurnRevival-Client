@@ -78,8 +78,42 @@ public class UIActivityCommon : UIView<UIActivityCommon>
 		}
 	}
 
+	// REVIVAL: an event without tasks is an event boss (server/src/schedule.ts FESTIVE): its ranking (content/lua/Boss.lua) takes the tasks' place
+	private bool IsBossEvent
+	{
+		get
+		{
+			return _activityItem != null && _activityItem.activityTask == null;
+		}
+	}
+
+	private void ShowBossEvent()
+	{
+		for (int i = 0; i < Tabs.Length; i++)
+		{
+			Tabs[i].gameObject.SetActive(false);
+		}
+		SetContentData();
+		BtnTips.SetActive(false);
+		BtnObj.SetActive(true);
+		TxtBtn.text = Revival.Game.BossMode.CardTitle;
+		RectTransform list = LoopListView.GetComponent<RectTransform>();
+		RectTransform button = BtnObj.GetComponent<RectTransform>();
+		button.SetParent(list.parent, false);   // it is a child of the list, whose mask hides it
+		button.anchorMin = button.anchorMax = list.anchorMin;
+		button.anchoredPosition = list.anchoredPosition + new Vector2(NoBtnDelta.x / 2f, -318f);
+		LoopListView.gameObject.SetActive(false);
+		Revival.Game.BossMode.EventPage(list, _activityItem.id);
+		SetHeroVoice();
+	}
+
 	private void OnInitUI()
 	{
+		if (IsBossEvent)
+		{
+			ShowBossEvent();
+			return;
+		}
 		if (_activityItem != null && _activityItem.activityTask.Count != 0)
 		{
 			ShowTab();
@@ -351,6 +385,11 @@ public class UIActivityCommon : UIView<UIActivityCommon>
 
 	public void OnClickGoto()
 	{
+		if (IsBossEvent)
+		{
+			Revival.Game.BossMode.Open(_activityItem.id);
+			return;
+		}
 		if (_activityItem.eventCfg.jumpButton == -1)
 		{
 			UITools.ShowBuyCurrencyDialog(CurrencyType.Diamond, null);

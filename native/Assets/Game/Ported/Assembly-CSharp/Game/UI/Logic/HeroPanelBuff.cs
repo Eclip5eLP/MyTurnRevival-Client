@@ -126,6 +126,7 @@ namespace Game.UI.Logic
 		{
 			if (id == 7)
 			{
+				AnimTwine.transform.localScale = Vector3.one * 0.8f;   // REVIVAL: it reached over the HP bar
 				AnimTwine.SetActive(isShow);
 			}
 		}

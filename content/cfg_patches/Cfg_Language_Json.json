@@ -2080,11 +2080,11 @@
  },
  "skillDesc_H051C3_T3": {
   "id": "skillDesc_H051C3_T3",
-  "zh": "全体友方获得\r\n{0} 能量和 {1} 护盾\r\n使自身技能卡\r\n费用 -1 <color=#fbc535>咏唱</color>",
-  "zht": "全體友方獲得\r\n{0} 能量和 {1} 護盾\r\n使自身技能卡\r\n費用 -1 <color=#fbc535>詠唱</color>",
-  "en": "All allies gain\r\n{0} Energy and {1} Shield\r\nThis hero's Skill cards\r\ncost 1 less <color=#fbc535>Chant</color>",
-  "ja": "味方全員は {0} エネルギーと\r\n{1} シールドを得る\r\n自身のスキルカードの\r\nコストを -1 <color=#fbc535>詠唱</color>",
-  "de": "Alle Verbündeten erhalten\r\n{0} Energie und {1} Schild\r\nSkillkarten dieses\r\nHelden kosten 1 weniger <color=#fbc535>Ritual</color>"
+  "zh": "全体友方获得\r\n{0} 能量和 {1} 护盾\r\n手牌中自身所有技能卡\r\n费用 -1 <color=#fbc535>咏唱</color>",
+  "zht": "全體友方獲得\r\n{0} 能量和 {1} 護盾\r\n手牌中自身所有技能卡\r\n費用 -1 <color=#fbc535>詠唱</color>",
+  "en": "All allies gain\r\n{0} Energy and {1} Shield\r\nThe cost of all this hero's\r\nSkill cards in hand\r\nis reduced by 1 <color=#fbc535>Chant</color>",
+  "ja": "味方全員は {0} エネルギーと\r\n{1} シールドを得る\r\n手札にある自身の\r\n全スキルカードのコスト -1\r\n<color=#fbc535>詠唱</color>",
+  "de": "Alle Verbündeten erhalten\r\n{0} Energie und {1} Schild\r\nAlle Skillkarten dieses\r\nHelden auf der Hand\r\nkosten 1 weniger <color=#fbc535>Ritual</color>"
  },
  "HeroTalent_name_110051001": {
   "id": "HeroTalent_name_110051001",
@@ -9446,11 +9446,11 @@
  },
  "Event_23_Part1": {
   "id": "Event_23_Part1",
-  "zh": "<color=#FFFFFF>它可记仇了！首领无法被击败：在10回合内尽可能造成伤害。取单场最佳成绩。</color>",
-  "zht": "<color=#FFFFFF>它可記仇了！首領無法被擊敗：在10回合內盡可能造成傷害。取單場最佳成績。</color>",
-  "en": "<color=#FFFFFF>It holds a grudge and can't be defeated! Deal as much damage as you can in 10 turns. Your best battle counts.</color>",
-  "ja": "<color=#FFFFFF>すっかりおかんむりで、倒すことはできない！10ターンでできるだけ多くのダメージを与えよう。最高記録が反映されるよ。</color>",
-  "de": "<color=#FFFFFF>Sie ist nachtragend und unbesiegbar! Richte in 10 Zügen so viel Schaden an wie möglich. Dein bester Kampf zählt.</color>"
+  "zh": "<color=#FFFFFF>它可记仇了！首领无法被击败：在10回合内尽可能造成伤害。取最佳成绩排名。</color>",
+  "zht": "<color=#FFFFFF>它可記仇了！首領無法被擊敗：在10回合內盡可能造成傷害。取最佳成績排名。</color>",
+  "en": "<color=#FFFFFF>It holds a grudge and can't be defeated! Deal as much damage as you can in 10 turns. Your best battle counts for the ranking.</color>",
+  "ja": "<color=#FFFFFF>すっかりおかんむりで、倒すことはできない！10ターンでできるだけ多くのダメージを与えよう。最高記録がランキングに反映されるよ。</color>",
+  "de": "<color=#FFFFFF>Sie ist nachtragend und unbesiegbar! Richte in 10 Zügen so viel Schaden an wie möglich. Dein bester Kampf zählt für die Bestenliste.</color>"
  },
  "Event_23_Title": {
   "id": "Event_23_Title",
@@ -9484,36 +9484,28 @@
   "ja": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Floor_0023.png",
   "de": "Assets/HotRes/SglPic/SglPic_Event/SglPic_Event_Floor_0023.png"
  },
- "EventTask_83000001": {
-  "id": "EventTask_83000001",
-  "zh": "<color=#DAF1FF>造成<color=#76DCF2> 200 </color>点伤害</color>",
-  "zht": "<color=#DAF1FF>造成<color=#76DCF2> 200 </color>點傷害</color>",
-  "en": "<color=#DAF1FF>Deal <color=#76DCF2> 200 </color> damage</color>",
-  "ja": "<color=#DAF1FF><color=#76DCF2> 200 </color>ダメージ</color>",
-  "de": "<color=#DAF1FF><color=#76DCF2> 200 </color> Schaden</color>"
+ "skillDesc_H051C3": {
+  "id": "skillDesc_H051C3",
+  "zh": "全体友方\r\n获得 {0} 能量\r\n手牌中自身所有技能卡\r\n费用 -1 <color=#fbc535>咏唱</color>",
+  "zht": "全體友方\r\n獲得 {0} 能量\r\n手牌中自身所有技能卡\r\n費用 -1 <color=#fbc535>詠唱</color>",
+  "en": "All allies gain {0} Energy\r\nThe cost of all this hero's\r\nSkill cards in hand\r\nis reduced by 1 <color=#fbc535>Chant</color>",
+  "ja": "味方全体に\r\n{0} エネルギーを付与\r\n手札にある自身の\r\n全スキルカードのコスト -1\r\n<color=#fbc535>詠唱</color>",
+  "de": "Verleihe allen Verbündeten\r\n{0} Energie. Alle Skillkarten\r\ndieses Helden auf der Hand\r\nkosten 1 weniger <color=#fbc535>Ritual</color>"
  },
- "EventTask_83000002": {
-  "id": "EventTask_83000002",
-  "zh": "<color=#DAF1FF>造成<color=#76DCF2> 500 </color>点伤害</color>",
-  "zht": "<color=#DAF1FF>造成<color=#76DCF2> 500 </color>點傷害</color>",
-  "en": "<color=#DAF1FF>Deal <color=#76DCF2> 500 </color> damage</color>",
-  "ja": "<color=#DAF1FF><color=#76DCF2> 500 </color>ダメージ</color>",
-  "de": "<color=#DAF1FF><color=#76DCF2> 500 </color> Schaden</color>"
+ "skillDesc_H051C1c": {
+  "id": "skillDesc_H051C1c",
+  "zh": "攻击卡额外造成 {0} 伤害",
+  "zht": "攻擊卡額外造成 {0} 傷害",
+  "en": "Attack cards deal {0} additional damage.",
+  "ja": "攻撃カードは追加で {0} ダメージを与える。",
+  "de": "Angriffskarten verursachen {0} zusätzlichen Schaden."
  },
- "EventTask_83000003": {
-  "id": "EventTask_83000003",
-  "zh": "<color=#DAF1FF>造成<color=#76DCF2> 1,000 </color>点伤害</color>",
-  "zht": "<color=#DAF1FF>造成<color=#76DCF2> 1,000 </color>點傷害</color>",
-  "en": "<color=#DAF1FF>Deal <color=#76DCF2> 1,000 </color> damage</color>",
-  "ja": "<color=#DAF1FF><color=#76DCF2> 1,000 </color>ダメージ</color>",
-  "de": "<color=#DAF1FF><color=#76DCF2> 1,000 </color> Schaden</color>"
- },
- "EventTask_83000004": {
-  "id": "EventTask_83000004",
-  "zh": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>个任务</color>",
-  "zht": "<color=#DAF1FF>完成以上<color=#76DCF2> 3 </color>個任務</color>",
-  "en": "<color=#DAF1FF>Complete the <color=#76DCF2> 3 </color> tasks above</color>",
-  "ja": "<color=#DAF1FF>上の任務を<color=#76DCF2> 3 </color>つすべて達成</color>",
-  "de": "<color=#DAF1FF>Erfülle die <color=#76DCF2> 3 </color> Aufgaben oben</color>"
+ "skillState_desc_105133": {
+  "id": "skillState_desc_105133",
+  "zh": "攻击卡额外造成 {2} 伤害",
+  "zht": "攻擊卡額外造成 {2} 傷害",
+  "en": "Attack cards deal {2} additional damage.",
+  "ja": "攻撃カードは追加で {2} ダメージを与える。",
+  "de": "Angriffskarten verursachen {2} zusätzlichen Schaden."
  }
 }

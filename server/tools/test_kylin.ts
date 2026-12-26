@@ -85,6 +85,15 @@ for (const [id, cost, shield] of [[105150, 5, 0], [105151, 4, ATK]] as const) {
       dmg === (q === 105133 ? 2 * ATK : ATK) && en === (q === 105131 ? 30 : 20) && sh === (q === 105134 ? 2 * ATK : 0) && mp === (q === 105132 ? 2 : 3));
   }
 }
+// White Tiger's text: "Attack cards deal {Attack} additional damage", other bonuses go on top as on every hit
+for (const [name, extra, want] of [['alone', 0, 2 * ATK], ['with 1 Charge (+50% of the Attack)', 56, Math.ceil(2.5 * ATK)], ['with Empower (+25%)', 22, Math.ceil(ATK * 1.25 * 2)]] as const) {
+  const x = setup();
+  x.play(105130, '', 105133);
+  if (extra) x.e.addState(x.k, extra, 1);
+  const h0 = x.foes[0].hpNow;
+  x.play(105110, 'B_1');
+  check(`White Tiger ${name}: ${h0 - x.foes[0].hpNow}`, Math.abs(h0 - x.foes[0].hpNow - want) <= 1);
+}
 {
   const x = setup();
   const seen: number[] = [], c = x.give(105135);

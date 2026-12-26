@@ -90,7 +90,7 @@ export const BOSSES: Record<string, BossDef> = {
       return rage(turn) ? [...cards, cannon] : cards;
     },
   },
-  // Not in the weekly rotation: the Christmas event "Dread Evergreen" (schedule.ts FESTIVE, events.ts). Entangles the team one turn and whips
+  // Not in the weekly rotation: the Christmas event "Dread Evergreen" (schedule.ts FESTIVE, bossmode.ts). Entangles the team one turn and whips
   // the Entangled (twice as hard) the next. Boss, skin and plan by CrauxZahard.
   evergreen: {
     npc: 990005, attack: 8, role: '10000025', floor: '10000025', color: '#9BE8A0', map: 128004,

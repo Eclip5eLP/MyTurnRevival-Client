@@ -4,22 +4,20 @@
 //   state 0, claimed when state 1.
 //   Progress: the same Cfg_Task conTypes as the pass tasks (tasks.ts feeds eventProgress), plus
 //     18 challenge: request2509 {activityId, taskId} starts a battle (BattleType 15) against Cfg_ArenaNPC c of conPara2 "1;b;c",
-//        with the player's own lineup (b 0) or NPC b's team; a win counts. Is c a boss (boss.ts), it is that boss fight and the damage of the
-//        best one counts, for all of the event's tasks with this boss (conPara1 = the damage to reach).
+//        with the player's own lineup (b 0) or NPC b's team; a win counts.
 //     19 complete the listed tasks: conPara2 = task ids, conPara1 = how many of them.
 //   Claim: request2507 {activityId, taskId, selectId} -> {activityId, taskId, awardsResult {awards}} + a fresh 2506.
-import { on, sessionOf } from './game.ts';
+import { on } from './game.ts';
 import { table } from './cfg.ts';
 import { loadPlayer, savePlayer, type PlayerRecord } from './players.ts';
 import { resolveAward, selectOption, grant } from './awards.ts';
-import { bossOfNpc } from './boss.ts';
 import { startBattle, battleEndHooks, battleTypeOf, ACTIVITY_BATTLE, type Deck } from './battle.ts';
 import type { Session } from './game.ts';
 import { taskMatches, type TaskEvent } from './tasks.ts';
 import { n, nowSec } from './util.ts';
 
 
-interface EventState { start: number; best?: number; tasks: Record<string, { finishNum: number; state: number }> }
+interface EventState { start: number; tasks: Record<string, { finishNum: number; state: number }> }
 type Events = PlayerRecord & { events?: Record<string, EventState> };
 
 const taskIds = (ev: Record<string, unknown>) => (Array.isArray(ev.taskID) ? ev.taskID : String(ev.taskID ?? '').split(';')).map(Number).filter(Boolean);
@@ -115,8 +113,6 @@ export function registerEvents() {
     if (!c || !table('Cfg_ArenaNPC_Json')[c]) return;
     const mine = b && table('Cfg_ArenaNPC_Json')[b] ? npcDeck(table('Cfg_ArenaNPC_Json')[b]) : undefined;
     challenges.set(s.userId, { eventId: n(r.activityId), taskId: n(r.taskId) });
-    const boss = bossOfNpc(c);
-    if (boss) return void startBattle([s], ACTIVITY_BATTLE, undefined, { boss });
     startBattle([s], ACTIVITY_BATTLE, undefined, { npc: c, ...(mine ? { draft: { decks: new Map([[s.userId, mine]]) } } : {}) });
   });
 
@@ -130,25 +126,10 @@ export function registerEvents() {
       const ch = challenges.get(userId);
       if (!ch) continue;
       challenges.delete(userId);
-      const foe = info.teams.find((t) => !t.userId)?.team;
-      const boss = foe ? bossOfNpc(n(foe.teamid)) : '';
-      if (!boss && info.winnerId !== userId) continue;
+      if (info.winnerId !== userId) continue;
       const p = loadPlayer(userId);
       const ev = p ? openEvents().find((e) => n(e.eventId) === ch.eventId) : undefined;
       if (!p || !ev) continue;
-      if (boss) {
-        const st = stateOf(p, ev), score = foe!.cells.reduce((sum, c) => sum + c.taken, 0);
-        const best = Math.max(score, (st.best ?? 0));
-        st.best = best;
-        for (const id of taskIds(ev)) {
-          const cfg = table('Cfg_Task_Json')[id];
-          if (!cfg || n(cfg.conType) !== 18 || bossOfNpc(n(String(cfg.conPara2).split(';')[2])) !== boss) continue;
-          taskOf(st, id).finishNum = Math.min(n(cfg.conPara1), best);
-        }
-        savePlayer(p);
-        sessionOf(userId)?.send(9142, { score, best, record: 0, rank: 0, tries: 0 }); // the result screen's damage (bossmode.ts)
-        continue;
-      }
       const t = taskOf(stateOf(p, ev), ch.taskId);
       t.finishNum = Math.min(n(table('Cfg_Task_Json')[ch.taskId]?.conPara1) || 1, t.finishNum + 1);
       savePlayer(p);

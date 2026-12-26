@@ -238,14 +238,15 @@ namespace Game.UI.Logic
 			Level.text = _baseCard.lv.ToString();
 			OutlineTextlv.effectColor = Constant.ImgCardRareColor[heroCard.cfg.rare - 1];
 			LevelName.color = Constant.ImgCardRareColor[heroCard.cfg.rare - 1];
-			if (heroCard.active)
+			// REVIVAL: also for a hero the player doesn't own (it kept the prefab's 100 and 0)
+			if (heroCard.cfgLvUp != null)
 			{
 				HP.text = heroCard.cfgLvUp.hpMax.ToString();
 				Attack.text = heroCard.cfgLvUp.attack.ToString();
-				if (heroCard.active)
-				{
-					RefreshProgress(heroCard.cfgLvUp);
-				}
+			}
+			if (heroCard.active)
+			{
+				RefreshProgress(heroCard.cfgLvUp);
 			}
 			if (isUpgrade)
 			{

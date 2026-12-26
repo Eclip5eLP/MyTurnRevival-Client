@@ -23,7 +23,7 @@ namespace Game.UI.Logic
 
 		public float BuffItemHeight;
 
-		public void FillUI(int stacknum, int duration, int buffCfgID, float value, string showValue)
+		public void FillUI(int stacknum, int duration, int buffCfgID, float value, string showValue, int atk)
 		{
 			Cfg_SkillState_JsonData cfg = GetCfg(buffCfgID);
 			if (cfg != null)
@@ -34,7 +34,7 @@ namespace Game.UI.Logic
 					BuffIcon.sprite = sprite;
 				}
 				BuffFrame.gameObject.SetActive(cfg.remove == 0);
-				string text = string.Format(cfg.desc, (int)value, stacknum);
+				string text = string.Format(cfg.desc, (int)value, stacknum, atk);   // REVIVAL: {2} is the hero's Attack (White Tiger)
 				if (cfg.IsEventRule)
 				{
 					// Revival: some of these names are longer than the line and ran into the text below.

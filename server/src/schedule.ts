@@ -20,14 +20,15 @@ export const SEASONS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
  * `map` is the battle map everybody without a map of their own sees meanwhile (maps.ts), `event` the task event that awards it for
  * good: our own row, the base table has none (look: that of event `like`).
  */
-export const FESTIVE = [
+export const FESTIVE: { event: number; like: number; map: number; boss?: string; from: number[]; to: number[]; row: Row }[] = [
   // Christmas: the fireplace scene of "Fireside Reunion" (16), which only returning players ever see
   { event: 21, like: 16, map: 128002, from: [12, 15], to: [1, 6],
     row: { sort: 2, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, name_language: 'UI_Event_Name21', taskID: [80000001, 80000002, 80000003, 80000004],
       titleImage_language: 'Event_21_Title', floorImage_language: 'Event_21_Floor', addIcon_language: 'Event_21_AddIcon', part1_language: 'Event_21_Part1', part2_language: '' } },
-  // "Dread Evergreen": the Christmas boss as an event of its own, next to the weekly boss (tools/content_xmas.py)
-  { event: 23, like: 14, map: 0, from: [12, 15], to: [1, 6],
-    row: { sort: 3, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, triggerVoice: 0, name_language: 'UI_Event_Name23', taskID: [83000001, 83000002, 83000003, 83000004],
+  // "Dread Evergreen": a boss (boss.ts) with a ranking of its own over the whole event, beside the weekly boss (bossmode.ts); an event with a `boss`
+  // has no tasks, the game shows the ranking on its page (tools/content_xmas.py)
+  { event: 23, like: 14, map: 0, boss: 'evergreen', from: [12, 15], to: [1, 6],
+    row: { sort: 3, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, triggerVoice: 0, name_language: 'UI_Event_Name23', taskID: [],
       titleImage_language: 'Event_23_Title', floorImage_language: 'Event_23_Floor', roleImage_language: 'Event_23_Role', addIcon_language: 'Event_23_AddIcon',
       part1_language: 'Event_23_Part1', part2_language: '', part3_language: '', part4_language: '', part5_language: '' } },
 ];

@@ -5759,7 +5759,7 @@
  "105133": {
   "skill_id": 105133,
   "name_language": "skillState_name_105133",
-  "skillDesc_language": "skillState_desc_105133",
+  "skillDesc_language": "skillDesc_H051C1c",
   "image": "Assets/HotRes/SglPic/SglPic_Card/SglPic_Card_H051C1c.png",
   "skillFx": [
    "Assets/HotRes/Char/Char_H051_S0/Char_H051_S0_X0_CastVFX.prefab",
@@ -5789,18 +5789,18 @@
   "afterChooseEffect": 0,
   "keyWords": [],
   "extraSkillID": "",
-  "A": "",
+  "A": "1",
   "B": "",
   "C": "",
   "D": "",
-  "descPara1": "",
+  "descPara1": "toCeil(A*attacker.curAtk)",
   "descPara2": "",
   "descPara3": "",
   "descPara4": "",
   "atkTips1_language": "",
   "atkTips2_language": "",
   "skillIndex": 9,
-  "skillDesc_extra_language": "skillState_desc_105133"
+  "skillDesc_extra_language": "skillDesc_H051C1c"
  },
  "105134": {
   "skill_id": 105134,

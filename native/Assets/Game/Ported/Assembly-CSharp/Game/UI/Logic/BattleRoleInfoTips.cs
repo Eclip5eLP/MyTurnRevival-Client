@@ -443,7 +443,7 @@ namespace Game.UI.Logic
 		private RoleBuffItem CreateBuffItem(int stacknum, int duration, int buffCfgID, float value, string showValue)
 		{
 			RoleBuffItem roleBuffItem = AssetBundleManager.Instance.LoadPrefab<RoleBuffItem>(LoadConfigMgr.GetResourceCode(BUFF_ITEM_PREFAB));
-			roleBuffItem.GetComponent<RoleBuffItem>().FillUI(stacknum, duration, buffCfgID, value, showValue);
+			roleBuffItem.GetComponent<RoleBuffItem>().FillUI(stacknum, duration, buffCfgID, value, showValue, _role.Atk);
 			return roleBuffItem;
 		}
 
