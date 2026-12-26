@@ -4,7 +4,7 @@ content/native/effects/<Name>/effect.json
   {"base": "Hero_Com_Hit_HealWhite",            the original it is made from (bundles assets/hotres/hero/<name>.bundle)
    "textures": {"Hero_Com_Hit_Object_087_png": "note.png"},     its pictures to replace: files here or in effects/_shared
    "tint": [r, g, b],                           every particle's colours moved to this one (their brightness and fading stay), optional
-   "trail": [[r, g, b], [r, g, b]],             the ribbons' colours, from the head to the tail (their fading stays), optional
+   "trail": [[r, g, b], [r, g, b]],             the ribbons' colours, from the head to the tail (their fading stays), optional; one of its own (or null) under systems
    "systems": {"fuwen": {"tint": [...] or null, "size": 1.3, "life": 1.5, "still": true, "once": true, "hide": true}}}     single particle systems by name: own tint (null = as
                                                 it was), size and life as factors, without turning (a picture with an up side), one
                                                 particle instead of several on top of each other, or off
@@ -124,9 +124,12 @@ def bundle(content: Path, src: Path) -> bytes:
             if 'size' in s:
                 for k in ('startSize', 'startSizeY', 'startSizeZ'):
                     grow(t['InitialModule'][k], s['size'])
-        elif what == 'TrailRenderer' and 'trail' in spec:
+        elif what == 'TrailRenderer':
+            colours = systems.get(objects[t['m_GameObject']['m_PathID']].read().m_Name.strip(), {}).get('trail', spec.get('trail'))
+            if not colours:
+                continue
             g = t['m_Parameters']['colorGradient']
-            for i, colour in enumerate(spec['trail']):
+            for i, colour in enumerate(colours):
                 g[f'key{i}'].update(zip('rgb', colour))
         elif what == 'GameObject':
             n = t['m_Name'].strip()
