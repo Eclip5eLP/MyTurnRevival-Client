@@ -1510,7 +1510,7 @@
   "state_id": 59,
   "icon": "Assets/HotRes/SglPic/SglPic_State/SglPic_State_BurnCounter.png",
   "lastingFx": [
-   "Assets/HotRes/Hero/Hero_Com_State_Counter/Hero_Com_State_Counter.prefab"
+   "Assets/HotRes/Hero/Hero_Com_State_BurnCounter/Hero_Com_State_BurnCounter.prefab"
   ],
   "toast_language": "skillState_toast_IceCounter",
   "name_language": "skillState_name_59",

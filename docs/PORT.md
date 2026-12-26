@@ -241,7 +241,7 @@ Run these without `-I` (they import each other).
 
 ## Effects, choices and extra cards of our own
 
-- `content/native/effects/<Name>/effect.json` (+ pictures): a battle effect made from an original one (`tools/native_effects.py`: textures, tint, size, life, hidden parts).
+- `content/native/effects/<Name>/effect.json` (+ pictures): a battle effect made from an original one (`tools/native_effects.py`: textures, tint, ribbon colours, size, life, hidden parts).
   Part of the fast update, no Unity. Additive layers add up quickly: keep tints below about 0.5 or the picture turns white.
 - `Revival/ExChoice.cs`: an EX that asks for one of several cards first sends the EX at once, without a target selection; the animation follows the choice (server: `afterChooseEffect`).
 - `Revival/ExtraCards.cs`: the "i" of the deck contents shows any number of generated cards up to four; config: `derivedSkill` of the hero and its talents, skill_type 4 or 7.

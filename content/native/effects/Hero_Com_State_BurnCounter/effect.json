@@ -1,0 +1,12 @@
+{
+ "base": "Hero_Com_State_IceCounter",
+ "textures": {
+  "Hero_Com_State_IceCounter_Texture_0_png": "flame.png"
+ },
+ "tint": [1.0, 0.6, 0.25],
+ "trail": [[1.0, 0.75, 0.25], [1.0, 0.16, 0.0]],
+ "systems": {
+  "yanwu (1)": {"tint": null, "still": true, "size": 1.15},
+  "yanwu (2)": {"tint": null, "still": true}
+ }
+}
