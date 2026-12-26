@@ -8488,19 +8488,19 @@
  },
  "skillDesc_H038EX": {
   "id": "skillDesc_H038EX",
-  "zh": "<color=#fbc535>选择</color>：驱散友方全体负面\r\n或敌方全体正面状态\r\n本回合下一张乐曲\r\n对整个一方生效",
-  "zht": "<color=#fbc535>選擇</color>：驅散友方全體負面\r\n或敵方全體正面狀態\r\n本回合下一張樂曲\r\n對整個一方生效",
-  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or enemies' buffs.\r\nThe next melody this turn\r\naffects the whole side",
-  "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\nこのターンの次の曲は\r\n陣営全体に効果",
-  "de": "<color=#fbc535>Wähle</color>: Banne Debuffs der\r\nVerbündeten oder Buffs der\r\nGegner. Nächste Melodie\r\ndiesen Zug: ganze Seite"
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方负面状态\r\n或驱散全体敌方正面状态\r\n本回合该英雄的下一张<color=#fbc536>技能卡</color>\r\n以全体友方或全体敌方为目标",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或驅散全體敵方正面狀態\r\n本回合該英雄的下一張<color=#fbc536>技能卡</color>\r\n以全體友方或全體敵方為目標",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or dispel all enemies'\r\nbuffs. This hero's next\r\n<color=#fbc536>Skill card</color> this turn targets\r\nall allies or all enemies",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフを解除\r\nまたは敵全体のバフを解除\r\nこのターン、このヒーローの次の\r\n<color=#fbc536>スキルカード</color>は味方全体\r\nまたは敵全体を対象にする",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs\r\naller Gegner. Die nächste <color=#fbc536>Skillkarte</color>\r\ndieses Helden in diesem Zug zielt\r\nauf alle Verbündeten oder Gegner"
  },
  "skillDesc_extra_H038EX": {
   "id": "skillDesc_extra_H038EX",
-  "zh": "乐曲指该英雄的技能卡。本回合下一张乐曲对全体友方（能量、治疗）或全体敌方（伤害）生效，无需选择目标。",
-  "zht": "樂曲指該英雄的技能卡。本回合下一張樂曲對全體友方（能量、治療）或全體敵方（傷害）生效，無需選擇目標。",
-  "en": "Melodies are this hero's Skill cards. The next one this turn affects all allies (Energy, healing) or all enemies (damage) and needs no target.",
-  "ja": "曲とは、このヒーローのスキルカードのこと。このターンの次の曲は、味方全体（エネルギー、回復）または敵全体（ダメージ）に効果を与え、対象を選ぶ必要がない。",
-  "de": "Melodien sind die Skillkarten dieses Helden. Die nächste in diesem Zug wirkt auf alle Verbündeten (Energie, Heilung) oder alle Gegner (Schaden) und braucht kein Ziel."
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方的负面状态，或驱散全体敌方的正面状态。本回合该英雄的下一张<color=#fbc536>技能卡</color>以全体友方或全体敌方为目标。",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方的負面狀態，或驅散全體敵方的正面狀態。本回合該英雄的下一張<color=#fbc536>技能卡</color>以全體友方或全體敵方為目標。",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies' debuffs or dispel all enemies' buffs. This hero's next <color=#fbc536>Skill card</color> this turn targets all allies or all enemies.",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフを解除、または敵全体のバフを解除する。このターン、このヒーローの次の<color=#fbc536>スキルカード</color>は味方全体または敵全体を対象にする。",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller Verbündeten oder die Buffs aller Gegner. Die nächste <color=#fbc536>Skillkarte</color> dieses Helden in diesem Zug zielt auf alle Verbündeten oder alle Gegner."
  },
  "skillDesc_H038C1": {
   "id": "skillDesc_H038C1",
@@ -8552,11 +8552,11 @@
  },
  "skillDesc_H038EX_T1": {
   "id": "skillDesc_H038EX_T1",
-  "zh": "<color=#fbc535>选择</color>：驱散友方全体负面\r\n或敌方全体正面状态\r\n获得随机乐曲，费用-1\r\n下一张对整个一方生效",
-  "zht": "<color=#fbc535>選擇</color>：驅散友方全體負面\r\n或敵方全體正面狀態\r\n獲得隨機樂曲，費用-1\r\n下一張對整個一方生效",
-  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or enemies' buffs.\r\nGet a melody (cost -1).\r\nNext one: the whole side",
-  "ja": "<color=#fbc535>選択</color>：味方全体のデバフ\r\nまたは敵全体のバフを解除\r\n曲を得る（コスト -1）\r\n次の曲は陣営全体に効果",
-  "de": "<color=#fbc535>Wähle</color>: Banne Debuffs der\r\nVerbündeten oder Buffs der\r\nGegner. Neue Melodie (-1).\r\nNächste: ganze Seite"
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方负面状态\r\n或驱散全体敌方正面状态\r\n获得该英雄的随机<color=#fbc536>技能卡</color>，费用 -1\r\n本回合其下一张<color=#fbc536>技能卡</color>\r\n以全体友方或全体敌方为目标",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方負面狀態\r\n或驅散全體敵方正面狀態\r\n獲得該英雄的隨機<color=#fbc536>技能卡</color>，費用 -1\r\n本回合其下一張<color=#fbc536>技能卡</color>\r\n以全體友方或全體敵方為目標",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies'\r\ndebuffs or dispel all enemies'\r\nbuffs. Gain a random <color=#fbc536>Skill card</color>\r\nof this hero (cost -1). Its next\r\n<color=#fbc536>Skill card</color> this turn targets\r\nall allies or all enemies",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフを解除\r\nまたは敵全体のバフを解除\r\n自身のランダムな<color=#fbc536>スキルカード</color>を1枚得る\r\n（コスト -1）。このターンの次の\r\n<color=#fbc536>スキルカード</color>は味方全体\r\nまたは敵全体を対象にする",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller\r\nVerbündeten oder die Buffs\r\naller Gegner. Erhalte eine zufällige\r\n<color=#fbc536>Skillkarte</color> dieses Helden (Kosten -1).\r\nSeine nächste in diesem Zug zielt\r\nauf alle Verbündeten oder Gegner"
  },
  "skillDesc_H038C2_T2": {
   "id": "skillDesc_H038C2_T2",
@@ -9147,5 +9147,13 @@
   "en": "<color=#DAF1FF>Complete the <color=#76DCF2> 3 </color> tasks above</color>",
   "ja": "<color=#DAF1FF>上の任務を<color=#76DCF2> 3 </color>つすべて達成</color>",
   "de": "<color=#DAF1FF>Erfülle die <color=#76DCF2> 3 </color> Aufgaben oben</color>"
+ },
+ "skillDesc_extra_H038EX_T1": {
+  "id": "skillDesc_extra_H038EX_T1",
+  "zh": "<color=#fbc535>选择</color>：驱散全体友方的负面状态，或驱散全体敌方的正面状态。获得一张该英雄的随机<color=#fbc536>技能卡</color>，费用 -1。本回合该英雄的下一张<color=#fbc536>技能卡</color>以全体友方或全体敌方为目标。",
+  "zht": "<color=#fbc535>選擇</color>：驅散全體友方的負面狀態，或驅散全體敵方的正面狀態。獲得一張該英雄的隨機<color=#fbc536>技能卡</color>，費用 -1。本回合該英雄的下一張<color=#fbc536>技能卡</color>以全體友方或全體敵方為目標。",
+  "en": "<color=#fbc535>Choose</color>: Dispel all allies' debuffs or dispel all enemies' buffs. Gain a random <color=#fbc536>Skill card</color> of this hero that costs 1 less. This hero's next <color=#fbc536>Skill card</color> this turn targets all allies or all enemies.",
+  "ja": "<color=#fbc535>選択</color>：味方全体のデバフを解除、または敵全体のバフを解除する。このヒーローのランダムな<color=#fbc536>スキルカード</color>を1枚得る（コスト -1）。このターン、このヒーローの次の<color=#fbc536>スキルカード</color>は味方全体または敵全体を対象にする。",
+  "de": "<color=#fbc535>Wähle</color>: Banne die Debuffs aller Verbündeten oder die Buffs aller Gegner. Erhalte eine zufällige <color=#fbc536>Skillkarte</color> dieses Helden, die 1 weniger kostet. Die nächste <color=#fbc536>Skillkarte</color> dieses Helden in diesem Zug zielt auf alle Verbündeten oder alle Gegner."
  }
 }
