@@ -1,4 +1,5 @@
 {
+ "_comment": "Boss battles (server/src/boss.ts): one row per boss, the hero in slot 2. PvP AIs that carried the same gear twice in the 2.1 table (41 rows, e.g. 823 with two Merry's Clays): the second one is another gear. Christmas summon and event: tools/content_xmas.py.",
  "303": {
   "id": 303,
   "point": 1,
@@ -1832,5 +1833,43 @@
   "heroSkin2": 0,
   "heroSkin3": 0
  },
- "_comment": "Boss battles (server/src/boss.ts): one row per boss, the hero in slot 2. PvP AIs that carried the same gear twice in the 2.1 table (41 rows, e.g. 823 with two Merry's Clays): the second one is another gear."
+ "990005": {
+  "id": 990005,
+  "point": -1,
+  "matchNpc": -1,
+  "noobNpcAI": 0,
+  "level": 1,
+  "isPvpAI": 0,
+  "starNumber": 1,
+  "portrait": 125203,
+  "name_language": "itemName_H011_S1_X0",
+  "lineupIntensity": 0,
+  "heroId0": 0,
+  "heroId1": 110005,
+  "heroId2": 0,
+  "heroId3": 0,
+  "heroLv0": 0,
+  "heroLv1": 10,
+  "heroLv2": 0,
+  "heroLv3": 0,
+  "HeroTalent1": 0,
+  "HeroTalent2": 0,
+  "HeroTalent3": 0,
+  "HeroTalent4": 0,
+  "equip0": 0,
+  "equip1": 0,
+  "equip2": 0,
+  "equip3": 0,
+  "equipLv0": 0,
+  "equipLv1": 0,
+  "equipLv2": 0,
+  "equipLv3": 0,
+  "prop1": 0,
+  "prop2": 0,
+  "triggerevent": 0,
+  "heroSkin0": 0,
+  "heroSkin1": 1100053,
+  "heroSkin2": 0,
+  "heroSkin3": 0
+ }
 }

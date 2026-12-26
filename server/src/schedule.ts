@@ -25,6 +25,11 @@ export const FESTIVE = [
   { event: 21, like: 16, map: 128002, from: [12, 15], to: [1, 6],
     row: { sort: 2, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, name_language: 'UI_Event_Name21', taskID: [80000001, 80000002, 80000003, 80000004],
       titleImage_language: 'Event_21_Title', floorImage_language: 'Event_21_Floor', addIcon_language: 'Event_21_AddIcon', part1_language: 'Event_21_Part1', part2_language: '' } },
+  // "Dread Evergreen": the Christmas boss as an event of its own, next to the weekly boss (tools/content_xmas.py)
+  { event: 23, like: 14, map: 0, from: [12, 15], to: [1, 6],
+    row: { sort: 3, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, triggerVoice: 0, name_language: 'UI_Event_Name23', taskID: [83000001, 83000002, 83000003, 83000004],
+      titleImage_language: 'Event_23_Title', floorImage_language: 'Event_23_Floor', roleImage_language: 'Event_23_Role', addIcon_language: 'Event_23_AddIcon',
+      part1_language: 'Event_23_Part1', part2_language: '', part3_language: '', part4_language: '', part5_language: '' } },
 ];
 
 /**
@@ -54,7 +59,7 @@ export function festiveWindow(f: { from: number[]; to: number[] }, now: number):
 
 /** The battle map of the running festive season (0 = none). MT_LIVE_OFFSET shifts the clock as in live.ts (tests). */
 export function seasonMap(now = Math.floor(Date.now() / 1000) + Number(process.env.MT_LIVE_OFFSET ?? 0)): number {
-  return FESTIVE.find((f) => festiveWindow(f, now)[0] <= now)?.map ?? 0;
+  return FESTIVE.find((f) => f.map && festiveWindow(f, now)[0] <= now)?.map ?? 0;
 }
 
 /** The running or next window of each id in an endless rotation. */

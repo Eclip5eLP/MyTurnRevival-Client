@@ -1,5 +1,5 @@
 {
- "_comment": "Summon bonus (every pool): singDrawGiftAward 68 -> 9911 (75 Fantasy Plumes), drawsGiftAward 69 -> 9912 (750): 75 per key instead of 100 (user decision 2026-12-10, with the monthly key-pack reset). Whole rows, as the patches replace rows.",
+ "_comment": "Summon bonus (every pool): singDrawGiftAward 68 -> 9911 (75 Fantasy Plumes), drawsGiftAward 69 -> 9912 (750): 75 per key instead of 100 (user decision 2026-12-10, with the monthly key-pack reset). Whole rows, as the patches replace rows. Christmas summon and event: tools/content_xmas.py.",
  "1": {
   "id": 1,
   "name_language": "",
@@ -1709,5 +1709,49 @@
   ],
   "beginDate": 1639605600,
   "duration": 1382400
+ },
+ "61": {
+  "id": 61,
+  "name_language": "",
+  "tips_language": "cardPoolProDesc_XMAS",
+  "upItems": [
+   120242,
+   120419,
+   120216,
+   120209
+  ],
+  "back_icon_language": "drawShop_BG_XMAS",
+  "icon_language": "drawShop_Title_XMAS",
+  "icon1_language": "",
+  "icon2_language": "drawShop_upTips_XMAS",
+  "upCardIcon_language": "",
+  "animate": 1,
+  "showPriority": 95,
+  "buyLimit": 10000,
+  "refreshType": 1,
+  "cardPoolType": 4,
+  "singDraw": 1061,
+  "singDrawConsumeId": 120608,
+  "singDrawConsumeNum": 1,
+  "drawConsumeId": 120608,
+  "drawConsumeNum": 10,
+  "drawItemPriceType": 120601,
+  "drawItemPrice": 20,
+  "drawGiftAwards": [
+   67,
+   68,
+   69
+  ],
+  "singDrawGiftAward": 9911,
+  "drawsGiftAward": 9912,
+  "ensureGoldDraw": 2061,
+  "ensureUpGoldDraw": 0,
+  "ensureSilverDraw": 3061,
+  "upGoldList": [
+   120242,
+   127242
+  ],
+  "beginDate": 1797292800,
+  "duration": 1900800
  }
 }

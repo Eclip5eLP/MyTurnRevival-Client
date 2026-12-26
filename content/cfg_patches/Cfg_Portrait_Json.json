@@ -733,14 +733,14 @@
   "order": 242,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H011_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H011_S1_X0.png|2",
   "activeItem": 126607,
   "resourceType": 120607,
   "consume": 500,
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "608": {
   "id": 608,
@@ -957,14 +957,14 @@
   "order": 258,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H012_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H012_S2_X0.png|2",
   "activeItem": 126623,
   "resourceType": 120607,
   "consume": 500,
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "624": {
   "id": 624,
@@ -1027,14 +1027,14 @@
   "order": 263,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H007_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H007_S1_X0.png|2",
   "activeItem": 126628,
   "resourceType": 120607,
   "consume": 500,
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "629": {
   "id": 629,
@@ -1405,14 +1405,14 @@
   "order": 291,
   "defaultPossess": 0,
   "tips_language": "portrait_tips_1",
-  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H020_S0_X0.png|2",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H020_S1_X0.png|2",
   "activeItem": 126656,
   "resourceType": 120607,
   "consume": 500,
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "657": {
   "id": 657,
@@ -3582,7 +3582,7 @@
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "812": {
   "id": 812,
@@ -3722,7 +3722,7 @@
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "822": {
   "id": 822,
@@ -3792,7 +3792,7 @@
   "resourceType2": 120607,
   "consume2": 500,
   "beginPurchase": 1690962400,
-  "beginDate": 1690962400
+  "beginDate": 0
  },
  "827": {
   "id": 827,
@@ -3899,6 +3899,34 @@
   "tips_language": "portrait_tips_1",
   "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H033_S1_X2.png|2",
   "activeItem": 126941,
+  "resourceType": 120607,
+  "consume": 500,
+  "resourceType2": 120607,
+  "consume2": 500,
+  "beginPurchase": 0,
+  "beginDate": 0
+ },
+ "942": {
+  "id": 942,
+  "order": 577,
+  "defaultPossess": 0,
+  "tips_language": "portrait_tips_1",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H001_S2_X0.png|2",
+  "activeItem": 126942,
+  "resourceType": 120607,
+  "consume": 500,
+  "resourceType2": 120607,
+  "consume2": 500,
+  "beginPurchase": 0,
+  "beginDate": 0
+ },
+ "943": {
+  "id": 943,
+  "order": 578,
+  "defaultPossess": 0,
+  "tips_language": "portrait_tips_1",
+  "Portrait": "Assets/HotRes/SglPic/SglPic_CharM/SglPic_CharM_Multiple_H002_S2_X0.png|2",
+  "activeItem": 126943,
   "resourceType": 120607,
   "consume": 500,
   "resourceType2": 120607,

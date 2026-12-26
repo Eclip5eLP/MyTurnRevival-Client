@@ -1203,7 +1203,7 @@ export class Engine {
   pendingChoice: { team: BTeam; num: number; ctx: Ctx; after: number; show?: Record<string, unknown>; ex?: BCard; cost?: number } | null = null;
   /**
    * A card that asks first: its animation and effect (afterChooseEffect) come with the answer (choose); its inst_effect only offers the
-   * options. An EX with a choice (Sue's Ambush on All Sides) and cards with `askFirst` in the config (Kylin's Spirit Beast Qi).
+   * options. An EX with a choice and no target (Sue's Ambush on All Sides) and cards with `askFirst` in the config (Kylin's Spirit Beast Qi).
    */
   private askingEx: BCard | null = null;
   private askingCost = 0;
@@ -1485,7 +1485,8 @@ export class Engine {
         cell.anger = 0;
         this.emitAttr(3, cell, 0, -cell.angerMax);
       } else this.setHand(t, t.cardsNow.filter((c) => c !== card));
-      if ((isEx || num(card!.cfg.askFirst)) && num(card!.cfg.afterChooseEffect)) {
+      // (not an EX with a target: the Soul Reaper's with talent 3 has an afterChooseEffect, too, but never offers anything)
+      if (((isEx && !num(card!.cfg.skillTarget)) || num(card!.cfg.askFirst)) && num(card!.cfg.afterChooseEffect)) {
         this.askingEx = card!;
         this.askingCost = cost;
         try {

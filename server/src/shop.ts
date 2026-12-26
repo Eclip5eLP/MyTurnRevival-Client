@@ -51,6 +51,8 @@ export interface ShopRecord {
   pity: Record<string, number>;
   /** Per cardPoolType: the last gold hero of a featured summon was not the featured one, so the next gold hero is. */
   upNext?: Record<string, boolean>;
+  /** Per festive pool: the draws of this year's season (`start`: its first second) and the gifts already sent for them. */
+  festive?: Record<string, { start: number; draws: number; gifts: number }>;
   records: DrawRecord[];
 }
 
@@ -66,10 +68,16 @@ export function shopOf(p: PlayerRecord): ShopRecord {
  * - the basic pool (Star Keys, no date) is always open; the newbie pool (id 1) is off as in 2.1 (see below);
  * - one standard pool (cardPoolType 3) is always open: the 18 dated standard pools of the original all have the same contents;
  * - the featured hero banners (type 4) and gear banners (type 5) take turns, one of each at a time, a week each, forever
- *   (banners with the same featured items as an earlier one are left out). Counted from ROTATION_EPOCH.
+ *   (banners with the same featured items as an earlier one are left out). Counted from ROTATION_EPOCH;
+ * - a festive banner (FESTIVE_POOLS) is there as one more, during its season, once a year.
  * Pity (draws since the last gold) is kept per pool type, so it carries over from one featured banner to the next.
  */
 const STANDARD_POOL = 27;
+/** `gifts`: after that many summons in the season the item comes by mail, each once a season. The rate text names them (tools/content_xmas.py).
+ *  By CrauxZahard: Christmas "Winter Carol" with the skins Snowbunny, Reindeer Carol, Dread Evergreen. */
+export const FESTIVE_POOLS = [
+  { shopId: 61, from: [12, 15], to: [1, 6], name: 'Winter Carol', gifts: [{ at: 30, itemId: 125201 }, { at: 60, itemId: 125202 }, { at: 90, itemId: 125203 }] },
+];
 const ROTATING_TYPES = new Set([4, 5]);
 const ROTATION_SECS = 7 * DAY;
 const ROTATION_EPOCH = Date.UTC(2026, 0, 5) / 1000; // a Monday
@@ -87,12 +95,17 @@ export function activePools(p?: PlayerRecord): { row: Record<string, unknown>; e
   }
   const std = table('Cfg_DrawShop_Json')[STANDARD_POOL];
   if (std) out.push({ row: std, endTime: 0 });
+  for (const f of FESTIVE_POOLS) {
+    const row = table('Cfg_DrawShop_Json')[f.shopId];
+    const [start, end] = festiveWindow(f, nowSec());
+    if (row && start <= nowSec()) out.push({ row, endTime: end });
+  }
   const byType = new Map<number, Record<string, unknown>[]>();
   const seen = new Set<string>();
   for (const r of [...rows].sort((a, b) => n(a.id) - n(b.id))) {
     const t = n(r.cardPoolType);
     const key = `${t}:${JSON.stringify(r.upItems)}`;
-    if (!ROTATING_TYPES.has(t) || n(r.duration) <= 0 || seen.has(key)) continue;
+    if (!ROTATING_TYPES.has(t) || n(r.duration) <= 0 || seen.has(key) || FESTIVE_POOLS.some((f) => f.shopId === n(r.id))) continue;
     // A banner whose draw tables are missing (every featured-gear pool, type 5: Cfg_Draw has no 1150-1154 / 2150-2154 /
     // 3150-3154 in any build) would take the price and pull nothing: not offered.
     if (!drawIds().has(n(r.singDraw))) continue;
@@ -151,6 +164,23 @@ const goldRow = (r?: Record<string, unknown>) => n(r?.guarantyRatioType) >= 1;
 /** The row of a featured summon that always gives the featured gold hero (guarantyRatioType 2). */
 const upRow = (drawId: number) => Object.values(table('Cfg_Draw_Json')).find((r) => n(r.drawId) === drawId && n(r.guarantyRatioType) === 2 && awardGives(n(r.award)));
 
+/** Counts the summons of a festive pool and mails the gifts they reach. */
+function festiveGifts(p: PlayerRecord, shopId: number, count: number) {
+  const f = FESTIVE_POOLS.find((x) => x.shopId === shopId);
+  if (!f) return;
+  const all = (shopOf(p).festive ??= {});
+  const start = festiveWindow(f, nowSec())[0];
+  if (all[shopId]?.start !== start) all[shopId] = { start, draws: 0, gifts: 0 };
+  const r = all[shopId];
+  r.draws += count;
+  const name = (id: number) => String(table('Cfg_Language_Json')[String(table('Cfg_Item_Json')[id]?.itemName_language)]?.en ?? 'a skin');
+  for (let g = f.gifts[r.gifts]; g && r.draws >= g.at; g = f.gifts[++r.gifts]) {
+    const next = f.gifts[r.gifts + 1];
+    sendMail(p, `${f.name}: a gift for you`, `Merry Christmas! For ${g.at} summons in ${f.name} you get the skin ${name(g.itemId)}.`
+      + (next ? `\nThe next gift is ${name(next.itemId)}, at ${next.at} summons.` : ''), [{ itemId: g.itemId, num: 1 }]);
+  }
+}
+
 /** One summon (request1713). Exported for tools/test_summon.ts. */
 export function draw(p: PlayerRecord, shopId: number, type: number) {
   const pool = activePools(p).find((x) => n(x.row.id) === shopId)?.row;
@@ -199,6 +229,7 @@ export function draw(p: PlayerRecord, shopId: number, type: number) {
     }
   }
   s.poolDraws[String(shopId)] = done + count;
+  festiveGifts(p, shopId, count);
   taskProgress(p, 12, count); // pass task "summon N times"
   careerEvent(p, 12, count);
 

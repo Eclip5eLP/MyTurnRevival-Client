@@ -1,5 +1,5 @@
 {
- "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Released heroes and skins: tools/content_release.py.",
+ "_comment": "Unreleased content phase 1 (tools/content_unreleased.py): placeholder skins and the Shinobi/Onimusha emotes deleted, 2 portrait frames, 4 monuments and 44 Mini portraits released (beginDate 0). Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Gear in summon pools (tools/content_gear_pools.py): Cfg_Drop rows dropId*1000+9xx, rate texts. Released heroes and skins: tools/content_release.py. Christmas summon and event: tools/content_xmas.py.",
  "122004": {
   "id": 122004,
   "dropId": 122,
@@ -2022,6 +2022,566 @@
   "id": 10271851,
   "dropId": 10271,
   "itemId": 120251,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "125902": {
+  "id": 125902,
+  "dropId": 125,
+  "itemId": 125198,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "levelFilter": 0,
+  "needOwnItem": 120201
+ },
+ "125903": {
+  "id": 125903,
+  "dropId": 125,
+  "itemId": 125199,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "levelFilter": 0,
+  "needOwnItem": 120209
+ },
+ "125904": {
+  "id": 125904,
+  "dropId": 125,
+  "itemId": 125200,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 1,
+  "levelFilter": 0,
+  "needOwnItem": 120216
+ },
+ "10611101": {
+  "id": 10611101,
+  "dropId": 10611,
+  "itemId": 120219,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611102": {
+  "id": 10611102,
+  "dropId": 10611,
+  "itemId": 120229,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611103": {
+  "id": 10611103,
+  "dropId": 10611,
+  "itemId": 120226,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611104": {
+  "id": 10611104,
+  "dropId": 10611,
+  "itemId": 120240,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611105": {
+  "id": 10611105,
+  "dropId": 10611,
+  "itemId": 120241,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611106": {
+  "id": 10611106,
+  "dropId": 10611,
+  "itemId": 120243,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611107": {
+  "id": 10611107,
+  "dropId": 10611,
+  "itemId": 120215,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611108": {
+  "id": 10611108,
+  "dropId": 10611,
+  "itemId": 120245,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611109": {
+  "id": 10611109,
+  "dropId": 10611,
+  "itemId": 120246,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10611110": {
+  "id": 10611110,
+  "dropId": 10611,
+  "itemId": 120227,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612101": {
+  "id": 10612101,
+  "dropId": 10612,
+  "itemId": 120432,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612102": {
+  "id": 10612102,
+  "dropId": 10612,
+  "itemId": 120400,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612103": {
+  "id": 10612103,
+  "dropId": 10612,
+  "itemId": 120426,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612104": {
+  "id": 10612104,
+  "dropId": 10612,
+  "itemId": 120436,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612105": {
+  "id": 10612105,
+  "dropId": 10612,
+  "itemId": 120450,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612106": {
+  "id": 10612106,
+  "dropId": 10612,
+  "itemId": 120467,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612107": {
+  "id": 10612107,
+  "dropId": 10612,
+  "itemId": 120443,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612108": {
+  "id": 10612108,
+  "dropId": 10612,
+  "itemId": 120427,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612109": {
+  "id": 10612109,
+  "dropId": 10612,
+  "itemId": 120448,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612110": {
+  "id": 10612110,
+  "dropId": 10612,
+  "itemId": 120460,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612111": {
+  "id": 10612111,
+  "dropId": 10612,
+  "itemId": 120468,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612112": {
+  "id": 10612112,
+  "dropId": 10612,
+  "itemId": 120438,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612113": {
+  "id": 10612113,
+  "dropId": 10612,
+  "itemId": 120470,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612114": {
+  "id": 10612114,
+  "dropId": 10612,
+  "itemId": 120464,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612115": {
+  "id": 10612115,
+  "dropId": 10612,
+  "itemId": 120465,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612116": {
+  "id": 10612116,
+  "dropId": 10612,
+  "itemId": 120469,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10612117": {
+  "id": 10612117,
+  "dropId": 10612,
+  "itemId": 120415,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613101": {
+  "id": 10613101,
+  "dropId": 10613,
+  "itemId": 120239,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613102": {
+  "id": 10613102,
+  "dropId": 10613,
+  "itemId": 120205,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613103": {
+  "id": 10613103,
+  "dropId": 10613,
+  "itemId": 120231,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613104": {
+  "id": 10613104,
+  "dropId": 10613,
+  "itemId": 120206,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613105": {
+  "id": 10613105,
+  "dropId": 10613,
+  "itemId": 120221,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613106": {
+  "id": 10613106,
+  "dropId": 10613,
+  "itemId": 120222,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613107": {
+  "id": 10613107,
+  "dropId": 10613,
+  "itemId": 120234,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613108": {
+  "id": 10613108,
+  "dropId": 10613,
+  "itemId": 120223,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613109": {
+  "id": 10613109,
+  "dropId": 10613,
+  "itemId": 120244,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10613110": {
+  "id": 10613110,
+  "dropId": 10613,
+  "itemId": 120220,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614101": {
+  "id": 10614101,
+  "dropId": 10614,
+  "itemId": 120423,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614102": {
+  "id": 10614102,
+  "dropId": 10614,
+  "itemId": 120418,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614103": {
+  "id": 10614103,
+  "dropId": 10614,
+  "itemId": 120429,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614104": {
+  "id": 10614104,
+  "dropId": 10614,
+  "itemId": 120463,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614105": {
+  "id": 10614105,
+  "dropId": 10614,
+  "itemId": 120457,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614106": {
+  "id": 10614106,
+  "dropId": 10614,
+  "itemId": 120421,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614107": {
+  "id": 10614107,
+  "dropId": 10614,
+  "itemId": 120466,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614108": {
+  "id": 10614108,
+  "dropId": 10614,
+  "itemId": 120424,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614109": {
+  "id": 10614109,
+  "dropId": 10614,
+  "itemId": 120461,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614110": {
+  "id": 10614110,
+  "dropId": 10614,
+  "itemId": 120459,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614111": {
+  "id": 10614111,
+  "dropId": 10614,
+  "itemId": 120462,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10614112": {
+  "id": 10614112,
+  "dropId": 10614,
+  "itemId": 120440,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10615101": {
+  "id": 10615101,
+  "dropId": 10615,
+  "itemId": 120242,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10616101": {
+  "id": 10616101,
+  "dropId": 10616,
+  "itemId": 120419,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10617101": {
+  "id": 10617101,
+  "dropId": 10617,
+  "itemId": 120216,
+  "dropWeight": 100,
+  "itemNum": 1,
+  "ownFilter": 0,
+  "levelFilter": 0,
+  "needOwnItem": 0
+ },
+ "10617102": {
+  "id": 10617102,
+  "dropId": 10617,
+  "itemId": 120209,
   "dropWeight": 100,
   "itemNum": 1,
   "ownFilter": 0,

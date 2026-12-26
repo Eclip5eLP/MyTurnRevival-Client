@@ -164,7 +164,7 @@ export function registerBossMode() {
     const boss = info.teams.find((t) => !t.userId);
     const id = info.battleType === ACTIVITY_BATTLE && boss ? bossOfNpc(Number(boss.team.teamid)) : '';
     const player = info.teams.find((t) => t.userId);
-    if (!id || !player || !boss) return;
+    if (!id || !player || !boss || !ROTATION.includes(id)) return; // (an event's boss: events.ts)
     const score = boss.team.cells.reduce((n, c) => n + c.taken, 0);
     const res = recordScore(player.userId, id, score);
     log.game(`boss ${id}: ${player.userId} ${score} damage, best ${res.best}, rank ${res.rank}`);

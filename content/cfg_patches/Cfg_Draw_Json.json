@@ -1,5 +1,5 @@
 {
- "_comment": "Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts.",
+ "_comment": "Bronze heroes in summons + hero progression (tools/content_progression.py): Cfg_Draw rows drawId*100+7, award/drop 9910, Cfg_HeroLvUp HP/Attack per level, rate texts. Christmas summon and event: tools/content_xmas.py.",
  "100106": {
   "id": 100106,
   "drawId": 1001,
@@ -472,6 +472,76 @@
  "125307": {
   "id": 125307,
   "drawId": 1253,
+  "dropWeight": 2021,
+  "guarantyRatioType": 0,
+  "award": 9910
+ },
+ "106101": {
+  "id": 106101,
+  "drawId": 1061,
+  "dropWeight": 105,
+  "guarantyRatioType": 1,
+  "award": 10611
+ },
+ "106102": {
+  "id": 106102,
+  "drawId": 1061,
+  "dropWeight": 105,
+  "guarantyRatioType": 2,
+  "award": 10616
+ },
+ "106103": {
+  "id": 106103,
+  "drawId": 1061,
+  "dropWeight": 283,
+  "guarantyRatioType": 0,
+  "award": 10612
+ },
+ "106104": {
+  "id": 106104,
+  "drawId": 1061,
+  "dropWeight": 452,
+  "guarantyRatioType": 0,
+  "award": 10613
+ },
+ "106105": {
+  "id": 106105,
+  "drawId": 1061,
+  "dropWeight": 1583,
+  "guarantyRatioType": 0,
+  "award": 10614
+ },
+ "106106": {
+  "id": 106106,
+  "drawId": 1061,
+  "dropWeight": 5556,
+  "guarantyRatioType": 0,
+  "award": 10605
+ },
+ "206101": {
+  "id": 206101,
+  "drawId": 2061,
+  "dropWeight": 10000,
+  "guarantyRatioType": 1,
+  "award": 10611
+ },
+ "206102": {
+  "id": 206102,
+  "drawId": 2061,
+  "dropWeight": 10000,
+  "guarantyRatioType": 2,
+  "award": 10616
+ },
+ "306101": {
+  "id": 306101,
+  "drawId": 3061,
+  "dropWeight": 10000,
+  "guarantyRatioType": 0,
+  "award": 10613
+ },
+ "106107": {
+  "id": 106107,
+  "drawId": 1061,
   "dropWeight": 2021,
   "guarantyRatioType": 0,
   "award": 9910

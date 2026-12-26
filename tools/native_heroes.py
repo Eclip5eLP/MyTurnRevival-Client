@@ -5,6 +5,9 @@ content/native/heroes/<H###_S#>/ holds any of these (a new skin: hero.json, char
                "head": [x, y], "middle": [x, y]    where head effects / hits land, in units from the spot on the ground,
                "poses": {"Idle": [x, y], ...},     only with new poses: the anchor of <Pose>.png in pixels from its left / lower edge
                "windows": [[x, y, w, h], ...],     only if the face in charl.png is not at 515, 285: its own WINDOWS['charl']
+               "charm_windows": the same for charm.png
+  fx.json, fx/<Texture>.png   optional: changes to the hero's skill effects (values by place in the prefab, materials that become alpha blended, textures of any
+               size, named as in the hero's own bundle), written by tools/native_skin_import.py
   charl.png   1024 x 1024: hero page and EX picture (head about 140 px high, face at 515, 285 from the top left)
   charm.png   256 x 256: portrait (head about 125 px high, hair top to chin, face at 131, 108)
                "glow": [r, g, b]}                   the attack (and Hlokk's cast) effect flashes the figure's outline in this colour (0-1): made from that pose.
@@ -82,7 +85,12 @@ def source_hash(kind: str, src: Path) -> str:
     spec = spec_of(src)
     h = hashlib.md5(Path(__file__).read_bytes().replace(b'\r\n', b'\n') + f'{kind}:{src.name}'.encode())  # a change of this tool makes them anew
     if kind != 'charm':
-        h.update(json.dumps({k: v for k, v in spec.items() if (k == 'windows') == (kind == 'charl')}, sort_keys=True).encode())
+        h.update(json.dumps({k: v for k, v in spec.items() if (k == 'windows') == (kind == 'charl') and k != 'charm_windows'}, sort_keys=True).encode())
+    elif 'charm_windows' in spec:
+        h.update(json.dumps(spec['charm_windows']).encode())
+    if kind == 'char' and (src / 'fx.json').exists():
+        for f in (src / 'fx.json', *sorted((src / 'fx').glob('*.png'))):
+            h.update(f.name.encode() + f.read_bytes())
     files = [f'{p}.png' for p in spec.get('poses', {})] + (['attack.png'] if (src / 'attack.png').exists() else []) if kind == 'char' else [f'{kind}.png']
     for f in files:
         h.update((src / f).read_bytes())
@@ -181,7 +189,7 @@ def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
     tex = {o.read().m_Name.rsplit('_', 1)[1]: o.path_id for o in env.objects if o.type.name == 'Texture2D' and 'Atlas' not in o.read().m_Name and '_' in o.read().m_Name}
     out, box, moved = {}, {}, {}
     for glow, name in glows.items():
-        packed = [o for o in env.objects if o.type.name == 'Sprite' and o.read().m_Name.endswith(f'_{name}')]
+        packed = [o for o in env.objects if o.type.name == 'Sprite' and o.read().m_Name.endswith(f'_X0_{name}')]
         packed = next((o for o in packed if o.read_typetree()['m_RD']['settingsRaw'] & 1), packed[0])   # the packed one: cut out without its neighbours
         t = packed.read_typetree()
         if poses:
@@ -213,6 +221,50 @@ def attack_glow(env, src: Path, poses: dict, colour) -> tuple:
     if sheet and (src / 'attack.png').exists():
         out[tex[sheet]] = Image.open(src / 'attack.png').convert('RGBA')
     return out, moved
+
+
+def put(t: dict, at: str, value) -> None:
+    *way, last = [int(k) if k.isdigit() else k for k in at.split('.')]
+    for k in way:
+        t = t[k]
+    t[last] = type(t[last])(value)   # KeyError: not a value of this object
+
+
+def changed_effects(env, src: Path) -> dict:
+    """{path_id: {'path.to.value': new value}} of fx.json, and {path_id: picture} of the textures."""
+    if not (src / 'fx.json').exists():
+        return {}, {}
+    spec, hero = json.loads((src / 'fx.json').read_text(encoding='utf-8')), base_of(src.name)
+    objects = {o.path_id: o for o in env.objects}
+    names, trees = {}, {}
+    tree = lambda i: trees.setdefault(i, objects[i].read_typetree())
+    parts = lambda go: {objects[c['component']['m_PathID']].type.name: c['component']['m_PathID'] for c in tree(go)['m_Component']}
+    for o in env.objects:
+        if o.type.name == 'Transform' and not tree(o.path_id)['m_Father']['m_PathID']:
+            names.setdefault(tree(tree(o.path_id)['m_GameObject']['m_PathID'])['m_Name'], []).append(o.path_id)
+    values = {}
+    for effect, rows in spec['effects'].items():
+        roots = names.get(f'Char_{hero}_X0_{effect}') or []
+        if not roots:
+            raise SystemExit(f'{src.name}: no effect {effect}')
+        for root in roots:
+            for at, kind, change in rows:
+                k = root
+                for i in filter(None, at.split('/')):
+                    k = tree(k)['m_Children'][int(i)]['m_PathID']
+                values[parts(tree(k)['m_GameObject']['m_PathID'])[kind]] = change
+    blended = next(o.path_id for o in env.objects if o.type.name == 'Shader' and o.read_typetree()['m_ParsedForm']['m_Name'] == 'Legacy Shaders/Particles/Alpha Blended')
+    left, textures = set(spec['blend']), {}
+    for o in env.objects:
+        if o.type.name == 'Material' and tree(o.path_id)['m_Name'] in spec['blend']:
+            values[o.path_id] = {'m_Shader.m_FileID': 0, 'm_Shader.m_PathID': blended}
+            left.discard(tree(o.path_id)['m_Name'])
+        elif o.type.name == 'Texture2D' and (src / 'fx' / f'{o.read().m_Name}.png').exists():
+            textures[o.path_id] = Image.open(src / 'fx' / f'{o.read().m_Name}.png').convert('RGBA')
+    gone = left | {p.stem for p in (src / 'fx').glob('*.png')} - {objects[i].read().m_Name for i in textures}
+    if gone:
+        raise SystemExit(f'{src.name}: not in the bundle: {sorted(gone)}')
+    return values, textures
 
 
 def picture(content: Path, kind: str, png: Path) -> bytes:
@@ -262,7 +314,8 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
     base, name = base_of(src.name), src.name
     env = UnityPy.load(str(content / like(kind, src)))
     sprites = [o for o in env.objects if o.type.name == 'Sprite']
-    pose = lambda o: o.read().m_Name.rsplit('_', 1)[1]
+    # the look itself (X0); a hero's S0 bundle may hold its colour variants X1 and X2, too, with atlases of their own
+    pose = lambda o: o.read().m_Name.rsplit('_', 1)[1] if kind != 'char' or '_X0_' in o.read().m_Name else ''
     poses = spec.get('poses', {}) if kind == 'char' else {}
     art, place, target = None, {}, None
     if kind != 'char':
@@ -275,6 +328,8 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
         target = next(o.read_typetree()['m_RD']['texture']['m_PathID'] for o in sprites if pose(o) == 'Idle')
     anchors = {k: spec[k] for k in ('head', 'middle') if k in spec} if kind == 'char' else {}
     effects, moved = attack_glow(env, src, poses, spec['glow']) if kind == 'char' and 'glow' in spec else ({}, {})
+    values, repainted = changed_effects(env, src) if kind == 'char' else ({}, {})
+    effects.update(repainted)
 
     flying = {c['component']['m_PathID'] for o in env.objects if kind == 'char' and 'attack' in spec and o.type.name == 'GameObject'
               and o.read_typetree()['m_Name'].startswith('pugong') for c in o.read_typetree()['m_Component']}
@@ -284,6 +339,8 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
         if what == 'Shader':
             continue
         t = o.read_typetree()
+        for at, value in values.get(o.path_id, {}).items():
+            put(t, at, value)
         if what == 'Texture2D' and (o.path_id == target or o.path_id in effects):
             art_ = effects.get(o.path_id, art)
             data, fmt = image_to_texture2d(art_, TextureFormat.BC7 if windows else TextureFormat.ETC2_RGBA8)
@@ -296,7 +353,7 @@ def bundle(content: Path, kind: str, src: Path) -> bytes:
         elif what == 'Sprite':
             n = pose(o)
             if kind != 'char':
-                w = ((spec.get('windows') if kind == 'charl' else None) or WINDOWS[kind])[int(n)]
+                w = (spec.get({'charl': 'windows', 'charm': 'charm_windows'}.get(kind)) or WINDOWS[kind])[int(n)]
                 quad(t, w, w[2] / 2, w[3] / 2, 120.0, art.size)
             elif n in poses:
                 quad(t, place[n], *poses[n], spec['units'], art.size)
