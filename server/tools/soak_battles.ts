@@ -77,6 +77,7 @@ for (let b = 0; b < N; b++) {
           for (const s of c.states) {
             const lim = Number(s.cfg.stack_limit), max = s.cfgId === 8 ? 3 : lim;
             if (max > 0 && s.nowStack > max || s.nowStack < 0) note('status over its limit', `${c.heroId} state ${s.cfgId} ${s.nowStack}/${max} @ ${where()}`);
+            if (!Number.isInteger(s.nowStack)) note('fractional stack', `${c.heroId} state ${s.cfgId} ${s.nowStack} after ${JSON.stringify(a)} @ ${where()}`);
             if (s.seq.some((q) => !Number.isFinite(q.value))) note('status without a number', `${c.heroId} state ${s.cfgId} @ ${where()}`);
           }
           if (c.states.filter((s) => s.cfgId === 19).length > 1) note('two Shields', `${c.heroId} @ ${where()}`);

@@ -3891,5 +3891,20 @@
   ],
   "hitAnim": "",
   "showInterval": 0.25
+ },
+ "2234011": {
+  "id": 2234011,
+  "effect_id": 102340,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "if(i==0){//阻挡仅生效 1 次\na=1;\nstack0=toCeil(getGlobalConfig(immuneStackLimit));\nstates1=getCellAttr(target,states);\nstates2=stateFilter(states1,stateId,EQ,8);\nstates3=stateFilter(states1,stateId,EQ,6);\nn=size(states2);\nm=size(states3);\nstack1=0;\nstack2=0;\nif(n>0){\n  state1=head(states2);\n  stack1=getStateAttr(state1,nowStack);\n}\nif(m>0){\n state2=head(states3);\n stack2=getStateAttr(state2,nowStack);\n}\nstack3=stack0-stack1-stack2;\nif(stack3>=a){\n  stack3=a;\n}\nif(stack3>0){\n  addState(target,8,stack3);\n}\nshowHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
  }
 }

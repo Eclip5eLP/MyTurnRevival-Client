@@ -97,6 +97,17 @@ for (const [name, hero, delay, trigger] of [['Astral Blast on Meteor Shower', 11
   check(`${name}: used up and counted for the hero (${r.credited})`, !r.left && r.credited >= r.lost);
 }
 
+// Bartitsu (Detective 110023) gives 1 Block: its script took the damage row's 1.2, and the 0.2 left over blocked one more hit (live log 2026-12-26)
+{
+  const { e, A, B } = setup('bartitsu', 110023);
+  const d = A.cells[0], blocks = () => d.states.filter((s) => s.cfgId === 8).reduce((s, x) => s + x.nowStack, 0);
+  play(e, A, 102340, B.cells[0].cellid);
+  const got = blocks(), hits: number[] = [];
+  e.endTurn(A);
+  for (let i = 0; i < 2; i++) { const h = d.hpNow; B.manaNow = 10; const c = new BCard(`hit${i}`, 100610, B, B.cells[0]); B.cardsNow = [c]; e.useCard(B, c.uid, d.cellid); hits.push(h - d.hpNow); }
+  check(`Bartitsu: ${got} Block, two attacks then cost ${hits.join(' and ')} HP`, got === 1 && hits[0] === 0 && hits[1] > 0);
+}
+
 // Lightning Storm (Thunder God 110020): its script did stages A and C, then damageCal(..., BCDEFG) applied C again
 function storm(b: number) {
   const { e, A, B } = setup('ls' + b, 110020);
