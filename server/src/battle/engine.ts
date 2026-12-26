@@ -17,6 +17,7 @@ export interface StateEntry {
 }
 /** Cfg_KeyWord 150007 Frost: cards with it deal Frost damage (doubled while the target has the Frost state's LE113). */
 const KEYWORD_FROST = 150007;
+const STATE_SHIELD = 19;
 const STATE_CHARGE = 56;
 const STATE_CHARGE_OFF = 225;
 /** States put on an enemy whose trigger scripts are written from the installer's side: 5 forced Taunt (1078 looks for the Warlord's
@@ -871,6 +872,14 @@ export class Engine {
     }
     const v = Math.round(value * m * 1e6) / 1e6; // over the cap the script passes delta / addSum: undo the float error first
     return m < 1 ? Math.floor(v) : Math.ceil(v);
+  }
+  /** How much more Shield the hero can take: shieldLimit x max HP in all. The scripts stay below it themselves, but with the bonuses
+   *  they know: gear stacks for another card kind or the Crusader Emblem came on top when it was installed (Kylin's Black Tortoise with 5
+   *  Orbs of Destruction: 92 x 3.5 = 322 Shield at 92 max HP, live report 2026-12-26). */
+  shieldRoom(target: BCell): number {
+    let now = 0;
+    for (const st of target.states) for (const e of st.seq) if (st.cfgId === STATE_SHIELD && e.key === 'LE18') now += e.value;
+    return Math.max(0, Math.floor(num(this.cfg.globalStr('shieldLimit')) * this.hpMax(target)) - now);
   }
   /** Stage letters (A..I) as numbers, for the judge* builtins. */
   stageList(flags: string): number[] {
@@ -1853,7 +1862,13 @@ export class Engine {
         const entries = entriesFrom(args, 3);
         if (isCell(o)) {
           const self = selfScaledShieldRows(E.cfg).has(E.ctx.effRow); // Deathmatch already applied by the row: receiver (Curse) only
-          for (const e of entries) if (e.key === 'LE18' && e.value > 0) e.value = E.shieldGiven(o, e.value, self);
+          for (const e of entries) if (e.key === 'LE18' && e.value > 0) {
+            e.value = E.shieldGiven(o, e.value, self);
+            if (num(id) !== STATE_SHIELD) continue;
+            const room = E.shieldRoom(o);
+            if (room <= 0) return o.states.find((s) => s.cfgId === STATE_SHIELD);
+            e.value = Math.min(e.value, room);
+          }
         }
         // 0 stacks add nothing (Charge at its limit; "used 0 times", state 44, after a card got its uses back), negative ones take
         // stacks away (908, Navigator's talent "-2 Attack when attacked"). Both used to count as +1.

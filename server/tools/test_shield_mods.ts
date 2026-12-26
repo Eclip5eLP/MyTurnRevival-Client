@@ -58,5 +58,8 @@ eq('Shield item, Deathmatch 1 + Curse', play(ITEM, 1, { deathmatch: 1, curse: tr
 // Over the cap the script installs delta / addSum; with the modifiers applied on install that fills exactly to the cap.
 const capped = play(SHIELD, 1, { pupil: true, preShield: 96 });
 eq(`Shield cap with Rune Pupil (96 + 37.5 over a cap of ${capped.cap})`, capped.total, capped.cap);
+// the scripts do not know the Crusader Emblem (LE35): it went over the cap
+const emblem = play(SHIELD, 1, { crest: true, preShield: 96 });
+eq(`Shield cap with Crusader Emblem (96 + 38 over a cap of ${emblem.cap})`, emblem.total, emblem.cap);
 for (const [what, ok] of checks) console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`);
 process.exit(checks.every(([, ok]) => ok) ? 0 : 1);
