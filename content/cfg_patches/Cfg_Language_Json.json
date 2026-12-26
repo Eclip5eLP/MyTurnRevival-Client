@@ -8564,7 +8564,7 @@
   "zht": "對一名敵方造成 {0} 傷害\r\n（生命低於一半時翻倍）\r\n若擊殺，本回合該英雄的\r\n下一張<color=#fbc536>技能卡</color>以全體友方\r\n或全體敵方為目標",
   "en": "Deal {0} damage to an enemy\r\n(double below half HP). Kill:\r\nthis hero's next <color=#fbc536>Skill card</color>\r\nthis turn targets all allies\r\nor all enemies",
   "ja": "敵1体に {0} ダメージ\r\n（HP半分未満なら2倍）\r\n倒すとこのターンの次の\r\n<color=#fbc536>スキルカード</color>は味方全体\r\nまたは敵全体を対象にする",
-  "de": "{0} Schaden (doppelt unter halben HP).\r\nStirbt das Ziel: Die nächste\r\n<color=#fbc536>Skillkarte</color> dieses Helden in\r\ndiesem Zug zielt auf alle\r\nVerbündeten oder alle Gegner"
+  "de": "{0} Schaden (doppelt unter\r\nhalben HP). Stirbt das Ziel:\r\nDie nächste <color=#fbc536>Skillkarte</color> dieses\r\nHelden in diesem Zug zielt auf\r\nalle Verbündeten oder Gegner"
  },
  "skillDesc_H038C1_T3": {
   "id": "skillDesc_H038C1_T3",
