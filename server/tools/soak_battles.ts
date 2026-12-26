@@ -1,5 +1,6 @@
 // Soak test: many AI-vs-AI battles with random released heroes, gear and battle items, through applyAct like live battles.
-// After every action: no exception, hand <= limit, 0 <= mana <= max, 0 <= HP <= max HP, only known card ids in hands, no engine
+// After every action: no exception, hand <= limit, 0 <= mana <= max, 0 <= HP <= max HP, Shield <= max HP, 0 <= energy <= max, no status over
+// its stack limit, only known card ids in hands, no engine
 // warnings; a battle still running after 60 turns counts as a stall.
 // Usage: npx tsx tools/soak_battles.ts [battles=200] [seed=1]
 import { table, globalStr } from '../src/cfg.ts';
@@ -17,6 +18,9 @@ const gear = items.filter((r) => Number(r.itemType) === 5).map((r) => Number(r.p
 const bitems = items.filter((r) => Number(r.itemType) === 6).map((r) => Number(r.para1)).filter((s) => table('Cfg_SkillDefine_Json')[s]);
 const pick = <T,>(a: T[], k: number) => { const c = [...a]; const out: T[] = []; while (out.length < k && c.length) out.push(c.splice(rand(c.length), 1)[0]); return out; };
 
+const talents = new Map<number, number[]>();
+for (const t of Object.values(table('Cfg_HeroTalent_Json'))) if (Number(t.visible)) talents.set(Number(t.heroId), [...(talents.get(Number(t.heroId)) ?? []), Number(t.id)]);
+
 let warns: string[] = [];
 const origWarn = log.warn;
 log.warn = (m: string) => { warns.push(m); };
@@ -28,7 +32,7 @@ function team(id: string): BTeam {
     const lv = table('Cfg_HeroLvUp_Json')[h * 100 + 1] ?? {};
     const hero = table('Cfg_Hero_Json')[h] ?? {};
     const eq = rand(3) ? pick(gear, 1) : [];
-    t.cells.push(new BCell(t, `${id}_${i + 1}`, i + 1, h, 1, Number(lv.hpMax), Number(lv.hpMax), Number(lv.attack), 0, Number(hero.max_anger) || 100, h * 10, `${id}_${h}`, eq, 0));
+    t.cells.push(new BCell(t, `${id}_${i + 1}`, i + 1, h, 1, Number(lv.hpMax), Number(lv.hpMax), Number(lv.attack), 0, Number(hero.max_anger) || 100, h * 10, `${id}_${h}`, eq, rand(3) ? pick(talents.get(h) ?? [], 1)[0] ?? 0 : 0));
   });
   t.initItems = pick(bitems, 2);
   return t;
@@ -42,7 +46,7 @@ for (let b = 0; b < N; b++) {
   const e = new Engine(`soak${b}`, [A, B], { seed: 1000 + b, aiEase: 0, aiPlaysAll: true }); // the AI as live (battle.ts aiOpts)
   const lineup = (t: BTeam) => `${t.cells.map((c) => c.heroId).join('/')} gear ${t.cells.map((c) => c.initItems[0] ?? 0).join('/')} items ${t.initItems}`;
   const where = () => `battle ${b} (A ${lineup(A)} vs B ${lineup(B)}) round ${e.roundIdx}`;
-  const handBefore = new Map<BTeam, [number, number]>();
+  const handBefore = new Map<BTeam, [number, number]>(), shieldBefore = new Map<BCell, number>();
   try {
     e.start();
     const st: InitState = { inits: new Map(e.teams.map((t) => [t, e.dealInit(t, 5)] as [BTeam, BCard[]])) };
@@ -63,6 +67,20 @@ for (let b = 0; b < N; b++) {
         handBefore.set(t, [t.cardsNow.length, e.handLimit(t)]);
         if (t.manaNow < 0 || t.manaNow > Math.max(e.manaMax(t), 10)) note('mana out of range', `${t.teamid} ${t.manaNow}/${e.manaMax(t)} @ ${where()}`);
         for (const c of t.cardsNow) if (!table('Cfg_SkillDefine_Json')[c.skillId]) note('unknown card in hand', `${c.skillId} @ ${where()}`);
+        for (const c of t.cells) {
+          // (max HP can drop below a Shield that was fine: only one that grew counts)
+          const sh = c.states.filter((s) => s.cfgId === 19).flatMap((s) => s.seq).reduce((x, q) => x + (q.key === 'LE18' ? q.value : 0), 0);
+          if (sh > e.hpMax(c) && sh > (shieldBefore.get(c) ?? 0)) note('Shield over max HP', `${c.heroId} ${sh}/${e.hpMax(c)} after ${JSON.stringify(a)} @ ${where()}`);
+          shieldBefore.set(c, sh);
+          if (c.anger < 0 || c.anger > c.angerMax || !Number.isInteger(c.anger)) note('energy out of range', `${c.heroId} ${c.anger}/${c.angerMax} @ ${where()}`);
+          if (!Number.isInteger(c.hpNow)) note('HP not whole', `${c.heroId} ${c.hpNow} @ ${where()}`);
+          for (const s of c.states) {
+            const lim = Number(s.cfg.stack_limit), max = s.cfgId === 8 ? 3 : lim;
+            if (max > 0 && s.nowStack > max || s.nowStack < 0) note('status over its limit', `${c.heroId} state ${s.cfgId} ${s.nowStack}/${max} @ ${where()}`);
+            if (s.seq.some((q) => !Number.isFinite(q.value))) note('status without a number', `${c.heroId} state ${s.cfgId} @ ${where()}`);
+          }
+          if (c.states.filter((s) => s.cfgId === 19).length > 1) note('two Shields', `${c.heroId} @ ${where()}`);
+        }
         for (const c of t.cells) if (c.hpNow < 0 || c.hpNow > e.hpMax(c)) note('HP out of range', `${c.heroId} ${c.hpNow}/${e.hpMax(c)} @ ${where()}`);
       }
       return r;

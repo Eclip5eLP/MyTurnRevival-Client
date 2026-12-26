@@ -755,7 +755,13 @@ export class Engine {
     const card = this.ctx.nowSkill && atk && this.ctx.nowSkill.ownerCell === atk ? this.ctx.nowSkill : null;
     if (flags.trim() === 'NONE') return [];
     if (card) return [0, ...cardTypes(card.cfg).filter((t) => t > 0)];
-    return this.stageSet(flags);
+    return this.freeStages(flags);
+  }
+  /** Stages of a hit or heal that is not the played card's own (gear, statuses, items): 'all' is the general one. Read as all nine, every
+   *  card kind's bonus multiplied in, e.g. Fruit of Life's heal took Rune Pupil's three and Infinite Helmet's EX one (2026-12-26). */
+  private freeStages(flags: string): number[] {
+    const s = this.stageSet(flags);
+    return s.length === 9 ? [0] : s;
   }
   /** A card's bonus states, with those of the card that played it (BCard.parent). */
   private cardSum(card: BCard, key: string): number {
@@ -795,7 +801,7 @@ export class Engine {
     for (const n of stages) {
       for (const key of keys) {
         let s = this.stateSum(o, `${key}_${n}`) + (card ? this.cardSum(card, `${key}_${n}`) : 0);
-        if (derived) s -= this.allInOneSum(o, `${key}_${n}`);
+        if (derived) s = key === 'LE35' ? 0 : s - this.allInOneSum(o, `${key}_${n}`);
         m *= Math.max(0, 1 + s);
       }
     }
@@ -805,7 +811,7 @@ export class Engine {
     return Math.floor(value * m + 1e-9);
   }
   /** The part of `key` (e.g. LE9_3) on `o` that comes from all-in-one states: ones raising damage, healing and Shield of the same
-   *  card kind together (Orb of Destruction 109900 and its belt state 62 for EX, Rune Pupil 109915 for Skill cards). The 2.1 scripts
+   *  card kind together (Infinite Helmet 109900 and its belt state 62 for EX, Rune Pupil 109915 for Skill cards). The 2.1 scripts
    *  left those out by state id for values made from a hit; this finds them by what they carry, so new gear is covered. */
   allInOneSum(o: Obj, key: string): number {
     const k = key.split('_')[1];
@@ -852,22 +858,31 @@ export class Engine {
     return null;
   }
   /** Caster heal factor of one stage: (1 + LE9) x (1 + LE35), the hero's and the playing card's states. */
-  healFactor(atk: BCell, n: number): number {
+  healFactor(atk: BCell, n: number, derived = false): number {
     const card = this.ctx.nowSkill && this.ctx.nowSkill.ownerCell === atk ? this.ctx.nowSkill : null;
     let f = 1;
-    for (const key of ['LE9', 'LE35']) f *= Math.max(0, 1 + this.stateSum(atk, `${key}_${n}`) + (card ? this.cardSum(card, `${key}_${n}`) : 0));
+    for (const key of derived ? ['LE9'] : ['LE9', 'LE35']) f *= Math.max(0, 1 + this.stateSum(atk, `${key}_${n}`) - (derived ? this.allInOneSum(atk, `${key}_${n}`) : 0) + (card ? this.cardSum(card, `${key}_${n}`) : 0));
     return f;
   }
   /** Rows that apply Deathmatch to their Shield themselves (see selfScaledShieldRows) get only the receiver's part
    *  (receiverOnly): the shield items (Shield Device 109944, ...) halved nothing for a Cursed hero, 20 instead of 10 (live
    *  report 2026-12-06), because their rows were left alone entirely. */
-  shieldGiven(target: BCell, value: number, receiverOnly = false): number {
+  /** Shield for a hero: every script calls this (giveShield, tools/unify_modifiers.py) with the plain amount; the bonuses and the limit
+   *  (max HP) are applied here. derived: made from a hit just dealt, which had the all-in-one bonuses already (see judge). */
+  giveShield(target: BCell, value: number, derived = false): BState | null {
+    const v = Math.min(this.shieldGiven(target, value, false, derived), this.shieldRoom(target));
+    if (v <= 0) return target.states.find((s) => s.cfgId === STATE_SHIELD) ?? null;
+    return this.addState(target, STATE_SHIELD, 1, [{ key: 'LE18', value: v, perStack: false }]);
+  }
+  shieldGiven(target: BCell, value: number, receiverOnly = false, derived = false): number {
     const atk = receiverOnly ? null : this.ctx.atkCell;
     const card = this.ctx.nowSkill && atk && this.ctx.nowSkill.ownerCell === atk ? this.ctx.nowSkill : null;
     const stages = card ? [0, ...cardTypes(card.cfg).filter((t) => t > 0)] : [0];
     let m = 1;
     for (const n of stages) {
-      if (!receiverOnly) for (const key of ['LE31', 'LE35']) m *= Math.max(0, 1 + (atk ? this.stateSum(atk, `${key}_${n}`) : 0) + (card ? this.cardSum(card, `${key}_${n}`) : 0));
+      if (!receiverOnly) for (const key of derived ? ['LE31'] : ['LE31', 'LE35']) {
+        m *= Math.max(0, 1 + (atk ? this.stateSum(atk, `${key}_${n}`) - (derived ? this.allInOneSum(atk, `${key}_${n}`) : 0) : 0) + (card ? this.cardSum(card, `${key}_${n}`) : 0));
+      }
       m *= Math.max(0, 1 + this.stateSum(target, `LE32_${n}`));
     }
     const v = Math.round(value * m * 1e6) / 1e6; // over the cap the script passes delta / addSum: undo the float error first
@@ -875,7 +890,7 @@ export class Engine {
   }
   /** How much more Shield the hero can take: shieldLimit x max HP in all. The scripts stay below it themselves, but with the bonuses
    *  they know: gear stacks for another card kind or the Crusader Emblem came on top when it was installed (Kylin's Black Tortoise with 5
-   *  Orbs of Destruction: 92 x 3.5 = 322 Shield at 92 max HP, live report 2026-12-26). */
+   *  Infinite Helmet stacks: 92 x 3.5 = 322 Shield at 92 max HP, live report 2026-12-26). */
   shieldRoom(target: BCell): number {
     let now = 0;
     for (const st of target.states) for (const e of st.seq) if (st.cfgId === STATE_SHIELD && e.key === 'LE18') now += e.value;
@@ -912,7 +927,7 @@ export class Engine {
     // Other hits (counters, delayed damage, items) keep the stage letters as given.
     const card = this.ctx.nowSkill && atk && this.ctx.nowSkill.ownerCell === atk ? this.ctx.nowSkill : null;
     const type = card ? num(card.cfg.skill_type) : -1;
-    const stages = this.stageSet(stageFlags).filter((n) => !card || n === 0 || n === type);
+    const stages = card ? this.stageSet(stageFlags).filter((n) => n === 0 || n === type) : this.freeStages(stageFlags);
     // Rounding as the scripts do it: attacker and defender factors apply one after the other, each rounded up when it raises the
     // value and down when it lowers it (攻击方加成取整 / 防御方加成取整: toCeil if >= 1, else toInt).
     const scale = (x: number, m: number) => (m >= 1 ? Math.ceil(x * m - 1e-9) : Math.floor(x * m + 1e-9));
@@ -1047,12 +1062,13 @@ export class Engine {
     if (!isCell(target)) return [0];
     if (!live(target) && kind !== 2) return [0];
     const atk = this.ctx.atkCell;
-    const stages = this.ownStages(flags);
+    const derived = flags.trim() === 'DERIVED'; // made from a hit just dealt (see judge)
+    const stages = this.ownStages(derived ? 'all' : flags);
     // The caster's factor (LE9 heal bonus, LE35 Crusader Emblem; the hero's and the card's) rounded as the client's card text
     // does it (SkillDescExpression.RoundingRule: down when it lowers the value, up otherwise): Deathmatch's 50% of 25 is 12, as
     // the card says, not 13. Then the receiver's LE11.
     let m = 1;
-    if (atk) for (const n of stages) m *= this.healFactor(atk, n);
+    if (atk) for (const n of stages) m *= this.healFactor(atk, n, derived);
     let v = m < 1 ? Math.floor(value * m + 1e-9) : Math.ceil(value * m - 1e-9);
     let r = 1;
     for (const n of stages) r *= Math.max(0, 1 + this.stateSum(target, `LE11_${n}`));
@@ -1875,6 +1891,7 @@ export class Engine {
         if (n === 0) return (o as BCell).states.find((s) => s.cfgId === num(id));
         return E.addState(o as Obj, num(id), num(n) || 1, entries);
       },
+      giveShield: ([t, v, mark]) => (isCell(t) ? E.giveShield(t, num(v), isSym(mark) && symName(mark) === 'DERIVED') ?? undefined : undefined),
       lastingEffect: ([s, key, v]) => {
         if (!isState(s)) return;
         const k = symName(key);

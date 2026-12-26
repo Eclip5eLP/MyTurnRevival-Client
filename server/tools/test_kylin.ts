@@ -53,13 +53,13 @@ for (const id of [105130, 105135]) { // asks first: cost paid, but nothing plays
   check(`Spirit Beast Qi ${id}: then plays and comes back (${done})`, at('ShowChooseOneEvent') < at('SkillStartFragment') && at('SkillStartFragment') < at('StateEvent') && at('StateEvent') < at('SkillEndFragment')
     && x.qi() === '105132' && x.a.cardsNow.filter((o) => o.skillId === id).length === 1 && x.a.usedCards.at(-1)!.includes(c));
 }
-// Black Tortoise with 5 stacks of the Orb of Destruction (109900, EX Shield +50% each): Shield never above max HP (live report 2026-12-26: 322 of 92)
+// Black Tortoise with 5 stacks of the Infinite Helmet (109900, EX Shield +50% each): Shield never above max HP (live report 2026-12-26: 322 of 92)
 for (const card of [105120, 105110]) {
   const x = setup();
   x.play(105130, '', 105134);
   for (let i = 0; i < 5; i++) { const o = x.e.createCard(x.k, 109900) as BCard; x.a.cardsNow = [o]; x.a.manaNow = 10; x.e.useCard(x.a, o.uid, x.k.cellid); x.k.anger = 100; x.play(105120, 'B_1'); }
   x.play(card, 'B_1');
-  check(`Black Tortoise, Orb of Destruction, card ${card}: Shield ${x.shield(x.k)}, max HP ${x.e.hpMax(x.k)}`, x.shield(x.k) === x.e.hpMax(x.k));
+  check(`Black Tortoise, Infinite Helmet, card ${card}: Shield ${x.shield(x.k)}, max HP ${x.e.hpMax(x.k)}`, x.shield(x.k) === x.e.hpMax(x.k));
 }
 for (const [id, cost, shield] of [[105150, 5, 0], [105151, 4, ATK]] as const) {
   const x = setup();

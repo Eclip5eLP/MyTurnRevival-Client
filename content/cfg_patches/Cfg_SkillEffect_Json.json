@@ -34,7 +34,7 @@
   "needShow": 0,
   "para1": "target=theAtkTeam();",
   "para2": "a=1;",
-  "para3": "mp1=getTeamAttr(theAtkTeam(),manaNow);\nchangeCurMP(theAtkTeam(),-mp1);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a*mp1);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nadd1=getStateSum(theAtkCell(),LE31_0);//考虑攻击者的护盾加成\nadd2=getStateSum(theAtkCell(),LE31_2);\nif(1+add1<0){\n  add1=-1;\n}\nif(1+add2<0){\n  add2=-1;\n}\nadd3=getStateSum(theAtkCell(),LE32_0);//考虑被攻击者的护盾加成\nadd4=getStateSum(theAtkCell(),LE32_2);\nif(1+add3<0){\n  add3=-1;\n}\nif(1+add4<0){\n  add4=-1;\n}\naddSum=(1+add1)*(1+add2)*(1+add3)*(1+add4);\nvalue1=addSum*value0;\ndelta=limit*hpMax-curShield;//delta=护盾上限-当前护盾\nif(delta>=value1){//如果安装后（考虑加成）不会超出护盾上限\n  addState(theAtkCell(),19,1,LE18,value0);\n}elseif(delta>0 && delta<value1){//如果超出护盾上限且当前值没有超出护盾上限\n  value2=delta/addSum;\n  addState(theAtkCell(),19,1,LE18,value2);\n}\na=getTeamAttr(target,manaMax)-getTeamAttr(target,manaNow);\nif(a>=0){\n  changeCurMP(target,a);\n  showHitFx(theAtkCell());\n}",
+  "para3": "mp1=getTeamAttr(theAtkTeam(),manaNow);\nchangeCurMP(theAtkTeam(),-mp1);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a*mp1);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0);\n}\na=getTeamAttr(target,manaMax)-getTeamAttr(target,manaNow);\nif(a>=0){\n  changeCurMP(target,a);\n  showHitFx(theAtkCell());\n}",
   "hitFx": [
    "Assets/HotRes/Hero/Hero_Com_Hit_SpMana/Hero_Com_Hit_SpMana.prefab"
   ],
@@ -1067,7 +1067,7 @@
   "needShow": 0,
   "para1": "target=skillTarget();",
   "para2": "a=2.4;",
-  "para3": "value1=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nvalue1=judgeDamage(theAtkCell(),value1,AC);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\nvalue2=judgeTaken(target,value1,AC);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\ncard1=getNowSkill();\nstates1=getCardAttr(card1,states);\nstates2=stateFilter(states1,stateId,EQ,17);\nif(size(states2)>0){\n    value2=value2*2;\n}\nstates1=getCellAttr(target,states);\nstates2=stateFilter(states1,stateId,EQ,67);\nn=size(states2);\nif(n>0){\nvalue2 = value2*2;\n}\naddState(target,101740,1,LEX,value2);\nshowHitFx(target);",
+  "para3": "value1=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nvalue1=judgeDamage(theAtkCell(),value1,AC);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\nvalue2=value1;//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\ncard1=getNowSkill();\nstates1=getCardAttr(card1,states);\nstates2=stateFilter(states1,stateId,EQ,17);\nif(size(states2)>0){\n    value2=value2*2;\n}\nstates1=getCellAttr(target,states);\nstates2=stateFilter(states1,stateId,EQ,67);\nn=size(states2);\nif(n>0){\nvalue2 = value2*2;\n}\naddState(target,101740,1,LEX,value2);\nshowHitFx(target);",
   "hitFx": [
    "Assets/HotRes/Hero/Hero_Com_Hit_RailgunStart/Hero_Com_Hit_RailgunStart.prefab"
   ],
@@ -2335,7 +2335,7 @@
   "needShow": 0,
   "para1": "target=liveAtkCells();",
   "para2": "a=1;",
-  "para3": "//抉择全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nadd1=getStateSum(theAtkCell(),LE31_0);//考虑攻击者的护盾加成\nadd2=getStateSum(theAtkCell(),LE31_2);\nif(1+add1<0){\n  add1=-1;\n}\nif(1+add2<0){\n  add2=-1;\n}\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  add3=getStateSum(t,LE32_0);//考虑被攻击者的护盾加成\n  add4=getStateSum(t,LE32_2);\n  if(1+add3<0){\n    add3=-1;\n  }\n  if(1+add4<0){\n    add4=-1;\n  }\n  addSum=(1+add1)*(1+add2)*(1+add3)*(1+add4);\n  value1=addSum*value0;\n  delta=limit*hpMax-curShield;//delta=护盾上限-当前护盾\n  if(delta>=value1){//如果不会超出护盾上限\n    addState(t,19,1,LE18,value0);\n  }elseif(delta>0 && delta<value1){//如果超出护盾上限且当前值没有超出护盾上限\n    value2=delta/addSum;\n    addState(t,19,1,LE18,value2);\n  }\n}\nshowPkgEnd(showId);",
+  "para3": "//抉择全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
   "hitFx": [],
   "colorAnim": "",
   "hitAudio": [
@@ -2824,6 +2824,1055 @@
    "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Bomb_Wav.wav"
   ],
   "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "105001": {
+  "id": 105001,
+  "effect_id": 105,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "value1=head(getStateAttr(getNowState(),seqValue));\ntarget=stateOwner(getNowState());\nhealCal(0,target,value1);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_HealNature/Hero_Com_Hit_HealNature.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_HealNature_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "216001": {
+  "id": 216001,
+  "effect_id": 216,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "hp1=getCellAttr(target,hpNow);\nanger1=getCellAttr(target,anger);\nmemo=getCellAttr(target,temp_memo);//获取是否已记录\nisEnemy=1;\nfor(c:allAtkCells()){\n  if(target==c){\n   isEnemy=0;\n }\n}\nif(isEnemy==0){\n hp2=getCellAttr(target,temp_lastturnHp);\n shield2=getCellAttr(target,temp_lastturnShield);\n}elseif(TRUE){\n if(memo>0){\n  hp2=getCellAttr(target,temp_curturnHp);\n  shield2=getCellAttr(target,temp_curturnShield);\n }elseif(TRUE){\n  hp2=getCellAttr(target,hpMax);\n  shield2=0;\n }\n}\nif(hp1<=0 && hp2==1){//如果目标已经死亡,且上回合血量为1，仅复活\n  revive(target);\n  showHitFx(target);\n}\nif(hp1<=0 && hp2>1){//如果目标已经死亡,且上回合血量大于1，复活且治疗\n  revive(target);\n  healCal(0,target,hp2-hp1-1,NONE);\n}\nif(hp1>0 && hp2>hp1){//如果目标未死亡,且上回合血量比当前高，则造成治疗\n  healCal(0,target,hp2-hp1,NONE);\n}\nif(hp1==0 && hp2==0){//如果目标已死亡，且上回合也已死亡，则仅做治疗表现\n  showHitFx(target);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_Heal/Hero_Com_Hit_Heal.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_Heal_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "216002": {
+  "id": 216002,
+  "effect_id": 216,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "if(hp1>0 && hp2<hp1){//如果目标未死亡,且上回合血量比当前低，则造成伤害\n  damageCal(0,target,hp1-hp2,AF,NONE);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_DmgArcane/Hero_Com_Hit_DmgArcane.prefab"
+  ],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgArcane_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "223001": {
+  "id": 223001,
+  "effect_id": 223,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "value1=getCellAttr(target,hpMax);\nhealCal(0,target,value1);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_HealNature/Hero_Com_Hit_HealNature.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_HealNature_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "1018002": {
+  "id": 1018002,
+  "effect_id": 1018,
+  "needShow": 0,
+  "para1": "target=liveDefCells();",
+  "para2": "",
+  "para3": "//结算敌方队伍天火断空\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n    states1=getCellAttr(t,states);\n    states2=stateFilter(states1,stateId,EQ,101740);\n    n=size(states2);\n    if(n>0){\n    states3=diff(states1,states2);\n    state1=head(states2);\n    value1=head(getStateAttr(state1,seqValue));\n    setCellAttr(t,states,states3);\n    damage1=delayDamage(t,value1,state1);\n    value1=last(damage1);\n    addState(t,15,1,LEX,value1);\nstates1=getCellAttr(t,states);\nstates2=stateFilter(states1,stateId,EQ,101740);\nstates1=diff(states1,states2);\nstates2=stateFilter(states1,stateId,EQ,67);\nn=size(states2);\nif(n>0){\n states3=diff(states1,states2);\n setCellAttr(t,states,states3);\n  addState(t,51,1);\n}\nif(n<=0){\naddState(t,3,1);\nstates2=stateFilter(states1,stateId,EQ,208);\nn=size(states2);\nif(n>0){\naddState(t,67,1);\n}\n}\n }\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "red",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_DmgCannon_Wav.wav"
+  ],
+  "hitAnim": "Hit",
+  "showInterval": 0.25
+ },
+ "903001": {
+  "id": 903001,
+  "effect_id": 903,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "value0=toCeil(getCellAttr(target,atkNow)*1);\ncount=0;//判断要对哪边其效果\nif(count==0){\n  cells=liveAtkCells();\n}\ntarget=head(cells);//缺省目标为第 1 位\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "915001": {
+  "id": 915001,
+  "effect_id": 915,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "a=0.4;b=0.4;",
+  "para3": "value0=toCeil(getCellAttr(target,atkNow)*a);\nvalue1=toCeil(getCellAttr(target,atkNow)*b);\n    states1=getCellAttr(target,states);\n    states2=stateFilter(states1,stateId,EQ,56);\n    n=size(states2);\n    if(n>0){//如果有蓄力\n    state2=head(states2);\n    stack=getStateAttr(state2,nowStack);\n    value0=value0+value1*stack;\n\t}\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}\n    ",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "5024001": {
+  "id": 5024001,
+  "effect_id": 5024,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//回合结束时，磐石护符结算(群体护盾)\nlimit=toInt(getGlobalConfig(shieldLimit));\n  states1=getCellAttr(target,states);\n  states2=stateFilter(states1,stateId,EQ,109912);\n  n=size(states2);\n  states3=stateFilter(states1,stateId,EQ,7);\n  m=size(states3);\n  if(n>0 && m==0){//如果有该装备且未被缠绕\n    state2=head(states2);\n    value1=head(getStateAttr(state2,seqValue));\n    shieldSum=0;\n    showId=showPkgId();\n    showPkgStart(showId);\n\tcells1=liveAtkCells();\n    for(t:cells1){\n      if(t!=target){//自身限制条件\n        add3=getStateSum(t,LE32_0);//考虑被攻击者的护盾加成\n        add4=getStateSum(t,LE32_8);\n        if(1+add3<0){\n          add3=-1;\n        }\n        if(1+add4<0){\n          add4=-1;\n        }\n        addDef=(1+add3)*(1+add4);\n        if(addDef>=1){\n          value2=toCeil(value1*addDef);\n        }elseif(TRUE){\n          value2=toInt(value1*addDef);\n        }\n        hpMax=getCellAttr(t,hpMax);\n        shield0=0;//原有护盾值\n        states4=getCellAttr(t,states);\n        states5=stateFilter(states4,stateId,EQ,19);\n        if(size(states5)>0){\n          state5=head(states5);\n          shield0=head(getStateAttr(state5,seqValue));\n        }\n        shield=shield0;\n        if(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  state3=giveShield(t,value1);\n          shield=head(getStateAttr(state3,seqValue));\n}\n        showHitFx(t);\n        shieldSum=shieldSum+shield-shield0;//需要扣除原有护盾值\n      }\n    }\n    showPkgEnd(showId);\n  }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "5026001": {
+  "id": 5026001,
+  "effect_id": 5026,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//回合结束时，屏障宝珠结算（自身护盾）\nlimit=toInt(getGlobalConfig(shieldLimit));\n  states1=getCellAttr(target,states);\n  states2=stateFilter(states1,stateId,EQ,109913);\n  n=size(states2);\n  states3=stateFilter(states1,stateId,EQ,7);\n  m=size(states3);\n  if(n>0 && m==0){//如果有该装备且未被缠绕\n    state2=head(states2);\n    value1=head(getStateAttr(state2,seqValue));\n    add3=getStateSum(target,LE32_0);//考虑被攻击者的护盾加成\n    add4=getStateSum(target,LE32_8);\n    if(1+add3<0){\n      add3=-1;\n    }\n    if(1+add4<0){\n      add4=-1;\n    }\n    addDef=(1+add3)*(1+add4);\n    if(addDef>=1){\n      value2=toCeil(value1*addDef);\n    }elseif(TRUE){\n      value2=toInt(value1*addDef);\n    }\n    hpMax=getCellAttr(target,hpMax);\n    shield0=0;//原有护盾值\n    states4=getCellAttr(target,states);\n    states5=stateFilter(states4,stateId,EQ,19);\n    if(size(states5)>0){\n      state5=head(states5);\n      shield0=head(getStateAttr(state5,seqValue));\n    }\n    shield=shield0;\n    if(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  state3=giveShield(target,value1);\n      shield=head(getStateAttr(state3,seqValue));\n}\n    showHitFx(target);\n  }",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2001054": {
+  "id": 2001054,
+  "effect_id": 100010,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034018": {
+  "id": 2034018,
+  "effect_id": 100340,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2034118": {
+  "id": 2034118,
+  "effect_id": 100341,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225018": {
+  "id": 2225018,
+  "effect_id": 102250,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225118": {
+  "id": 2225118,
+  "effect_id": 102251,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2225119": {
+  "id": 2225119,
+  "effect_id": 102251,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "value1=toCeil(sumDamage)/2;\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2234015": {
+  "id": 2234015,
+  "effect_id": 102340,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2424013": {
+  "id": 2424013,
+  "effect_id": 104240,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2424120": {
+  "id": 2424120,
+  "effect_id": 104241,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2426011": {
+  "id": 2426011,
+  "effect_id": 104260,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//光之剑安装护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2426015": {
+  "id": 2426015,
+  "effect_id": 104260,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2426111": {
+  "id": 2426111,
+  "effect_id": 104261,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//光之剑安装护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2426115": {
+  "id": 2426115,
+  "effect_id": 104261,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2464015": {
+  "id": 2464015,
+  "effect_id": 104640,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2464115": {
+  "id": 2464115,
+  "effect_id": 104641,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2185013": {
+  "id": 2185013,
+  "effect_id": 101850,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2021114": {
+  "id": 2021114,
+  "effect_id": 100211,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2051114": {
+  "id": 2051114,
+  "effect_id": 100511,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2201114": {
+  "id": 2201114,
+  "effect_id": 102011,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2161114": {
+  "id": 2161114,
+  "effect_id": 101611,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2066014": {
+  "id": 2066014,
+  "effect_id": 100660,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2401114": {
+  "id": 2401114,
+  "effect_id": 104011,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2401121": {
+  "id": 2401121,
+  "effect_id": 104011,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=0.4;",
+  "para3": "//常规全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2481114": {
+  "id": 2481114,
+  "effect_id": 104811,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//此处处理和总伤害相关的额外效果 守备官臂甲护盾109910\nstates1=getCellAttr(theAtkCell(),states);\nequipStates=stateFilter(states1,stateId,EQ,109910);\nequip=0;\nif(size(equipStates)>0){\n    equipState=head(equipStates);\n    disable=getStateAttr(equipState,disable);\n    if(disable==0){\n        equip=1;\n    }\n}\nif(0>1){\nvalue1=toCeil(sumDamage);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value1>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value1,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "2014001": {
+  "id": 2014001,
+  "effect_id": 100140,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "a=2.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2053001": {
+  "id": 2053001,
+  "effect_id": 100530,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "a=3;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2095001": {
+  "id": 2095001,
+  "effect_id": 100950,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=1.8;",
+  "para3": "//常规全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2095101": {
+  "id": 2095101,
+  "effect_id": 100951,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=5.4;\nb=0;",
+  "para3": "//常规全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nt=theAtkCell();\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2114002": {
+  "id": 2114002,
+  "effect_id": 101140,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2114102": {
+  "id": 2114102,
+  "effect_id": 101141,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2134001": {
+  "id": 2134001,
+  "effect_id": 101340,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.2;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2134101": {
+  "id": 2134101,
+  "effect_id": 101341,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2162003": {
+  "id": 2162003,
+  "effect_id": 101620,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "if(0>1){\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(0.5*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2162102": {
+  "id": 2162102,
+  "effect_id": 101621,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "if(0>1){\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(0.5*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2163001": {
+  "id": 2163001,
+  "effect_id": 101630,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=0.8;",
+  "para3": "//常规全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2213007": {
+  "id": 2213007,
+  "effect_id": 102130,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1;",
+  "para3": "// 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6 && isEnemy!=1){\n    shield=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2215008": {
+  "id": 2215008,
+  "effect_id": 102150,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1.5;",
+  "para3": "// 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6){\n    shield=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2215109": {
+  "id": 2215109,
+  "effect_id": 102151,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1;",
+  "para3": "// 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6){\n    shield=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2215208": {
+  "id": 2215208,
+  "effect_id": 102152,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1;",
+  "para3": "// 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6&&isEnemy==0){\n    shield=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2216008": {
+  "id": 2216008,
+  "effect_id": 102160,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "a=1;",
+  "para3": "// 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6&&isEnemy==0){\n    shield=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2287601": {
+  "id": 2287601,
+  "effect_id": 102876,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=1;",
+  "para3": "//抉择全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2362105": {
+  "id": 2362105,
+  "effect_id": 103621,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "limit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2363005": {
+  "id": 2363005,
+  "effect_id": 103630,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "limit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2363105": {
+  "id": 2363105,
+  "effect_id": 103631,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "limit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2372001": {
+  "id": 2372001,
+  "effect_id": 103720,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=3;",
+  "para3": "//奥义全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2372101": {
+  "id": 2372101,
+  "effect_id": 103721,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "a=3;",
+  "para3": "//奥义全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2373103": {
+  "id": 2373103,
+  "effect_id": 103731,
+  "needShow": 0,
+  "para1": "target=skillTarget();",
+  "para2": "",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*b);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2382002": {
+  "id": 2382002,
+  "effect_id": 103820,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "//不灭战神\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),lastDamage));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2382103": {
+  "id": 2382103,
+  "effect_id": 103821,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "//不灭战神\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),lastDamage));\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2413103": {
+  "id": 2413103,
+  "effect_id": 104131,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "",
+  "para3": "if(0>1){//尸爆术护盾，屏蔽\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(1*sumDamage);\nhpMax=getCellAttr(theAtkCell(),hpMax);\ncurShield=0;\nstates1=getCellAttr(theAtkCell(),states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(theAtkCell(),value0,DERIVED);\n}\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2423001": {
+  "id": 2423001,
+  "effect_id": 104230,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "a=3.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2423101": {
+  "id": 2423101,
+  "effect_id": 104231,
+  "needShow": 0,
+  "para1": "target=theAtkCell();",
+  "para2": "a=3.5;",
+  "para3": "//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(theAtkCell(),atkNow)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3513401": {
+  "id": 3513401,
+  "effect_id": 205134,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "a=2;",
+  "para3": "//伤害等量的单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=toCeil(getCellAttr(target,lastDamage)*a);\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0,DERIVED);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3991001": {
+  "id": 3991001,
+  "effect_id": 209910,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "for(t:liveAtkCells()){//移除已有的嘲讽状态\n  states1=getCellAttr(t,states);\n  states1=stateFilterNot(states1,mark,EQ,4);\n  setCellAttr(t,states,states1);\n}\naddState(target,2,1);//重新安装嘲讽状态\nshowHitFx(target);\n//常规单体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nvalue0=20;\nhpMax=getCellAttr(target,hpMax);\ncurShield=0;\nstates1=getCellAttr(target,states);\nshieldStates=stateFilter(states1,stateId,EQ,19);\nif(size(shieldStates)>0){//获得当前护盾值\n  shieldState=head(shieldStates);\n  curShield=curShield+head(getStateAttr(shieldState,seqValue));\n}\nif(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,value0);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Taunt_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3993501": {
+  "id": 3993501,
+  "effect_id": 209935,
+  "needShow": 0,
+  "para1": "target=liveAtkCells();",
+  "para2": "",
+  "para3": "//装备全体护盾\nlimit=toInt(getGlobalConfig(shieldLimit));\nstate0=getNowState();\nvalue0=head(getStateAttr(state0,seqValue));\nshowId=showPkgId();\nshowPkgStart(showId);\nfor(t:target){\n  hpMax=getCellAttr(t,hpMax);\n  curShield=0;\n  states1=getCellAttr(t,states);\n  shieldStates=stateFilter(states1,stateId,EQ,19);\n  if(size(shieldStates)>0){//获得当前护盾值\n    shieldState=head(shieldStates);\n    curShield=curShield+head(getStateAttr(shieldState,seqValue));\n  }\n  if(value0>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(t,value0);\n}\n}\nshowPkgEnd(showId);",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3999007": {
+  "id": 3999007,
+  "effect_id": 209990,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "a=1;",
+  "para3": "//Equip061 魔术使万华镜 109990 护盾结算\nshieldLimit=toInt(getGlobalConfig(shieldLimit));\nif(randNum==6){\n    target=stateOwner(getNowState());\n    shield=toCeil(a*equipAtk);\n    hpMax=getCellAttr(target,hpMax);\n    curShield=0;\n    states1=getCellAttr(target,states);\n    shieldStates=stateFilter(states1,stateId,EQ,19);\n    if(size(shieldStates)>0){//获得当前护盾值\n        shieldState=head(shieldStates);\n        curShield=curShield+head(getStateAttr(shieldState,seqValue));\n    }\n    if(shield>0){//REVIVAL: bonuses and limit by the engine (tools/unify_modifiers.py)\n  giveShield(target,shield);\n}\n    showHitFx(target);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Sheild_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "2021115": {
+  "id": 2021115,
+  "effect_id": 100211,
+  "needShow": 0,
+  "para1": "",
+  "para2": "",
+  "para3": "//获得伤害量的治疗\nvalue1=toCeil(sumDamage);\nif(value1==0){\n    value1=1;\n}\ncells=liveAtkCells();\n//取损失生命最高的角色\nlostHp=0;\ntarget=head(cells);//缺省目标为第 1 位\nfor(t:cells){\n  hpMax=getCellAttr(t,hpMax);\n  hpNow=getCellAttr(t,hpNow);\n  if(hpMax-hpNow>lostHp){\n    lostHp=hpMax-hpNow;\n    target=t;\n  }\n}\nhealCal(1,target,value1,DERIVED);",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_Heal/Hero_Com_Hit_Heal.prefab"
+  ],
+  "colorAnim": "green",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_Heal_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.0
+ },
+ "3223001": {
+  "id": 3223001,
+  "effect_id": 202230,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "state1=getNowState();\nvalue=0;\nseqValue=getStateAttr(state1,seqValue);\nif(size(seqValue)>0){\n    value=head(seqValue);\n}\nif(value>0){\n    delayAnger(target,value);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3355001": {
+  "id": 3355001,
+  "effect_id": 203550,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "state1=getNowState();\nvalue=0;\nseqValue=getStateAttr(state1,seqValue);\nif(size(seqValue)>0){\n    value=head(seqValue);\n}\nif(value>0){\n    delayAnger(target,value);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
+ },
+ "3433001": {
+  "id": 3433001,
+  "effect_id": 204330,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "state1=getNowState();\nvalue=0;\nseqValue=getStateAttr(state1,seqValue);\nif(size(seqValue)>0){\n    value=head(seqValue);\n}\nif(value>0){\n    delayAnger(target,value);\n}",
+  "hitFx": [
+   "Assets/HotRes/Hero/Hero_Com_Hit_SpEnergy/Hero_Com_Hit_SpEnergy.prefab"
+  ],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_Hit/Audio_BattleSound_Hit_SpEnergy_Wav.wav"
+  ],
+  "hitAnim": "",
   "showInterval": 0.25
  }
 }
