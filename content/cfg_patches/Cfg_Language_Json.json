@@ -9523,5 +9523,19 @@
   "en": "When dealing direct damage, gain Shield equal to double the damage dealt.",
   "ja": "直接ダメージを与えた時、\r\n与えたダメージの2倍の\r\nシールドを得る。",
   "de": "Erhält bei direktem Schaden doppelt so viel Schild, wie er Schaden verursacht."
+ },
+ "HeroTalent_desc_110024003": {
+  "id": "HeroTalent_desc_110024003",
+  "zh": "白衣复仇者法力消耗-1，可以对其他友方使用，对友方使用时额外驱散负面状态",
+  "zht": "白衣復仇者法力消耗-1，可以對其他友方使用，對友方使用時額外驅散負面狀態",
+  "en": "Avenger in white consumes - 1 mana and can be used against other allies. When used against allies, it can dispel additional negative states",
+  "ja": ""
+ },
+ "skillDesc_H028SPC3": {
+  "id": "skillDesc_H028SPC3",
+  "zh": "对任意其他英雄造成 {0} 伤害\n每有 1 个阵亡友方\n额外造成 1 次伤害\n对友方使用时\n额外驱散友方负面状态",
+  "zht": "對任意其他英雄造成 {0} 傷害\r\n每有 1 個陣亡友方\r\n額外造成 1 次傷害\r\n對友方使用時\r\n額外驅散友方負面狀態",
+  "en": "Deals {0} damage to any other hero\nFor every one of your friends who died\nDeals 1 additional damage\nWhen used against friends\nDispels friendly negative states as well",
+  "ja": "{0} ダメージを与える\n死亡した味方1体につき\nダメージ回数を +1"
  }
 }

@@ -203,7 +203,7 @@ namespace Game.UI.Logic
 				if (!_accountButtonReported)
 				{
 					_accountButtonReported = true;
-					LoginController.LoginLog(902, "account button: " + (why.Length > 300 ? why.Substring(0, 300) : why));
+					LoginController.LoginLog(902, "account button: " + (why.Length > 1200 ? why.Substring(0, 1200) : why));
 				}
 				Invoke("ShowAccountLoginIcon", 2f);
 				return;
