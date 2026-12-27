@@ -21,7 +21,7 @@ const at = (iso: string) => { const t = Date.parse(iso); Date.now = () => t; };
 const pools = () => activePools().map((x) => Number(x.row.id));
 const F = FESTIVE_POOLS[0], n = (v: unknown) => Number(v) || 0;
 
-check('offered', ['2026-12-14T23:59:59Z', '2026-12-15T00:00:00Z', '2027-01-05T23:59:59Z', '2027-01-06T00:00:00Z', '2027-07-01T00:00:00Z', '2027-12-24T00:00:00Z']
+check('offered', ['2026-12-14T23:59:59Z', '2026-12-15T00:00:00Z', '2027-01-07T23:59:59Z', '2027-01-08T00:00:00Z', '2027-07-01T00:00:00Z', '2027-12-24T00:00:00Z']
   .map((d) => { at(d); return pools().includes(F.shopId); }), [false, true, true, false, false, true]);
 const without = (d: string) => { at(d); return pools().filter((x) => x !== F.shopId); };
 check('the weekly banner stays beside it', activePools().filter((x) => n(x.row.cardPoolType) === 4).length, 2);
@@ -68,7 +68,7 @@ check('featured cards as often as on the weekly banners', [['Dawnsaber', 2, 3.2]
 // ---- the event
 check('the season has the Christmas map', seasonMap(Date.now() / 1000), 128002);
 const row = schedule(Date.now() / 1000).events[23] as any;
-check('event window', [row.startDate, row.endDate], [Date.UTC(2026, 11, 15) / 1000, Date.UTC(2027, 0, 6) / 1000]);
+check('event window', [row.startDate, row.endDate], [Date.UTC(2026, 11, 15) / 1000, Date.UTC(2027, 0, 8) / 1000]);
 check('the game data has the event (else run tools/schedule_write.ts: the client only gets dates from the server)',
   JSON.stringify(JSON.parse(fs.readFileSync('../content/cfg_patches/Cfg_EventConfig_Json.json', 'utf8'))[23]?.taskID), JSON.stringify(row.taskID));
 table('Cfg_EventConfig_Json')[23] = row;
@@ -84,7 +84,7 @@ const s = sess(users[0]);
 sessions.add(s);
 const call = (id: number, event: number) => { sent.length = 0; handlerForTest(id)!(s, { event }, { cmdid: id, uid: 0, errcode: 0 } as any); return sent.find((x) => x.id === id)?.body; };
 const weekly = () => { const w = call(9140, 0); return [w.boss === bossOfWeek(B.weekOf()), w.tries, w.players, w.event]; };
-check('the event window', ((w) => [w.boss, w.tries, w.players, w.event, w.endTime, w.rewards.length])(call(9140, 23)), ['evergreen', 3, 0, 23, Date.UTC(2027, 0, 6) / 1000, 4]);
+check('the event window', ((w) => [w.boss, w.tries, w.players, w.event, w.endTime, w.rewards.length])(call(9140, 23)), ['evergreen', 3, 0, 23, Date.UTC(2027, 0, 8) / 1000, 4]);
 check('the weekly window', weekly(), [true, 3, 0, 0]);
 check('no such event', call(9140, 99).errcode, 1);
 check('the fight starts', call(9141, 23).err, '');
@@ -102,13 +102,13 @@ const key = runOf(23)!.key;
 check('ranking of the event', ranking(key).map((r) => [r.userId, r.score]), [[users[1], 700], [users[0], 620]]);
 check('the weekly boss has its own ranking and tries', weekly(), [true, 3, 0, 0]);
 const rewards = (u: number) => ((loadPlayer(u) as any).mails ?? []).filter((m: any) => m.title === 'Dread Evergreen rewards').map((m: any) => m.attachment.map((a: any) => a.num));
-at('2027-01-06T00:30:00Z');
+at('2027-01-08T00:30:00Z');
 check('over: no more window or fight', [call(9140, 23).errcode, call(9141, 23).err], [1, 'over']);
 end(users[0], 800);
 check('a fight that ends just after the event counts', [ranking(key)[0].userId, ranking(key)[0].score], [users[0], 800]);
 settle();
 check('no rewards in the first hour', users.map(rewards), [[], []]);
-at('2027-01-06T01:30:00Z');
+at('2027-01-08T01:30:00Z');
 settle();
 settle();
 check('then one mail each', users.map(rewards), [[[120, 5, 4]], [[90, 5, 2]]]);

@@ -27,7 +27,7 @@ export const FESTIVE: { event: number; like: number; map: number; boss?: string;
       titleImage_language: 'Event_21_Title', floorImage_language: 'Event_21_Floor', addIcon_language: 'Event_21_AddIcon', part1_language: 'Event_21_Part1', part2_language: '' } },
   // "Dread Evergreen": a boss (boss.ts) with a ranking of its own over the whole event, beside the weekly boss (bossmode.ts); an event with a `boss`
   // has no tasks, the game shows the ranking on its page (tools/content_xmas.py)
-  { event: 23, like: 14, map: 0, boss: 'evergreen', from: [12, 15], to: [1, 6],
+  { event: 23, like: 14, map: 0, boss: 'evergreen', from: [12, 15], to: [1, 8],
     row: { sort: 3, eventType: 0, monthly: 1, conditionPara: [], lastingTime: 0, triggerVoice: 0, name_language: 'UI_Event_Name23', taskID: [],
       titleImage_language: 'Event_23_Title', floorImage_language: 'Event_23_Floor', roleImage_language: 'Event_23_Role', addIcon_language: 'Event_23_AddIcon',
       part1_language: 'Event_23_Part1', part2_language: '', part3_language: '', part4_language: '', part5_language: '' } },
