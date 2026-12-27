@@ -41,6 +41,8 @@ namespace Game.UI.Logic
 
 		private int BtnAccountClicks;
 
+		private static bool _accountButtonReported;
+
 		public Dropdown ServerListUI;
 
 		private bool IsClickStartGameBtn;
@@ -181,6 +183,7 @@ namespace Game.UI.Logic
 			GameObject button = ImageAccountBg.transform.parent.gameObject;
 			LuaInterface.LuaFunction label = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("LinkAccount.LoginButtonText") : null;
 			string text = null;
+			string why = label != null ? "no label" : "no Lua: " + (LuaManager.StartError ?? (LuaManager.HasLua ? "module missing" : "not started"));
 			if (label != null)
 			{
 				try
@@ -190,11 +193,19 @@ namespace Game.UI.Logic
 				catch (Exception e)
 				{
 					Debug.LogWarning("LinkAccount.LoginButtonText: " + e.Message);
+					why = e.Message;
 				}
 			}
 			if (string.IsNullOrEmpty(text))
 			{
 				button.SetActive(false);
+				// one player never had the button (2026-12-27): the server's log gets the reason (step 902), and it is tried again
+				if (!_accountButtonReported)
+				{
+					_accountButtonReported = true;
+					LoginController.LoginLog(902, "account button: " + (why.Length > 300 ? why.Substring(0, 300) : why));
+				}
+				Invoke("ShowAccountLoginIcon", 2f);
 				return;
 			}
 			button.SetActive(true);

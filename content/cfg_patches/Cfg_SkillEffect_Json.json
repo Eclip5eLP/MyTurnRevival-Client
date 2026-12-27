@@ -1847,7 +1847,7 @@
   "id": 3443001,
   "effect_id": 204430,
   "needShow": 0,
-  "para1": "cell1=stateOwner(getNowState());\ncount=0;//判断要对哪边其效果\nfor(t:liveAtkCells()){\n  if(cell1==t){\n    count=1;\n    cells=liveDefCells();\n  }\n}\nif(count==0){\n  cells=liveAtkCells();\n}\n//取损失生命最高的角色\nlostHp=0;\ntarget=head(cells);//缺省目标为第 1 位\nfor(t:cells){\n  hpMax=getCellAttr(t,hpMax);\n  hpNow=getCellAttr(t,hpNow);\n  if(hpMax-hpNow>lostHp){\n    lostHp=hpMax-hpNow;\n    target=t;\n  }\n}",
+  "para1": "cell1=stateOwner(getNowState());\ncount=0;//判断要对哪边其效果\nfor(t:allAtkCells()){\n  if(cell1==t){\n    count=1;\n    cells=liveDefCells();\n  }\n}\nif(count==0){\n  cells=liveAtkCells();\n}\n//取损失生命最高的角色\nlostHp=0;\ntarget=head(cells);//缺省目标为第 1 位\nfor(t:cells){\n  hpMax=getCellAttr(t,hpMax);\n  hpNow=getCellAttr(t,hpNow);\n  if(hpMax-hpNow>lostHp){\n    lostHp=hpMax-hpNow;\n    target=t;\n  }\n}",
   "para2": "",
   "para3": "value1=head(getStateAttr(getNowState(),seqValue));\nvalue2=judgeReceived(target,value1,AC);//REVIVAL: modifiers by the engine (tools/unify_modifiers.py)\n\nif(value2<=0){\n  value2=1;\n}\nhealCal(0,target,value2,NONE);",
   "hitFx": [

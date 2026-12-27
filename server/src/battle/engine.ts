@@ -1534,14 +1534,29 @@ export class Engine {
   }
 
   // ---------------------------------------------------------------------------------------------- AI
-  /** Where the boss aims a card: as the card's AI script has it (respects Taunt). */
-  bossTarget(card: BCard): BCell | null {
-    let v = this.evalFor(String(card.cfg.AITarget ?? ''), card);
-    if (!isCell(v) && !(Array.isArray(v) && isCell(v[0])) && num(card.cfg.skillTarget) === 1) v = this.evalFor('result=head(taunt(shuffle(liveDefCells())));', card);
-    return isCell(v) ? v : Array.isArray(v) && isCell(v[0]) ? v[0] : null;
+  /**
+   * Where the AI and the boss aim a card: as its AITarget script has it, within what a player could pick. Cards that only a talent lets
+   * aim have no script (Justice Charge, Impregnable, Ice Shield, ...): without a target they hit the front enemy, past Taunt, or gave
+   * their Taunt to an enemy (live report 2026-12-27). skillTarget: 1 an enemy, 2 an ally, 3 another ally, 6 / 7 either side.
+   */
+  aiTarget(card: BCard): BCell | null {
+    const run = (script: string) => {
+      const v = this.evalFor(script, card);
+      return isCell(v) ? v : Array.isArray(v) && isCell(v[0]) ? v[0] : null;
+    };
+    const kind = num(card.cfg.skillTarget);
+    let to = run(String(card.cfg.AITarget ?? ''));
+    if (kind === 1 && !to) to = run('result=head(taunt(shuffle(liveDefCells())));');
+    if (kind === 2 && !to) to = run('result=head(shuffle(liveAtkCells()));');
+    if (kind === 3 && (!to || to === card.ownerCell)) to = run('result=head(shuffle(diff(liveAtkCells(),link(emptySeq(),theAtkCell()))));');
+    if (to && to.team !== card.team) {
+      const taunting = to.team.cells.filter((c) => live(c) && c.states.some((s) => !s.disable && num(s.cfg.mark) === 4));
+      if (taunting.length && !taunting.includes(to)) to = run('result=head(taunt(shuffle(liveDefCells())));');
+    }
+    return to;
   }
 
-  /** One AI decision: the playable card with the highest AIWeight (>0) and its AITarget, or null = end turn. */
+  /** One AI decision: the playable card with the highest AIWeight (>0) and its target, or null = end turn. */
   aiPick(t: BTeam): { card: BCard; target: BCell | null } | null {
     let best: { card: BCard; target: BCell | null; w: number } | null = null;
     const candidates = [...t.cardsNow, ...t.bigskills.filter((c) => c.ownerCell && live(c.ownerCell) && c.ownerCell.anger >= c.ownerCell.angerMax)];
@@ -1553,8 +1568,8 @@ export class Engine {
       const w = num(this.evalFor(String(card.cfg.AIWeight ?? ''), card) ?? 0);
       if (w <= 0) continue;
       if (!best || w > best.w) {
-        const tv = this.evalFor(String(card.cfg.AITarget ?? ''), card);
-        const target = isCell(tv) ? tv : Array.isArray(tv) && isCell(tv[0]) ? tv[0] : null;
+        const target = this.aiTarget(card);
+        if (!target && [2, 3].includes(num(card.cfg.skillTarget))) continue; // no other ally left to give it to
         best = { card, target, w };
       }
     }

@@ -47,7 +47,7 @@ for (let k = 0; k < runs; k++) {
       const hp = () => e.teams[0].cells.reduce((n, c) => n + Math.max(0, c.hpNow), 0);
       const h0 = hp();
       act({ op: 'bossHand', t: 1, skills: bossPlan(e, t, id) });
-      for (const c of [...e.bossCards]) if (!e.over) { const r = act({ op: 'useCard', t: 1, uid: c.uid, target: e.bossTarget(c)?.cellid ?? '' }); if (r) refused[r] = (refused[r] ?? 0) + 1; }
+      for (const c of [...e.bossCards]) if (!e.over) { const r = act({ op: 'useCard', t: 1, uid: c.uid, target: e.aiTarget(c)?.cellid ?? '' }); if (r) refused[r] = (refused[r] ?? 0) + 1; }
       lost.push(h0 - hp());
     } else {
       if (k === 0) e.addState(boss, 3, 1);

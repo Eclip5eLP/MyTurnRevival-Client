@@ -36,7 +36,23 @@ namespace Game.Manager
 			}
 		}
 
+		/// <summary>REVIVAL: why Lua did not start (null = it did): LoginLayer reports it.</summary>
+		public static string StartError { get; private set; }
+
 		public void Init()
+		{
+			try
+			{
+				InitLua();
+			}
+			catch (Exception e)
+			{
+				StartError = e.Message;
+				throw;
+			}
+		}
+
+		private void InitLua()
 		{
 			if (lua == null)
 			{

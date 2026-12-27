@@ -956,7 +956,7 @@ export function bossStep(b: Battle, n: number) {
   if (n === 0) act(b, { op: 'bossHand', t: ti(b, t), skills: bossPlan(e, t, b.rec.boss!) });
   const card = e.bossCards[n];
   if (card) {
-    const target = e.bossTarget(card);
+    const target = e.aiTarget(card);
     const err = act(b, { op: 'useCard', t: ti(b, t), uid: card.uid, target: target?.cellid ?? '' });
     if (err && err !== 8) log.warn(`battle ${b.battleId}: boss card ${card.skillId} rejected (${err})`); // 8: Frost locks its Attack cards
     flush(b);
