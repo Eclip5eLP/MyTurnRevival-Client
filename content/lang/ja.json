@@ -1658,7 +1658,7 @@
  "UI_FriendGroup_Pwd_Model": "マッチングコード対戦",
  "UI_FriendGroup_Pwd_Limite": "6桁のマッチングコードを入力してください",
  "UIFriendGroupCardExchangeChooseRarity_1": "カード\n交換",
- "UIFriendGroupCardExchangeChooseRarity_2": "<size=24><color=#5b2c18>ルール説明</color></size>\r\n<color=#5f311a>\r\n　　・カードは1日1回交換できます\r\n　　・交換回数は毎日00:00（UTC）にリセットされます\r\n　　・ゴールド、シルバー、ブロンズの交換比率は1:3:6です\r\n　　・交換が成功すると<color=#2C00FF>◆</color><color=#1615FF>◆</color><color=#012AFF>◆</color><color=#003FFF>◆</color><color=#1555FF>友情</color><color=#006AFF>の</color><color=#157FFF>魔</color><color=#0094FF>法</color><color=#15AAFF>◆</color><color=#00BFFF>◆</color><color=#15D4FF>◆</color><color=#00E9FF>◆</color>が発動し、カードが2倍になります\r\n　　・24時間を過ぎた交換は、ログイン時に自動で返却されます\r\n　　・自分が始めた交換は取り消せます\r\n</color>",
+ "UIFriendGroupCardExchangeChooseRarity_2": "<size=24><color=#5b2c18>ルール説明</color></size>\r\n<color=#5f311a>\r\n　　・レアリティごとに1日1回、交換を出せます\r\n　　・交換回数は毎日00:00（UTC）にリセットされます\r\n　　・ゴールド、シルバー、ブロンズの交換比率は1:3:6です\r\n　　・交換が成功すると<color=#2C00FF>◆</color><color=#1615FF>◆</color><color=#012AFF>◆</color><color=#003FFF>◆</color><color=#1555FF>友情</color><color=#006AFF>の</color><color=#157FFF>魔</color><color=#0094FF>法</color><color=#15AAFF>◆</color><color=#00BFFF>◆</color><color=#15D4FF>◆</color><color=#00E9FF>◆</color>が発動し、カードが2倍になります\r\n　　・24時間を過ぎた交換は、ログイン時に自動で返却されます\r\n　　・自分が始めた交換は取り消せます\r\n</color>",
  "UI_MainProfile_Tab01": "概要",
  "UI_MainProfile_Tab02": "カード戦績",
  "UI_MainProfile_Tab03": "生涯データ",
