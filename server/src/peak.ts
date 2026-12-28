@@ -34,7 +34,7 @@ import { loadPlayer, savePlayer, addItem, ITEM_GOLD, type PlayerRecord } from '.
 import { grant, isReleased, type ItemGrant } from './awards.ts';
 import { PEAK, RANKED } from './arena.ts';
 import { functionSwitches } from './economy.ts';
-import { startBattle, pickNpc, registerMatchHook, registerResultHook, activeBattle, type Deck } from './battle.ts';
+import { startBattle, aiMatchMs, pickNpc, registerMatchHook, registerResultHook, activeBattle, type Deck } from './battle.ts';
 import { peakOf, newPeakMsg, currState, dayKey, nextRefresh, wins, runOver, freeAvailable, type EntryKind } from './peak_state.ts';
 import { shownName } from './names.ts';
 
@@ -357,7 +357,6 @@ function fight(d: Draft) {
 
 // ------------------------------------------------------------------------------------------------ queue
 const queue: { s: Session; type: number; timer: ReturnType<typeof setTimeout> }[] = [];
-const aiMatchMs = () => Number(process.env.MT_AI_MATCH_SECS ?? 8) * 1000;
 
 function leave(userId: number) {
   const i = queue.findIndex((w) => w.s.userId === userId);

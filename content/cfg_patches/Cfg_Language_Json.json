@@ -1736,9 +1736,9 @@
  },
  "UI_Lobby_PVP_Idle_InfoContent": {
   "id": "UI_Lobby_PVP_Idle_InfoContent",
-  "zh": "<size=21><size=28><color=#5b2c18>【预组模式】</color></size>\r\n    · 使用预先构建的卡组进行对战\r\n<size=28><color=#5b2c18>【段位】</color></size>\r\n    · 标准模式一共15个段位，根据段位匹配相近的对手\r\n<size=18>\t\t\t1.橡木\t\t\t2.黑铁\t\t\t3.青铜\t\t\t4.白银\t\t\t5.尊贵黄金\r\n\t\t\t6.翡翠\t\t\t7.蓝刚玉\t\t8.紫水晶\t\t9.红宝石\t\t10.璀璨钻石\r\n\t\t\t11.森林\t\t12.星空\t\t13.皓月\t\t14.烈阳\t\t15.浩瀚宇宙</size>\r\n    · 段位升级分别需要以下数量胜点\r\n\t\t\t<size=18>段位区间\t\t\t1至5\t\t\t6至10\t\t\t11至14\t\t\t15</size>\r\n\t\t\t<size=18>所需胜点\t\t\t5个\t\t\t6个\t\t\t\t7个\t\t\t\t∞</size>\r\n    · 胜利时 +1 胜点，失败时 -1 胜点\r\n    · 1至5段拥有萌新保护，失败不会扣除胜点\r\n    · 6至10段拥有段位保护，失败不会掉段\r\n    · 1至10段拥有连胜奖励，连续胜利时额外 +1 胜点\r\n    · 每月1号00:00（UTC）将重置回1段，并重置段位宝箱\r\n    · 若上月到达过11段，则本月到达11段前胜利获得额外 +1 胜点</size>",
-  "zht": "<size=21><size=28><color=#5b2c18>【預組模式】</color></size>\r\n    · 使用預先構建的卡組進行對戰\r\n<size=28><color=#5b2c18>【段位】</color></size>\r\n    · 標準模式一共15個段位，根據段位匹配相近的對手\r\n<size=18>\t\t\t1.橡木\t\t\t2.黑鐵\t\t\t3.青銅\t\t\t4.白銀\t\t\t5.尊貴黃金\r\n\t\t\t6.翡翠\t\t\t7.藍剛玉\t\t8.紫水晶\t\t9.紅寶石\t\t10.璀璨鑽石\r\n\t\t\t11.森林\t\t12.星空\t\t13.皓月\t\t14.烈陽\t\t15.浩瀚宇宙</size>\r\n    · 段位升級分別需要以下數量勝點\r\n\t\t\t<size=18>段位區間\t\t\t1至5\t\t\t6至10\t\t\t11至14\t\t\t15</size>\r\n\t\t\t<size=18>所需勝點\t\t\t5個\t\t\t6個\t\t\t\t7個\t\t\t\t∞</size>\r\n    · 勝利時 +1 勝點，失敗時 -1 勝點\r\n    · 1至5段擁有萌新保護，失敗不會扣除勝點\r\n    · 6至10段擁有段位保護，失敗不會掉段\r\n    · 1至10段擁有連勝獎勵，連續勝利時額外 +1 勝點\r\n    · 每月1號00:00（UTC）將重置回1段，並重置段位寶箱\r\n    · 若上月到達過11段，則本月到達11段前勝利獲得額外 +1 勝點</size>",
-  "en": "<size=21><size=28><color=#5b2c18>[Preset decks]</color></size>\r\n    · Battle with prebuilt decks\r\n<size=28><color=#5b2c18>[Ranks]</color></size>\r\n    · Standard has 15 ranks; you are matched with opponents of a similar rank\r\n<size=18>\t\t\t1. Oak\t\t\t2. Iron\t\t\t3. Bronze\t\t\t4. Silver\t\t\t5. Supreme Gold\r\n\t\t\t6. Jade\t\t\t7. Sapphire\t\t8. Amethyst\t\t9. Ruby\t\t10. Brilliant Diamond\r\n\t\t\t11. Forest\t\t12. Starry Sky\t\t13. Bright Moon\t\t14. Blazing Sun\t\t15. Vast Galaxy</size>\r\n    · Ranking up takes the following number of win points\r\n\t\t\t<size=18>Ranks\t\t\t1 to 5\t\t\t6 to 10\t\t\t11 to 14\t\t\t15</size>\r\n\t\t\t<size=18>Win points\t\t\t5\t\t\t6\t\t\t\t7\t\t\t\t∞</size>\r\n    · +1 win point for a win, -1 win point for a loss\r\n    · Ranks 1 to 5 have newcomer protection: losses don't cost win points\r\n    · Ranks 6 to 10 have rank protection: losses can't drop your rank\r\n    · Ranks 1 to 10 have win-streak bonuses: +1 extra win point for consecutive wins\r\n    · On the 1st of each month at 00:00 (UTC), you are reset to rank 1 and the rank chest is reset\r\n    · If you reached rank 11 last month, wins give +1 extra win point this month until you reach rank 11 again</size>",
+  "zh": "<size=21><size=28><color=#5b2c18>【预组模式】</color></size>\r\n    · 使用预先构建的卡组进行对战\r\n<size=28><color=#5b2c18>【段位】</color></size>\r\n    · 排位赛一共15个段位，根据段位匹配相近的对手\r\n<size=18>\t\t\t1.橡木\t\t\t2.黑铁\t\t\t3.青铜\t\t\t4.白银\t\t\t5.尊贵黄金\r\n\t\t\t6.翡翠\t\t\t7.蓝刚玉\t\t8.紫水晶\t\t9.红宝石\t\t10.璀璨钻石\r\n\t\t\t11.森林\t\t12.星空\t\t13.皓月\t\t14.烈阳\t\t15.浩瀚宇宙</size>\r\n    · 段位升级分别需要以下数量胜点\r\n\t\t\t<size=18>段位区间\t\t\t1至5\t\t\t6至10\t\t\t11至14\t\t\t15</size>\r\n\t\t\t<size=18>所需胜点\t\t\t5个\t\t\t6个\t\t\t\t7个\t\t\t\t∞</size>\r\n    · 胜利时 +1 胜点，失败时 -1 胜点\r\n    · 1至5段拥有萌新保护，失败不会扣除胜点\r\n    · 6至10段拥有段位保护，失败不会掉段\r\n    · 1至10段拥有连胜奖励，连续胜利时额外 +1 胜点\r\n    · 每月1号00:00（UTC）将重置回1段，并重置段位宝箱\r\n    · 若上月到达过11段，则本月到达11段前胜利获得额外 +1 胜点</size>",
+  "zht": "<size=21><size=28><color=#5b2c18>【預組模式】</color></size>\r\n    · 使用預先構建的卡組進行對戰\r\n<size=28><color=#5b2c18>【段位】</color></size>\r\n    · 排位賽一共15個段位，根據段位匹配相近的對手\r\n<size=18>\t\t\t1.橡木\t\t\t2.黑鐵\t\t\t3.青銅\t\t\t4.白銀\t\t\t5.尊貴黃金\r\n\t\t\t6.翡翠\t\t\t7.藍剛玉\t\t8.紫水晶\t\t9.紅寶石\t\t10.璀璨鑽石\r\n\t\t\t11.森林\t\t12.星空\t\t13.皓月\t\t14.烈陽\t\t15.浩瀚宇宙</size>\r\n    · 段位升級分別需要以下數量勝點\r\n\t\t\t<size=18>段位區間\t\t\t1至5\t\t\t6至10\t\t\t11至14\t\t\t15</size>\r\n\t\t\t<size=18>所需勝點\t\t\t5個\t\t\t6個\t\t\t\t7個\t\t\t\t∞</size>\r\n    · 勝利時 +1 勝點，失敗時 -1 勝點\r\n    · 1至5段擁有萌新保護，失敗不會扣除勝點\r\n    · 6至10段擁有段位保護，失敗不會掉段\r\n    · 1至10段擁有連勝獎勵，連續勝利時額外 +1 勝點\r\n    · 每月1號00:00（UTC）將重置回1段，並重置段位寶箱\r\n    · 若上月到達過11段，則本月到達11段前勝利獲得額外 +1 勝點</size>",
+  "en": "<size=21><size=28><color=#5b2c18>[Preset decks]</color></size>\r\n    · Battle with prebuilt decks\r\n<size=28><color=#5b2c18>[Ranks]</color></size>\r\n    · Ranked has 15 ranks; you are matched with opponents of a similar rank\r\n<size=18>\t\t\t1. Oak\t\t\t2. Iron\t\t\t3. Bronze\t\t\t4. Silver\t\t\t5. Supreme Gold\r\n\t\t\t6. Jade\t\t\t7. Sapphire\t\t8. Amethyst\t\t9. Ruby\t\t10. Brilliant Diamond\r\n\t\t\t11. Forest\t\t12. Starry Sky\t\t13. Bright Moon\t\t14. Blazing Sun\t\t15. Vast Galaxy</size>\r\n    · Ranking up takes the following number of win points\r\n\t\t\t<size=18>Ranks\t\t\t1 to 5\t\t\t6 to 10\t\t\t11 to 14\t\t\t15</size>\r\n\t\t\t<size=18>Win points\t\t\t5\t\t\t6\t\t\t\t7\t\t\t\t∞</size>\r\n    · +1 win point for a win, -1 win point for a loss\r\n    · Ranks 1 to 5 have newcomer protection: losses don't cost win points\r\n    · Ranks 6 to 10 have rank protection: losses can't drop your rank\r\n    · Ranks 1 to 10 have win-streak bonuses: +1 extra win point for consecutive wins\r\n    · On the 1st of each month at 00:00 (UTC), you are reset to rank 1 and the rank chest is reset\r\n    · If you reached rank 11 last month, wins give +1 extra win point this month until you reach rank 11 again</size>",
   "ja": "<size=21><size=28><color=#5b2c18>【構築済みデッキ】</color></size>\r\n    ・事前に構築したデッキで対戦します\r\n<size=28><color=#5b2c18>【ランク】</color></size>\r\n    ・スタンダードには15のランクがあり、ランクの近い相手とマッチングします\r\n<size=18>\t\t\t1.オーク\t\t\t2.アイアン\t\t3.ブロンズ\t\t4.シルバー\t\t5.至高のゴールド\r\n\t\t\t6.翡翠\t\t\t7.サファイア\t\t8.アメジスト\t\t9.ルビー\t\t10.輝くダイヤモンド\r\n\t\t\t11.森林\t\t12.星空\t\t13.明月\t\t14.烈日\t\t15.大宇宙</size>\r\n    ・ランクアップには以下の勝ち点が必要です\r\n\t\t\t<size=18>ランク\t\t\t1～5\t\t\t6～10\t\t\t11～14\t\t\t15</size>\r\n\t\t\t<size=18>勝ち点\t\t\t5\t\t\t6\t\t\t\t7\t\t\t\t∞</size>\r\n    ・勝利で勝ち点+1、敗北で勝ち点-1\r\n    ・ランク1～5は初心者保護により、敗北しても勝ち点は減りません\r\n    ・ランク6～10はランク保護により、敗北してもランクは下がりません\r\n    ・ランク1～10は連勝ボーナスにより、連勝すると勝ち点がさらに+1\r\n    ・毎月1日00:00（UTC）にランク1へ戻り、ランク宝箱もリセットされます\r\n    ・先月ランク11に到達していた場合、今月ランク11に到達するまで勝利時の勝ち点がさらに+1</size>",
   "de": "<size=21><size=28><color=#5b2c18>[Eigene Decks]</color></size>\r\n    · Kämpfe mit vorab gebauten Decks\r\n<size=28><color=#5b2c18>[Ränge]</color></size>\r\n    · Standard hat 15 Ränge; du triffst auf Gegenspieler mit ähnlichem Rang\r\n<size=18>\t\t\t1. Eiche\t\t\t2. Eisen\t\t\t3. Bronze\t\t\t4. Silber\t\t\t5. Edelgold\r\n\t\t\t6. Jade\t\t\t7. Saphir\t\t8. Amethyst\t\t9. Rubin\t\t10. Strahlender Diamant\r\n\t\t\t11. Wald\t\t12. Sternenhimmel\t\t13. Heller Mond\t\t14. Glühende Sonne\t\t15. Endloser Kosmos</size>\r\n    · Für einen Aufstieg brauchst du so viele Siegpunkte:\r\n\t\t\t<size=18>Ränge\t\t\t1 bis 5\t\t\t6 bis 10\t\t\t11 bis 14\t\t\t15</size>\r\n\t\t\t<size=18>Siegpunkte\t\t\t5\t\t\t6\t\t\t\t7\t\t\t\t∞</size>\r\n    · +1 Siegpunkt für einen Sieg, -1 Siegpunkt für eine Niederlage\r\n    · Ränge 1 bis 5 haben Einsteigerschutz: Niederlagen kosten keine Siegpunkte\r\n    · Ränge 6 bis 10 haben Rangschutz: Du kannst durch Niederlagen nicht absteigen\r\n    · Ränge 1 bis 10 haben einen Siegesserien-Bonus: +1 zusätzlicher Siegpunkt für Siege in Folge\r\n    · Am 1. jedes Monats um 00:00 Uhr (UTC) wirst du auf Rang 1 zurückgesetzt und die Rangtruhe wird erneuert\r\n    · Hast du im Vormonat Rang 11 erreicht, bringen Siege diesen Monat +1 zusätzlichen Siegpunkt, bis du wieder Rang 11 erreichst</size>"
  },
@@ -10262,9 +10262,9 @@
  },
  "UI_Rank_Reset_Mail_Content_5": {
   "id": "UI_Rank_Reset_Mail_Content_5",
-  "zh": "尊敬的卡牌大师<color=#b55822>{0}</color>，标准模式的<color=#b55822>{1}</color>赛季的已经结束，您的段位将<color=#b55822>{2}</color>结算到<color=#b55822>{3}</color>，根据你所在的段位将给予<color=#b55822>{4}</color>金币作为结算奖励。",
-  "zht": "尊敬的卡牌大師<color=#b55822>{0}</color>，標準模式的<color=#b55822>{1}</color>賽季的已經結束，您的段位將<color=#b55822>{2}</color>結算到<color=#b55822>{3}</color>，根據你所在的段位將給予<color=#b55822>{4}</color>金幣作為結算獎勵。",
-  "en": "Dear card master <color=#b55822>{0}</color>, the <color=#b55822>{1}</color> season of the Standard Mode is over, your rank will be reset from <color=#b55822>{2}</color> to <color=#b55822>{3}</color>, and according to your rank, <color=#b55822>{4}</color> golds will be given as the reward.",
+  "zh": "尊敬的卡牌大师<color=#b55822>{0}</color>，排位赛的<color=#b55822>{1}</color>赛季的已经结束，您的段位将<color=#b55822>{2}</color>结算到<color=#b55822>{3}</color>，根据你所在的段位将给予<color=#b55822>{4}</color>金币作为结算奖励。",
+  "zht": "尊敬的卡牌大師<color=#b55822>{0}</color>，排位賽的<color=#b55822>{1}</color>賽季的已經結束，您的段位將<color=#b55822>{2}</color>結算到<color=#b55822>{3}</color>，根據你所在的段位將給予<color=#b55822>{4}</color>金幣作為結算獎勵。",
+  "en": "Dear Card Master <color=#b55822>{0}</color>, Ranked mode season <color=#b55822>{1}</color> has ended. Your rank is reset from <color=#b55822>{2}</color> to <color=#b55822>{3}</color>, and you receive <color=#b55822>{4}</color> Gold as a reward for your rank.",
   "ja": "カードマスター<color=#b55822>{0}</color>、レギュラーバトルの第<color=#b55822>{1}</color> シーズンが終わりました。あなたのランクが<color=#b55822>{2}</color> より <color=#b55822>{3}</color>に変更しました。ランクに基づいて <color=#b55822>{4}</color> 集計報酬のゴールドを配布いたします。"
  },
  "UI_Rank_Reset_Mail_Content_6": {
@@ -10276,9 +10276,9 @@
  },
  "UI_RankDes_Tips_01": {
   "id": "UI_RankDes_Tips_01",
-  "zh": "标准模式段位说明",
-  "zht": "標準模式段位說明",
-  "en": "Standard Rank Info",
+  "zh": "排位赛段位说明",
+  "zht": "排位賽段位說明",
+  "en": "Ranked mode ranks",
   "ja": "レギュラーのランクについて"
  },
  "UI_RankDes_Tips_06": {
@@ -10395,9 +10395,9 @@
  },
  "CareerTask_70000050": {
   "id": "CareerTask_70000050",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 5 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 5 </color>",
-  "en": "The highest level ever reached in standard mode is 5",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 5 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 5 </color>",
+  "en": "Reach rank<color=#fff0b1> 5 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000055": {
@@ -10409,9 +10409,9 @@
  },
  "CareerTask_70000060": {
   "id": "CareerTask_70000060",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 6 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 6 </color>",
-  "en": "The highest level ever reached in standard mode is 6",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 6 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 6 </color>",
+  "en": "Reach rank<color=#fff0b1> 6 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000065": {
@@ -10423,9 +10423,9 @@
  },
  "CareerTask_70000070": {
   "id": "CareerTask_70000070",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 7 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 7 </color>",
-  "en": "The highest level ever reached in standard mode is 7",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 7 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 7 </color>",
+  "en": "Reach rank<color=#fff0b1> 7 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000075": {
@@ -10437,9 +10437,9 @@
  },
  "CareerTask_70000080": {
   "id": "CareerTask_70000080",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 8 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 8 </color>",
-  "en": "The highest level ever reached in standard mode is 8",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 8 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 8 </color>",
+  "en": "Reach rank<color=#fff0b1> 8 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000085": {
@@ -10451,9 +10451,9 @@
  },
  "CareerTask_70000090": {
   "id": "CareerTask_70000090",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 9 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 9 </color>",
-  "en": "The highest level ever reached in standard mode is 9",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 9 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 9 </color>",
+  "en": "Reach rank<color=#fff0b1> 9 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000095": {
@@ -10465,9 +10465,9 @@
  },
  "CareerTask_70000100": {
   "id": "CareerTask_70000100",
-  "zh": "标准模式历史最高段位达到<color=#fff0b1> 10 </color>",
-  "zht": "標準模式歷史最高段位達到<color=#fff0b1> 10 </color>",
-  "en": "The highest level ever reached in standard mode is 10",
+  "zh": "排位赛历史最高段位达到<color=#fff0b1> 10 </color>",
+  "zht": "排位賽歷史最高段位達到<color=#fff0b1> 10 </color>",
+  "en": "Reach rank<color=#fff0b1> 10 </color>in Ranked mode",
   "ja": ""
  },
  "CareerTask_70000110": {
@@ -13300,9 +13300,9 @@
  },
  "cardBackTips_4": {
   "id": "cardBackTips_4",
-  "zh": "轮选排位成就",
-  "zht": "輪選排位成就",
-  "en": "Round qualifying achievement",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft achievement",
   "ja": "グランプリランク報酬"
  },
  "heroName_H031": {
@@ -13349,9 +13349,9 @@
  },
  "flag_tips_4": {
   "id": "flag_tips_4",
-  "zh": "轮选排位成就",
-  "zht": "輪選排位成就",
-  "en": "Round qualifying achievement",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft achievement",
   "ja": "グランプリランク報酬"
  },
  "nameRandom_family_104": {
@@ -13538,9 +13538,9 @@
  },
  "portraitFrame_tips_4": {
   "id": "portraitFrame_tips_4",
-  "zh": "轮选排位成就",
-  "zht": "輪選排位成就",
-  "en": "Round qualifying achievement",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft achievement",
   "ja": "グランプリランク報酬"
  },
  "hero_H020_Talk_H021": {
@@ -13849,5 +13849,131 @@
   "en": "Rank chest in December: Brilliant Diamond in Draft",
   "ja": "12月のドラフトのランク宝箱：輝くダイヤモンド",
   "de": "Rangtruhe im Dezember: Strahlender Diamant im Draft"
+ },
+ "EventTask_60000010": {
+  "id": "EventTask_60000010",
+  "zh": "<color=#A4ADFF>在标准模式或排位赛获得<color=#93C8FF>  7  </color> 场胜利 </color> ",
+  "zht": "<color=#A4ADFF>在標準模式或排位賽獲得<color=#93C8FF>  7  </color> 場勝利 </color>",
+  "en": "<color=#A4ADFF>Win<color=#93C8FF>  7  </color> matches in Standard or Ranked mode </color> ",
+  "ja": "<color=#FFE3AE>在标准模式获得<color=#FCAC13>  7  </color> 场胜利 </color> "
+ },
+ "EventTask_60000082": {
+  "id": "EventTask_60000082",
+  "zh": "<color=#D1CCFF>在标准模式或排位赛获得<color=#CDAFEB> 9 </color>场胜利</color> ",
+  "zht": "<color=#D1CCFF>在標準模式或排位賽獲得<color=#CDAFEB> 9 </color>場勝利</color>",
+  "en": "<color=#D1CCFF>Win<color=#CDAFEB> 9 </color> matches in Standard or Ranked mode</color> ",
+  "ja": ""
+ },
+ "EventTask_301102": {
+  "id": "EventTask_301102",
+  "zh": "<color=#FFE3AE>在标准模式或排位赛中胜利 5 场 </color>",
+  "zht": "<color=#FFE3AE>在標準模式或排位賽中勝利 5 場 </color>",
+  "en": "<color=#FFE3AE>Win 5 matches in Standard or Ranked mode </color>",
+  "ja": "文本"
+ },
+ "EventTask_301101": {
+  "id": "EventTask_301101",
+  "zh": "<color=#FFE3AE>在标准、排位或轮选中胜利 1 场</color>",
+  "zht": "<color=#FFE3AE>在標準、排位或輪選中勝利 1 場</color>",
+  "en": "< color = # FFE3AE > with standard or overall game 1 victory < / color >",
+  "ja": "文本"
+ },
+ "CareerTask_70000025": {
+  "id": "CareerTask_70000025",
+  "zh": "参与<color=#fff0b1> 1 </color>次轮选模式战斗",
+  "zht": "參與<color=#fff0b1> 1 </color>次輪選模式戰鬥",
+  "en": "Participate in 1 Peak battle",
+  "ja": ""
+ },
+ "170102": {
+  "id": "170102",
+  "zh": "排位赛段位不够",
+  "zht": "排位賽段位不夠",
+  "en": "Ranking in Battle Mode is not too low",
+  "ja": "スタンダードモードに必要な★の数が不足しています"
+ },
+ "UI_Rank_Reset_Mail_Title_5": {
+  "id": "UI_Rank_Reset_Mail_Title_5",
+  "zh": "排位赛结算",
+  "zht": "排位賽結算",
+  "en": "Standard Rank Reset",
+  "ja": "レギュラーのランク集計報酬"
+ },
+ "UI_Lobby_PVP_StandarRank_Info": {
+  "id": "UI_Lobby_PVP_StandarRank_Info",
+  "zh": "排位赛说明",
+  "zht": "排位賽說明",
+  "en": "Standard Ranked Match Description",
+  "ja": "スタンダードについて"
+ },
+ "UI_Lobby_MainLayer_Prefab_11": {
+  "id": "UI_Lobby_MainLayer_Prefab_11",
+  "zh": "排位赛",
+  "zht": "排位賽",
+  "en": "Star Ranking",
+  "ja": "レギュラー"
+ },
+ "friend_61": {
+  "id": "friend_61",
+  "zh": "正在标准模式或排位赛战斗",
+  "zht": "正在標準模式或排位賽戰鬥",
+  "en": "Standard Mode Combating…",
+  "ja": "レギュラーで対戦中"
+ },
+ "friend_30": {
+  "id": "friend_30",
+  "zh": "正在标准模式或排位赛战斗",
+  "zht": "正在標準模式或排位賽戰鬥",
+  "en": "Standard Mode Combating…",
+  "ja": "レギュラーで対戦中"
+ },
+ "cardBackTips_2": {
+  "id": "cardBackTips_2",
+  "zh": "排位赛成就",
+  "zht": "排位賽成就",
+  "en": "Standard Mode Achievement",
+  "ja": "スタンダードランク報酬"
+ },
+ "cardBackTips_3": {
+  "id": "cardBackTips_3",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft Mode Achievement",
+  "ja": "アリーナランク報酬"
+ },
+ "flag_tips_2": {
+  "id": "flag_tips_2",
+  "zh": "排位赛成就",
+  "zht": "排位賽成就",
+  "en": "Standard Mode Achievement",
+  "ja": "スタンダードランク報酬"
+ },
+ "flag_tips_3": {
+  "id": "flag_tips_3",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft Mode Achievement",
+  "ja": "アリーナランク報酬"
+ },
+ "portraitFrame_tips_2": {
+  "id": "portraitFrame_tips_2",
+  "zh": "排位赛成就",
+  "zht": "排位賽成就",
+  "en": "Standard Mode Achievement",
+  "ja": "スタンダードランク報酬"
+ },
+ "portraitFrame_tips_3": {
+  "id": "portraitFrame_tips_3",
+  "zh": "轮选模式成就",
+  "zht": "輪選模式成就",
+  "en": "Draft Mode Achievement",
+  "ja": "アリーナランク報酬"
+ },
+ "UI_Lobby_CardDetailInfo_Prefab_31": {
+  "id": "UI_Lobby_CardDetailInfo_Prefab_31",
+  "zh": "卡牌胜场\n每次在标准、排位或轮选模式中胜利则该卡牌胜场+1\n在未拥有该卡牌时在轮选模式中选择算作临时召唤，不会累计胜场次数",
+  "zht": "卡牌勝場\n每次在標準、排位或輪選模式中勝利則該卡牌勝場+1\n在未擁有該卡牌時在輪選模式中選擇算作臨時召喚，不會累計勝場次數",
+  "en": "The card games\nEvery time in the standard or mode is the card card games 1 victory\nIn does not have the card card in recurrent selection mode choose as temporary calling, not the cumulative number of games",
+  "ja": ""
  }
 }

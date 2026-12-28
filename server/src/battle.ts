@@ -1327,16 +1327,16 @@ function sendReconnect(s: Session, b: Battle, uid: unknown = 0) {
 // ------------------------------------------------------------------------------------------------ matchmaking
 /**
  * Players waiting per battleType. A second player for the same type is matched immediately (PvP); otherwise an AI opponent
- * after MT_AI_MATCH_SECS (default 8 s; the original used standardModeAiMatchTime = 6).
+ * after MT_AI_MATCH_SECS (default 10 s; the original used standardModeAiMatchTime = 6).
  */
 const queue = new Map<number, { s: Session; since: number; stars: number; timer: ReturnType<typeof setTimeout> }[]>();
 
 /** No star window: the original matched within standardModeInitMatchRange (5 % of the higher star count, widened every
- *  standardModeRangeGrowthTime = 30 s), but with the AI taking over after 8 s and few players online two humans more than 50
+ *  standardModeRangeGrowthTime = 30 s), but with the AI taking over after 8 s (10 s since 2026-12-28) and few players online two humans more than 50
  *  stars apart could never meet (live report 2026-12-05: 331 vs 0 stars, both queued, no match). In each queue (casual / ranked
  *  stay apart) a new player meets whoever is waiting there: any human is better than the AI. (A queue never holds two players: the
  *  second one is matched as they join.) */
-const aiMatchMs = () => Number(process.env.MT_AI_MATCH_SECS ?? 8) * 1000;
+export const aiMatchMs = () => Number(process.env.MT_AI_MATCH_SECS ?? 10) * 1000;
 
 export function leaveQueue(userId: number) {
   for (const [type, list] of queue) {

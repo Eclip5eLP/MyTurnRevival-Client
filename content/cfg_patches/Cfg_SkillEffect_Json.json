@@ -3906,5 +3906,20 @@
   ],
   "hitAnim": "",
   "showInterval": 0.25
+ },
+ "1018003": {
+  "id": 1018003,
+  "effect_id": 1018,
+  "needShow": 0,
+  "para1": "target=stateOwner(getNowState());",
+  "para2": "",
+  "para3": "//疲劳回合开始时(第1回合除外)，全体友方安装1层亵渎状态;否则什么也不做\ncells1=getTeamAttr(target,cells);\nr0=toCeil(getGlobalConfig(tiredRound)-1);\nr=getBattleAttr(roundIdx);\nk=r-r0;\nif(k>=0 && k<=1){\n  showId=showPkgId();\n  showPkgStart(showId);\n  for(c:cells1){\n    addState(c,6,1);\n  }\n  for(c:allDefCells()){\n    marks=getCellAttr(c,states);\n    marks=stateFilter(marks,stateId,EQ,104431);\n    for(m:marks){\n      v=head(getStateAttr(m,seqValue));\n      v=toInt(v*0.5*(1-k));\n      if(v<=0){\n        v=1;\n      }\n      setStateAttr(m,seqValue,v);\n    }\n  }\n  showPkgEnd(showId);\n}",
+  "hitFx": [],
+  "colorAnim": "",
+  "hitAudio": [
+   "Assets/HotRes/Audio/Audio_BattleSound/Audio_BattleSound_State/Audio_BattleSound_State_Stun_Wav.wav"
+  ],
+  "hitAnim": "",
+  "showInterval": 0.25
  }
 }

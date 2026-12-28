@@ -1,5 +1,5 @@
 {
- "_comment": "Tasks of our own events (tools/content_maps.py). Sue's launch event: tools/content_sue_event.py. Christmas summon and event: tools/content_xmas.py.",
+ "_comment": "Tasks of our own events (tools/content_maps.py). Sue's launch event: tools/content_sue_event.py. Christmas summon and event: tools/content_xmas.py. 60000010 (Win 7 matches, Starry Night Rendezvous) counted battle type 1, which nobody plays: now 5 (Standard and Ranked).",
  "80000001": {
   "id": 80000001,
   "group": 0,
@@ -214,6 +214,24 @@
   "awardID": 82000008,
   "taskIcon": "",
   "beginDate": 0,
+  "endDate": 0
+ },
+ "60000010": {
+  "id": 60000010,
+  "group": 0,
+  "weight": 0,
+  "task_name_language": "EventTask_60000010",
+  "taskDesc_language": "EventTask_60000010",
+  "taskCompleteDesc_language": "",
+  "needOwnItem": 0,
+  "conType": 13,
+  "conPara1": 7,
+  "conPara2": "",
+  "conPara3": 1,
+  "mods": "5",
+  "awardID": 5000057,
+  "taskIcon": "",
+  "beginDate": 1628632800,
   "endDate": 0
  }
 }
