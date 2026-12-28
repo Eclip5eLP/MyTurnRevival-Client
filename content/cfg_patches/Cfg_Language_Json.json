@@ -10262,9 +10262,9 @@
  },
  "UI_Rank_Reset_Mail_Content_5": {
   "id": "UI_Rank_Reset_Mail_Content_5",
-  "zh": "尊敬的卡牌大师<color=#b55822>{0}</color>，排位赛的<color=#b55822>{1}</color>赛季的已经结束，您的段位将<color=#b55822>{2}</color>结算到<color=#b55822>{3}</color>，根据你所在的段位将给予<color=#b55822>{4}</color>金币作为结算奖励。",
-  "zht": "尊敬的卡牌大師<color=#b55822>{0}</color>，排位賽的<color=#b55822>{1}</color>賽季的已經結束，您的段位將<color=#b55822>{2}</color>結算到<color=#b55822>{3}</color>，根據你所在的段位將給予<color=#b55822>{4}</color>金幣作為結算獎勵。",
-  "en": "Dear Card Master <color=#b55822>{0}</color>, Ranked mode season <color=#b55822>{1}</color> has ended. Your rank is reset from <color=#b55822>{2}</color> to <color=#b55822>{3}</color>, and you receive <color=#b55822>{4}</color> Gold as a reward for your rank.",
+  "zh": "尊敬的卡牌大师<color=#b55822>{0}</color>，标准模式的<color=#b55822>{1}</color>赛季的已经结束，您的段位将<color=#b55822>{2}</color>结算到<color=#b55822>{3}</color>，根据你所在的段位将给予<color=#b55822>{4}</color>金币作为结算奖励。",
+  "zht": "尊敬的卡牌大師<color=#b55822>{0}</color>，標準模式的<color=#b55822>{1}</color>賽季的已經結束，您的段位將<color=#b55822>{2}</color>結算到<color=#b55822>{3}</color>，根據你所在的段位將給予<color=#b55822>{4}</color>金幣作為結算獎勵。",
+  "en": "Dear card master <color=#b55822>{0}</color>, the <color=#b55822>{1}</color> season of the Standard Mode is over, your rank will be reset from <color=#b55822>{2}</color> to <color=#b55822>{3}</color>, and according to your rank, <color=#b55822>{4}</color> golds will be given as the reward.",
   "ja": "カードマスター<color=#b55822>{0}</color>、レギュラーバトルの第<color=#b55822>{1}</color> シーズンが終わりました。あなたのランクが<color=#b55822>{2}</color> より <color=#b55822>{3}</color>に変更しました。ランクに基づいて <color=#b55822>{4}</color> 集計報酬のゴールドを配布いたします。"
  },
  "UI_Rank_Reset_Mail_Content_6": {
@@ -10276,9 +10276,9 @@
  },
  "UI_RankDes_Tips_01": {
   "id": "UI_RankDes_Tips_01",
-  "zh": "排位赛段位说明",
-  "zht": "排位賽段位說明",
-  "en": "Ranked mode ranks",
+  "zh": "标准模式段位说明",
+  "zht": "標準模式段位說明",
+  "en": "Standard Rank Info",
   "ja": "レギュラーのランクについて"
  },
  "UI_RankDes_Tips_06": {
@@ -11865,1038 +11865,1038 @@
  },
  "itemDesc_Platinum_H001": {
   "id": "itemDesc_Platinum_H001",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H002": {
   "id": "itemDesc_Platinum_H002",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H003": {
   "id": "itemDesc_Platinum_H003",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H004": {
   "id": "itemDesc_Platinum_H004",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H011": {
   "id": "itemDesc_Platinum_H011",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H005": {
   "id": "itemDesc_Platinum_H005",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H013": {
   "id": "itemDesc_Platinum_H013",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H006": {
   "id": "itemDesc_Platinum_H006",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H012": {
   "id": "itemDesc_Platinum_H012",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H007": {
   "id": "itemDesc_Platinum_H007",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H008": {
   "id": "itemDesc_Platinum_H008",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H010": {
   "id": "itemDesc_Platinum_H010",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H014": {
   "id": "itemDesc_Platinum_H014",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H016": {
   "id": "itemDesc_Platinum_H016",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H017": {
   "id": "itemDesc_Platinum_H017",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H020": {
   "id": "itemDesc_Platinum_H020",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H021": {
   "id": "itemDesc_Platinum_H021",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H023": {
   "id": "itemDesc_Platinum_H023",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H024": {
   "id": "itemDesc_Platinum_H024",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H019": {
   "id": "itemDesc_Platinum_H019",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H037": {
   "id": "itemDesc_Platinum_H037",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H026": {
   "id": "itemDesc_Platinum_H026",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H025": {
   "id": "itemDesc_Platinum_H025",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H028": {
   "id": "itemDesc_Platinum_H028",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H031": {
   "id": "itemDesc_Platinum_H031",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H045": {
   "id": "itemDesc_Platinum_H045",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H029": {
   "id": "itemDesc_Platinum_H029",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H022": {
   "id": "itemDesc_Platinum_H022",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H033": {
   "id": "itemDesc_Platinum_H033",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H032": {
   "id": "itemDesc_Platinum_H032",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H027": {
   "id": "itemDesc_Platinum_H027",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H034": {
   "id": "itemDesc_Platinum_H034",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H056": {
   "id": "itemDesc_Platinum_H056",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H009": {
   "id": "itemDesc_Platinum_H009",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H050": {
   "id": "itemDesc_Platinum_H050",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H018": {
   "id": "itemDesc_Platinum_H018",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H030": {
   "id": "itemDesc_Platinum_H030",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H039": {
   "id": "itemDesc_Platinum_H039",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H015": {
   "id": "itemDesc_Platinum_H015",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H035": {
   "id": "itemDesc_Platinum_H035",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H036": {
   "id": "itemDesc_Platinum_H036",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H040": {
   "id": "itemDesc_Platinum_H040",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H041": {
   "id": "itemDesc_Platinum_H041",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H042": {
   "id": "itemDesc_Platinum_H042",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H043": {
   "id": "itemDesc_Platinum_H043",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H044": {
   "id": "itemDesc_Platinum_H044",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H047": {
   "id": "itemDesc_Platinum_H047",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H048": {
   "id": "itemDesc_Platinum_H048",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H049": {
   "id": "itemDesc_Platinum_H049",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H038": {
   "id": "itemDesc_Platinum_H038",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_H051": {
   "id": "itemDesc_Platinum_H051",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E002": {
   "id": "itemDesc_Platinum_E002",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E003": {
   "id": "itemDesc_Platinum_E003",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E005": {
   "id": "itemDesc_Platinum_E005",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E008": {
   "id": "itemDesc_Platinum_E008",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E004": {
   "id": "itemDesc_Platinum_E004",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E006": {
   "id": "itemDesc_Platinum_E006",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E014": {
   "id": "itemDesc_Platinum_E014",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E023": {
   "id": "itemDesc_Platinum_E023",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E007": {
   "id": "itemDesc_Platinum_E007",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E010": {
   "id": "itemDesc_Platinum_E010",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E016": {
   "id": "itemDesc_Platinum_E016",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E024": {
   "id": "itemDesc_Platinum_E024",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E009": {
   "id": "itemDesc_Platinum_E009",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E018": {
   "id": "itemDesc_Platinum_E018",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E022": {
   "id": "itemDesc_Platinum_E022",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E038": {
   "id": "itemDesc_Platinum_E038",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E001": {
   "id": "itemDesc_Platinum_E001",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E019": {
   "id": "itemDesc_Platinum_E019",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E020": {
   "id": "itemDesc_Platinum_E020",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E026": {
   "id": "itemDesc_Platinum_E026",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E028": {
   "id": "itemDesc_Platinum_E028",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E036": {
   "id": "itemDesc_Platinum_E036",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E011": {
   "id": "itemDesc_Platinum_E011",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E017": {
   "id": "itemDesc_Platinum_E017",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E027": {
   "id": "itemDesc_Platinum_E027",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E029": {
   "id": "itemDesc_Platinum_E029",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E034": {
   "id": "itemDesc_Platinum_E034",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E031": {
   "id": "itemDesc_Platinum_E031",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E012": {
   "id": "itemDesc_Platinum_E012",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E015": {
   "id": "itemDesc_Platinum_E015",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E025": {
   "id": "itemDesc_Platinum_E025",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E030": {
   "id": "itemDesc_Platinum_E030",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E040": {
   "id": "itemDesc_Platinum_E040",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E033": {
   "id": "itemDesc_Platinum_E033",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E013": {
   "id": "itemDesc_Platinum_E013",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E021": {
   "id": "itemDesc_Platinum_E021",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E035": {
   "id": "itemDesc_Platinum_E035",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E037": {
   "id": "itemDesc_Platinum_E037",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E039": {
   "id": "itemDesc_Platinum_E039",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E032": {
   "id": "itemDesc_Platinum_E032",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E041": {
   "id": "itemDesc_Platinum_E041",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E042": {
   "id": "itemDesc_Platinum_E042",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E043": {
   "id": "itemDesc_Platinum_E043",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E044": {
   "id": "itemDesc_Platinum_E044",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E045": {
   "id": "itemDesc_Platinum_E045",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E046": {
   "id": "itemDesc_Platinum_E046",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E047": {
   "id": "itemDesc_Platinum_E047",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E048": {
   "id": "itemDesc_Platinum_E048",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E049": {
   "id": "itemDesc_Platinum_E049",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E050": {
   "id": "itemDesc_Platinum_E050",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E051": {
   "id": "itemDesc_Platinum_E051",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E052": {
   "id": "itemDesc_Platinum_E052",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E053": {
   "id": "itemDesc_Platinum_E053",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E054": {
   "id": "itemDesc_Platinum_E054",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E055": {
   "id": "itemDesc_Platinum_E055",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E056": {
   "id": "itemDesc_Platinum_E056",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E057": {
   "id": "itemDesc_Platinum_E057",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E058": {
   "id": "itemDesc_Platinum_E058",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E059": {
   "id": "itemDesc_Platinum_E059",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E060": {
   "id": "itemDesc_Platinum_E060",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E061": {
   "id": "itemDesc_Platinum_E061",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E062": {
   "id": "itemDesc_Platinum_E062",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E063": {
   "id": "itemDesc_Platinum_E063",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E064": {
   "id": "itemDesc_Platinum_E064",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E065": {
   "id": "itemDesc_Platinum_E065",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E066": {
   "id": "itemDesc_Platinum_E066",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E067": {
   "id": "itemDesc_Platinum_E067",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E068": {
   "id": "itemDesc_Platinum_E068",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E069": {
   "id": "itemDesc_Platinum_E069",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E070": {
   "id": "itemDesc_Platinum_E070",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E071": {
   "id": "itemDesc_Platinum_E071",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I001": {
   "id": "itemDesc_Platinum_I001",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I002": {
   "id": "itemDesc_Platinum_I002",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I003": {
   "id": "itemDesc_Platinum_I003",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I004": {
   "id": "itemDesc_Platinum_I004",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I005": {
   "id": "itemDesc_Platinum_I005",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I006": {
   "id": "itemDesc_Platinum_I006",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I007": {
   "id": "itemDesc_Platinum_I007",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I008": {
   "id": "itemDesc_Platinum_I008",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I009": {
   "id": "itemDesc_Platinum_I009",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I010": {
   "id": "itemDesc_Platinum_I010",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I011": {
   "id": "itemDesc_Platinum_I011",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I012": {
   "id": "itemDesc_Platinum_I012",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I013": {
   "id": "itemDesc_Platinum_I013",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I014": {
   "id": "itemDesc_Platinum_I014",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I015": {
   "id": "itemDesc_Platinum_I015",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I016": {
   "id": "itemDesc_Platinum_I016",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I017": {
   "id": "itemDesc_Platinum_I017",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I018": {
   "id": "itemDesc_Platinum_I018",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I019": {
   "id": "itemDesc_Platinum_I019",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I020": {
   "id": "itemDesc_Platinum_I020",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I021": {
   "id": "itemDesc_Platinum_I021",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I022": {
   "id": "itemDesc_Platinum_I022",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I023": {
   "id": "itemDesc_Platinum_I023",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I024": {
   "id": "itemDesc_Platinum_I024",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_I025": {
   "id": "itemDesc_Platinum_I025",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "itemDesc_Platinum_E072": {
   "id": "itemDesc_Platinum_E072",
-  "zh": "轮选模式达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
-  "zht": "輪選模式達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
-  "en": "Recurrent selection mode to achieve a particular grade prize, only the platinum unique gorgeous brilliant talents and the best card master match!",
+  "zh": "排位赛达到特定段位的奖品，唯有这铂金特有的绚烂光辉才能与最厉害的卡牌大师相衬！",
+  "zht": "排位賽達到特定段位的獎品，唯有這鉑金特有的絢爛光輝才能與最厲害的卡牌大師相襯！",
+  "en": "A prize for reaching a certain rank in Ranked mode. Only the dazzling brilliance of platinum is worthy of the greatest Card Masters!",
   "ja": "グランプリでギャラクシー段位の報酬だ。白金ならではの輝きは最強のカードマスターに釣り合っている！"
  },
  "npcName_25": {
@@ -13300,9 +13300,9 @@
  },
  "cardBackTips_4": {
   "id": "cardBackTips_4",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft achievement",
+  "zh": "轮选排位成就",
+  "zht": "輪選排位成就",
+  "en": "Round qualifying achievement",
   "ja": "グランプリランク報酬"
  },
  "heroName_H031": {
@@ -13349,9 +13349,9 @@
  },
  "flag_tips_4": {
   "id": "flag_tips_4",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft achievement",
+  "zh": "轮选排位成就",
+  "zht": "輪選排位成就",
+  "en": "Round qualifying achievement",
   "ja": "グランプリランク報酬"
  },
  "nameRandom_family_104": {
@@ -13538,9 +13538,9 @@
  },
  "portraitFrame_tips_4": {
   "id": "portraitFrame_tips_4",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft achievement",
+  "zh": "轮选排位成就",
+  "zht": "輪選排位成就",
+  "en": "Round qualifying achievement",
   "ja": "グランプリランク報酬"
  },
  "hero_H020_Talk_H021": {
@@ -13885,27 +13885,6 @@
   "en": "Participate in 1 Peak battle",
   "ja": ""
  },
- "170102": {
-  "id": "170102",
-  "zh": "排位赛段位不够",
-  "zht": "排位賽段位不夠",
-  "en": "Ranking in Battle Mode is not too low",
-  "ja": "スタンダードモードに必要な★の数が不足しています"
- },
- "UI_Rank_Reset_Mail_Title_5": {
-  "id": "UI_Rank_Reset_Mail_Title_5",
-  "zh": "排位赛结算",
-  "zht": "排位賽結算",
-  "en": "Standard Rank Reset",
-  "ja": "レギュラーのランク集計報酬"
- },
- "UI_Lobby_PVP_StandarRank_Info": {
-  "id": "UI_Lobby_PVP_StandarRank_Info",
-  "zh": "排位赛说明",
-  "zht": "排位賽說明",
-  "en": "Standard Ranked Match Description",
-  "ja": "スタンダードについて"
- },
  "UI_Lobby_MainLayer_Prefab_11": {
   "id": "UI_Lobby_MainLayer_Prefab_11",
   "zh": "排位赛",
@@ -13920,60 +13899,1047 @@
   "en": "Standard Mode Combating…",
   "ja": "レギュラーで対戦中"
  },
- "friend_30": {
-  "id": "friend_30",
-  "zh": "正在标准模式或排位赛战斗",
-  "zht": "正在標準模式或排位賽戰鬥",
-  "en": "Standard Mode Combating…",
-  "ja": "レギュラーで対戦中"
- },
- "cardBackTips_2": {
-  "id": "cardBackTips_2",
-  "zh": "排位赛成就",
-  "zht": "排位賽成就",
-  "en": "Standard Mode Achievement",
-  "ja": "スタンダードランク報酬"
- },
- "cardBackTips_3": {
-  "id": "cardBackTips_3",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft Mode Achievement",
-  "ja": "アリーナランク報酬"
- },
- "flag_tips_2": {
-  "id": "flag_tips_2",
-  "zh": "排位赛成就",
-  "zht": "排位賽成就",
-  "en": "Standard Mode Achievement",
-  "ja": "スタンダードランク報酬"
- },
- "flag_tips_3": {
-  "id": "flag_tips_3",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft Mode Achievement",
-  "ja": "アリーナランク報酬"
- },
- "portraitFrame_tips_2": {
-  "id": "portraitFrame_tips_2",
-  "zh": "排位赛成就",
-  "zht": "排位賽成就",
-  "en": "Standard Mode Achievement",
-  "ja": "スタンダードランク報酬"
- },
- "portraitFrame_tips_3": {
-  "id": "portraitFrame_tips_3",
-  "zh": "轮选模式成就",
-  "zht": "輪選模式成就",
-  "en": "Draft Mode Achievement",
-  "ja": "アリーナランク報酬"
- },
  "UI_Lobby_CardDetailInfo_Prefab_31": {
   "id": "UI_Lobby_CardDetailInfo_Prefab_31",
   "zh": "卡牌胜场\n每次在标准、排位或轮选模式中胜利则该卡牌胜场+1\n在未拥有该卡牌时在轮选模式中选择算作临时召唤，不会累计胜场次数",
   "zht": "卡牌勝場\n每次在標準、排位或輪選模式中勝利則該卡牌勝場+1\n在未擁有該卡牌時在輪選模式中選擇算作臨時召喚，不會累計勝場次數",
   "en": "The card games\nEvery time in the standard or mode is the card card games 1 victory\nIn does not have the card card in recurrent selection mode choose as temporary calling, not the cumulative number of games",
   "ja": ""
+ },
+ "itemDesc_Obsidian_H001": {
+  "id": "itemDesc_Obsidian_H001",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H002": {
+  "id": "itemDesc_Obsidian_H002",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H003": {
+  "id": "itemDesc_Obsidian_H003",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H004": {
+  "id": "itemDesc_Obsidian_H004",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H011": {
+  "id": "itemDesc_Obsidian_H011",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H005": {
+  "id": "itemDesc_Obsidian_H005",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H013": {
+  "id": "itemDesc_Obsidian_H013",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H006": {
+  "id": "itemDesc_Obsidian_H006",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H012": {
+  "id": "itemDesc_Obsidian_H012",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H007": {
+  "id": "itemDesc_Obsidian_H007",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H008": {
+  "id": "itemDesc_Obsidian_H008",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H010": {
+  "id": "itemDesc_Obsidian_H010",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H014": {
+  "id": "itemDesc_Obsidian_H014",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H016": {
+  "id": "itemDesc_Obsidian_H016",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H017": {
+  "id": "itemDesc_Obsidian_H017",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H020": {
+  "id": "itemDesc_Obsidian_H020",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H021": {
+  "id": "itemDesc_Obsidian_H021",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H023": {
+  "id": "itemDesc_Obsidian_H023",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H024": {
+  "id": "itemDesc_Obsidian_H024",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H019": {
+  "id": "itemDesc_Obsidian_H019",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H037": {
+  "id": "itemDesc_Obsidian_H037",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H026": {
+  "id": "itemDesc_Obsidian_H026",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H025": {
+  "id": "itemDesc_Obsidian_H025",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H028": {
+  "id": "itemDesc_Obsidian_H028",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H031": {
+  "id": "itemDesc_Obsidian_H031",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H045": {
+  "id": "itemDesc_Obsidian_H045",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H029": {
+  "id": "itemDesc_Obsidian_H029",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H022": {
+  "id": "itemDesc_Obsidian_H022",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H033": {
+  "id": "itemDesc_Obsidian_H033",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H032": {
+  "id": "itemDesc_Obsidian_H032",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H027": {
+  "id": "itemDesc_Obsidian_H027",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H034": {
+  "id": "itemDesc_Obsidian_H034",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H056": {
+  "id": "itemDesc_Obsidian_H056",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H009": {
+  "id": "itemDesc_Obsidian_H009",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H050": {
+  "id": "itemDesc_Obsidian_H050",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H018": {
+  "id": "itemDesc_Obsidian_H018",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H030": {
+  "id": "itemDesc_Obsidian_H030",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H039": {
+  "id": "itemDesc_Obsidian_H039",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H015": {
+  "id": "itemDesc_Obsidian_H015",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H035": {
+  "id": "itemDesc_Obsidian_H035",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H036": {
+  "id": "itemDesc_Obsidian_H036",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H040": {
+  "id": "itemDesc_Obsidian_H040",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H041": {
+  "id": "itemDesc_Obsidian_H041",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H042": {
+  "id": "itemDesc_Obsidian_H042",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H043": {
+  "id": "itemDesc_Obsidian_H043",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H044": {
+  "id": "itemDesc_Obsidian_H044",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H047": {
+  "id": "itemDesc_Obsidian_H047",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H048": {
+  "id": "itemDesc_Obsidian_H048",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H049": {
+  "id": "itemDesc_Obsidian_H049",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H038": {
+  "id": "itemDesc_Obsidian_H038",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_H051": {
+  "id": "itemDesc_Obsidian_H051",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E002": {
+  "id": "itemDesc_Obsidian_E002",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E003": {
+  "id": "itemDesc_Obsidian_E003",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E005": {
+  "id": "itemDesc_Obsidian_E005",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E008": {
+  "id": "itemDesc_Obsidian_E008",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E004": {
+  "id": "itemDesc_Obsidian_E004",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E006": {
+  "id": "itemDesc_Obsidian_E006",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E014": {
+  "id": "itemDesc_Obsidian_E014",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E023": {
+  "id": "itemDesc_Obsidian_E023",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E007": {
+  "id": "itemDesc_Obsidian_E007",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E010": {
+  "id": "itemDesc_Obsidian_E010",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E016": {
+  "id": "itemDesc_Obsidian_E016",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E024": {
+  "id": "itemDesc_Obsidian_E024",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E009": {
+  "id": "itemDesc_Obsidian_E009",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E018": {
+  "id": "itemDesc_Obsidian_E018",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E022": {
+  "id": "itemDesc_Obsidian_E022",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E038": {
+  "id": "itemDesc_Obsidian_E038",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E001": {
+  "id": "itemDesc_Obsidian_E001",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E019": {
+  "id": "itemDesc_Obsidian_E019",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E020": {
+  "id": "itemDesc_Obsidian_E020",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E026": {
+  "id": "itemDesc_Obsidian_E026",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E028": {
+  "id": "itemDesc_Obsidian_E028",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E036": {
+  "id": "itemDesc_Obsidian_E036",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E011": {
+  "id": "itemDesc_Obsidian_E011",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E017": {
+  "id": "itemDesc_Obsidian_E017",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E027": {
+  "id": "itemDesc_Obsidian_E027",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E029": {
+  "id": "itemDesc_Obsidian_E029",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E034": {
+  "id": "itemDesc_Obsidian_E034",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E031": {
+  "id": "itemDesc_Obsidian_E031",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E012": {
+  "id": "itemDesc_Obsidian_E012",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E015": {
+  "id": "itemDesc_Obsidian_E015",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E025": {
+  "id": "itemDesc_Obsidian_E025",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E030": {
+  "id": "itemDesc_Obsidian_E030",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E040": {
+  "id": "itemDesc_Obsidian_E040",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E033": {
+  "id": "itemDesc_Obsidian_E033",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E013": {
+  "id": "itemDesc_Obsidian_E013",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E021": {
+  "id": "itemDesc_Obsidian_E021",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E035": {
+  "id": "itemDesc_Obsidian_E035",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E037": {
+  "id": "itemDesc_Obsidian_E037",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E039": {
+  "id": "itemDesc_Obsidian_E039",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E032": {
+  "id": "itemDesc_Obsidian_E032",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E041": {
+  "id": "itemDesc_Obsidian_E041",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E042": {
+  "id": "itemDesc_Obsidian_E042",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E043": {
+  "id": "itemDesc_Obsidian_E043",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E044": {
+  "id": "itemDesc_Obsidian_E044",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E045": {
+  "id": "itemDesc_Obsidian_E045",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E046": {
+  "id": "itemDesc_Obsidian_E046",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E047": {
+  "id": "itemDesc_Obsidian_E047",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E048": {
+  "id": "itemDesc_Obsidian_E048",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E049": {
+  "id": "itemDesc_Obsidian_E049",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E050": {
+  "id": "itemDesc_Obsidian_E050",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E051": {
+  "id": "itemDesc_Obsidian_E051",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E052": {
+  "id": "itemDesc_Obsidian_E052",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E053": {
+  "id": "itemDesc_Obsidian_E053",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E054": {
+  "id": "itemDesc_Obsidian_E054",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E055": {
+  "id": "itemDesc_Obsidian_E055",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E056": {
+  "id": "itemDesc_Obsidian_E056",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E057": {
+  "id": "itemDesc_Obsidian_E057",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E058": {
+  "id": "itemDesc_Obsidian_E058",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E059": {
+  "id": "itemDesc_Obsidian_E059",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E060": {
+  "id": "itemDesc_Obsidian_E060",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E061": {
+  "id": "itemDesc_Obsidian_E061",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E062": {
+  "id": "itemDesc_Obsidian_E062",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E063": {
+  "id": "itemDesc_Obsidian_E063",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E064": {
+  "id": "itemDesc_Obsidian_E064",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E065": {
+  "id": "itemDesc_Obsidian_E065",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E066": {
+  "id": "itemDesc_Obsidian_E066",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E067": {
+  "id": "itemDesc_Obsidian_E067",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E068": {
+  "id": "itemDesc_Obsidian_E068",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E069": {
+  "id": "itemDesc_Obsidian_E069",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E070": {
+  "id": "itemDesc_Obsidian_E070",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E071": {
+  "id": "itemDesc_Obsidian_E071",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I001": {
+  "id": "itemDesc_Obsidian_I001",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I002": {
+  "id": "itemDesc_Obsidian_I002",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I003": {
+  "id": "itemDesc_Obsidian_I003",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I004": {
+  "id": "itemDesc_Obsidian_I004",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I005": {
+  "id": "itemDesc_Obsidian_I005",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I006": {
+  "id": "itemDesc_Obsidian_I006",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I007": {
+  "id": "itemDesc_Obsidian_I007",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I008": {
+  "id": "itemDesc_Obsidian_I008",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I009": {
+  "id": "itemDesc_Obsidian_I009",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I010": {
+  "id": "itemDesc_Obsidian_I010",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I011": {
+  "id": "itemDesc_Obsidian_I011",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I012": {
+  "id": "itemDesc_Obsidian_I012",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I013": {
+  "id": "itemDesc_Obsidian_I013",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I014": {
+  "id": "itemDesc_Obsidian_I014",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I015": {
+  "id": "itemDesc_Obsidian_I015",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I016": {
+  "id": "itemDesc_Obsidian_I016",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I017": {
+  "id": "itemDesc_Obsidian_I017",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I018": {
+  "id": "itemDesc_Obsidian_I018",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I019": {
+  "id": "itemDesc_Obsidian_I019",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I020": {
+  "id": "itemDesc_Obsidian_I020",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I021": {
+  "id": "itemDesc_Obsidian_I021",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I022": {
+  "id": "itemDesc_Obsidian_I022",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I023": {
+  "id": "itemDesc_Obsidian_I023",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I024": {
+  "id": "itemDesc_Obsidian_I024",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_I025": {
+  "id": "itemDesc_Obsidian_I025",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep inside this dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "itemDesc_Obsidian_E072": {
+  "id": "itemDesc_Obsidian_E072",
+  "zh": "轮选模式达到特定段位的奖品。在这深邃黑暗的龙晶材质之中，你甚至可以看到数股魔力正在缓缓流动！",
+  "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
+  "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
+  "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
  }
 }

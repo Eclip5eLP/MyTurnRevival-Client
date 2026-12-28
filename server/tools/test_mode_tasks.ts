@@ -10,6 +10,8 @@ const won = (id: number, battleType: number, w = true) => taskMatches(T[id], { b
 check('60000010 counts a win of type 5 (Standard and Ranked)', won(60000010, 5));
 check('60000010 does not count a loss', !won(60000010, 5, false));
 check('60000010 does not count Draft', !won(60000010, 7) && !won(60000010, 6));
+// the event's second tab wants Draft wins only
+for (const id of [60000013, 60000014, 60000015, 60000016]) check(`${id} counts Draft wins only`, won(id, 7) && !won(id, 5) && !won(id, 3) && !won(id, 7, false));
 let n = 0;
 for (const ev of Object.values(table('Cfg_EventConfig_Json'))) {
   for (const id of ([] as unknown[]).concat(ev.taskID as unknown[] ?? []).map(Number)) {
