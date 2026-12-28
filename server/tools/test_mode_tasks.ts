@@ -28,9 +28,8 @@ const star = [{ pool: 2 }], cosmic = [{ pool: 3 }, { pool: 4 }, { pool: 5 }];
 for (const id of [60000002, 3021003, 60000053, 60000055, 70000004]) only('counts Star Summons only', id, star, cosmic);
 for (const id of [60000003, 3021004, 60000054, 60000056]) only('counts Cosmic Summons only', id, cosmic, star);
 only('counts every summon', 220009, [...star, ...cosmic], []);
-for (const id of [60000028, 3008061, 301106]) only('counts watched wins only', id, [{ won: true }], [{}]);
-for (const id of [60000025, 60000026, 60000027, 60000073, 220006]) only('counts each spectated battle once', id, [{}], [{ won: true }]);
-for (const id of [60000045, 3021006]) only('counts status updates only', id, [{ status: true }], [{ status: false }]);
-only('counts every Circle post', 220001, [{ status: true }, { status: false }], []);
+// any battle watched and any Circle post counts (user decision 2026-12-28), whoever wins and whatever is posted
+for (const id of [60000025, 60000026, 60000027, 60000028, 60000073, 3008061, 301106, 220006]) only('counts any spectated battle', id, [{}], []);
+for (const id of [60000045, 3021006, 220001]) only('counts any Circle post', id, [{}], []);
 console.log(`${n} event tasks checked`, ok ? 'OK' : 'FAIL');
 process.exit(ok ? 0 : 1);

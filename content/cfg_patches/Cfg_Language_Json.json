@@ -15004,5 +15004,26 @@
   "zht": "<color=#FFE3AE>在圈子中發表<color=#FCAC13> 1 </color>次心情</color>",
   "en": "<color=#FFE3AE>Post<color=#FCAC13> 1 </color>status update in the Circle</color> ",
   "ja": "文本"
+ },
+ "EventTask_60000028": {
+  "id": "EventTask_60000028",
+  "zh": "<color=#CDE6FF>观战战斗<color=#ACE3FF>  5 </color>次</color> ",
+  "zht": "<color=#CDE6FF>觀戰戰鬥<color=#ACE3FF>  5 </color>次</color>",
+  "en": "<color=#CDE6FF>Spectate<color=#ACE3FF>  5 </color>battles</color> ",
+  "ja": ""
+ },
+ "EventTask_3008061": {
+  "id": "EventTask_3008061",
+  "zh": "<color=#B6D3FF>观战战斗<color=#FFB56C> 3 </color>次</color> ",
+  "zht": "<color=#B6D3FF>觀戰戰鬥<color=#FFB56C> 3 </color>次</color>",
+  "en": "<color=#B6D3FF>Spectate<color=#FFB56C> 3 </color>battles</color> ",
+  "ja": ""
+ },
+ "EventTask_301106": {
+  "id": "EventTask_301106",
+  "zh": "<color=#FFE3AE>观战战斗 3 次</color> ",
+  "zht": "<color=#FFE3AE>觀戰戰鬥 3 次</color>",
+  "en": "<color=#FFE3AE>Spectate 3 battles</color> ",
+  "ja": "文本"
  }
 }

@@ -25,9 +25,9 @@ const [A, B, W, X] = ids.map(sess);
 const call = (s: any, cmd: number, req: object) => handlerForTest(cmd)!(s, req, { cmdid: cmd, uid: '1', errcode: 0 } as any);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const step = (id: number, ev: number, task: number): number => (loadPlayer(id) as any).events?.[ev]?.tasks?.[task]?.finishNum ?? 0;
-const snap = (id: number) => ({ std: step(id, 10, 60000010), draft: step(id, 10, 60000016), watch: step(id, 12, 60000027), watchWon: step(id, 12, 60000028) });
+const snap = (id: number) => ({ std: step(id, 10, 60000010), draft: step(id, 10, 60000016), watch: step(id, 12, 60000027), watchAlso: step(id, 12, 60000028) });
 type S = ReturnType<typeof snap>;
-const moved = (a: S, b: S) => ({ std: b.std - a.std, draft: b.draft - a.draft, watch: b.watch - a.watch, watchWon: b.watchWon - a.watchWon });
+const moved = (a: S, b: S) => ({ std: b.std - a.std, draft: b.draft - a.draft, watch: b.watch - a.watch, watchAlso: b.watchAlso - a.watchAlso });
 
 async function battle(name: string, type: number, opts: object, want: 'std' | 'draft') {
   const before = ids.map(snap), n = results.get(ids[0])!.length;
@@ -42,8 +42,8 @@ async function battle(name: string, type: number, opts: object, want: 'std' | 'd
   const other = want === 'std' ? 'draft' : 'std';
   check(`${name}: the winner's ${want === 'std' ? 'Standard or Ranked' : 'Draft'} task +1, the other tab's +0, the loser's +0`,
     d[won][want] === 1 && d[won][other] === 0 && d[lost].std === 0 && d[lost].draft === 0);
-  check(`${name}: both spectators +1 battle watched, only the winner's one +1 "won by the player you watch"`,
-    d[2].watch === 1 && d[3].watch === 1 && d[2 + won].watchWon === 1 && d[2 + lost].watchWon === 0);
+  check(`${name}: both spectators +1 battle watched, whoever wins, in every spectating task`,
+    [2, 3].every((i) => d[i].watch === 1 && d[i].watchAlso === 1));
 }
 await battle('Standard', 5, {}, 'std');
 await battle('Ranked', 5, { ranked: true }, 'std');
