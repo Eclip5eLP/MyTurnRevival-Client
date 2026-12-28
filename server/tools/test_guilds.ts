@@ -98,7 +98,7 @@ const lateClaim = G.claimTask(late, 7);
 assert.equal(lateClaim.err, '', 'the login task is done for a member who is in the game');
 
 // chest target grows with the guild (min 10 members), fills, claim rules
-assert.equal(week().target, 60 * 10);
+assert.equal(week().target, 160 * 10);
 G.addCheese(g, lead.userId, 2000);
 assert.ok(week().fullAt > 0);
 const frozen = week().target;
@@ -122,6 +122,35 @@ G.addCheese(g2.guild!, lead.userId, 999999);
 assert.equal(G.claimChest(lead, 1, g2.guild!.chests.week.at(-1)!.period).err, 'claimed_elsewhere', 'one weekly chest per reset');
 assert.equal(G.claimChest(lead, 2, g2.guild!.chests.month.at(-1)!.period).err, '', 'the monthly chest is separate');
 // expiry: a chest of a period that ended more than 7 days ago
+// new goals (160 / 500 since 2026-12-28) and the chests of before, with the numbers of a live guild that day
+{
+  const t = Date.parse('2026-12-28T15:00:00Z') / 1000;
+  const boss = player();
+  const x = G.createGuild(boss, settings('Old Chests'), t).guild!;
+  const uid = String(boss.userId);
+  for (let i = 0; i < 49; i++) x.members[String(800000 + i)] = { joined: t, role: 0 };
+  const chestOf = (type: 'week' | 'month', period: string, at = t) => {
+    G.addCheese(x, 800001, 1, at);
+    return x.chests[type].find((c) => c.period === period)!;
+  };
+  // completed under the old goals, below the new ones (3,000 of 8,000 and 10,080 of 25,000)
+  x.chests = { week: [{ period: '2026-12-28', cheese: 3000, target: 3000, fullAt: t - 9000, by: { [uid]: 110 } }],
+    month: [{ period: '2026-12', cheese: 10080, target: 10080, fullAt: t - 9000, by: { [uid]: 430 } }] };
+  for (const [type, num, period, target] of [['week', 1, '2026-12-28', 3000], ['month', 2, '2026-12', 10080]] as const) {
+    const c = chestOf(type, period);
+    assert.ok(c.fullAt && c.target === target, 'a completed chest stays completed with its old goal');
+    assert.equal(G.claimChest(boss, num, period, t + 60).err, '', 'and can be claimed');
+    assert.equal(G.claimChest(boss, num, period, t + 120).err, 'claimed', 'once');
+  }
+  // still filling when the goals changed: keeps the old goal and completes at it
+  x.chests = { week: [{ period: '2026-12-28', cheese: 2900, target: 3000, fullAt: 0, by: { [uid]: 10 } }], month: [] };
+  assert.equal(chestOf('week', '2026-12-28').target, 3000, 'a chest being filled keeps its goal');
+  G.addCheese(x, boss.userId, 99, t);
+  assert.ok(x.chests.week[0].fullAt, 'and completes at it');
+  // the next ones start with the new goals
+  assert.equal(chestOf('month', '2027-01', Date.parse('2027-01-01T00:00:00Z') / 1000).target, 500 * 50);
+  assert.equal(chestOf('week', '2027-01-04', Date.parse('2027-01-04T00:00:00Z') / 1000).target, 160 * 50);
+}
 const old = { period: '2026-10-05', cheese: 999, target: 600, fullAt: 1, by: { [String(a.userId)]: 5 } };
 G.guildById(g.id)!.chests.week.unshift(old);
 assert.equal(G.claimChest(a, 1, '2026-10-05').err, 'expired');

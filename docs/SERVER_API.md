@@ -1072,7 +1072,7 @@ Common err strings: `not_member`, `not_allowed`, `not_found`, `in_guild`, `name_
 #### 9131 Claim guild task
 - Request: `id`.
 - Reply `{err, cheese}`. Errors: `not_member`, `not_found`, `claimed`, `not_done`.
-- Does: adds the task's guild cheese to both the weekly and monthly chest (credited to the caller); a chest's target (perMember 60/240 x max(10, members)) is fixed once full.
+- Does: adds the task's guild cheese to both the weekly and monthly chest (credited to the caller); a chest's target (perMember 160/500 x max(10, members), kept from when the chest started) is fixed once full.
 
 #### 9132 Claim chest
 - Request: `type` (1 week, 2 month), `period` (chest period key, "YYYY-MM-DD" Monday or "YYYY-MM").

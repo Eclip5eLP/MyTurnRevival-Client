@@ -7,8 +7,9 @@
 // switching guilds: instead each player can claim one weekly and one monthly chest per reset, in whichever guild.
 // Activity: guild tasks (3 daily + 3 weekly, the same for everyone in a guild, rolled per guild and period) pay guild cheese,
 // which only fills the guild's chests: the weekly chest (resets Monday 00:00 UTC) and the monthly chest (the 1st, 00:00 UTC) fill
-// together. Targets grow with the guild: perMember x max(minMembers, members) (60 / 240 x max(10, n)); a chest's target is fixed
-// once it is full. A full chest can be claimed by every member who gave at least 1 guild cheese to it, until 7 days after its
+// together. Targets grow with the guild: perMember x max(minMembers, members) (160 / 500 x max(10, n)); a chest keeps the
+// perMember it started with, and its target is fixed once it is full. A full chest can be claimed by every member who gave at
+// least 1 guild cheese to it, until 7 days after its
 // period ended. Rewards (economy.json guilds.chests): gold, crystals and keys, plus a cosmetic from the collection shop's random
 // pool (Cfg_Shop shopType 2, not owned yet) with chance cosmeticChance (weekly low, monthly high).
 // Ranking: this season (= calendar month, like Ranked) by the sum of members' Ranked points, or by wins (Standard / Ranked /
@@ -130,8 +131,8 @@ const DEFAULTS: GuildCfg = {
   createCost: 100,
   minMembers: 10,
   inactiveLeaderDays: 0, // off; 14 to turn the hand-over on
-  week: { perMember: 60, rewards: [{ itemId: 120600, num: 1500 }, { itemId: 120601, num: 30 }, { itemId: 120637, num: 5 }, { itemId: 120608, num: 1 }], cosmeticChance: 0.1 },
-  month: { perMember: 240, rewards: [{ itemId: 120600, num: 4500 }, { itemId: 120601, num: 80 }, { itemId: 120637, num: 10 }, { itemId: 120608, num: 5 }], cosmeticChance: 0.75 },
+  week: { perMember: 160, rewards: [{ itemId: 120600, num: 1500 }, { itemId: 120601, num: 30 }, { itemId: 120637, num: 5 }, { itemId: 120608, num: 1 }], cosmeticChance: 0.1 },
+  month: { perMember: 500, rewards: [{ itemId: 120600, num: 4500 }, { itemId: 120601, num: 80 }, { itemId: 120637, num: 10 }, { itemId: 120608, num: 5 }], cosmeticChance: 0.75 },
 };
 export function guildCfg(): GuildCfg {
   const g = (economy() as { guilds?: Partial<GuildCfg> }).guilds ?? {};
@@ -157,7 +158,9 @@ export function periodEnd(type: 'week' | 'month', key: string) {
 const currentKey = (type: 'week' | 'month', t = nowSec()) => (type === 'week' ? weekKey(t) : monthKey(t));
 
 // --------------------------------------------------------------------------------------------------------------- data
-export interface Chest { period: string; cheese: number; target: number; fullAt: number; by: Record<string, number> }
+/** per: guild cheese per member as it was when the chest started (chests from before 2026-12-28 have none: OLD_PER_MEMBER). */
+export interface Chest { period: string; cheese: number; target: number; fullAt: number; by: Record<string, number>; per?: number }
+const OLD_PER_MEMBER = { week: 60, month: 240 };
 interface Member { joined: number; role: number }
 export interface Guild {
   id: number; name: string; desc: string; icon: number; joinMode: number; minLevel: number; created: number;
@@ -205,9 +208,8 @@ const leaderOf = (g: Guild) => memberIds(g).find((u) => g.members[String(u)].rol
 const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 // ---------------------------------------------------------------------------------------------------------- chests
-function chestTarget(g: Guild, type: 'week' | 'month') {
-  const c = guildCfg();
-  return c[type].perMember * Math.max(c.minMembers, memberIds(g).length);
+function chestTarget(g: Guild, type: 'week' | 'month', c: Chest) {
+  return (c.per ?? OLD_PER_MEMBER[type]) * Math.max(guildCfg().minMembers, memberIds(g).length);
 }
 /** The chest of the current period (rolled over when the period changed; the previous one is kept for claiming). */
 function currentChest(g: Guild, type: 'week' | 'month', t = nowSec()): Chest {
@@ -215,12 +217,12 @@ function currentChest(g: Guild, type: 'week' | 'month', t = nowSec()): Chest {
   const list = (g.chests[type] ??= []);
   let c = list.find((x) => x.period === key);
   if (!c) {
-    c = { period: key, cheese: 0, target: 0, fullAt: 0, by: {} };
+    c = { period: key, cheese: 0, target: 0, fullAt: 0, by: {}, per: guildCfg()[type].perMember };
     list.push(c);
     list.sort((a, b) => keyStart(a.period) - keyStart(b.period));
     while (list.length > 2) list.shift();
   }
-  if (!c.fullAt) c.target = chestTarget(g, type);
+  if (!c.fullAt) c.target = chestTarget(g, type, c);
   return c;
 }
 /** Guild cheese from a member: both chests fill. */
