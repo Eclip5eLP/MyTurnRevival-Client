@@ -122,6 +122,13 @@ namespace Revival.Game
             page?.Call(list, eventId);
         }
 
+        /// <summary>Takes the ranking off the page again; an answer still on its way is not drawn any more.</summary>
+        public static void LeaveEventPage(RectTransform list)
+        {
+            LuaInterface.LuaFunction leave = LuaManager.HasLua ? LuaManager.Instance.GetFunctionQuiet("Boss.LeaveEventPage") : null;
+            leave?.Call(list);
+        }
+
         /// <summary>The boss over its scene, filling `frame`. roleWidth: the hero's width as a part of the frame's; roleX: its middle (0..1).</summary>
         public static RectTransform Picture(Transform frame, float w, float h, float roleWidth, float roleX)
         {

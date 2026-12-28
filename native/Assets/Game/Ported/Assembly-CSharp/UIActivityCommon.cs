@@ -87,6 +87,35 @@ public class UIActivityCommon : UIView<UIActivityCommon>
 		}
 	}
 
+	private Transform _buttonParent;   // where the prefab has the button, set while a boss event has moved it
+
+	private int _buttonIndex;
+
+	private Vector2 _buttonAnchorMin;
+
+	private Vector2 _buttonAnchorMax;
+
+	private Vector2 _buttonPosition;
+
+	/// <summary>The window is one object for all events: the next event gets it back without the ranking, with its tasks and its button.</summary>
+	private void ClearBossEvent()
+	{
+		if (_buttonParent == null)
+		{
+			return;
+		}
+		RectTransform list = LoopListView.GetComponent<RectTransform>();
+		Revival.Game.BossMode.LeaveEventPage(list);
+		RectTransform button = BtnObj.GetComponent<RectTransform>();
+		button.SetParent(_buttonParent, false);
+		button.SetSiblingIndex(_buttonIndex);
+		button.anchorMin = _buttonAnchorMin;
+		button.anchorMax = _buttonAnchorMax;
+		button.anchoredPosition = _buttonPosition;
+		_buttonParent = null;
+		LoopListView.gameObject.SetActive(true);
+	}
+
 	private void ShowBossEvent()
 	{
 		for (int i = 0; i < Tabs.Length; i++)
@@ -99,6 +128,14 @@ public class UIActivityCommon : UIView<UIActivityCommon>
 		TxtBtn.text = Revival.Game.BossMode.CardTitle;
 		RectTransform list = LoopListView.GetComponent<RectTransform>();
 		RectTransform button = BtnObj.GetComponent<RectTransform>();
+		if (_buttonParent == null)
+		{
+			_buttonParent = button.parent;
+			_buttonIndex = button.GetSiblingIndex();
+			_buttonAnchorMin = button.anchorMin;
+			_buttonAnchorMax = button.anchorMax;
+			_buttonPosition = button.anchoredPosition;
+		}
 		button.SetParent(list.parent, false);   // it is a child of the list, whose mask hides it
 		button.anchorMin = button.anchorMax = list.anchorMin;
 		button.anchoredPosition = list.anchoredPosition + new Vector2(NoBtnDelta.x / 2f, -318f);
@@ -109,6 +146,7 @@ public class UIActivityCommon : UIView<UIActivityCommon>
 
 	private void OnInitUI()
 	{
+		ClearBossEvent();
 		if (IsBossEvent)
 		{
 			ShowBossEvent();

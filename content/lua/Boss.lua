@@ -245,11 +245,23 @@ function M.EventPage(list, event)
 	end)
 end
 
+local function clearPage(list)
+	local old = list.parent:Find('RevivalBossPage')
+	if old ~= nil then old.name = 'gone' old.gameObject:SetActive(false) UnityEngine.Object.Destroy(old.gameObject) end
+end
+
+-- the page object goes on to another event
+function M.LeaveEventPage(list)
+	try('leave page', function()
+		M.pageList, M.pageEvent = nil, nil
+		if alive(list) then clearPage(list) end
+	end)
+end
+
 function M:RenderPage(st)
 	if not alive(self.pageList) then return end
 	local parent = self.pageList.parent
-	local old = parent:Find('RevivalBossPage')
-	if old ~= nil then UnityEngine.Object.Destroy(old.gameObject) old.name = 'gone' end
+	clearPage(self.pageList)
 	local rt = UI.RT(self.pageList)
 	local box = UI.Box(parent, 'RevivalBossPage', 0, 0, 640, 384)
 	local b = UI.RT(box)
