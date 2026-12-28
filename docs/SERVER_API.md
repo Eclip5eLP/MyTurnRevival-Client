@@ -817,6 +817,9 @@ The Circle (Moments feed: Following / Official / World / Mine tabs), card trade 
 
 ---
 
+#### 9150 Circle filter
+- Request / reply `{filter}`: 0 everything, 1 posts, 2 replays, 3 card trades. Sent when the Circle opens and on every change; kept per session.
+
 ### social.ts
 Social lists (Following / Followers / Opponents / Visitors), find player, praise, presence; CallUp stubs. Data: `<dataDir>/social/social.json`. List type = SocialType + 1: 1 Following, 2 Followers, 3 Opponents, 4 Visitors. `Friend.followStat`: 0 none, 1 I follow, 2 mutual, 3 they follow me. `Friend.status` = presence: 0 offline, 20 online, 1 in Standard, 25 Ranked (type 7), 33 type 9, 38 type 15, 3 any other battle.
 
@@ -1099,6 +1102,38 @@ Common err strings: `not_member`, `not_allowed`, `not_found`, `in_guild`, `name_
 - 9135 `{userId, guildId, name, icon}`: after a profile answer (1608, lobby.ts profileHooks) to the viewer: the profile owner's guild badge (guildId 0 = none).
 
 ---
+
+### bossmode.ts
+Boss Battles. One boss a week (Monday 00:00 UTC), plus event bosses with a ranking of their own; every message names its run by the event id (0 = weekly).
+
+#### 9140 Boss window
+- Request: `event`.
+- Reply `{boss, nameKey, role, floor, endTime, tries, maxTries, best, rank, players, rows[] BossRow, event, rewards[] BossReward, cleanse}`. errcode 1: the event is over. `cleanse` 1: this boss can remove its debuffs.
+
+#### 9141 Fight
+- Request: `event`. Reply `{err}`: '' (the battle's 1111 follows), `tries`, `busy`, `deck`, `over`.
+
+#### 9143 Banner
+- Request: none. Reply `{nameKey, role, floor, color}`: this week's boss for the lobby banner and the mode card.
+
+#### Push-only (bossmode.ts)
+- 9142 `{score, best, record, rank, tries, event}` after a fight, before its result.
+
+### lobbies.ts
+Custom lobbies: up to 16 players, 6 tables, a 6-digit code. Schemas in `lobby_proto.ts` and `content/lua/Lobby.lua`. Every reply but 9160 is `{err}` ('' = done).
+
+| Msg | Request | Does |
+|---|---|---|
+| 9160 | none | Reply: own state: a waiting battle post (`postId, postSecs, postStatus, postMode`), `lobby` (LobbyFull) and its `chat` |
+| 9161 | `name, mode, open` | create |
+| 9162 | `code` or `postId` | join by code or from a Circle post |
+| 9163 | none | leave (the last one closes it) |
+| 9164 | `table, seat` | sit down or stand up; two at a table are matched at once |
+| 9165 | `text` | chat |
+| 9166 | `action, userId, name, mode` | owner tools (remove, hand over, rename / mode, open, code only) |
+| 9167 | `on` | share to the Circle / take the post back |
+
+Pushes: 9168 `{lobby, reason}` after every change (no lobby = you are out, with the reason), 9169 `{line}` a chat line.
 
 ### comments.ts
 Card comments on hero/card detail pages. Data: `<dataDir>/comments.json`. One comment per player per card; text max 200, control chars stripped.

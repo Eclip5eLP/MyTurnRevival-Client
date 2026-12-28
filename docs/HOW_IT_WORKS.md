@@ -1,4 +1,6 @@
-# How the game is built, and how the revival hooks in
+# How the original game is built, and what the revival changes
+
+This describes the original 2.1 client. The Unity port keeps its structure (same Lua, configs, bundles, protocol): [PORT.md](PORT.md).
 
 ## Engine
 - **Unity 2018.4.25f1**, scripting backend **IL2CPP** for **arm64** Android. The C# game code exists only as native code in
@@ -9,7 +11,7 @@
 - **Configs**: about 200 tables as JSON text assets (`Cfg_Hero_Json`, `Cfg_SkillDefine_Json`, `Cfg_Language_Json`, ...) in
   `cfg.bundle`. Cards, heroes, gear, shop, events, texts are all data.
 - **Protobuf** for the network: message classes exist in C# (`Protocol.*`) and as `.pb` descriptors in the Lua bundle.
-- **FMOD** for audio, **Spine** for character animation, **TextMeshPro** and UGUI for UI, **DOTween** for tweens.
+- **FMOD** for music and sound effects (voices are plain audio clips), **Spine** for one animation on the login screen, **TextMeshPro** and UGUI for UI, **DOTween** for tweens.
 
 ## Asset bundles
 Everything visual lives in Unity AssetBundles named after their asset path, e.g.
@@ -50,11 +52,8 @@ Examples: `request1001`/`response1001` handshake, `request1002`/`response1002` p
 choose) as events and receives the resulting event stream (damage, states, new cards, turns), which it only animates.
 
 ## What the revival changes
-- **Server**: a new server replaces Feiyu's login, game and CDN servers. A local copy for development is in `server/`
-  (`docs/TEST_SERVER.md`).
-- **Client** (`client/build.py`): login host and port rewritten in the metadata; a relay inside the app carries the game
-  connection over `wss://` (so it passes HTTPS-only hosting); payments and user-center links redirected, "Contact support" opens the community Discord; dead SDKs
-  removed; a few behaviour fixes as arm64 byte patches. Each change and its reason: `docs/CLIENT_PATCHES.md`.
-- **Content** (`content/`, applied by `cdn/build.py`): English translation of the whole game (`lang/`), config changes
-  (`cfg_patches/`: economy, events, seasons, new items), Lua changes and additions (`lua/`), English versions of Chinese-only
-  images (`images_en/`), translated UI texts (`ui_text.json`).
+- **Server**: a new server replaces Feiyu's login, game and update servers. A copy is in `server/` ([TEST_SERVER.md](TEST_SERVER.md)).
+- **Client**: rebuilt in Unity 6.3 for Android and Windows; the game code was ported from the original binary and is itself updated in the game ([PORT.md](PORT.md)). Until December 2026 the
+  original APK ran with patches ([CLIENT_PATCHES.md](CLIENT_PATCHES.md)).
+- **Content** (`content/`): English, Japanese and German texts, config changes (economy, events, seasons, heroes, items), Lua screens of our own (guilds, lobbies, Boss Battles), English versions
+  of Chinese-only pictures, our own hero art, effects and battle maps (`content/native/`).

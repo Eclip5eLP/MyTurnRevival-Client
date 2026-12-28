@@ -51,8 +51,8 @@ The rip gives every class of the original 2.1 client as a **stub**: names, field
   - FMOD: FMOD for Unity 2.00.09, the version the original shipped (`tools/native_fmod.py` installs it from the
     package into Assets/Plugins/FMOD, in the shell). Music and sound effects are FMOD Studio events in banks
     (Cfg_Audio "<bank .bytes>@event:/..."; master bank via Cfg_ResourceCode Fmod_Master*); voices are AudioClips.
-  - The old in-app hot update (`CheckDownloadMgr`, `UpgradeScene` downloads, OBB) is replaced by the shell: those
-    steps succeed immediately.
+  - The in-app update is the original's (`CheckDownloadMgr`), pointed at the port's content; only the OBB step is skipped. The shell installs the content the app was
+    shipped with (docs/PORT.md "Start-up").
 - Unity API differences 2018 -> 6: use the current API with the same behaviour (e.g. `UnityWebRequest` result checks).
 - Protocol classes (`Protocol.*`) are protoc C# output of `server/proto_cs/Protocol.proto` with Google.Protobuf 3.21
   (same names as the original: `request1002`, `AddField`, enum values without prefix).

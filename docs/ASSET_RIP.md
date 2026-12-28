@@ -1,6 +1,6 @@
 # Ripping the game into a Unity project (AssetRipper)
 
-First step of the Unity rebuild (`docs/WINDOWS_PORT.md`): turn the original Android build into an editable Unity project:
+First step of the Unity rebuild ([PORT.md](PORT.md)): turn the original Android build into an editable Unity project:
 textures as PNG, prefabs/scenes/materials/animations as Unity YAML, audio as files, and the C# classes as **stubs** (names,
 namespaces, serialized fields, method signatures without bodies), so the prefabs keep their script references.
 
@@ -37,7 +37,7 @@ metadata (v24.1) without problems; one unreadable object (PlayerSettings in `glo
 stubs or DLLs (476 distinct scripts). The other 10,569 all point to one GUID, `f5f67c52d1564df4a8936ccd202a3bd8`: Unity 2018's
 built-in `UnityEngine.UI.dll` (Image, Text, Button, ...), which Unity remaps to the uGUI package when the project is opened in a
 newer editor. So every script reference has a target, and the ripped prefabs keep their components and field values.
-This replaces the planned `tools/stubgen.py`.
+No stub generator of our own is needed.
 
 Example stub (`Game.UI.Logic.LoginLayer`): all fields (`UserNameField`, `BtnStart`, `TextVer`, `TextStartGame` (TMP),
 `ServerListUI`, ...) with the original names and types; method bodies are what the port writes (`tools/il2cpp_disasm.py`).
@@ -55,7 +55,7 @@ python -I tools/rip_remap_dll.py work/unity/login_test 67dfb1fdfb2b407222eda8e23
 python -I tools/rip_fix_stubs.py work/unity/login_test      # 148 stub compile errors -> 0
 Unity -batchmode -projectPath work/unity/login_test -executeMethod RipPreview.Run -prefab <prefab> -out shot.png
 ```
-(`native/Editor/RipPreview.cs` goes into the project's `Assets/Editor/`.)
+(`native/Assets/Editor/RipPreview.cs` goes into the project's `Assets/Editor/`.)
 
 Results:
 - 79 assets (39 MB); compiles with **0 errors** after the two fixes above. The fileID hash used by `rip_remap_dll.py` was
@@ -67,8 +67,5 @@ Results:
 
   Not shown yet, as expected: the card-fan KV (Spine stub without runtime), particles (dummy shaders), texts set by code.
 
-## Next
-1. Same for the whole rip (51k files: a long first import) or screen by screen with `rip_subset.py`.
-2. Move the stubs into asmdefs: `Shell` (AOT: tolua core, bootstrap) and `Game` (hot-update via HybridCLR).
-3. Replace the dummy shaders, drop the FY*/AppsFlyer/Bugly SDK stubs, replace FMOD calls with no-ops, rebuild the login KV
-   animation without Spine (`docs/WINDOWS_PORT.md`).
+## Since then
+The whole rip is imported by `tools/native_import.py`, the stubs are ported and the dummy shaders rewritten: [PORT.md](PORT.md), [native/README.md](../native/README.md).

@@ -1,4 +1,7 @@
-# Building the client
+# Building the old patched APK (retired)
+
+**Reference only.** Players use the Unity port, built as described in [PORT.md](PORT.md); the live server sends this APK to the download page. Steps 1-3 (tools, original APKs,
+Il2CppDumper) are still needed for the port.
 
 Everything below runs on **Windows** (the Android build tools used are the Windows ones). Commands are run from the repository
 root.

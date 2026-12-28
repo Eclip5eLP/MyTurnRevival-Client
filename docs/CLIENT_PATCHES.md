@@ -1,4 +1,6 @@
-# Changes to the original client
+# Changes to the original client (old patched APK, retired 2026-12-06)
+
+Reference: what was changed in the original and why. The Unity port makes these changes in its source.
 
 `client/build.py` turns the global 2.1 APK into the revival client. Generated from `client/native_patches.py` and
 `client/build.py`; each native patch is described as the C# change it stands for, so a rebuilt client can make the same

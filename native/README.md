@@ -2,7 +2,7 @@
 
 One Unity 6.3 project (6000.3.29f1) that builds the **shell** for Windows and Android (later macOS/Linux). The game itself
 (C#, Lua, assets) is downloaded by the shell from the CDN and updated in-game, so a new APK/exe is rarely needed.
-Plan and background: `docs/WINDOWS_PORT.md`; how the original assets were ripped: `docs/ASSET_RIP.md`.
+How it works: `docs/PORT.md`; how the original assets were ripped: `docs/ASSET_RIP.md`.
 
 ## Layout
 | Path | What | In git |
@@ -49,19 +49,8 @@ libtolua.so) and `Unity ... -executeMethod NativeBuild.Setup`. Dev package id: `
 - Hot code can only call engine APIs the shell kept: `Assets/Shell/link.xml` keeps whole modules for that reason.
 
 ## Status
-P0 done (2026-11-30): shell + hot update on Windows and Android.
-P1 (2026-12-01): login to the lobby on **Windows and Android** from the same build (`docs/img/native_windows_lobby.png`,
-`native_android_lobby.png`), ported C# in `Assets/Game/Ported` (~380 classes), the game's Lua running (tolua wraps for the
-original 351 types, lua-protobuf 0.3.2), CN prefab texts translated at import. Open:
-- (done: English images `content/images_en` -> `_en` bundles; login logo from `content/native/sprites`)
-- (done 2026-12-03: login KV characters animate (`Assets/Game/Revival/Spine`, own player for the one Spine skeleton);
-  lobby screens checked headless: shop, summon, collection, Chronicles, tasks, modes, settings, profile, mail,
-  friends, Circle, leaderboard, news (Lua windows))
-- (done 2026-12-03: battle (P3) and the rest of the game's own classes: ~930 classes ported; the 458 stubs left are SDKs
-  (Feiyu/AppsFlyer/Adjust/Bugly/TianTi/UniWebView), FMOD, the old downloader and enums/data-only types. All 46 dummy
-  shaders rewritten from the original GLES3 programs. Long methods ported before the disassembler fix were audited.
-  `tools/native_screens.sh` runs 19 screens + a battle headless: no exceptions (docs/img/native_windows_screens_all.png))
-- Open: Android run of this build; playing a full battle to the result screen; ranked/peak/draft modes untested.
+Live on Android and Windows since 6 December 2026. The game's own classes are ported (`Assets/Game/Ported`); the stubs left in `Generated/` are dead SDKs (Feiyu, AppsFlyer, Adjust, Bugly, UniWebView),
+the old downloader and data-only types. Our own features are in `Assets/Game/Revival/`.
 
 Test hooks (hot-update `Entry.cs`): `-batchmode -autoLogin 6 -autoClick <steps> -shot x.png -shotDelay 26
 -quitAfterShot [-dumpUI]` runs the game without a window, logs in, taps through `<steps>` and saves a camera-rendered
@@ -69,9 +58,8 @@ shot. `<steps>` is a comma list, 3 s apart, each `Method`, `Type.Method` or `...
 the active component highest up and leftmost on screen, e.g.
 `OnClickEnterCard,CommonCardItem.OnClick,OnSkinClicked` (collection, first card, skins) or
 `...,UITabGroup.SelectTabIndex:2`. `-dumpUI` logs canvases and layers (active, sorting, colours, sprite/texture/rect).
-Test server: `server/` here is a copy of the main repo's server (`npx tsx src/index.ts` in `server/`, data in
-`server/data`); sync it from there when the server changes.
+Test server: `docs/TEST_SERVER.md`.
 
 Shell versions: `Boot.ShellVersion` goes up when the binary changes in a way content depends on (a plugin, an AOT
 assembly, a native lib); content records it as the manifest's `minShell`, so an older app asks for an update instead
-of crashing. 2 = DOTween 1.3.045, 3 = SharpZipLib 1.4.2.
+of crashing. 2 = DOTween 1.3.045, 3 = SharpZipLib 1.4.2; now 6.
