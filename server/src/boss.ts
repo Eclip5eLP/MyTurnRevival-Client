@@ -12,6 +12,10 @@ export interface BossDef {
   color: string;
   /** Cards to play this turn (skill ids), in order. `turn` counts from 1; `ex`: its energy is full. */
   plan: (turn: number, ex: boolean, e: Engine, t: BTeam) => number[];
+  /** It can remove its debuffs (the boss window and the wiki say so): Warlord with his own card, others on CLEANSE_TURNS from `cleanseFrom` on. */
+  cleanse?: boolean;
+  /** Unix time: before it the boss has no cleanse yet (a week that has begun is not changed). */
+  cleanseFrom?: number;
   /** Attack instead of the hero's own (difficulty). */
   attack?: number;
   /** The fight takes place on this battle map (maps.ts), whatever map the player has equipped. */
@@ -26,6 +30,14 @@ export const RAGE_STEP = 0.25;
 /** Stun: one hero could otherwise keep the boss from ever moving. Frost (11) was in here until 2026-12-08 (user: it made Frost teams
  *  unplayable; may come back if it is too strong). */
 export const BOSS_IMMUNE = [3];
+
+/** Scarlet Mark and Burn grow without end on a boss (2026-12-28: 358 marks, set off by every weapon card). No limit (user decision), but some
+ *  bosses clean themselves: the Inventor's Debuff Cleanser as the last card of these turns, so that turn's Weaken still counted. */
+const CLEANSER = 102990;
+const CLEANSE_TURNS = [4, 8];
+/** Whether a boss cleans itself in fights that take place now. */
+export const cleanses = (id: string, now = Date.now() / 1000) => !!BOSSES[id].cleanse && now >= (BOSSES[id].cleanseFrom ?? 0);
+const cleanser = (id: string, turn: number) => (cleanses(id) && CLEANSE_TURNS.includes(turn) ? [CLEANSER] : []);
 
 const rage = (turn: number) => turn >= RAGE_TURN;
 /** The Skill card the player played last (Dark Moon copies it), 0 when there is none he could play. */
@@ -64,17 +76,17 @@ export const BOSSES: Record<string, BossDef> = {
   },
   // Answers every attack, steals buffs and plays the player's last Skill card against them.
   darkmoon: {
-    npc: 990049, role: '10000017', floor: '10000008', color: '#D9A6FF',
+    npc: 990049, cleanse: true, role: '10000017', floor: '10000008', color: '#D9A6FF',
     plan: (turn, ex, e, t) => {
       const [attack, eclipse, despair, surge] = [104910, 104920, 104930, 104940];
       const copy = lastSkill(e, t);
       const cards = ex ? [eclipse, attack, despair] : turn % 3 === 0 ? [surge, attack, attack, despair] : [attack, attack, despair];
-      return [...(copy ? [copy] : []), ...cards, ...(rage(turn) ? [attack] : [])];
+      return [...(copy ? [copy] : []), ...cards, ...(rage(turn) ? [attack] : []), ...cleanser('darkmoon', turn)];
     },
   },
   // Charges up and takes his damage back as Shield.
   warlord: {
-    npc: 990038, attack: 18, role: '10000004', floor: '10000004', color: '#FFD78C',
+    npc: 990038, cleanse: true, attack: 18, role: '10000004', floor: '10000004', color: '#FFD78C',
     plan: (turn, ex) => {
       const [attack, invincible, marks, pinpoint, mobilize] = [103810, 103820, 103830, 103840, 103850];
       const cards = ex ? [invincible, marks, attack, pinpoint] : turn % 2 ? [marks, mobilize, attack, attack, pinpoint] : [pinpoint, pinpoint, attack, attack];
@@ -83,11 +95,11 @@ export const BOSSES: Record<string, BossDef> = {
   },
   // Builds up energy for Genesis, which hits everyone.
   ironlion: {
-    npc: 990033, attack: 11, role: '10000006', floor: '10000003', color: '#FFB45A',
+    npc: 990033, cleanse: true, cleanseFrom: Date.UTC(2027, 0, 4) / 1000, attack: 11, role: '10000006', floor: '10000003', color: '#FFB45A',
     plan: (turn, ex) => {
       const [attack, genesis, cannon, ray] = [103310, 103320, 103340, 103350];
       const cards = ex ? [genesis, attack, ray] : turn % 2 ? [attack, attack, ray] : [attack, attack, cannon];
-      return rage(turn) ? [...cards, cannon] : cards;
+      return [...cards, ...(rage(turn) ? [cannon] : []), ...cleanser('ironlion', turn)];
     },
   },
   // Not in the weekly rotation: the Christmas event "Dread Evergreen" (schedule.ts FESTIVE, bossmode.ts). Entangles the team one turn and whips

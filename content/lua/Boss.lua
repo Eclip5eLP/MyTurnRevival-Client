@@ -14,14 +14,14 @@ message BossReward { int32 upTo = 1; int32 crystals = 2; int32 star = 3; int32 c
 message request9140 { int32 event = 1; }
 message response9140 { string boss = 1; string nameKey = 2; string role = 3; string floor = 4; int32 endTime = 5; int32 tries = 6; int32 maxTries = 7;
   int32 best = 8; int32 rank = 9; int32 players = 10; repeated BossRow rows = 11;
-  int32 event = 12; repeated BossReward rewards = 13; }
+  int32 event = 12; repeated BossReward rewards = 13; int32 cleanse = 14; }
 message request9141 { int32 event = 1; }
 message response9141 { string err = 1; }
 message response9142 { int32 score = 1; int32 best = 2; int32 record = 3; int32 rank = 4; int32 tries = 5; int32 event = 6; }
 ]]
 
 local TEXTS = {
-	en = { title = 'Boss Battle', fight = 'Fight', tries = 'Tries left today: %d/%d', ends = 'New boss in %s', best = 'Your best: %s  (rank %d)',
+	en = { cleanse = ' This boss can remove its debuffs.', title = 'Boss Battle', fight = 'Fight', tries = 'Tries left today: %d/%d', ends = 'New boss in %s', best = 'Your best: %s  (rank %d)',
 		noBest = "You haven't fought this boss yet", none = 'Nobody has fought this boss yet. Be the first!', damage = 'damage', rules = 'Rewards',
 		ranking = 'Ranking', err_tries = 'No tries left today. Come back tomorrow!', err_busy = 'You are in a battle already.',
 		err_deck = 'You need a full deck to fight.', dealt = 'Damage dealt', record = 'New best this week!', yourBest = 'Your best: %s', place = 'Rank %d',
@@ -29,7 +29,7 @@ local TEXTS = {
 		info = "Fight with your current deck. The boss can't be defeated: deal as much damage as you can in 10 turns. From turn 6 it gets stronger every turn. Stun doesn't work on it. Your best fight of the week counts; rewards come by mail after Monday, 00:00 UTC.",
 		eventEnds = 'Event ends in %s', eventRecord = 'New best!', err_over = 'This event is over.',
 		eventInfo = "Fight with your current deck. The boss can't be defeated: deal as much damage as you can in 10 turns. From turn 6 it gets stronger every turn. Stun doesn't work on it. Your best fight of the event counts; rewards come by mail after the event." },
-	de = { title = 'Bosskampf', fight = 'Kämpfen', tries = 'Versuche heute: %d/%d', ends = 'Neuer Boss in %s', best = 'Dein Bestwert: %s  (Platz %d)',
+	de = { cleanse = ' Dieser Boss kann seine Debuffs bannen.', title = 'Bosskampf', fight = 'Kämpfen', tries = 'Versuche heute: %d/%d', ends = 'Neuer Boss in %s', best = 'Dein Bestwert: %s  (Platz %d)',
 		noBest = 'Du hast noch nicht gegen diesen Boss gekämpft', none = 'Noch niemand hat gegen diesen Boss gekämpft. Sei der Erste!', damage = 'Schaden',
 		rules = 'Belohnungen', ranking = 'Bestenliste', err_tries = 'Keine Versuche mehr heute. Komm morgen wieder!', err_busy = 'Du bist schon in einem Kampf.',
 		err_deck = 'Du brauchst ein vollständiges Deck.', dealt = 'Verursachter Schaden', record = 'Neuer Wochenbestwert!', yourBest = 'Dein Bestwert: %s',
@@ -37,20 +37,20 @@ local TEXTS = {
 		info = 'Kämpfe mit deinem aktuellen Deck. Der Boss ist unbesiegbar: Richte in 10 Zügen so viel Schaden an wie möglich. Ab Zug 6 wird er jeden Zug stärker. Betäubung wirkt nicht. Dein bester Kampf der Woche zählt; Belohnungen kommen nach Montag, 00:00 UTC per Post.',
 		eventEnds = 'Event endet in %s', eventRecord = 'Neuer Bestwert!', err_over = 'Dieses Event ist vorbei.',
 		eventInfo = 'Kämpfe mit deinem aktuellen Deck. Der Boss ist unbesiegbar: Richte in 10 Zügen so viel Schaden an wie möglich. Ab Zug 6 wird er jeden Zug stärker. Betäubung wirkt nicht. Dein bester Kampf im Event zählt; Belohnungen kommen nach dem Event per Post.' },
-	ja = { title = 'ボスバトル', fight = '挑戦', tries = '本日の残り回数：%d/%d', ends = '次のボスまで %s', best = '自己ベスト：%s（%d位）',
+	ja = { cleanse = 'このボスは自身のデバフを解除できます。', title = 'ボスバトル', fight = '挑戦', tries = '本日の残り回数：%d/%d', ends = '次のボスまで %s', best = '自己ベスト：%s（%d位）',
 		noBest = 'まだこのボスに挑戦していません', none = 'まだ誰も挑戦していません。一番乗りしよう！', damage = 'ダメージ', rules = '報酬', ranking = 'ランキング',
 		err_tries = '本日の挑戦回数を使い切りました。また明日！', err_busy = 'すでにバトル中です。', err_deck = '完成したデッキが必要です。', dealt = '与えたダメージ',
 		record = '今週の自己ベスト更新！', yourBest = '自己ベスト：%s', place = '%d位', rank = '順位', others = 'その他の参加者', d = '日', h = '時間', m = '分',
 		info = '現在のデッキで戦います。ボスは倒せません。10ターンでできるだけ多くのダメージを与えましょう。6ターン目から毎ターン強くなります。スタンは効きません。今週一番のバトルが記録され、報酬は月曜0:00（UTC）以降にメールで届きます。',
 		eventEnds = 'イベント終了まで %s', eventRecord = '自己ベスト更新！', err_over = 'このイベントは終了しました。',
 		eventInfo = '現在のデッキで戦います。ボスは倒せません。10ターンでできるだけ多くのダメージを与えましょう。6ターン目から毎ターン強くなります。スタンは効きません。イベント中で一番のバトルが記録され、報酬はイベント終了後にメールで届きます。' },
-	zh = { title = '首领战', fight = '挑战', tries = '今日剩余次数：%d/%d', ends = '下个首领：%s', best = '最佳：%s（第%d名）', noBest = '你还没有挑战过这个首领',
+	zh = { cleanse = '该首领可以驱散自身的负面状态。', title = '首领战', fight = '挑战', tries = '今日剩余次数：%d/%d', ends = '下个首领：%s', best = '最佳：%s（第%d名）', noBest = '你还没有挑战过这个首领',
 		none = '还没有人挑战过，来当第一个吧！', damage = '伤害', rules = '奖励', ranking = '排行', err_tries = '今日次数已用完，明天再来吧！', err_busy = '你已在战斗中。',
 		err_deck = '需要完整的卡组。', dealt = '造成伤害', record = '本周新纪录！', yourBest = '最佳：%s', place = '第%d名', rank = '排名', others = '其他参与者', d = '天', h = '小时', m = '分',
 		info = '使用当前卡组战斗。首领无法被击败：在10回合内尽可能造成伤害。第6回合起首领每回合变强。昏迷对其无效。取本周最佳成绩，奖励在周一00:00（UTC）后通过邮件发放。',
 		eventEnds = '活动剩余：%s', eventRecord = '新纪录！', err_over = '活动已结束。',
 		eventInfo = '使用当前卡组战斗。首领无法被击败：在10回合内尽可能造成伤害。第6回合起首领每回合变强。昏迷对其无效。取活动期间最佳成绩，奖励在活动结束后通过邮件发放。' },
-	zht = { title = '首領戰', fight = '挑戰', tries = '今日剩餘次數：%d/%d', ends = '下個首領：%s', best = '最佳：%s（第%d名）', noBest = '你還沒有挑戰過這個首領',
+	zht = { cleanse = '該首領可以驅散自身的負面狀態。', title = '首領戰', fight = '挑戰', tries = '今日剩餘次數：%d/%d', ends = '下個首領：%s', best = '最佳：%s（第%d名）', noBest = '你還沒有挑戰過這個首領',
 		none = '還沒有人挑戰過，來當第一個吧！', damage = '傷害', rules = '獎勵', ranking = '排行', err_tries = '今日次數已用完，明天再來吧！', err_busy = '你已在戰鬥中。',
 		err_deck = '需要完整的卡組。', dealt = '造成傷害', record = '本週新紀錄！', yourBest = '最佳：%s', place = '第%d名', rank = '排名', others = '其他參與者', d = '天', h = '小時', m = '分',
 		info = '使用目前卡組戰鬥。首領無法被擊敗：在10回合內盡可能造成傷害。第6回合起首領每回合變強。昏迷對其無效。取本週最佳成績，獎勵在週一00:00（UTC）後透過郵件發放。',
@@ -175,7 +175,9 @@ end
 
 function M:Rewards(body)
 	local L = Guild
-	L:Label(body, T((self.event or 0) ~= 0 and 'eventInfo' or 'info'), 190, 112, 640, 140, 21, INK, LEFT)
+	local info = T((self.event or 0) ~= 0 and 'eventInfo' or 'info')
+	if (self.state.cleanse or 0) == 1 then info = info .. T('cleanse') end
+	L:Label(body, info, 190, 112, 640, 140, 21, INK, LEFT)
 	local first = 1
 	for i, w in ipairs(self.state.rewards or {}) do
 		local upTo = w.upTo or 0

@@ -16,7 +16,7 @@ import { log } from './log.ts';
 import { table } from './cfg.ts';
 import { loadPlayer, savePlayer } from './players.ts';
 import { startBattle, battleEndHooks, battleTypeOf, leaveQueue, ACTIVITY_BATTLE } from './battle.ts';
-import { BOSSES, bossOfNpc } from './boss.ts';
+import { BOSSES, bossOfNpc, cleanses } from './boss.ts';
 import { EPOCH, FESTIVE, festiveWindow } from './schedule.ts';
 import { sendMail } from './mail.ts';
 import { ITEM_CRYSTAL } from './economy.ts';
@@ -33,7 +33,7 @@ message BossReward { int32 upTo = 1; int32 crystals = 2; int32 star = 3; int32 c
 message request9140 { int32 event = 1; }
 message response9140 { string boss = 1; string nameKey = 2; string role = 3; string floor = 4; int32 endTime = 5; int32 tries = 6; int32 maxTries = 7;
   int32 best = 8; int32 rank = 9; int32 players = 10; repeated BossRow rows = 11;
-  int32 event = 12; repeated BossReward rewards = 13; }
+  int32 event = 12; repeated BossReward rewards = 13; int32 cleanse = 14; }
 message request9141 { int32 event = 1; }
 message response9141 { string err = 1; }
 message response9142 { int32 score = 1; int32 best = 2; int32 record = 3; int32 rank = 4; int32 tries = 5; int32 event = 6; }
@@ -168,7 +168,7 @@ export function registerBossMode() {
       return { rank: i + 1, userId: r.userId, name: p ? shownName(r.userId, p.nickname, p) : '', score: r.score, ...avatarIcons(p) };
     });
     s.send(9140, { boss: run.boss, ...look(run.boss), endTime: run.end, tries: triesLeft(s.userId, run.event), maxTries: BOSS_TRIES,
-      best: list[mine]?.score ?? 0, rank: mine + 1, players: list.length, rows, event: run.event,
+      best: list[mine]?.score ?? 0, rank: mine + 1, players: list.length, rows, event: run.event, cleanse: cleanses(run.boss) ? 1 : 0,
       rewards: (run.event ? EVENT_REWARDS : REWARDS).map((r) => ({ ...r, upTo: Number.isFinite(r.upTo) ? r.upTo : 0 })) }, { uid: hdr.uid });
   });
   on(9141, (s, req, hdr) => {
