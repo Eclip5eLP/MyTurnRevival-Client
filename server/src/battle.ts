@@ -826,6 +826,8 @@ function startFight(b: Battle, offered?: Map<BTeam, BCard[]>) {
   b.startEvents = [];
   act(b, { op: 'startFight' }); // init swaps + first turn
   flush(b);
+  // Spectators who were there before the first turn have no hands yet (they got the coin alone, seen 2026-12-28): the whole state
+  for (const w of b.watchers?.values() ?? []) sendWatched(w.s, b, e.teams.find((t) => t.teamid === w.team) ?? e.teams[0]);
   afterAction(b);
 }
 
@@ -1087,6 +1089,37 @@ const showlogsOf = (e: Engine) => e.teams.flatMap((t) => [
 
 /** The battle a user is spectating, until they leave it or have got its result. */
 const watching = new Map<number, Battle>();
+/** Results for spectators whose connection was gone when the battle ended: shown when they are back (resumeWatching). */
+const missedResult = new Map<number, { at: number; send: (s: Session) => void }>();
+const MISSED_RESULT_MS = 10 * 60_000;
+/** The battle as a spectator sees it: response1111 with reconnect 3 (BattleReconnectType.Watch), also to refresh it. */
+function sendWatched(s: Session, b: Battle, side: BTeam) {
+  const e = b.engine, ws = [...b.watchers!.entries()];
+  s.send(1111, {
+    pid: 1111, teams: e.teams.map((t) => bTeam(b, t, false, { watching: side })), battleId: b.battleId, reconnect: 3, roundIdx: e.roundIdx,
+    teamid: e.turnTeam.teamid, roundEndTime: Math.floor((b.turnEndsAt ?? Date.now()) / 1000), battleType: b.battleType, levelId: 0,
+    lookusers: ws.map(([id]) => id), lookusernames: ws.map(([, w]) => w.name),
+  });
+}
+/** A spectator logs in again. After a lost connection the client is still on the battle's board: it goes on with a fresh state, or gets the
+ *  result it missed (live report 2026-12-28: the board stood still for good, the battle went to the old connection). After a new start of
+ *  the app (request1002.reconnect 1) they are in the lobby and no longer watch. */
+export function resumeWatching(s: Session, reconnect: boolean) {
+  const uid = s.userId, b = watching.get(uid), w = b?.watchers?.get(uid), missed = missedResult.get(uid);
+  missedResult.delete(uid);
+  if (!reconnect || battles.has(uid)) {
+    watching.delete(uid);
+    b?.watchers?.delete(uid);
+    return;
+  }
+  if (missed && Date.now() - missed.at < MISSED_RESULT_MS) setTimeout(() => missed.send(s), 1500);
+  if (!b || !w) return;
+  w.s = s; // the battle's frames and its result go here from now on
+  if (!b.engine.over) setTimeout(() => {
+    if (w.s === s && watching.get(uid) === b && !b.engine.over) sendWatched(s, b, b.engine.teams.find((t) => t.teamid === w.team) ?? b.engine.teams[0]);
+  }, 1500);
+}
+export const isWatching = (userId: number) => watching.has(userId);
 /**
  * The result for the spectators: response1444 as the players get it, for the side they watch and without anything won. The client
  * shows its result and statistics screens and leaves the battle from there; without it spectators sat on the finished board (live
@@ -1110,8 +1143,12 @@ function sendWatchersResult(b: Battle, atOnce = false) {
     setTimeout(() => {
       if (watching.get(uid) !== b || battles.has(uid)) return;
       watching.delete(uid);
-      w.s.send(9104, { ranked: b.rec.ranked ? 1 : 0, battleId: b.battleId, crystals: 0 });
-      w.s.send(1444, body);
+      const send = (s: Session) => {
+        s.send(9104, { ranked: b.rec.ranked ? 1 : 0, battleId: b.battleId, crystals: 0 });
+        s.send(1444, body);
+      };
+      if (w.s.socket?.destroyed) missedResult.set(uid, { at: Date.now(), send });
+      else send(w.s);
     }, atOnce ? 0 : resultDelay(b));
   }
 }
@@ -1616,6 +1653,7 @@ export function registerBattle() {
     const others = (x: Battle) => [...x.sessions.values(), ...[...(x.watchers?.values() ?? [])].map((w) => w.s)].filter((o) => o !== s);
     if (ty === 2) {
       watching.delete(s.userId); // also from a battle that is over: no result any more
+      missedResult.delete(s.userId);
       for (const x of new Set(battles.values())) if (x.watchers?.delete(s.userId)) for (const o of others(x)) o.send(1130, body);
       return s.send(1130, body, { uid: hdr.uid });
     }
@@ -1632,13 +1670,7 @@ export function registerBattle() {
     }
     s.send(1130, body, { uid: hdr.uid });
     for (const o of others(b)) o.send(1130, body);
-    const e = b.engine;
-    const ws = [...b.watchers.entries()];
-    s.send(1111, {
-      pid: 1111, teams: e.teams.map((t) => bTeam(b, t, false, { watching: side })), battleId: b.battleId, reconnect: 3, roundIdx: e.roundIdx,
-      teamid: e.turnTeam.teamid, roundEndTime: Math.floor((b.turnEndsAt ?? Date.now()) / 1000), battleType: b.battleType, levelId: 0,
-      lookusers: ws.map(([id]) => id), lookusernames: ws.map(([, w]) => w.name),
-    });
+    sendWatched(s, b, side);
     // "spectate N battles": once per battle (the client sends 1130 again after a reconnect or a switch of the watched side)
     const counted = (b.spectateCounted ??= new Set<number>());
     if (me && !counted.has(me.userId)) {

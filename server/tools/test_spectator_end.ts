@@ -5,7 +5,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mt-spec-'));
 fs.cpSync(path.resolve('data'), tmp, { recursive: true, filter: (f) => !f.includes(`${path.sep}backups`) && !f.includes(`${path.sep}battles${path.sep}`) });
 process.env.MT_DATA_DIR = tmp; process.env.MT_FAST = '1'; process.env.MT_AUTOPLAY = '1';
 const { handlerForTest } = await import('../src/game.ts');
-const { registerBattle, startBattle } = await import('../src/battle.ts');
+const { registerBattle, startBattle, resumeWatching, isWatching } = await import('../src/battle.ts');
 const { loadPlayer } = await import('../src/players.ts');
 const { root } = await import('../src/proto.ts');
 registerBattle();
@@ -45,6 +45,38 @@ call(L, 1130, { lookuserid: ids[0], ty: 2 }); // leaves after the end, before th
 await ended(ids[2], 2);
 check('surrender: the end at once (endType 2), a loss for the watched side', result(ids[2]).length === 2 && result(ids[2])[1].body.endType === 2 && result(ids[2])[1].body.battleResult === 2);
 check('leaving between the end and the result: none', result(ids[3]).length === 0);
+
+// the connection drops while watching (live report 2026-12-28: the board stood still for good)
+const count = (s: any, cmd: number) => s.got.filter((m: Msg) => m.cmd === cmd).length;
+const conn = (userId: number) => { const s: any = { userId, id: userId, socket: { destroyed: false }, got: [] as Msg[] }; s.send = (cmd: number, body: any) => { if (!s.socket.destroyed) s.got.push({ cmd, body }); }; return s; };
+const w1 = conn(ids[2]), l1 = conn(ids[3]);
+startBattle([A, B], 5); ready(); await wait(200);
+call(w1, 1130, { lookuserid: ids[1], ty: 1 }); call(l1, 1130, { lookuserid: ids[0], ty: 1 });
+w1.socket.destroyed = l1.socket.destroyed = true;
+const w2 = conn(ids[2]), l2 = conn(ids[3]);
+resumeWatching(w2, true); resumeWatching(l2, false);
+for (let i = 0; i < 40 && !count(w2, 1111); i++) await wait(100);
+const back = w2.got.find((m: Msg) => m.cmd === 1111)?.body;
+check('back after a lost connection: the battle again, same side', back?.reconnect === 3 && back.teams.length === 2);
+check('after a new start of the app: no longer watching', !isWatching(ids[3]) && !count(l2, 1111));
+const frames = count(w2, 1112); for (let i = 0; i < 200 && count(w2, 1112) === frames; i++) await wait(100);
+check(`the battle goes on (${count(w2, 1112) - frames} frames)`, count(w2, 1112) > frames);
+for (let i = 0; i < 600 && !count(w2, 1444); i++) await wait(100);
+check('and its result comes once', count(w2, 1444) === 1 && !count(l2, 1444));
+// gone when it ends
+const w3 = conn(ids[2]);
+startBattle([A, B], 5); ready(); await wait(200); call(w3, 1130, { lookuserid: ids[1], ty: 1 }); w3.socket.destroyed = true;
+call(A, 1113, { op: 1 }); await wait(1500);
+const w4 = conn(ids[2]); resumeWatching(w4, true); await wait(1800);
+check('ended meanwhile: the missed result', count(w4, 1444) === 1);
+const w5 = conn(ids[2]); resumeWatching(w5, true); await wait(1800); check('  only once', count(w5, 1444) === 0);
+// there before the opening hands are chosen
+const w6 = conn(ids[2]);
+startBattle([A, B], 5); call(w6, 1130, { lookuserid: ids[1], ty: 1 });
+const hands = () => w6.got.filter((m: Msg) => m.cmd === 1111).at(-1)?.body.teams.map((t: any) => t.nowskills?.length ?? 0) ?? [];
+const early = hands(); ready();
+for (let i = 0; i < 600 && count(w6, 1111) < 2; i++) await wait(100);
+check(`joined before the start (hands ${early}): the full hands once it begins (${hands()})`, count(w6, 1111) === 2 && hands().every((n: number) => n >= 5));
 console.log(ok ? 'OK' : 'FAILED');
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(ok ? 0 : 1);

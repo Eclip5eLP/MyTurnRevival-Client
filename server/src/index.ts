@@ -9,7 +9,7 @@ import { startLive } from './live.ts';
 import { config } from './config.ts';
 import { getOrCreatePlayer, toPlayerMessage, loadPlayer, playerCount } from './players.ts';
 import { registerLobby } from './lobby.ts';
-import { registerBattle, activeBattle, resumeBattle } from './battle.ts';
+import { registerBattle, activeBattle, resumeBattle, resumeWatching } from './battle.ts';
 import { registerRanking } from './ranking.ts';
 import { registerShop, refundChoiceBoxes, refundPassChoiceBoxes } from './shop.ts';
 import { registerActive } from './active.ts';
@@ -140,6 +140,7 @@ on(1002, (s, req, hdr) => {
   s.send(2506, activitiesMsg(p)); // lobby activity banner (sign-in, Glowspar); the client only asks when the dialog opens
   savePlayer(p); // activitiesMsg can grant Glowspar days
   if (activeBattle(userId)) resumeBattle(s);
+  resumeWatching(s, Number(r.reconnect) === 2);
 });
 
 registerLobby();

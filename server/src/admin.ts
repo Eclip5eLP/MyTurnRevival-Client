@@ -8,7 +8,7 @@
 //     owner     Penumbra role "admin" or MT_ADMIN_PENUMBRA_IDS: always admin, cannot be removed from the page
 //     admin     everything
 //     moderator players (lookup, kick, bans up to MOD_MAX_BAN_HOURS, unban), online list, event log, card comments, Circle posts
-//               and their comments (circle.ts)
+//               and their comments (circle.ts). Not against staff, not over an admin's ban, and without players' IP addresses.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -29,7 +29,7 @@ import { backupNow } from './backup.ts';
 import { listComments, removeComment } from './comments.ts';
 import { listTweets, removeTweet, removeReply } from './circle.ts';
 import { socialSummary } from './social.ts';
-import { listBattles } from './battle.ts';
+import { activeBattle, isWatching, listBattles } from './battle.ts';
 import { BADGES, badgeOf, forgetBadge, setStaffBadgeLookup, type Badge } from './names.ts';
 import { n } from './util.ts';
 import { planMaintenance, cancelPlan, endMaintenance, startMaintenance, currentPlan, preparedRelease, defaultTexts, editTexts, maintenanceNotice, type Texts } from './maintenance.ts';
@@ -40,12 +40,13 @@ const stateFile = path.join(dir, 'state.json');
 const auditFile = path.join(dir, 'audit.jsonl');
 const eventDir = path.join(config.dataDir, 'events');
 
-interface Ban { until: number; reason: string; by: string; at: number } // until 0 = permanent (ms otherwise)
+interface Ban { until: number; reason: string; by: string; at: number; role?: Role } // until 0 = permanent (ms otherwise)
 interface GiftCode { title: string; text: string; items: ItemGrant[]; maxUses: number; expires: number; redeemed: number[]; by: string; at: number }
 type Role = 'owner' | 'admin' | 'moderator';
 interface Staff { role: 'admin' | 'moderator'; name: string; by: string; at: number }
 interface AdminState {
   staff?: Record<string, Staff>; // Penumbra user id -> game role
+  owners?: number[]; // Penumbra ids seen with the Penumbra role "admin" (only known when they sign in)
   maintenance: { on: boolean; message: string; whitelist: number[] };
   bans: Record<string, Ban>;
   giftCodes: Record<string, GiftCode>;
@@ -70,7 +71,7 @@ function save() {
 }
 function audit(by: string, action: string, detail: Record<string, unknown>) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(auditFile, JSON.stringify({ at: new Date().toISOString(), by, action, ...detail }) + '\n');
+  fs.appendFileSync(auditFile, JSON.stringify({ ...detail, at: new Date().toISOString(), by, action }) + '\n'); // the entry's own fields win
   log.info(`admin ${by}: ${action} ${JSON.stringify(detail)}`);
 }
 
@@ -280,9 +281,27 @@ function staffBadge(userId: number): Badge | null {
 
 /** Game staff role of a Penumbra user (same rule as the admin sign-in below), or null. For the account page's staff button. */
 export function staffRole(u: { id: number; role?: string }): Role | null {
+  const known = st().owners ?? [];
+  if ((u.role === 'admin') !== known.includes(u.id)) {
+    st().owners = u.role === 'admin' ? [...known, u.id] : known.filter((x) => x !== u.id);
+    save();
+  }
   if (u.role === 'admin' || config.adminPenumbraIds.includes(u.id)) return 'owner';
   return st().staff?.[String(u.id)]?.role ?? null;
 }
+
+/** Why a moderator may not kick or ban this player (staff are off limits to them), or null. */
+function offLimits(role: Role, userId: number): string | null {
+  const pid = penumbraOf(userId);
+  if (role !== 'moderator' || pid === undefined) return null;
+  const staff = config.adminPenumbraIds.includes(pid) || st().owners?.includes(pid) || st().staff?.[String(pid)];
+  return staff ? 'moderators cannot kick or ban staff' : null;
+}
+/** A ban set by an admin can only be changed or lifted by an admin. */
+const adminBan = (role: Role, userId: number) => {
+  const b = role === 'moderator' ? banOf(userId) : null;
+  return b?.role && b.role !== 'moderator' ? 'an admin set this ban, only an admin can change it' : null;
+};
 
 async function authorize(req: http.IncomingMessage): Promise<Who | null> {
   const h = String(req.headers.authorization ?? '');
@@ -296,9 +315,8 @@ async function authorize(req: http.IncomingMessage): Promise<Who | null> {
   const u = await penumbraUser(token);
   if (!u) return null;
   const by = `${u.username}#${u.id}`;
-  const staff = st().staff?.[String(u.id)];
-  const who: Who = u.role === 'admin' || config.adminPenumbraIds.includes(u.id) ? { by, role: 'owner', id: String(u.id) }
-    : staff ? { by, role: staff.role, id: String(u.id) }
+  const role = staffRole(u);
+  const who: Who = role ? { by, role, id: String(u.id) }
     : { denied: `${u.username} (Penumbra id ${u.id}) is not on the staff list. An admin can add this id on the Staff page.` };
   authCache.set(token, { who, until: Date.now() + 60_000 }); // short: role changes apply within a minute
   return who;
@@ -343,7 +361,7 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     downloads: downloadsState(), saves: playerCount() }),
   // battles in progress with the players' nicknames (AI opponents are 0)
   'GET /api/battles': () => listBattles().map((b) => ({ ...b, names: b.players.map((u) => (u ? loadPlayer(u)?.nickname ?? '' : 'AI')) })),
-  'GET /api/online': () => [...sessions].filter((s) => s.userId).map((s) => ({ userId: s.userId, ip: s.ip, nickname: loadPlayer(s.userId)?.nickname ?? '' })),
+  'GET /api/online': ({ role }) => [...sessions].filter((s) => s.userId).map((s) => ({ userId: s.userId, ...(role === 'moderator' ? {} : { ip: s.ip }), nickname: loadPlayer(s.userId)?.nickname ?? '' })),
   'GET /api/players': ({ q }) => {
     const term = (q.get('q') ?? '').trim().toLowerCase();
     const list = allPlayers().filter((p) => !term || String(p.userId) === term || String(p.nickname ?? '').toLowerCase().includes(term))
@@ -375,7 +393,9 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     if (!loadPlayer(id)) return { error: 'no such player' };
     const hours = n(body.hours);
     if (role === 'moderator' && (hours <= 0 || hours > MOD_MAX_BAN_HOURS)) return { error: `moderators can ban for 1 to ${MOD_MAX_BAN_HOURS} hours` };
-    st().bans[String(id)] = { until: hours > 0 ? Date.now() + hours * 3600_000 : 0, reason: String(body.reason ?? '').slice(0, 200), by, at: Date.now() };
+    const no = offLimits(role, id) ?? adminBan(role, id);
+    if (no) return { error: no };
+    st().bans[String(id)] = { until: hours > 0 ? Date.now() + hours * 3600_000 : 0, reason: String(body.reason ?? '').slice(0, 200), by, at: Date.now(), role };
     save();
     endSessions(id);
     kick(id);
@@ -404,7 +424,9 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     audit(by, 'downloads', st().downloads!);
     return st().downloads;
   },
-  'POST /api/unban': ({ by, body }) => {
+  'POST /api/unban': ({ by, role, body }) => {
+    const no = adminBan(role, n(body.userId));
+    if (no) return { error: no };
     delete st().bans[String(n(body.userId))];
     save();
     audit(by, 'unban', { userId: n(body.userId) });
@@ -422,11 +444,14 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     else delete rec.badge;
     savePlayer(p);
     forgetBadge(p.userId);
-    kick(p.userId); // names are sent at login and in each list, so a fresh login shows it everywhere
+    // names are sent at login and in each list, so a fresh login shows it everywhere; not in the middle of a battle
+    if (!activeBattle(p.userId) && !isWatching(p.userId)) kick(p.userId);
     audit(by, 'badge', { userId: p.userId, badge: b || 'auto' });
     return { ok: true, badge: badgeOf(p.userId, p) };
   },
-  'POST /api/kick': ({ by, body }) => {
+  'POST /api/kick': ({ by, role, body }) => {
+    const no = offLimits(role, n(body.userId));
+    if (no) return { error: no };
     kick(n(body.userId));
     audit(by, 'kick', { userId: n(body.userId) });
     return { ok: true };
@@ -460,7 +485,7 @@ const routes: Record<string, (c: Ctx) => unknown> = {
   'POST /api/plan': ({ by, body }) => {
     const at = n(body.at), minutes = planMinutes(body), gift = items(body.gift);
     const r = planMaintenance(by, { at, minutes, install: !!body.install, untilInstalled: !!body.untilInstalled, gift, texts: planTexts(body.texts, defaultTexts({ at, minutes, gift })) });
-    if (!('error' in r)) audit(by, 'maintenance-plan', { ...r });
+    if (!('error' in r)) audit(by, 'maintenance-plan', { ...r, start: new Date(at).toISOString() });
     return r;
   },
   'POST /api/plan/cancel': ({ by }) => {
@@ -496,7 +521,11 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     return { ok: true };
   },
   'GET /api/stats': ({ q }) => stats(Math.min(90, Math.max(1, n(q.get('days')) || 7))),
-  'GET /api/audit': () => (fs.existsSync(auditFile) ? fs.readFileSync(auditFile, 'utf8').trim().split('\n').slice(-200).reverse().map((l) => JSON.parse(l)) : []),
+  'GET /api/audit': () => (fs.existsSync(auditFile) ? fs.readFileSync(auditFile, 'utf8').split('\n').filter(Boolean).slice(-200).reverse().map((l) => {
+    const e = JSON.parse(l);
+    // until 2026-12-28 a planned maintenance's start (a number) replaced the time of its entry; its id holds the real one (m<ms>)
+    return typeof e.at === 'number' ? { ...e, at: new Date(Number(String(e.id).slice(1)) || e.at).toISOString(), start: new Date(e.at).toISOString() } : e;
+  }) : []),
   'GET /api/items': () => itemCatalog(),
   'GET /api/me': ({ by, role }) => ({ by, role }),
   'GET /api/staff': () => Object.entries(st().staff ?? {}).map(([id, x]) => ({ id, ...x }))
@@ -515,11 +544,11 @@ const routes: Record<string, (c: Ctx) => unknown> = {
     audit(by, 'staff', { id, role: r || 'removed', name: body.name });
     return { ok: true };
   },
-  'GET /api/events': ({ q }) => {
+  'GET /api/events': ({ q, role }) => {
     const user = n(q.get('userId'));
     const type = q.get('type') ?? '';
     return readEvents(Math.min(30, Math.max(1, n(q.get('days')) || 1))).filter((e) => (!user || e.u === user) && (!type || e.type === type))
-      .slice(-500).reverse();
+      .slice(-500).reverse().map((e) => (role === 'moderator' ? { ...e, ip: undefined } : e));
   },
   'GET /api/comments': ({ q }) => listComments(n(q.get('cardId')) || undefined).sort((a, b) => b.publishTime - a.publishTime).slice(0, 300)
     .map((c) => ({ ...c, nickname: loadPlayer(c.userId)?.nickname ?? '' })),

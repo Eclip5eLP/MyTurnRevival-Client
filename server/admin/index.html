@@ -224,7 +224,7 @@ details summary { cursor: pointer; color: var(--muted); }
       <div class="grid2">
         <div style="display:grid;gap:8px">
           <h3>Moderation</h3>
-          <div class="row"><label>Ban for <input id="banh" type="number" min="0" value="24" style="width:80px"> hours</label><span class="hint">0 = permanent</span></div>
+          <div class="row"><label>Ban for <input id="banh" type="number" min="0" value="24" style="width:80px"> hours</label><span class="hint" data-admin>0 = permanent</span><span class="hint" data-mod>1 to 720 (30 days)</span></div>
           <input id="banr" placeholder="Reason">
           <div class="row"><button class="b red" id="ban">Ban</button><button class="b wood" id="unban">Unban</button><button class="b wood" id="kick">Kick</button></div>
         </div>
@@ -423,7 +423,7 @@ details summary { cursor: pointer; color: var(--muted); }
   let token = store.get('mt_admin_token');
   const toast = (t) => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => (e.style.display = 'none'), 3200); };
   const table = (head, rows, empty) => `<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.join('') : `<tr><td colspan="${head.length}" class="empty">${empty}</td></tr>`}</tbody>`;
-  const tile = (n, l) => `<div class="tile"><b>${esc(n)}</b><span>${esc(l)}</span></div>`;
+  const tile = (n, l) => `<div class="tile"><b${String(n).length > 8 ? ' style="font-size:18px"' : ''}>${esc(n)}</b><span>${esc(l)}</span></div>`;
   const when = (t) => (t ? new Date(t).toLocaleString() : '');
   // the zone the date fields are in (the browser's), with its offset on that day
   const zone = (d = new Date()) => { const m = -d.getTimezoneOffset(), a = Math.abs(m); return `${Intl.DateTimeFormat().resolvedOptions().timeZone}, UTC${m < 0 ? '-' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''}`; };
@@ -482,13 +482,14 @@ details summary { cursor: pointer; color: var(--muted); }
     const views = Object.keys(VIEWS).filter((v) => role !== 'moderator' || MOD_VIEWS.includes(v));
     $('nav').innerHTML = views.map((v) => `<button data-v="${v}"><img src="assets/${VIEWS[v][1]}.png" alt="">${VIEWS[v][0]}</button>`).join('');
     document.querySelectorAll('[data-admin]').forEach((e) => (e.hidden = role === 'moderator'));
+    document.querySelectorAll('[data-mod]').forEach((e) => (e.hidden = role !== 'moderator'));
   }
   const loaders = { overview: loadOverview, players: loadPlayers, events: loadEvents, comments: loadComments, circle: loadCircle, guilds: loadGuilds, news: loadNews, mail: loadCodes, stats: loadStats, items: loadItems, staff: loadStaff, audit: loadAudit };
   function show(v) {
     document.querySelectorAll('[data-view]').forEach((e) => (e.hidden = e.dataset.view !== v));
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
     try { history.replaceState(null, '', '#' + v); } catch {}
-    loaders[v]().catch(() => {});
+    loaders[v]().catch((e) => { if (!['401', '403'].includes(e.message)) toast('This page could not be loaded: ' + e.message); });
   }
   $('nav').onclick = (e) => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); };
 
@@ -510,7 +511,7 @@ details summary { cursor: pointer; color: var(--muted); }
     $('battles').innerHTML = table(['Started', 'Mode', 'Players', 'Round', 'Watching'], bl.map((b) => `<tr><td>${when(b.started)}</td><td>${esc(modeName(b))}</td>`
       + `<td>${b.players.map((u, i) => (u ? `${esc(b.names[i])} (${u})` : 'AI')).join(' vs ')}</td><td>${b.round + 1}</td><td>${b.watchers || ''}</td></tr>`), 'No battles right now.');
     const on = await api('GET', '/api/online');
-    $('online').innerHTML = table(['User', 'Nickname', 'Address', ''], on.map((s) => `<tr><td>${s.userId}</td><td>${esc(s.nickname)}</td><td><code>${esc(s.ip)}</code></td><td><button class="b wood small" data-kick="${s.userId}">Kick</button></td></tr>`), 'Nobody is online.');
+    $('online').innerHTML = table(['User', 'Nickname', ...(role === 'moderator' ? [] : ['Address']), ''], on.map((s) => `<tr><td>${s.userId}</td><td>${esc(s.nickname)}</td>${role === 'moderator' ? '' : `<td><code>${esc(s.ip)}</code></td>`}<td><button class="b wood small" data-kick="${s.userId}">Kick</button></td></tr>`), 'Nobody is online.');
   }
   $('dlsw').onclick = () => { dlOn = !dlOn; paintDl(); };
   $('dlsave').onclick = async () => { const r = await api('POST', '/api/downloads', { on: dlOn, message: $('dlmsg').value }); dlOn = r.on; paintDl(); toast(r.on ? 'Downloads are on' : 'Downloads are off'); };
