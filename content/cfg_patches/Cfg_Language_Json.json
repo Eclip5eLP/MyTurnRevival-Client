@@ -14941,5 +14941,68 @@
   "zht": "輪選模式達到特定段位的獎品。在這深邃黑暗的龍晶材質之中，你甚至可以看到數股魔力正在緩緩流動！",
   "en": "A prize for reaching a certain rank in Draft mode. Deep within its dark dragon crystal, you can even see streams of magic slowly flowing!",
   "ja": "アリーナで勝利して貰った報酬だ。暗い竜結晶材質の中から、いくつかの魔力がゆっくりと流れているように見える！"
+ },
+ "CareerTask_70000040": {
+  "id": "CareerTask_70000040",
+  "zh": "发送<color=#fff0b1> 5 </color>条心情",
+  "zht": "發送<color=#fff0b1> 5 </color>條心情",
+  "en": "Post<color=#fff0b1> 5 </color>status updates",
+  "ja": ""
+ },
+ "CareerTask_70000105": {
+  "id": "CareerTask_70000105",
+  "zh": "发送<color=#fff0b1> 10 </color>条心情",
+  "zht": "發送<color=#fff0b1> 10 </color>條心情",
+  "en": "Post<color=#fff0b1> 10 </color>status updates",
+  "ja": ""
+ },
+ "CareerTask_70000115": {
+  "id": "CareerTask_70000115",
+  "zh": "发送<color=#fff0b1> 15 </color>条心情",
+  "zht": "發送<color=#fff0b1> 15 </color>條心情",
+  "en": "Post<color=#fff0b1> 15 </color>status updates",
+  "ja": ""
+ },
+ "CareerTask_70000125": {
+  "id": "CareerTask_70000125",
+  "zh": "发送<color=#fff0b1> 20 </color>条心情",
+  "zht": "發送<color=#fff0b1> 20 </color>條心情",
+  "en": "Post<color=#fff0b1> 20 </color>status updates",
+  "ja": ""
+ },
+ "taskDesc_passTask12": {
+  "id": "taskDesc_passTask12",
+  "zh": "<color=#69350F>观看<color=#FFCA57> 1 </color>场战斗</color> ",
+  "zht": "<color=#69350F>觀看<color=#FFCA57> 1 </color>場戰鬥</color>",
+  "en": "<color=#69350F>Spectate<color=#FFCA57> 1 </color>battle</color> ",
+  "ja": ""
+ },
+ "taskCompleteDesc_passTask12": {
+  "id": "taskCompleteDesc_passTask12",
+  "zh": "<color=#69350F>观看<color=#FFCA57> 1 </color>场战斗</color> ",
+  "zht": "<color=#69350F>觀看<color=#FFCA57> 1 </color>場戰鬥</color>",
+  "en": "<color=#69350F>Spectate<color=#FFCA57> 1 </color>battle</color> ",
+  "ja": ""
+ },
+ "EventTask_60000073": {
+  "id": "EventTask_60000073",
+  "zh": "<color=#D1CCFF>观战战斗<color=#CDAFEB> 5 </color>次</color> ",
+  "zht": "<color=#D1CCFF>觀戰戰鬥<color=#CDAFEB> 5 </color>次</color>",
+  "en": "<color=#D1CCFF>Spectate<color=#CDAFEB> 5 </color>battles</color> ",
+  "ja": ""
+ },
+ "EventTask_3008011": {
+  "id": "EventTask_3008011",
+  "zh": "<color=#F5E381>点赞<color=#FF9227> 3 </color>次</color> ",
+  "zht": "<color=#F5E381>點贊<color=#FF9227> 3 </color>次</color>",
+  "en": "<color=#F5E381>Give<color=#FF9227> 3 </color>likes</color>",
+  "ja": "文本"
+ },
+ "EventTask_3021006": {
+  "id": "EventTask_3021006",
+  "zh": "<color=#FFE3AE>在圈子中发表<color=#FCAC13> 1 </color>次心情</color> ",
+  "zht": "<color=#FFE3AE>在圈子中發表<color=#FCAC13> 1 </color>次心情</color>",
+  "en": "<color=#FFE3AE>Post<color=#FCAC13> 1 </color>status update in the Circle</color> ",
+  "ja": "文本"
  }
 }

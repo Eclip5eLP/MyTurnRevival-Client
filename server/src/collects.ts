@@ -9,7 +9,7 @@
 //   1612 {target, itemid, itype}   put a flash card (animated card frame) on a hero / gear / battle-item card
 // Only owned items (bag) or the free defaults (Cfg_GlobalConfig defaultEmoji) are accepted; anything else is refused.
 import { purchase } from './admin.ts';
-import { pstatsOf } from './pstats.ts';
+import { pstatsOf, metInBattle } from './pstats.ts';
 import { on } from './game.ts';
 import { table, globalInts } from './cfg.ts';
 import { loadPlayer, savePlayer, addItem, type PlayerRecord } from './players.ts';
@@ -140,7 +140,7 @@ export function registerCollects() {
       t.likes = (t.likes ?? 0) + 1;
       savePlayer(t);
       const me = loadPlayer(s.userId);
-      if (me) { taskProgress(me, 37, 1); taskProgress(me, 24, 1); pstatsOf(me).likesGiven++; savePlayer(me); } // like your opponent / give N likes
+      if (me) { if (metInBattle(me, id)) taskProgress(me, 37, 1); taskProgress(me, 24, 1); pstatsOf(me).likesGiven++; savePlayer(me); } // like your opponent / give N likes
     }
     s.send(1619, { likeId: id, likeNum: t.likes ?? 0 }, { uid: hdr.uid });
   });

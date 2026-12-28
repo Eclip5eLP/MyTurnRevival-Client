@@ -41,6 +41,9 @@ export function pstatsOf(p: PlayerRecord): PStats {
   return r.pstats as PStats;
 }
 
+/** Whether the player fought `userId` in one of their last battles ("like your opponent after a battle"). */
+export const metInBattle = (p: PlayerRecord, userId: number) => pstatsOf(p).log.some((l) => l.lineups.some((x) => x.userId === userId));
+
 const ITEM_GOLD = 120600, ITEM_CRYSTAL = 120601, ITEM_PLUME = 120607;
 /** Count an item gain for "Gold / Crystals / Fantasy Plumes earned" (players.ts addItem). */
 export function noteGain(p: PlayerRecord, itemid: number, n: number) {

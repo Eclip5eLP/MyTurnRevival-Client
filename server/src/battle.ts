@@ -1011,6 +1011,12 @@ function finish(b: Battle) {
     const uid = b.meta.get(t)?.userId;
     if (uid && battles.get(uid) === b) battles.delete(uid);
   }
+  // "Spectate N battles won by the player you watch": whoever still watches the winner's side at the end
+  for (const [uid, w] of b.watchers ?? []) {
+    if (watching.get(uid) !== b || e.over === NO_WINNER || e.over?.teamid !== w.team) continue;
+    const p = loadPlayer(uid);
+    if (p) { taskProgress(p, 10, 1, { won: true }); savePlayer(p); }
+  }
   sendWatchersResult(b);
   for (const [t, s] of b.sessions) {
     const sender = resultSenders.get(b.battleType);

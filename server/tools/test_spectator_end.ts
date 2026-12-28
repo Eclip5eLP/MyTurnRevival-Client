@@ -27,7 +27,8 @@ startBattle([A, B], 5); ready();
 await wait(200);
 call(W, 1130, { lookuserid: ids[1], ty: 1 }); call(L, 1130, { lookuserid: ids[0], ty: 1 });
 check('both get the battle', [2, 3].every((i) => got.get(ids[i])!.some((m) => m.cmd === 1111 && m.body.reconnect === 3)));
-const save = fs.readFileSync(path.join(tmp, 'players', `${ids[2]}.json`), 'utf8');
+const rewards = () => { const p = loadPlayer(ids[2]) as any; return JSON.stringify([p.items, p.arena, p.cards, p.mails]); }; // only spectating tasks may move
+const save = rewards();
 call(L, 1130, { lookuserid: ids[0], ty: 2 });
 await ended(ids[0]);
 const pb = result(ids[1])[0]?.body, w = result(ids[2]);
@@ -35,7 +36,7 @@ check(`played to the end: the players have a result (${result(ids[0])[0]?.body.b
 check('the spectator gets one result, the watched player\'s', w.length === 1 && w[0].body.battleResult === pb?.battleResult && w[0].body.endType === 1);
 check('with statistics, without rewards', w[0]?.body.showlogs.length === pb?.showlogs.length && !w[0]?.body.awards.length && !w[0]?.body.result.winGold && w[0]?.body.result.star.length === 2);
 check('one who left gets none', result(ids[3]).length === 0);
-check('the spectator\'s save does not change by it', fs.readFileSync(path.join(tmp, 'players', `${ids[2]}.json`), 'utf8') === save);
+check('the spectator wins nothing by it', rewards() === save);
 
 startBattle([A, B], 5); ready();
 await wait(200);

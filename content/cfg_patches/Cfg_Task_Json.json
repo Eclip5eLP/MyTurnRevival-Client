@@ -1,5 +1,5 @@
 {
- "_comment": "Tasks of our own events (tools/content_maps.py). Sue's launch event: tools/content_sue_event.py. Christmas summon and event: tools/content_xmas.py. 60000010 (Win 7 matches, Starry Night Rendezvous) counted battle type 1, which nobody plays: now 5 (Standard and Ranked).",
+ "_comment": "Tasks of our own events (tools/content_maps.py). Sue's launch event: tools/content_sue_event.py. Christmas summon and event: tools/content_xmas.py. 60000010 (Win 7 matches, Starry Night Rendezvous) counted battle type 1, which nobody plays: now 5 (Standard and Ranked). 60000045 (Post 1 status update): status updates only, as it says. 301106 (Spectate 3 battles won by the player you watch): only won ones, as it says.",
  "80000001": {
   "id": 80000001,
   "group": 0,
@@ -232,6 +232,42 @@
   "awardID": 5000057,
   "taskIcon": "",
   "beginDate": 1628632800,
+  "endDate": 0
+ },
+ "60000045": {
+  "id": 60000045,
+  "group": 0,
+  "weight": 0,
+  "task_name_language": "EventTask_60000045",
+  "taskDesc_language": "EventTask_60000045",
+  "taskCompleteDesc_language": "",
+  "needOwnItem": 0,
+  "conType": 11,
+  "conPara1": 1,
+  "conPara2": "1",
+  "conPara3": 0,
+  "mods": "",
+  "awardID": 5000092,
+  "taskIcon": "",
+  "beginDate": 1632088800,
+  "endDate": 0
+ },
+ "301106": {
+  "id": 301106,
+  "group": 0,
+  "weight": 0,
+  "task_name_language": "EventTask_301106",
+  "taskDesc_language": "EventTask_301106",
+  "taskCompleteDesc_language": "",
+  "needOwnItem": 0,
+  "conType": 10,
+  "conPara1": 3,
+  "conPara2": "",
+  "conPara3": 1,
+  "mods": "",
+  "awardID": 676,
+  "taskIcon": "",
+  "beginDate": 0,
   "endDate": 0
  }
 }

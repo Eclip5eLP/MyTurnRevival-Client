@@ -327,10 +327,10 @@ function newTweet(uid: number, type: number, text: string, extra: Partial<TweetR
 }
 
 /** Chronicles / pass tasks: Circle posts (Cfg_Task conType 11 "make a Circle post", 41 "post a status update"). */
-function countPost(p: PlayerRecord) {
+function countPost(p: PlayerRecord, status: boolean) {
   careerEvent(p, 11);
-  careerEvent(p, 41);
-  taskProgress(p, 11, 1);
+  if (status) careerEvent(p, 41);
+  taskProgress(p, 11, 1, { status });
 }
 
 // ------------------------------------------------------------------------------------------------ battles
@@ -594,7 +594,7 @@ export function registerCircle() {
     const gid = inGuildView(s.userId) ? guildIdOf(s.userId) : 0;
     const tw = newTweet(s.userId, type, text, { ...(fight ? { fight } : {}), ...(gid ? { guild: gid } : {}) });
     if (gid) for (const h of guildPostHooks) h(p);
-    countPost(p);
+    countPost(p, type === TEXT);
     if (type === BATTLE) taskProgress(p, 25, 1); // share N battle replays
     savePlayer(p);
     save();

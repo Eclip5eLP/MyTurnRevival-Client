@@ -66,6 +66,10 @@ export interface TaskEvent {
   skillType?: number;
   /** Item gains (conType 38 "collect N candies"). */
   item?: number;
+  /** Summons (conType 12): Cfg_DrawShop.cardPoolType, 2 = Star, 3 to 5 = Cosmic. */
+  pool?: number;
+  /** Circle posts (conType 11): a status update, not a trade, battle or duel post. */
+  status?: boolean;
 }
 
 /** Whether a task's extra conditions hold for this progress event (pass tasks and event tasks alike). */
@@ -77,6 +81,12 @@ export function taskMatches(cfg: Record<string, unknown>, ev: TaskEvent): boolea
     case 13: return n(cfg.conPara3) !== 1 || !!ev.won; // play (0) or win (1) N battles
     case 14: return !!ev.won && !!ev.heroes?.includes(n(cfg.conPara3)); // win N with hero conPara3
     case 2: return ev.skillType !== undefined && p2.includes(ev.skillType); // play N cards of skill_type conPara2
+    case 10: return n(cfg.conPara3) === 1 ? !!ev.won : ev.won === undefined; // spectate N battles (0), or see the watched player win (1)
+    case 11: return n(cfg.conPara2) !== 1 || !!ev.status; // N posts, or N status updates (1)
+    case 12: { // N summons, of the kinds in conPara2 ("2" Star, "3;4" Cosmic; none = any)
+      const pools = p2.filter((x) => x > 0);
+      return !pools.length || ev.pool === undefined || pools.includes(ev.pool === 5 ? 4 : ev.pool);
+    }
     case 38: return ev.item === n(cfg.conPara2); // collect N of item conPara2
     default: return true;
   }

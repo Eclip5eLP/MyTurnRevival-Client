@@ -228,8 +228,8 @@ export function draw(p: PlayerRecord, shopId: number, type: number) {
   }
   s.poolDraws[String(shopId)] = done + count;
   festiveGifts(p, shopId, count);
-  taskProgress(p, 12, count); // pass task "summon N times"
-  careerEvent(p, 12, count);
+  taskProgress(p, 12, count, { pool: poolType }); // "summon N times", "Star Summon N times"
+  if (poolType === 2) careerEvent(p, 12, count); // Chronicles: "Do 1 Star Summon"
 
   const owned = new Set(p.roles.map((r) => r.rolecfgid));
   // Featured summons: a gold hero that is not the featured one makes the next gold hero the featured one, also in a later banner.
