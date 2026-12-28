@@ -13854,21 +13854,21 @@
   "id": "EventTask_60000010",
   "zh": "<color=#A4ADFF>在标准模式或排位赛获得<color=#93C8FF>  7  </color> 场胜利 </color> ",
   "zht": "<color=#A4ADFF>在標準模式或排位賽獲得<color=#93C8FF>  7  </color> 場勝利 </color>",
-  "en": "<color=#A4ADFF>Win<color=#93C8FF>  7  </color> matches in Standard or Ranked mode </color> ",
+  "en": "<color=#A4ADFF>Win<color=#93C8FF>  7  </color> matches in Standard or Ranked </color> ",
   "ja": "<color=#FFE3AE>在标准模式获得<color=#FCAC13>  7  </color> 场胜利 </color> "
  },
  "EventTask_60000082": {
   "id": "EventTask_60000082",
   "zh": "<color=#D1CCFF>在标准模式或排位赛获得<color=#CDAFEB> 9 </color>场胜利</color> ",
   "zht": "<color=#D1CCFF>在標準模式或排位賽獲得<color=#CDAFEB> 9 </color>場勝利</color>",
-  "en": "<color=#D1CCFF>Win<color=#CDAFEB> 9 </color> matches in Standard or Ranked mode</color> ",
+  "en": "<color=#D1CCFF>Win<color=#CDAFEB> 9 </color> matches in Standard or Ranked</color> ",
   "ja": ""
  },
  "EventTask_301102": {
   "id": "EventTask_301102",
   "zh": "<color=#FFE3AE>在标准模式或排位赛中胜利 5 场 </color>",
   "zht": "<color=#FFE3AE>在標準模式或排位賽中勝利 5 場 </color>",
-  "en": "<color=#FFE3AE>Win 5 matches in Standard or Ranked mode </color>",
+  "en": "<color=#FFE3AE>Win 5 matches in Standard or Ranked </color>",
   "ja": "文本"
  },
  "EventTask_301101": {
