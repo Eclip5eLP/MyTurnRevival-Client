@@ -15007,9 +15007,9 @@
  },
  "EventTask_60000028": {
   "id": "EventTask_60000028",
-  "zh": "<color=#CDE6FF>观战战斗<color=#ACE3FF>  5 </color>次</color> ",
-  "zht": "<color=#CDE6FF>觀戰戰鬥<color=#ACE3FF>  5 </color>次</color>",
-  "en": "<color=#CDE6FF>Spectate<color=#ACE3FF>  5 </color>battles</color> ",
+  "zh": "<color=#CDE6FF>观战战斗<color=#ACE3FF>  7 </color>次</color> ",
+  "zht": "<color=#CDE6FF>觀戰戰鬥<color=#ACE3FF>  7 </color>次</color>",
+  "en": "<color=#CDE6FF>Spectate<color=#ACE3FF>  7 </color>battles</color> ",
   "ja": ""
  },
  "EventTask_3008061": {
